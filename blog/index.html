@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuramotoGNN in PyG</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5b55;--accent:#2f5d8a;--code:#f0eee8;--rule:#e2dfd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16171a;--fg:#e7e5df;--muted:#a19e95;--accent:#8db6e0;--code:#22242a;--rule:#33353b}}
+:root[data-theme="dark"]{--bg:#16171a;--fg:#e7e5df;--muted:#a19e95;--accent:#8db6e0;--code:#22242a;--rule:#33353b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,"Iowan Old Style",serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px 96px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 .4rem}
+h2{font-size:1.4rem;margin:2.6rem 0 .6rem}
+.by{color:var(--muted);font-size:.95rem;margin-bottom:2rem}
+a{color:var(--accent)}
+pre{background:var(--code);padding:14px 16px;border-radius:6px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre code{background:none;padding:0}
+.eq{text-align:center;font-style:italic;margin:1.2rem 0;font-size:1.08rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left}
+figure{margin:1.6rem 0}figcaption{color:var(--muted);font-size:.9rem;text-align:center}
+svg{width:100%;height:auto}
+.note{border-left:3px solid var(--accent);padding:2px 14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>Oscillators, Not Averages: KuramotoGNN in PyTorch Geometric</h1>
+<div class="by">SydneyBlu Garcia-Yao &amp; Michael Liu · Stanford CS224W, Fall 2026</div>
+
+<p>Stack enough GNN layers and every node starts to look the same. This is <em>over-smoothing</em>: each round of neighbor averaging pulls node representations toward each other until classes blur together. We implemented <strong>KuramotoGNN</strong> (Nguyen et al., AISTATS 2024), a continuous-depth GNN that borrows from physics: it treats nodes as coupled oscillators. In this post we explain the idea, walk through how we built it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>, and show how to use it.</p>
+
+<h2>From layers to differential equations</h2>
+<p>A message-passing layer updates each node from its neighbors. If you shrink the update into many tiny steps, the stack of layers becomes an ordinary differential equation (ODE) for the features <i>x<sub>i</sub>(t)</i>, and "depth" becomes integration time <i>T</i>. GRAND (Chamberlain et al., 2021) is the canonical example. It runs diffusion:</p>
+<p class="eq">dx<sub>i</sub>/dt = Σ<sub>j</sub> a<sub>ij</sub> (x<sub>j</sub> − x<sub>i</sub>)</p>
+<p>Diffusion has one destination: equilibrium, where every connected node holds the same value. Integrate long enough and you have over-smoothed by construction.</p>
+
+<h2>Over-smoothing is synchronization</h2>
+<p>The Kuramoto model describes oscillators (fireflies, pacemaker cells, power-grid generators) that nudge each other's phases:</p>
+<p class="eq">dx<sub>i</sub>/dt = ω<sub>i</sub> + K Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>)</p>
+<p>Each oscillator has a <em>natural frequency</em> ω<sub>i</sub> and a coupling strength <i>K</i>. The paper's key observation: when all ω<sub>i</sub> are equal and phases are close, sin(x<sub>j</sub> − x<sub>i</sub>) ≈ x<sub>j</sub> − x<sub>i</sub>, and Kuramoto collapses to GRAND. Over-smoothing is <em>phase synchronization</em>: everyone ends up at the same point.</p>
+<p>The fix is to give every node its own frequency. With different ω<sub>i</sub>, coupled oscillators can lock into <em>frequency synchronization</em>: they rotate at a common rate while keeping stable, distinct phase offsets. The network can settle into a steady state without the nodes becoming identical. KuramotoGNN learns the frequencies from the features themselves, setting ω<sub>i</sub> = x<sub>i</sub>(0).</p>
+
+<figure>
+<svg viewBox="0 0 640 200" role="img" aria-label="Phase synchronization collapses node states; frequency synchronization keeps distinct offsets">
+<g font-family="Georgia,serif" font-size="14" fill="currentColor">
+<text x="160" y="190" text-anchor="middle">GRAND / equal ω: phases collapse</text>
+<text x="480" y="190" text-anchor="middle">Kuramoto / distinct ω: offsets persist</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-opacity=".35"><circle cx="160" cy="90" r="70"/><circle cx="480" cy="90" r="70"/></g>
+<g fill="#c0533a"><circle cx="226" cy="70" r="7"/><circle cx="229" cy="82" r="7"/><circle cx="230" cy="94" r="7"/><circle cx="227" cy="106" r="7"/></g>
+<g fill="#2f7d6a"><circle cx="550" cy="90" r="7"/><circle cx="480" cy="20" r="7"/><circle cx="420" cy="126" r="7"/><circle cx="455" cy="156" r="7"/></g>
+<path d="M548 60 A70 70 0 0 0 512 28" stroke="#2f7d6a" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7d6a"/></marker></defs>
+</svg>
+<figcaption>Diffusion drives every node to one phase. Kuramoto dynamics with distinct frequencies lets nodes rotate together while staying apart.</figcaption>
+</figure>
+
+<p>The full model is short: a linear encoder produces X(0) (and Ω = X(0)), an ODE solver integrates the Kuramoto dynamics to time <i>T</i>, and a linear decoder classifies X(T). The coupling weights a<sub>ij</sub> are scaled dot-product attention computed once from X(0) and averaged over heads.</p>
+
+<h2>Implementation in PyG</h2>
+<p>We added two modules. <code>KuramotoConv</code> subclasses <code>MessagePassing</code> and owns the dynamics. <code>KuramotoGNN</code> is a <code>torch.nn.Module</code> that wraps encoder → conv → decoder.</p>
+
+<h3>Attention via <code>edge_updater</code></h3>
+<p>Coupling weights are edge-level quantities, so they fit PyG's <code>edge_updater</code> hook. We reuse <code>torch_geometric.utils.softmax</code> for per-node normalization:</p>
+<pre><code>def edge_update(self, query_i, key_j, index, edge_index_j, dim_size, size_j):
+    alpha = (query_i * key_j).sum(dim=-1) / math.sqrt(query_i.size(-1))
+    if self.normalize_over == 'source':
+        index, dim_size = edge_index_j, size_j
+    alpha = softmax(alpha, index, num_nodes=dim_size)   # or squareplus
+    return alpha.mean(dim=-1)                           # average heads</code></pre>
+<p>Attention is computed once, before integration. The ODE solver then calls the vector field many times with fixed a<sub>ij</sub>.</p>
+
+<h3>The coupling term as one sparse product</h3>
+<p>The naive message is <code>sin(x_j - x_i)</code> on every edge, recomputed at every solver stage (4 per RK4 step). A trig identity removes the per-edge work:</p>
+<p class="eq">sin(x<sub>j</sub> − x<sub>i</sub>) = sin x<sub>j</sub> cos x<sub>i</sub> − cos x<sub>j</sub> sin x<sub>i</sub></p>
+<p>so Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>) = (A sin X) ⊙ cos X − (A cos X) ⊙ sin X. In <code>message_and_aggregate</code> this is one <code>spmm</code> on the concatenation:</p>
+<pre><code>def message_and_aggregate(self, adj_t, x, h):
+    sin_x, cos_x = x.sin(), x.cos()
+    out = spmm(adj_t, torch.cat([sin_x, cos_x], dim=-1))
+    sin_aggr, cos_aggr = out.split(x.size(-1), dim=-1)
+    return sin_aggr * cos_x - cos_aggr * sin_x</code></pre>
+<p>Pass an <code>edge_index</code> and PyG uses the per-edge <code>message</code> path instead. A dense-reference test checks that both paths agree.</p>
+
+<h3>Solvers</h3>
+<p>Euler and RK4 are built in (RK4 uses the 3/8 rule so it matches <code>torchdiffeq</code> exactly). This keeps the default path dependency-free and <code>torch.compile</code>-friendly. Any other method string, for example <code>"dopri5"</code> (the paper's choice), is forwarded to <code>torchdiffeq.odeint</code>. <code>adjoint=True</code> switches to <code>odeint_adjoint</code> for memory that does not grow with the number of solver steps. One subtlety: because Ω = X(0) also feeds the attention, the adjoint path passes Ω into the vector field as a separate graph node so the gradient through attention isn't counted twice.</p>
+
+<h3>Reproducing the official code</h3>
+<p>The authors' released code differs from the paper's equation in a few places. We expose each difference as an opt-in flag rather than silently picking one:</p>
+<table>
+<tr><th>Flag</th><th>Effect</th></tr>
+<tr><td><code>mean_field=True</code></td><td>Uses the official r<sub>i</sub>·sin(φ<sub>i</sub> − x<sub>i</sub>) mean-field coupling</td></tr>
+<tr><td><code>normalization="squareplus"</code></td><td>Squareplus instead of softmax attention</td></tr>
+<tr><td><code>detach_omega=True</code></td><td>No gradient through the natural frequencies</td></tr>
+<tr><td><code>clamp=True</code> (model)</td><td>Clamps X(0) to [0, π]</td></tr>
+</table>
+<p class="note">The mean-field form is not differentiable where Σ<sub>j</sub> a<sub>ij</sub>e<sup>ix<sub>j</sub></sup> vanishes. We found this through a flaky gradient test and documented it. The default exact Kuramoto coupling is smooth everywhere.</p>
+
+<h2>Using it</h2>
+<pre><code>from torch_geometric.contrib.nn.conv import KuramotoConv
+from torch_geometric.contrib.nn.models import KuramotoGNN
+
+# As a layer: evolve features for time T
+conv = KuramotoConv(64, coupling=1.0, time=8.0, method='rk4', heads=8)
+x_T = conv(x0, edge_index)
+
+# As a full node classifier
+model = KuramotoGNN(dataset.num_features, 64, dataset.num_classes,
+                    coupling=1.0, time=8.0, heads=8,
+                    input_dropout=0.5, dropout=0.5)
+out = model(data.x, data.edge_index)</code></pre>
+<p>Integration time <i>T</i> is now an ordinary hyperparameter. You can make the model "deeper" without adding parameters. With <code>attention=False</code> and your own <code>edge_weight</code>, <code>KuramotoConv</code> is a classical Kuramoto simulator on any PyG graph.</p>
+
+<h2>Results on Cora</h2>
+<p>With the example's configuration (64 hidden channels, 8 heads, K = 1, T = 8, RK4 with step 1, 200 epochs, Planetoid public split), we get:</p>
+<table>
+<tr><th>Seed</th><th>Best val acc</th><th>Test acc</th></tr>
+<tr><td>0</td><td>81.8</td><td>81.5</td></tr>
+<tr><td>1</td><td>81.4</td><td>80.7</td></tr>
+<tr><td>2</td><td>80.6</td><td>81.9</td></tr>
+<tr><td><strong>Mean</strong></td><td>81.3</td><td><strong>81.4 ± 0.5</strong></td></tr>
+</table>
+<p>A full run takes about 0.4–0.8 s per epoch on a laptop CPU. The paper reports results on random splits with tuned hyperparameters and the official mean-field configuration, so these numbers are not a direct comparison.</p>
+
+<h2>Testing</h2>
+<p>Our tests compare against a small dense reference implementation (across solvers, mean-field and normalization options). They check that sparse, <code>SparseTensor</code> and <code>edge_index</code> inputs agree; that uncoupled oscillators rotate exactly at ω; that coupled oscillators frequency-synchronize; that gradients reach every parameter; that adjoint and direct gradients match; and that the layer works under <code>torch.compile</code>.</p>
+
+<h2>Takeaways</h2>
+<p>KuramotoGNN reframes a deep-learning failure mode as a physics phenomenon. Over-smoothing is phase synchronization, and frequency diversity is the cure. Implementing it in PyG mostly meant mapping the math onto existing hooks: <code>edge_updater</code> for attention, <code>message_and_aggregate</code> plus a trig identity for an efficient coupling term, and <code>torchdiffeq</code> for solvers.</p>
+
+<h2>References</h2>
+<p style="font-size:.92rem">Nguyen, Honda, Sano, Nguyen, Nakamura &amp; Nguyen. <a href="https://arxiv.org/abs/2311.03260">From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</a>. AISTATS 2024.<br>
+Chamberlain et al. GRAND: Graph Neural Diffusion. ICML 2021.<br>
+Chen et al. Neural Ordinary Differential Equations. NeurIPS 2018.<br>
+<a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">Official implementation</a> · <a href="https://github.com/SydneyBlu/pytorch_geometric/tree/kuramoto-gnn">Our PyG branch</a></p>
+</main>
+</body>
+</html>
