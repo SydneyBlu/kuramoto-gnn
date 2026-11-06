@@ -42,7 +42,7 @@ svg{width:100%;height:auto}
 <p class="sub">Reducing over-smoothing in graph neural networks by treating nodes as coupled oscillators.</p>
 <div class="byline"><b>Michael Liu</b> and <b>SydneyBlu Garcia-Yao</b> · Stanford CS224W, Fall 2026</div>
 
-<p class="tldr"><b>TL;DR.</b> KuramotoGNN [Nguyen et al., 2024] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>, which reach 81.4% test accuracy on Cora.</p>
+<p class="tldr"><b>TL;DR.</b> KuramotoGNN [Nguyen et al., 2024] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>, On the Cora public split, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a standard 2-layer GCN baseline (82.4 ± 0.8%) under the same protocol. The paper's claimed advantage is resistance to over-smoothing at large depth, which this shallow-depth comparison does not test.</p>
 
 <h2>Over-smoothing as synchronization</h2>
 <p><em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> introduces a continuous-depth graph neural network designed to reduce the over-smoothing problem [Nguyen et al., 2024]. Traditional GNNs aggregate information from neighboring nodes through a fixed number of message-passing layers. However, as depth increases, repeated aggregation can make node representations too similar, making it harder to distinguish between nodes of different classes (over-smoothing).</p>
@@ -126,15 +126,14 @@ out = model(data.x, data.edge_index)</code></pre>
 <h2>How well does it work?</h2>
 <p><span class="run">Node classification on Cora.</span> We trained <code>KuramotoGNN</code> on the Planetoid public split of Cora with 64 hidden channels, 8 heads, K = 1, T = 8, RK4 with step size 1, dropout 0.5, and 200 epochs of Adam (learning rate 0.01, weight decay 5 × 10<sup>−4</sup>). Table 2 reports test accuracy at the epoch with the best validation accuracy.</p>
 <table>
-<thead><tr><th>Seed</th><th>Val. acc. (%)</th><th>Test acc. (%)</th></tr></thead>
+<thead><tr><th>Model</th><th>Seed 0</th><th>Seed 1</th><th>Seed 2</th><th>Test acc. (%)</th></tr></thead>
 <tbody>
-<tr><td>0</td><td>81.8</td><td>81.5</td></tr>
-<tr><td>1</td><td>81.4</td><td>80.7</td></tr>
-<tr><td>2</td><td>80.6</td><td>81.9</td></tr>
-<tr><td><b>Mean</b></td><td>81.3</td><td><b>81.4 ± 0.6</b></td></tr>
+<tr><td>GCN (2 layers, baseline)</td><td>81.7</td><td>82.3</td><td>83.2</td><td><b>82.4 ± 0.8</b></td></tr>
+<tr><td>KuramotoGNN (ours, T = 8)</td><td>81.5</td><td>80.7</td><td>81.9</td><td>81.4 ± 0.6</td></tr>
 </tbody>
 </table>
-<p class="cap"><b>Table 2:</b> KuramotoGNN on Cora (public split, 3 seeds).</p>
+<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). The GCN baseline follows Kipf and Welling [2017]: 16 hidden channels, dropout 0.5, same optimizer, epochs, and model selection.</p>
+<p>Under this protocol, the GCN baseline outperforms our KuramotoGNN by about one point. We did not tune KuramotoGNN's hyperparameters, and Cora's short-range structure favors shallow models; the paper's advantage is expected at long integration times, where diffusion-based models over-smooth.</p>
 <p>Training takes 0.4–0.8 s per epoch on a laptop CPU. The paper reports results on random splits with tuned hyperparameters and the mean-field configuration, so these numbers are not directly comparable.</p>
 
 <p><span class="run">Testing.</span> Unit tests check against a small dense reference implementation (across solvers, mean-field, and normalization options), equivalence of sparse and <code>edge_index</code> inputs, that uncoupled oscillators rotate at their natural frequencies, that strongly coupled oscillators frequency-synchronize while keeping distinct phases, gradient propagation, agreement of adjoint and direct gradients, and <code>torch.compile</code> compatibility with fixed-step solvers.</p>
@@ -145,6 +144,7 @@ out = model(data.x, data.edge_index)</code></pre>
 <div class="refs">
 <h2>References</h2>
 <p>Ben Chamberlain, James Rowbottom, Maria I. Gorinova, Stefan Webb, Emanuele Rossi, and Michael M. Bronstein. GRAND: Graph neural diffusion. In <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, volume 139 of <em>Proceedings of Machine Learning Research</em>, pages 1407–1418. PMLR, 2021.</p>
+<p>Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
 <p>Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud. Neural ordinary differential equations. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 31, 2018.</p>
 <p>FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
 <p>Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
