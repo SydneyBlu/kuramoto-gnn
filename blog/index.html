@@ -139,7 +139,7 @@ out = model(data.x, data.edge_index)</code></pre>
 <p><span class="run">Testing.</span> Unit tests check against a small dense reference implementation (across solvers, mean-field, and normalization options), equivalence of sparse and <code>edge_index</code> inputs, that uncoupled oscillators rotate at their natural frequencies, that strongly coupled oscillators frequency-synchronize while keeping distinct phases, gradient propagation, agreement of adjoint and direct gradients, and <code>torch.compile</code> compatibility with fixed-step solvers.</p>
 
 <h2>What this adds to PyG</h2>
-<p>PyG's closest existing layer is <code>AntiSymmetricConv</code> [Gravina et al., 2023], a fixed-step, non-oscillatory model. To our knowledge, PyG did not previously provide a Kuramoto-based convolution layer. Our implementation makes KuramotoGNN usable in PyG with one import, supporting continuous-depth propagation designed to reduce over-smoothing, with integration time as a tunable hyperparameter. Our code is available on the <a href="https://github.com/SydneyBlu/pytorch_geometric/tree/kuramoto-gnn"><code>kuramoto-gnn</code> branch</a>.</p>
+<p>PyG's closest existing layer is <code>AntiSymmetricConv</code> [Gravina et al., 2023], a fixed-step, non-oscillatory model. To our knowledge, PyG did not previously provide a Kuramoto-based convolution layer. Our implementation makes KuramotoGNN usable in PyG with one import, supporting continuous-depth propagation designed to reduce over-smoothing, with integration time as a tunable hyperparameter. Our code is available at <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a> on the <code>kuramoto-gnn</code> branch.</p>
 
 <div class="refs">
 <h2>References</h2>
