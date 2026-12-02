@@ -42,7 +42,7 @@ svg{width:100%;height:auto}
 <p class="sub">Reducing over-smoothing in graph neural networks by treating nodes as coupled oscillators.</p>
 <div class="byline"><b>Michael Liu</b> and <b>SydneyBlu Garcia-Yao</b> · Stanford CS224W, Fall 2026</div>
 
-<p class="tldr"><b>TL;DR.</b> KuramotoGNN [Nguyen et al., 2024] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>, On the Cora public split, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a standard 2-layer GCN baseline (82.4 ± 0.8%) under the same protocol. The paper's claimed advantage is resistance to over-smoothing at large depth, which this shallow-depth comparison does not test.</p>
+<p class="tldr"><b>TL;DR.</b> KuramotoGNN [Nguyen et al., 2024] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>. On the Cora public split, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a standard 2-layer GCN baseline (82.4 ± 0.8%) under the same protocol. The paper's claimed advantage is resistance to over-smoothing at large depth, which this shallow-depth comparison does not test.</p>
 
 <h2>Over-smoothing as synchronization</h2>
 <p><em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> introduces a continuous-depth graph neural network designed to reduce the over-smoothing problem [Nguyen et al., 2024]. Traditional GNNs aggregate information from neighboring nodes through a fixed number of message-passing layers. However, as depth increases, repeated aggregation can make node representations too similar, making it harder to distinguish between nodes of different classes (over-smoothing).</p>
@@ -73,8 +73,8 @@ svg{width:100%;height:auto}
 <h2>Building KuramotoGNN in PyG</h2>
 <p><span class="run">High-level API.</span> We implemented two reusable modules in <code>torch_geometric.contrib</code>, building on PyG's <code>MessagePassing</code> framework and sparse aggregation utilities, PyTorch's linear layers and automatic differentiation, and <code>torchdiffeq</code> for ODE integration [Chen et al., 2018].</p>
 <ul>
-<li><code>KuramotoConv(MessagePassing)</code> in <code>contrib/nn/conv/kuramoto_conv.py</code> integrates Equation (2) from t = 0 to T. By default ω<sub>i</sub> = x<sub>i</sub>(0), but users may pass natural frequencies separately. The <code>method</code> argument selects the built-in <code>euler</code> or <code>rk4</code> solvers, or any <code>torchdiffeq</code> method (e.g., <code>dopri5</code>, used in the paper), with optional adjoint integration.</li>
-<li><code>KuramotoGNN(torch.nn.Module)</code> in <code>contrib/nn/models/kuramoto_gnn.py</code> combines a linear encoder (X(0) = Ω), one <code>KuramotoConv</code>, and a linear decoder.</li>
+<li><code>KuramotoConv(MessagePassing)</code> in <code>torch_geometric/contrib/nn/conv/kuramoto_conv.py</code> integrates Equation (2) from t = 0 to T. By default ω<sub>i</sub> = x<sub>i</sub>(0), but users may pass natural frequencies separately. The <code>method</code> argument selects the built-in <code>euler</code> or <code>rk4</code> solvers, or any <code>torchdiffeq</code> method (e.g., <code>dopri5</code>, used in the paper), with optional adjoint integration.</li>
+<li><code>KuramotoGNN(torch.nn.Module)</code> in <code>torch_geometric/contrib/nn/models/kuramoto_gnn.py</code> combines optional input dropout, a linear encoder (X(0) = Ω), one <code>KuramotoConv</code>, a ReLU activation (by default), optional dropout, and a linear decoder.</li>
 </ul>
 
 <p><span class="run">Attention.</span> By default, a<sub>ij</sub> is scaled dot-product attention, computed once from X(0) and averaged over heads, as in the paper. Since coupling weights are edge-level quantities, we compute them with PyG's <code>edge_updater</code> hook and normalize with <code>torch_geometric.utils.softmax</code>:</p>
@@ -84,12 +84,14 @@ svg{width:100%;height:auto}
         index, dim_size = edge_index_j, size_j
     alpha = softmax(alpha, index, num_nodes=dim_size)   # or squareplus
     return alpha.mean(dim=-1)                           # average heads</code></pre>
-<p>Users may instead set <code>attention=False</code> and pass <code>edge_weight</code>, which recovers the classical Kuramoto model on a weighted graph.</p>
+<p>Passing <code>edge_weight</code> uses those weights as the coupling coefficients a<sub>ij</sub> in place of attention, while setting <code>attention=False</code> without weights uses unit weights; either recovers the classical Kuramoto model on a (weighted) graph.</p>
 
 <p><span class="run">Efficient coupling.</span> A naive implementation evaluates sin(x<sub>j</sub> − x<sub>i</sub>) on every edge at every solver stage. Using</p>
 <div class="eq"><span class="m">sin(x<sub>j</sub> − x<sub>i</sub>) = sin x<sub>j</sub> cos x<sub>i</sub> − cos x<sub>j</sub> sin x<sub>i</sub>,</span><span class="tag">(3)</span></div>
 <p>the coupling term becomes (A sin X) ⊙ cos X − (A cos X) ⊙ sin X. For sparse adjacency inputs, <code>message_and_aggregate</code> computes this with a single sparse-dense product, without materializing per-edge messages:</p>
 <pre><code>def message_and_aggregate(self, adj_t, x, h):
+    if h is not None:  # Mean-field
+        return spmm(adj_t, h)
     sin_x, cos_x = x.sin(), x.cos()
     out = spmm(adj_t, torch.cat([sin_x, cos_x], dim=-1))
     sin_aggr, cos_aggr = out.split(x.size(-1), dim=-1)
@@ -98,18 +100,19 @@ svg{width:100%;height:auto}
 
 <p><span class="run">ODE integration.</span> The built-in RK4 solver uses the 3/8 rule to match <code>torchdiffeq</code>'s <code>rk4</code> exactly, keeping the default path dependency-free and compatible with <code>torch.compile</code>. Setting <code>adjoint=True</code> uses <code>odeint_adjoint</code>, whose memory does not grow with the number of solver steps. Since Ω = X(0) also determines the attention, Ω enters the vector field as a separate graph node so that the gradient through the attention is not counted twice.</p>
 
-<p><span class="run">Reproducing the official code.</span> The official implementation [FPT Software AI Center, 2024] differs from Equation (2) in several places. We expose each difference as an opt-in flag (Table 1).</p>
+<p><span class="run">Reproducing the official code.</span> The official implementation [FPT Software AI Center, 2024] differs from Equation (2) in several places. We expose the main differences as opt-in flags (Table 1); exact reproduction also uses the official 10<sup>−5</sup> constant query/key initialization and a flipped <code>edge_index</code> (since the official code aggregates into <code>edge_index[0]</code>), while some official dataset settings use cosine or Pearson attention, which <code>KuramotoConv</code> does not implement.</p>
 <table>
 <thead><tr><th>Option</th><th>Effect</th></tr></thead>
 <tbody>
 <tr><td><code>mean_field=True</code></td><td>Mean-field coupling r<sub>i</sub> ⊙ sin(φ<sub>i</sub> − x<sub>i</sub>)</td></tr>
-<tr><td><code>normalization="squareplus"</code></td><td>Squareplus instead of softmax attention</td></tr>
+<tr><td><code>normalization="squareplus"</code></td><td>Squareplus instead of softmax attention (dataset-specific; official setting on Cora)</td></tr>
+<tr><td><code>normalize_over="source"</code></td><td>Normalize attention over each source node's outgoing edges (dataset-specific; official setting on Cora)</td></tr>
 <tr><td><code>detach_omega=True</code></td><td>No gradient through Ω</td></tr>
 <tr><td><code>clamp=True</code> (model)</td><td>Clamp X(0) to [0, π]</td></tr>
 </tbody>
 </table>
 <p class="cap"><b>Table 1:</b> Options for reproducing the official implementation.</p>
-<p>The mean-field formulation is not differentiable where Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup> vanishes; we found this through a flaky gradient test and documented it. The default coupling in Equation (2) is smooth everywhere.</p>
+<p>In the mean-field formulation, r<sub>i</sub> = |Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup>| and φ<sub>i</sub> = Σ<sub>j</sub> a<sub>ij</sub> x<sub>j</sub>, so the coupling is not differentiable where Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup> vanishes; we found this through a flaky gradient test and documented it. The default coupling in Equation (2) is smooth everywhere.</p>
 
 <p><span class="run">Usage.</span> The API lets users apply these modules directly to PyG graphs:</p>
 <pre><code>from torch_geometric.contrib.nn.conv import KuramotoConv
@@ -124,7 +127,7 @@ model = KuramotoGNN(in_channels=1433, hidden_channels=64,
 out = model(data.x, data.edge_index)</code></pre>
 
 <h2>How well does it work?</h2>
-<p><span class="run">Node classification on Cora.</span> We trained <code>KuramotoGNN</code> on the Planetoid public split of Cora with 64 hidden channels, 8 heads, K = 1, T = 8, RK4 with step size 1, dropout 0.5, and 200 epochs of Adam (learning rate 0.01, weight decay 5 × 10<sup>−4</sup>). Table 2 reports test accuracy at the epoch with the best validation accuracy.</p>
+<p><span class="run">Node classification on Cora.</span> We trained <code>KuramotoGNN</code> on the Planetoid public split of Cora with row-normalized features (<code>NormalizeFeatures</code>), 64 hidden channels, 8 heads, K = 1, T = 8, RK4 with step size 1, input and output dropout 0.5, and 200 epochs of Adam (learning rate 0.01, weight decay 5 × 10<sup>−4</sup>). Table 2 reports test accuracy at the epoch with the best validation accuracy.</p>
 <table>
 <thead><tr><th>Model</th><th>Seed 0</th><th>Seed 1</th><th>Seed 2</th><th>Test acc. (%)</th></tr></thead>
 <tbody>
@@ -132,22 +135,33 @@ out = model(data.x, data.edge_index)</code></pre>
 <tr><td>KuramotoGNN (ours, T = 8)</td><td>81.5</td><td>80.7</td><td>81.9</td><td>81.4 ± 0.6</td></tr>
 </tbody>
 </table>
-<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). The GCN baseline follows Kipf and Welling [2017]: 16 hidden channels, dropout 0.5, same optimizer, epochs, and model selection.</p>
+<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). The GCN baseline uses 16 hidden channels and dropout 0.5 with the same optimizer, epochs, and model selection as <code>KuramotoGNN</code> (unlike Kipf and Welling [2017], who regularize only the first layer, weight decay 5 × 10<sup>−4</sup> is applied to all parameters).</p>
 <p>Under this protocol, the GCN baseline outperforms our KuramotoGNN by about one point. We did not tune KuramotoGNN's hyperparameters, and Cora's short-range structure favors shallow models; the paper's advantage is expected at long integration times, where diffusion-based models over-smooth.</p>
 <p>Training takes 0.4–0.8 s per epoch on a laptop CPU. The paper reports results on random splits with tuned hyperparameters and the mean-field configuration, so these numbers are not directly comparable.</p>
 
-<p><span class="run">Testing.</span> Unit tests check against a small dense reference implementation (across solvers, mean-field, and normalization options), equivalence of sparse and <code>edge_index</code> inputs, that uncoupled oscillators rotate at their natural frequencies, that strongly coupled oscillators frequency-synchronize while keeping distinct phases, gradient propagation, agreement of adjoint and direct gradients, and <code>torch.compile</code> compatibility with fixed-step solvers.</p>
+<p><span class="run">Matching the official implementation.</span> We also compared our PyG implementation directly against the official code on Cora under the official setup, which differs from Table 2 in both split protocol and hyperparameters (largest connected component, 10 random splits with 20 labels per class, the official tuned hyperparameters, and <code>dopri5</code>). With shared weights, their logits agree to 1.5 × 10<sup>−5</sup> and <code>dopri5</code> takes identical steps (578 function evaluations). Across training runs (Table 3), the official code and PyG with the official options differ by 0.10 points per split on average and at most 0.31, while PyG's default (paper-equation) configuration was more accurate on all 10 splits.</p>
+<table>
+<thead><tr><th>Model</th><th>Test acc. (%)</th></tr></thead>
+<tbody>
+<tr><td>Official code [FPT Software AI Center, 2024]</td><td>80.56 ± 1.50</td></tr>
+<tr><td>PyG KuramotoGNN (official options)</td><td>80.54 ± 1.49</td></tr>
+<tr><td>PyG KuramotoGNN (default, paper equation)</td><td><b>81.61 ± 1.58</b></td></tr>
+</tbody>
+</table>
+<p class="cap"><b>Table 3:</b> Test accuracy on Cora under the official setup (largest connected component, 10 random splits, tuned hyperparameters, <code>dopri5</code>; mean ± population std over splits, whereas Table 2 reports the sample std).</p>
+
+<p><span class="run">Testing.</span> Unit tests check against a small dense reference implementation (across solvers, mean-field, and normalization options), equivalence of sparse and <code>edge_index</code> inputs, that uncoupled oscillators rotate at their natural frequencies, that strongly coupled oscillators frequency-synchronize while keeping distinct phases, gradient propagation, agreement of adjoint and direct gradients, and <code>torch.compile</code> compatibility for the built-in RK4 solver.</p>
 
 <h2>What this adds to PyG</h2>
-<p>PyG's closest existing layer is <code>AntiSymmetricConv</code> [Gravina et al., 2023], a fixed-step, non-oscillatory model. To our knowledge, PyG did not previously provide a Kuramoto-based convolution layer. Our implementation makes KuramotoGNN usable in PyG with one import, supporting continuous-depth propagation designed to reduce over-smoothing, with integration time as a tunable hyperparameter. Our code is available at <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a> on the <code>kuramoto-gnn</code> branch.</p>
+<p>PyG's closest existing ODE-inspired layer is <code>AntiSymmetricConv</code> [Gravina et al., 2023], which iterates a fixed number of forward-Euler steps with anti-symmetric channel mixing rather than coupled phase oscillators or general ODE solvers. To our knowledge, PyG did not previously provide a Kuramoto-based convolution layer. Our implementation makes KuramotoGNN usable in PyG with one import, supporting continuous-depth propagation designed to reduce over-smoothing, with integration time as a tunable hyperparameter. Our code is available at <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a> on the <code>kuramoto-gnn</code> branch.</p>
 
 <div class="refs">
 <h2>References</h2>
 <p>Ben Chamberlain, James Rowbottom, Maria I. Gorinova, Stefan Webb, Emanuele Rossi, and Michael M. Bronstein. GRAND: Graph neural diffusion. In <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, volume 139 of <em>Proceedings of Machine Learning Research</em>, pages 1407–1418. PMLR, 2021.</p>
-<p>Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
 <p>Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud. Neural ordinary differential equations. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 31, 2018.</p>
 <p>FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
 <p>Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
+<p>Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
 <p>Tuan Nguyen, Hirotada Honda, Takashi Sano, Vinh Nguyen, Shugo Nakamura, and Tan M. Nguyen. From coupled oscillators to graph neural networks: Reducing over-smoothing via a Kuramoto model-based approach. In <em>Proceedings of the 27th International Conference on Artificial Intelligence and Statistics (AISTATS)</em>, volume 238 of <em>Proceedings of Machine Learning Research</em>, pages 2710–2718. PMLR, 2024.</p>
 </div>
 </main>
