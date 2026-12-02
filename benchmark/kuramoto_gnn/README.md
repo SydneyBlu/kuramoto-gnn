@@ -39,4 +39,29 @@ and is fed `edge_index.flip(0)`, since the official code aggregates from `edge_i
 
 **Numerics** (shared weights, eval mode): logits agree to `1.5e-5` (max. absolute value `6.3`), gradients of the training loss w.r.t. all shared parameters agree to `1e-8`, and both models take exactly 578 ODE function evaluations, *i.e.*, `dopri5` takes identical steps.
 
-**Training** (10 runs): pending.
+**Training** (10 runs; test accuracy in %, mean ± population std over runs):
+
+| Model | Test accuracy |
+| --- | --- |
+| Official | 80.56 ± 1.50 |
+| PyG (official options) | 80.54 ± 1.49 |
+| PyG (paper equation) | 81.61 ± 1.58 |
+
+Per run, official and `PyG (official options)` differ by 0.10 points on average (at most 0.31), and their training losses by at most `5.6e-3`.
+`PyG (paper equation)` is ahead of the official configuration on all 10 splits and trains 11–21x faster than the two mean-field models on the same machine.
+
+| Run | Split seed | Official | PyG (official options) | PyG (paper equation) | Max train-loss diff |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 684 | 82.03 | 82.03 | 83.55 | 1.9e-03 |
+| 1 | 37 | 81.83 | 81.52 | 82.84 | 3.4e-03 |
+| 2 | 168 | 80.51 | 80.71 | 81.32 | 5.6e-03 |
+| 3 | 874 | 77.36 | 77.46 | 77.87 | 4.1e-03 |
+| 4 | 122 | 80.00 | 80.00 | 80.20 | 1.3e-03 |
+| 5 | 867 | 80.91 | 80.91 | 81.83 | 3.8e-06 |
+| 6 | 906 | 80.41 | 80.20 | 81.22 | 1.7e-03 |
+| 7 | 175 | 83.05 | 83.15 | 83.25 | 1.5e-04 |
+| 8 | 451 | 80.30 | 80.30 | 81.62 | 7.3e-04 |
+| 9 | 382 | 79.19 | 79.09 | 82.44 | 1.6e-03 |
+
+Runs 0–3 ran on a laptop CPU and runs 4–9 on Stanford FarmShare CPU nodes, all with `torch==2.14.1` and `torchdiffeq==0.2.5`.
+Each run trains all three models on the same machine, so per-run comparisons are unaffected; absolute training times are not comparable across runs.
