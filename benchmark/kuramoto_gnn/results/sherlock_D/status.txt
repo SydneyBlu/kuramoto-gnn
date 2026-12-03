@@ -1,0 +1,15 @@
+host sh03-17n14.int job 54516724 commit 6098629ba (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn ab160ff54)
+22:31:09 synchronization exit 0
+22:32:20 synchronization_grid025 exit 0
+22:32:23 oversmoothing_plot exit 0
+22:34:05 pip_pytest exit 1
+22:34:06 module_pytest exit 1
+22:34:26 ci_venv exit 1
+22:34:26 sphinx exit 127
+22:34:26 mypy exit 127
+22:34:26 mypy_contrib exit 127
+22:37:28 sparse_venv exit 1
+22:37:30 sparse_typing exit 1
+22:37:30 sparse_pytest exit 1
+22:37:31 sparse_tensor_check exit 1
+22:37:31 done exit 0

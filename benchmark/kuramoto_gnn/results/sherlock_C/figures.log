@@ -1,0 +1,1 @@
+FATAL:   While checking container encryption: could not open image $L_SCRATCH_JOB/python.sif: failed to retrieve path for $L_SCRATCH_JOB/python.sif: lstat $L_SCRATCH_JOB/python.sif: no such file or directory

@@ -1,0 +1,11 @@
+learned frequencies: test 81.1% (epoch 18)
+  test accuracy at grid step 0.25: 79.4%, relative spread at T: 9.822, relative velocity spread at T: 0.606
+zero frequencies: test 78.7% (epoch 102)
+  test accuracy at grid step 0.25: 74.1%, relative spread at T: 2.195, relative velocity spread at T: 0.072
+Traceback (most recent call last):
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/synchronization.py", line 190, in <module>
+    plot()
+    ~~~~^^
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/synchronization.py", line 118, in plot
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'

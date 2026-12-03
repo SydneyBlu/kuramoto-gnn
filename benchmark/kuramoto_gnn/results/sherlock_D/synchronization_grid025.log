@@ -1,0 +1,5 @@
+learned frequencies: test 81.1% (epoch 18)
+  test accuracy at grid step 0.25: 81.1%, relative spread at T: 11.510, relative velocity spread at T: 0.674
+zero frequencies: test 78.7% (epoch 102)
+  test accuracy at grid step 0.25: 78.7%, relative spread at T: 1.933, relative velocity spread at T: 0.065
+wrote ['metrics.json', 'phases.gif', 'synchronization.png', 'trajectories.pt']

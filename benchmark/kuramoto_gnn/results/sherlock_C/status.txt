@@ -1,0 +1,7 @@
+host sh03-17n14.int job 54515028 commit afb390806 (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn ab160ff54)
+22:10:37 container_pull exit 255
+22:20:17 os_diffusion exit 0
+22:21:11 synchronization_step1 exit 1
+22:29:14 solvers_stiffness exit 0
+22:29:14 figures exit 255
+22:29:14 done exit 0

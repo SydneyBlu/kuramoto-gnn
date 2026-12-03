@@ -1,0 +1,41 @@
++ python3 -m venv venv-sparse
++ . venv-sparse/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV=$L_SCRATCH_JOB/clean/venv-sparse
+++ VIRTUAL_ENV=$L_SCRATCH_JOB/clean/venv-sparse
+++ _OLD_VIRTUAL_PATH=/share/software/user/open/python/3.12.1/bin:/share/software/user/open/sqlite/3.44.2/bin:/share/software/user/open/ncurses/6.4/bin:/share/software/user/open/tcltk/8.6.6/bin:/share/software/user/open/openssl/3.0.7/bin:/share/software/user/open/gcc/12.4.0/bin:/share/software/user/srcc/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:$HOME/.local/bin:$HOME/bin
+++ PATH=$L_SCRATCH_JOB/clean/venv-sparse/bin:/share/software/user/open/python/3.12.1/bin:/share/software/user/open/sqlite/3.44.2/bin:/share/software/user/open/ncurses/6.4/bin:/share/software/user/open/tcltk/8.6.6/bin:/share/software/user/open/openssl/3.0.7/bin:/share/software/user/open/gcc/12.4.0/bin:/share/software/user/srcc/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:$HOME/.local/bin:$HOME/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv-sparse) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv-sparse) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ pip install --upgrade pip
+Requirement already satisfied: pip in ./venv-sparse/lib/python3.12/site-packages (23.2.1)
+Collecting pip
+  Obtaining dependency information for pip from https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl.metadata
+  Using cached pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Using cached pip-26.3-py3-none-any.whl (2.0 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 23.2.1
+    Uninstalling pip-23.2.1:
+      Successfully uninstalled pip-23.2.1
+Successfully installed pip-26.3
++ pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+ERROR: Could not find a version that satisfies the requirement torch==2.10.0 (from versions: 2.2.0+cpu, 2.2.1+cpu, 2.2.2+cpu, 2.3.0+cpu, 2.3.1+cpu, 2.4.0+cpu, 2.4.1+cpu, 2.5.0+cpu, 2.5.1+cpu, 2.6.0+cpu)
+ERROR: No matching distribution found for torch==2.10.0

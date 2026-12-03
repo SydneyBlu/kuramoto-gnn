@@ -1,0 +1,22 @@
+Cora: 2485 nodes (LCC), 10138 edges, T=8.0, K=0.9, hidden=16, epochs=10
+
+== Numerics (shared weights, eval mode) ==
+Logits:  max abs diff 1.62e-05 (max abs value 6.30e+00)
+NFE:     official 578, PyG 578
+Grad encoder.weight: max abs diff 3.73e-09 (max abs value 1.86e-02)
+Grad encoder.bias: max abs diff 7.22e-09 (max abs value 1.89e-02)
+Grad decoder.weight: max abs diff 1.12e-08 (max abs value 6.30e-02)
+Grad decoder.bias: max abs diff 3.73e-09 (max abs value 4.29e-02)
+Grad query.weight: max abs diff 3.64e-12 (max abs value 4.33e-06)
+Grad query.bias: max abs diff 2.36e-11 (max abs value 7.46e-11)
+Grad key.weight: max abs diff 9.67e-13 (max abs value 3.12e-11)
+Grad key.bias: max abs diff 9.84e-12 (max abs value 5.87e-10)
+
+== Training (shared init, splits and dropout masks) ==
+Run 00 (split seed 684): official 0.3340 (57s), PyG (official options) 0.3340 (75s), PyG (paper equation) 0.3340 (5s), max train-loss diff official/PyG 2.4e-07
+
+== Test accuracy over 1 runs ==
+official                 33.40 ± 0.00
+PyG (official options)   33.40 ± 0.00
+PyG (paper equation)     33.40 ± 0.00
+Per-run |official - PyG (official options)|: max 0.00 points

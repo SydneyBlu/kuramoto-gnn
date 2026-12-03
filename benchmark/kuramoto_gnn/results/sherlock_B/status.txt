@@ -1,0 +1,16 @@
+host sh04-18n31.int job 54511341 commit 4b2f52bf4 (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn ab160ff54)
+21:25:14 pip exit 1
+21:27:59 official_smoke exit 0
+21:27:59 module_pytest exit 1
+21:28:05 synchronization_plot exit 1
+21:28:05 oversmoothing_plot exit 1
+21:29:09 clean_install exit 1
+21:29:13 clean_pytest exit 4
+21:30:17 precommit exit 0
+21:31:47 sphinx exit 2
+21:35:00 mypy exit 1
+21:35:11 mypy_contrib exit 1
+21:35:16 torch_sparse exit 1
+22:08:53 ablation_paper+normalize_over exit 0
+22:09:35 ablation_official-mean_field exit 0
+22:09:35 done exit 0

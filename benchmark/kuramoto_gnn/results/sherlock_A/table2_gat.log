@@ -1,0 +1,4 @@
+GAT (8 heads x 8 hidden) seed=0 test=83.3 (18s)
+GAT (8 heads x 8 hidden) seed=1 test=82.3 (18s)
+GAT (8 heads x 8 hidden) seed=2 test=83.4 (18s)
+GAT (8 heads x 8 hidden): 83.0 ± 0.6 (mean ± sample std over 3 seeds)

@@ -1,0 +1,4 @@
+GCN (64 hidden) seed=0 test=83.4 (17s)
+GCN (64 hidden) seed=1 test=82.3 (17s)
+GCN (64 hidden) seed=2 test=81.9 (17s)
+GCN (64 hidden): 82.5 ± 0.8 (mean ± sample std over 3 seeds)

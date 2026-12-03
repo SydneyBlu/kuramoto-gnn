@@ -1,0 +1,21 @@
+Epoch: 001, Loss: 1.9515, Train: 0.1500, Val: 0.1620, Test: 0.1510
+Epoch: 002, Loss: 1.9208, Train: 0.5500, Val: 0.3420, Test: 0.3350
+Epoch: 003, Loss: 1.8997, Train: 0.8929, Val: 0.7200, Test: 0.7480
+Epoch: 004, Loss: 1.8642, Train: 0.8429, Val: 0.6540, Test: 0.7480
+Epoch: 005, Loss: 1.7871, Train: 0.7786, Val: 0.6640, Test: 0.7480
+Epoch: 006, Loss: 1.7304, Train: 0.7929, Val: 0.6640, Test: 0.7480
+Epoch: 007, Loss: 1.6603, Train: 0.8500, Val: 0.6820, Test: 0.7480
+Epoch: 008, Loss: 1.5923, Train: 0.9286, Val: 0.7620, Test: 0.7600
+Epoch: 009, Loss: 1.4720, Train: 0.9571, Val: 0.7920, Test: 0.8080
+Epoch: 010, Loss: 1.3908, Train: 0.9714, Val: 0.8020, Test: 0.8190
+Epoch: 011, Loss: 1.3591, Train: 0.9714, Val: 0.8060, Test: 0.8120
+Epoch: 012, Loss: 1.1595, Train: 0.9571, Val: 0.8140, Test: 0.8180
+Epoch: 013, Loss: 1.1290, Train: 0.9571, Val: 0.8120, Test: 0.8180
+Epoch: 014, Loss: 1.0353, Train: 0.9643, Val: 0.8160, Test: 0.8200
+Epoch: 015, Loss: 0.9403, Train: 0.9643, Val: 0.8140, Test: 0.8200
+Epoch: 016, Loss: 0.8078, Train: 0.9643, Val: 0.8100, Test: 0.8200
+Epoch: 017, Loss: 0.7919, Train: 0.9643, Val: 0.8140, Test: 0.8200
+Epoch: 018, Loss: 0.6997, Train: 0.9714, Val: 0.8100, Test: 0.8200
+Epoch: 019, Loss: 0.6513, Train: 0.9714, Val: 0.8060, Test: 0.8200
+Epoch: 020, Loss: 0.5917, Train: 0.9714, Val: 0.8020, Test: 0.8200
+Median time per epoch: 0.2750s

@@ -2,6 +2,7 @@
 
 Compares `torch_geometric.contrib.nn.models.KuramotoGNN` against the [official KuramotoGNN code](https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach) on Cora.
 This directory is not part of the upstream PR (it lives on the `kuramoto-gnn-comparison` branch).
+Further experiments behind the blog post (public split with matched baselines, over-smoothing vs. integration time, synchronization, solvers and cost, and an ablation of the official settings) are in [`EXPERIMENTS.md`](EXPERIMENTS.md).
 
 ## Setup
 
@@ -48,8 +49,9 @@ and is fed `edge_index.flip(0)`, since the official code aggregates from `edge_i
 | PyG (paper equation) | 81.61 ± 1.58 |
 
 Per run, official and `PyG (official options)` differ by 0.10 points on average (at most 0.31), and their training losses by at most `5.6e-3`.
-`PyG (paper equation)` is ahead of the official configuration on all 10 splits and trains 11–21x faster than the two mean-field models on the same machine.
+`PyG (paper equation)` is ahead of the official configuration on all 10 splits and trains 11–21x faster than the two official-option models on the same machine.
 Note that this is a comparison of two configurations that differ in five settings at once (exact vs. mean-field coupling, softmax vs. squareplus, target vs. source normalization, no clamp, and gradients through the natural frequencies), so it does not show which of these changes causes the difference.
+The [ablation](EXPERIMENTS.md#ablation-of-the-official-settings) changes them one at a time: normalizing attention over source nodes lowers accuracy on all 10 splits (by 4.5 points on average) and causes the slower training, while the other four settings change accuracy by less than 0.4 points each on their own.
 None of these experiments varies the integration time, so they test the fidelity of the implementation and its accuracy on Cora, not resistance to over-smoothing.
 
 | Run | Split seed | Official | PyG (official options) | PyG (paper equation) | Max train-loss diff |

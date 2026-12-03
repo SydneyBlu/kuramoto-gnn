@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/synchronization.py", line 195, in <module>
+    plot()
+    ~~~~^^
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/synchronization.py", line 118, in plot
+    from matplotlib.animation import FuncAnimation, PillowWriter
+ModuleNotFoundError: No module named 'matplotlib'

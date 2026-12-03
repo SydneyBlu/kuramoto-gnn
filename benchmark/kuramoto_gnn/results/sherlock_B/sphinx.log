@@ -1,0 +1,201 @@
+Collecting git+https://github.com/pyg-team/pyg_sphinx_theme.git
+  Cloning https://github.com/pyg-team/pyg_sphinx_theme.git to /tmp/pip-req-build-dlut_kzv
+  Running command git clone --quiet https://github.com/pyg-team/pyg_sphinx_theme.git /tmp/pip-req-build-dlut_kzv
+  Resolved https://github.com/pyg-team/pyg_sphinx_theme.git to commit 1634f1980239a35e5f9e433c6617df7aaf3a3e03
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting nbsphinx
+  Downloading nbsphinx-0.9.8-py3-none-any.whl.metadata (2.1 kB)
+Collecting sphinx==5.1.1 (from pyg_sphinx_theme==0.1.1)
+  Downloading Sphinx-5.1.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting sphinx_rtd_theme>=1.0 (from pyg_sphinx_theme==0.1.1)
+  Downloading sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl.metadata (4.5 kB)
+Collecting sphinx-copybutton (from pyg_sphinx_theme==0.1.1)
+  Downloading sphinx_copybutton-0.5.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting sphinx-autodoc-typehints==1.19.2 (from pyg_sphinx_theme==0.1.1)
+  Downloading sphinx_autodoc_typehints-1.19.2-py3-none-any.whl.metadata (7.9 kB)
+Collecting sphinxcontrib-applehelp (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-devhelp (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-jsmath (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting sphinxcontrib-htmlhelp>=2.0.0 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting sphinxcontrib-serializinghtml>=1.1.5 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting sphinxcontrib-qthelp (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl.metadata (2.3 kB)
+Requirement already satisfied: Jinja2>=2.3 in $L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1) (3.1.6)
+Requirement already satisfied: Pygments>=2.0 in $L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1) (2.21.0)
+Collecting docutils<0.20,>=0.14 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading docutils-0.19-py3-none-any.whl.metadata (2.7 kB)
+Collecting snowballstemmer>=1.1 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading snowballstemmer-3.2.1-py3-none-any.whl.metadata (8.1 kB)
+Collecting babel>=1.3 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading babel-2.19.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting alabaster<0.8,>=0.7 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading alabaster-0.7.16-py3-none-any.whl.metadata (2.9 kB)
+Collecting imagesize (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading imagesize-2.0.1-py3-none-any.whl.metadata (7.0 kB)
+Collecting requests>=2.5.0 (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: packaging in $L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages (from sphinx==5.1.1->pyg_sphinx_theme==0.1.1) (26.4)
+Collecting nbconvert!=5.4,>=5.3 (from nbsphinx)
+  Downloading nbconvert-7.17.2-py3-none-any.whl.metadata (8.4 kB)
+Collecting nbformat (from nbsphinx)
+  Downloading nbformat-5.11.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting traitlets>=5 (from nbsphinx)
+  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in $L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages (from Jinja2>=2.3->sphinx==5.1.1->pyg_sphinx_theme==0.1.1) (3.0.3)
+Collecting beautifulsoup4 (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting bleach!=5.0.0 (from bleach[css]!=5.0.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading bleach-6.4.0-py3-none-any.whl.metadata (32 kB)
+Collecting defusedxml (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+Collecting jupyter-core>=4.7 (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading jupyter_core-5.9.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting jupyterlab-pygments (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading jupyterlab_pygments-0.3.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting mistune<4,>=2.0.3 (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading mistune-3.4.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting nbclient>=0.5.0 (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading nbclient-0.11.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pandocfilters>=1.4.1 (from nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading pandocfilters-1.5.1-py2.py3-none-any.whl.metadata (9.0 kB)
+Collecting webencodings (from bleach!=5.0.0->bleach[css]!=5.0.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading webencodings-0.6.1-py3-none-any.whl.metadata (3.4 kB)
+Collecting tinycss2>=1.1.0 (from bleach[css]!=5.0.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading tinycss2-1.5.1-py3-none-any.whl.metadata (3.0 kB)
+Requirement already satisfied: platformdirs>=2.5 in $L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages (from jupyter-core>=4.7->nbconvert!=5.4,>=5.3->nbsphinx) (4.14.9)
+Collecting jupyter-client>=7.0.0 (from nbclient>=0.5.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading jupyter_client-8.10.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting python-dateutil>=2.8.2 (from jupyter-client>=7.0.0->nbclient>=0.5.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pyzmq>=25.0 (from jupyter-client>=7.0.0->nbclient>=0.5.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading pyzmq-27.3.0.tar.gz (293 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting tornado>=6.4.1 (from jupyter-client>=7.0.0->nbclient>=0.5.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.6 kB)
+Requirement already satisfied: typing-extensions>=4.13.0 in $L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages (from jupyter-client>=7.0.0->nbclient>=0.5.0->nbconvert!=5.4,>=5.3->nbsphinx) (4.16.0)
+Collecting fastjsonschema>=2.15 (from nbformat->nbsphinx)
+  Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+Collecting jsonschema>=2.6 (from nbformat->nbsphinx)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=2.6->nbformat->nbsphinx)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=2.6->nbformat->nbsphinx)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=2.6->nbformat->nbsphinx)
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=2.6->nbformat->nbsphinx)
+  Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->jupyter-client>=7.0.0->nbclient>=0.5.0->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.5.0->sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests>=2.5.0->sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.5.0->sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests>=2.5.0->sphinx==5.1.1->pyg_sphinx_theme==0.1.1)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting sphinx_rtd_theme>=1.0 (from pyg_sphinx_theme==0.1.1)
+  Downloading sphinx_rtd_theme-3.0.2-py2.py3-none-any.whl.metadata (4.4 kB)
+INFO: pip is looking at multiple versions of sphinx-rtd-theme to determine which version is compatible with other requirements. This could take a while.
+  Downloading sphinx_rtd_theme-3.0.1-py2.py3-none-any.whl.metadata (4.4 kB)
+  Downloading sphinx_rtd_theme-3.0.0-py2.py3-none-any.whl.metadata (4.4 kB)
+  Downloading sphinx_rtd_theme-2.0.0-py2.py3-none-any.whl.metadata (4.4 kB)
+Collecting sphinxcontrib-jquery<5,>=4 (from sphinx_rtd_theme>=1.0->pyg_sphinx_theme==0.1.1)
+  Downloading sphinxcontrib_jquery-4.1-py2.py3-none-any.whl.metadata (2.6 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->nbconvert!=5.4,>=5.3->nbsphinx)
+  Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+Downloading Sphinx-5.1.1-py3-none-any.whl (3.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 65.6 MB/s  0:00:00
+Downloading sphinx_autodoc_typehints-1.19.2-py3-none-any.whl (12 kB)
+Downloading alabaster-0.7.16-py3-none-any.whl (13 kB)
+Downloading docutils-0.19-py3-none-any.whl (570 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 570.5/570.5 kB 77.5 MB/s  0:00:00
+Downloading nbsphinx-0.9.8-py3-none-any.whl (31 kB)
+Downloading babel-2.19.0-py3-none-any.whl (11.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.0/11.0 MB 102.7 MB/s  0:00:00
+Downloading nbconvert-7.17.2-py3-none-any.whl (262 kB)
+Downloading mistune-3.4.0-py3-none-any.whl (70 kB)
+Downloading bleach-6.4.0-py3-none-any.whl (165 kB)
+Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Downloading nbclient-0.11.0-py3-none-any.whl (25 kB)
+Downloading jupyter_client-8.10.0-py3-none-any.whl (110 kB)
+Downloading nbformat-5.11.1-py3-none-any.whl (79 kB)
+Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading pandocfilters-1.5.1-py2.py3-none-any.whl (8.7 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Downloading snowballstemmer-3.2.1-py3-none-any.whl (115 kB)
+Downloading sphinx_rtd_theme-2.0.0-py2.py3-none-any.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 102.0 MB/s  0:00:00
+Downloading sphinxcontrib_jquery-4.1-py2.py3-none-any.whl (121 kB)
+Downloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (98 kB)
+Downloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (92 kB)
+Downloading tinycss2-1.5.1-py3-none-any.whl (28 kB)
+Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (542 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.5/542.5 kB 52.2 MB/s  0:00:00
+Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+Downloading webencodings-0.6.1-py3-none-any.whl (8.7 kB)
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+Downloading imagesize-2.0.1-py3-none-any.whl (14 kB)
+Downloading jupyterlab_pygments-0.3.0-py3-none-any.whl (15 kB)
+Downloading sphinx_copybutton-0.5.2-py3-none-any.whl (13 kB)
+Downloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (119 kB)
+Downloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (82 kB)
+Downloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (78 kB)
+Downloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (88 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: pyg_sphinx_theme, pyzmq
+  Building wheel for pyg_sphinx_theme (pyproject.toml): started
+  Building wheel for pyg_sphinx_theme (pyproject.toml): finished with status 'done'
+  Created wheel for pyg_sphinx_theme: filename=pyg_sphinx_theme-0.1.1-py3-none-any.whl size=3787825 sha256=709f78352816a740e314528df54db797c771a27346554c7fb3ebe786df60c20d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-3d0pzr_l/wheels/85/71/8a/7d8863d447f195530513cc62f3b30a4dbdbd7bc1bcf68fe4da
+  Building wheel for pyzmq (pyproject.toml): started
+  Building wheel for pyzmq (pyproject.toml): still running...
+  Building wheel for pyzmq (pyproject.toml): finished with status 'done'
+  Created wheel for pyzmq: filename=pyzmq-27.3.0-cp312-cp312-linux_x86_64.whl size=744805 sha256=0dbcff542daeb2fc5f9fbfc6538b3b8ccc930088a0c47a0b9992aeedba98cf77
+  Stored in directory: $L_SCRATCH_JOB/clean/cache/pip/wheels/70/2a/f6/98970f08541aa2e2db6bcba4dbe053c899dc99cc24844ebeb0
+Successfully built pyg_sphinx_theme pyzmq
+Installing collected packages: webencodings, urllib3, tzdata, traitlets, tornado, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, soupsieve, snowballstemmer, rpds-py, pyzmq, pandocfilters, mistune, jupyterlab-pygments, imagesize, idna, fastjsonschema, docutils, defusedxml, charset_normalizer, certifi, babel, attrs, alabaster, tinycss2, requests, referencing, python-dateutil, jupyter-core, bleach, beautifulsoup4, sphinx, jupyter-client, jsonschema-specifications, sphinxcontrib-jquery, sphinx-copybutton, sphinx-autodoc-typehints, jsonschema, sphinx_rtd_theme, nbformat, nbclient, nbconvert, nbsphinx, pyg_sphinx_theme
+
+Successfully installed alabaster-0.7.16 attrs-26.1.0 babel-2.19.0 beautifulsoup4-4.15.0 bleach-6.4.0 certifi-2026.11.20 charset_normalizer-3.5.3 defusedxml-0.7.1 docutils-0.19 fastjsonschema-2.22.3 idna-3.20 imagesize-2.0.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-client-8.10.0 jupyter-core-5.9.1 jupyterlab-pygments-0.3.0 mistune-3.4.0 nbclient-0.11.0 nbconvert-7.17.2 nbformat-5.11.1 nbsphinx-0.9.8 pandocfilters-1.5.1 pyg_sphinx_theme-0.1.1 python-dateutil-4.0.0 pyzmq-27.3.0 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 snowballstemmer-3.2.1 soupsieve-4.1.4 sphinx-5.1.1 sphinx-autodoc-typehints-1.19.2 sphinx-copybutton-0.5.2 sphinx_rtd_theme-2.0.0 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jquery-4.1 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 tinycss2-1.5.1 tornado-6.6.2 traitlets-5.16.1 tzdata-2026.6 urllib3-2.8.0 webencodings-0.6.1
+Running Sphinx v5.1.1
+
+Configuration error:
+There is a programmable error in your configuration file:
+
+Traceback (most recent call last):
+  File "$L_SCRATCH_JOB/clean/venv/lib/python3.12/site-packages/sphinx/config.py", line 347, in eval_config_file
+    exec(code, namespace)
+  File "$L_SCRATCH_JOB/clean/kuramoto-gnn/docs/source/conf.py", line 7, in <module>
+    import torch_geometric
+ModuleNotFoundError: No module named 'torch_geometric'
+

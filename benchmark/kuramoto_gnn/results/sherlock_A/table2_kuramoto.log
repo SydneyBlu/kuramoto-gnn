@@ -1,0 +1,4 @@
+KuramotoGNN seed=0 test=81.5 (83s)
+KuramotoGNN seed=1 test=80.7 (72s)
+KuramotoGNN seed=2 test=81.9 (74s)
+KuramotoGNN: 81.4 ± 0.6 (mean ± sample std over 3 seeds)

@@ -1,0 +1,11 @@
+learned frequencies: test 81.1% (epoch 18)
+  test accuracy at grid step 1.0: 78.8%, relative spread at T: 9.834, relative velocity spread at T: 0.636
+zero frequencies: test 78.7% (epoch 102)
+  test accuracy at grid step 1.0: 74.1%, relative spread at T: 2.195, relative velocity spread at T: 0.093
+Traceback (most recent call last):
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/synchronization.py", line 195, in <module>
+    plot()
+    ~~~~^^
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/synchronization.py", line 118, in plot
+    from matplotlib.animation import FuncAnimation, PillowWriter
+ModuleNotFoundError: No module named 'matplotlib'

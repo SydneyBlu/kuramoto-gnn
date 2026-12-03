@@ -1,0 +1,15 @@
++ rm -rf $HOME/kura-ci-venv
++ python3 -m venv --system-site-packages $HOME/kura-ci-venv
++ $HOME/kura-ci-venv/bin/pip install nbsphinx git+https://github.com/pyg-team/pyg_sphinx_theme.git mypy types-requests
+Collecting git+https://github.com/pyg-team/pyg_sphinx_theme.git
+  Cloning https://github.com/pyg-team/pyg_sphinx_theme.git to /tmp/pip-req-build-dcbfyk1i
+  Running command git clone --quiet https://github.com/pyg-team/pyg_sphinx_theme.git /tmp/pip-req-build-dcbfyk1i
+  fatal: unable to access 'https://github.com/pyg-team/pyg_sphinx_theme.git/': Failed connect to github.com:443; No route to host
+  error: subprocess-exited-with-error
+  
+  × git clone --quiet https://github.com/pyg-team/pyg_sphinx_theme.git /tmp/pip-req-build-dcbfyk1i did not run successfully.
+  │ exit code: 128
+  ╰─> No available output.
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'git+https://github.com/pyg-team/pyg_sphinx_theme.git' when git clone --quiet https://github.com/pyg-team/pyg_sphinx_theme.git /tmp/pip-req-build-dcbfyk1i
