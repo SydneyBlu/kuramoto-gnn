@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 668" width="900" height="668" font-family="Helvetica, Arial, sans-serif">
+  <title>How KuramotoGNN computes its output in PyG</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#666666"/>
+    </marker>
+    <marker id="loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#257de0"/>
+    </marker>
+  </defs>
+  <rect width="900" height="668" fill="#ffffff"/>
+
+  <!-- Inputs -->
+  <rect x="80" y="14" width="240" height="36" rx="18" fill="#f2f2f2" stroke="#bdbdbd"/>
+  <text x="200" y="37" text-anchor="middle" font-size="14" fill="#191919">Node features X  [N × F]</text>
+
+  <!-- KuramotoGNN -->
+  <rect x="12" y="66" width="876" height="536" rx="12" fill="none" stroke="#bdbdbd" stroke-dasharray="6 4"/>
+  <text x="560" y="92" font-size="15" font-weight="bold" fill="#191919">KuramotoGNN <tspan font-weight="normal" fill="#666666">(torch.nn.Module)</tspan></text>
+  <text x="560" y="112" font-size="12.5" fill="#666666">torch_geometric/contrib/nn/models/kuramoto_gnn.py</text>
+
+  <rect x="80" y="104" width="240" height="40" rx="6" fill="#ffffff" stroke="#bdbdbd"/>
+  <text x="200" y="129" text-anchor="middle" font-size="14" fill="#191919">Input dropout, linear encoder</text>
+  <path d="M200 50V102" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="164" width="240" height="34" rx="17" fill="#f2f2f2" stroke="#bdbdbd"/>
+  <text x="200" y="186" text-anchor="middle" font-size="14" fill="#191919">Initial phases X(0)  [N × C]</text>
+  <path d="M200 144V162" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="580" y="164" width="284" height="34" rx="17" fill="#f2f2f2" stroke="#bdbdbd"/>
+  <text x="722" y="186" text-anchor="middle" font-size="14" fill="#191919">Graph: edge_index or sparse adj_t</text>
+
+  <!-- KuramotoConv -->
+  <rect x="36" y="218" width="828" height="256" rx="10" fill="#eef4fd" stroke="#257de0" stroke-width="1.5"/>
+  <text x="418" y="242" font-size="15" font-weight="bold" fill="#191919">KuramotoConv <tspan font-weight="normal" fill="#666666">(MessagePassing)</tspan></text>
+
+  <rect x="110" y="258" width="180" height="72" rx="6" fill="#ffffff" stroke="#bdbdbd"/>
+  <text x="200" y="285" text-anchor="middle" font-size="14" fill="#191919">Ω = X(0)</text>
+  <text x="200" y="304" text-anchor="middle" font-size="12.5" fill="#666666">natural frequencies</text>
+  <text x="200" y="321" text-anchor="middle" font-size="12.5" fill="#666666">(or the omega argument)</text>
+  <path d="M200 198V256" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="306" y="258" width="538" height="72" rx="6" fill="#ffffff" stroke="#bdbdbd"/>
+  <text x="322" y="281" font-size="14" font-weight="bold" fill="#191919">Attention, computed once from X(0)</text>
+  <text x="322" y="301" font-size="14" fill="#191919">aᵢⱼ = mean over heads of softmaxⱼ(qᵢ · kⱼ / √d)</text>
+  <text x="322" y="320" font-size="12.5" fill="#1a4f8b" font-family="DejaVu Sans Mono, Menlo, monospace">edge_updater(), torch_geometric.utils.softmax</text>
+  <path d="M320 181H400V256" fill="none" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M722 198V256" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <path d="M200 330V350" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="208" y="345" font-size="12.5" fill="#666666">X(0), Ω</text>
+  <path d="M575 330V350" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="583" y="345" font-size="12.5" fill="#666666">aᵢⱼ</text>
+
+  <rect x="56" y="352" width="788" height="108" rx="6" fill="#ffffff" stroke="#257de0"/>
+  <text x="72" y="375" font-size="14" font-weight="bold" fill="#191919">ODE solver from t = 0 to T <tspan font-weight="normal" fill="#666666">— euler, rk4 (built in); dopri5 and others, adjoint (torchdiffeq)</tspan></text>
+  <text x="72" y="396" font-size="14" fill="#191919">Each solver stage evaluates  dX/dt = Ω + K · propagate(adj, X), with one of two paths:</text>
+  <path d="M826 366a14 14 0 1 1 -10 -4" fill="none" stroke="#257de0" stroke-width="1.6" marker-end="url(#loop)"/>
+
+  <rect x="72" y="406" width="372" height="44" rx="5" fill="#f7f9fc" stroke="#d5dbe5"/>
+  <text x="84" y="424" font-size="12.5" fill="#1a4f8b" font-family="DejaVu Sans Mono, Menlo, monospace">edge_index → message()</text>
+  <text x="84" y="442" font-size="13" fill="#191919">aᵢⱼ sin(xⱼ − xᵢ) per edge, summed over j</text>
+  <rect x="456" y="406" width="372" height="44" rx="5" fill="#f7f9fc" stroke="#d5dbe5"/>
+  <text x="468" y="424" font-size="12.5" fill="#1a4f8b" font-family="DejaVu Sans Mono, Menlo, monospace">sparse adj_t → message_and_aggregate()</text>
+  <text x="468" y="442" font-size="13" fill="#191919">(A sin X) ⊙ cos X − (A cos X) ⊙ sin X, one spmm</text>
+
+  <!-- Outputs -->
+  <rect x="80" y="494" width="240" height="34" rx="17" fill="#f2f2f2" stroke="#bdbdbd"/>
+  <text x="200" y="516" text-anchor="middle" font-size="14" fill="#191919">Final phases X(T)  [N × C]</text>
+  <path d="M200 474V492" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="546" width="240" height="40" rx="6" fill="#ffffff" stroke="#bdbdbd"/>
+  <text x="200" y="571" text-anchor="middle" font-size="14" fill="#191919">ReLU, dropout, linear decoder</text>
+  <path d="M200 528V544" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="352" y="560" font-size="12.5" fill="#666666">KuramotoConv: torch_geometric/contrib/nn/conv/kuramoto_conv.py</text>
+  <text x="352" y="578" font-size="12.5" fill="#666666">N nodes, F input features, C hidden channels</text>
+
+  <rect x="80" y="618" width="240" height="36" rx="18" fill="#f2f2f2" stroke="#bdbdbd"/>
+  <text x="200" y="641" text-anchor="middle" font-size="14" fill="#191919">Logits  [N × classes]</text>
+  <path d="M200 586V616" stroke="#666666" stroke-width="1.4" marker-end="url(#arrow)"/>
+</svg>
