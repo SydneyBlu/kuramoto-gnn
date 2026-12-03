@@ -11,10 +11,13 @@ validation accuracy (first such epoch). Each run seeds `random`, `numpy` and
   output dropout 0.5).
 * `--model gcn` trains a 2-layer GCN with dropout 0.5 on the input and hidden
   features (16 hidden channels by default).
+* `--model gat` trains the 2-layer GAT of `examples/gat.py` (8 heads with 8
+  hidden channels each, dropout 0.6, lr 0.005), i.e., 64 hidden features.
 
 Example:
     python public_split.py --model kuramoto --seeds 0 1 2
     python public_split.py --model gcn --seeds 0 1 2 --hidden_channels 16
+    python public_split.py --model gat --seeds 0 1 2
 """
 import argparse
 import contextlib
@@ -33,12 +36,13 @@ import torch.nn.functional as F
 
 import torch_geometric.transforms as T
 from torch_geometric.datasets import Planetoid
-from torch_geometric.nn import GCNConv
+from torch_geometric.nn import GATConv, GCNConv
 
 ROOT = osp.join(osp.dirname(osp.realpath(__file__)), '..', '..')
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--model', choices=['kuramoto', 'gcn'], required=True)
+parser.add_argument('--model', choices=['kuramoto', 'gcn', 'gat'],
+                    required=True)
 parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2])
 parser.add_argument('--hidden_channels', type=int, default=16,
                     help='Hidden channels of the GCN baseline')
@@ -82,14 +86,33 @@ class GCN(torch.nn.Module):
         return self.conv2(x, edge_index)
 
 
-def run_gcn(seed):
+class GAT(torch.nn.Module):
+    def __init__(self, in_channels, hidden_channels, out_channels, heads=8):
+        super().__init__()
+        self.conv1 = GATConv(in_channels, hidden_channels, heads, dropout=0.6)
+        self.conv2 = GATConv(hidden_channels * heads, out_channels, heads=1,
+                             concat=False, dropout=0.6)
+
+    def forward(self, x, edge_index):
+        x = F.dropout(x, p=0.6, training=self.training)
+        x = F.elu(self.conv1(x, edge_index))
+        x = F.dropout(x, p=0.6, training=self.training)
+        return self.conv2(x, edge_index)
+
+
+def run_baseline(seed):
     seed_everything(seed)
     path = osp.join(ROOT, 'data', 'Planetoid')
     dataset = Planetoid(path, 'Cora', transform=T.NormalizeFeatures())
     data = dataset[0]
-    model = GCN(dataset.num_features, args.hidden_channels,
-                dataset.num_classes)
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.01,
+    if args.model == 'gcn':
+        model = GCN(dataset.num_features, args.hidden_channels,
+                    dataset.num_classes)
+        lr = 0.01
+    else:
+        model = GAT(dataset.num_features, 8, dataset.num_classes)
+        lr = 0.005
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr,
                                  weight_decay=5e-4)
     best_val_acc = test_acc = 0.0
     for _ in range(200):
@@ -110,12 +133,16 @@ def run_gcn(seed):
     return test_acc
 
 
-name = ('KuramotoGNN' if args.model == 'kuramoto' else
-        f'GCN ({args.hidden_channels} hidden)')
+name = {
+    'kuramoto': 'KuramotoGNN',
+    'gcn': f'GCN ({args.hidden_channels} hidden)',
+    'gat': 'GAT (8 heads x 8 hidden)',
+}[args.model]
 accs = []
 for seed in args.seeds:
     start = time.time()
-    acc = run_kuramoto(seed) if args.model == 'kuramoto' else run_gcn(seed)
+    acc = (run_kuramoto(seed) if args.model == 'kuramoto' else
+           run_baseline(seed))
     accs.append(100 * acc)
     print(f'{name} seed={seed} test={100 * acc:.1f} '
           f'({time.time() - start:.0f}s)', flush=True)
