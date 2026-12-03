@@ -42,7 +42,7 @@ svg{width:100%;height:auto}
 <p class="sub">Reducing over-smoothing in graph neural networks by treating nodes as coupled oscillators.</p>
 <div class="byline">By <b>Michael Liu</b> and <b>SydneyBlu Garcia-Yao</b> as part of the Stanford CS224W course project.</div>
 
-<p class="tldr"><b>TL;DR.</b> KuramotoGNN [1] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>. On the Cora public split, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a standard 2-layer GCN baseline (82.4 ± 0.8%) under the same protocol. The paper's claimed advantage is resistance to over-smoothing at large depth, which this shallow-depth comparison does not test.</p>
+<p class="tldr"><b>TL;DR.</b> KuramotoGNN [1] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>. On the Cora public split at T = 8, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a 2-layer GCN (82.4 ± 0.8%) and 1.6 points below GAT (83.0 ± 0.6%) under the same protocol. Its advantage shows at long integration times: from T = 4 to T = 64, it stays within one point of its best accuracy, while the same model with equal natural frequencies and attention-based diffusion (GRAND) both lose 6–7 points, and a GCN collapses beyond 4 layers.</p>
 
 <h2>Over-smoothing as synchronization</h2>
 <p><em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> introduces a continuous-depth graph neural network designed to reduce the over-smoothing problem [1]. Traditional GNNs aggregate information from neighboring nodes through a fixed number of message-passing layers. However, as depth increases, repeated aggregation can make node representations too similar, making it harder to distinguish between nodes of different classes (over-smoothing).</p>
@@ -118,6 +118,7 @@ svg{width:100%;height:auto}
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn
 pip install -e .          # PyG including KuramotoConv and KuramotoGNN
+pip install scipy         # reads the Planetoid files of Cora
 pip install torchdiffeq   # optional: adaptive solvers (e.g., dopri5), adjoint
 
 # Train KuramotoGNN on Cora with the setup of Table 2:
@@ -152,13 +153,15 @@ x_T = conv(x0, data.edge_index)  # Shape [2708, 64].</code></pre>
 <table>
 <thead><tr><th>Model</th><th>Seed 0</th><th>Seed 1</th><th>Seed 2</th><th>Test acc. (%)</th></tr></thead>
 <tbody>
-<tr><td>GCN (2 layers, baseline)</td><td>81.7</td><td>82.3</td><td>83.2</td><td><b>82.4 ± 0.8</b></td></tr>
+<tr><td>GCN (2 layers, 16 hidden) [5]</td><td>81.7</td><td>82.3</td><td>83.2</td><td>82.4 ± 0.8</td></tr>
+<tr><td>GCN (2 layers, 64 hidden)</td><td>83.4</td><td>82.3</td><td>81.9</td><td>82.5 ± 0.8</td></tr>
+<tr><td>GAT (8 heads × 8 hidden) [7]</td><td>83.3</td><td>82.3</td><td>83.4</td><td><b>83.0 ± 0.6</b></td></tr>
 <tr><td>KuramotoGNN (ours, T = 8)</td><td>81.5</td><td>80.7</td><td>81.9</td><td>81.4 ± 0.6</td></tr>
 </tbody>
 </table>
-<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). The GCN baseline uses 16 hidden channels and dropout 0.5 with the same optimizer, epochs, and model selection as <code>KuramotoGNN</code> (unlike Kipf and Welling [5], who regularize only the first layer, weight decay 5 × 10<sup>−4</sup> is applied to all parameters).</p>
-<p>Under this protocol, the GCN baseline outperforms our KuramotoGNN by about one point. The two models are not matched in size (16 hidden channels for GCN, as in [5], versus 64 for KuramotoGNN), and we did not tune KuramotoGNN's hyperparameters. Cora's short-range structure also favors shallow models; the paper's advantage is expected at long integration times, where diffusion-based models over-smooth, and this experiment does not test that.</p>
-<p>Training takes 0.4–0.8 s per epoch on a laptop CPU. The paper reports results on random splits with tuned hyperparameters and the mean-field configuration, so these numbers are not directly comparable.</p>
+<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). All models use the same optimizer, epochs, and model selection as <code>KuramotoGNN</code>, with weight decay 5 × 10<sup>−4</sup> on all parameters (unlike Kipf and Welling [5], who regularize only the first layer). GCN uses dropout 0.5; GAT uses the learning rate (0.005) and dropout (0.6) of PyG's <code>examples/gat.py</code>.</p>
+<p>Under this protocol, KuramotoGNN is about one point behind GCN and 1.6 points behind GAT. Giving GCN the same 64 hidden channels as KuramotoGNN does not change this (82.5 ± 0.8), and we did not tune KuramotoGNN's hyperparameters. Cora's short-range structure also favors shallow models, and T = 8 does not test the paper's claim, which concerns long integration times; we test that below.</p>
+<p>Training takes 0.4–0.8 s per epoch on a laptop CPU and 0.04 s on a slice of an NVIDIA A30 GPU. The paper reports results on random splits with tuned hyperparameters and the mean-field configuration, so these numbers are not directly comparable.</p>
 
 <p><span class="run">Matching the official implementation.</span> We also compared our PyG implementation directly against the official code on Cora under the official setup, which differs from Table 2 in both split protocol and hyperparameters (largest connected component, 10 random splits with 20 labels per class, the official tuned hyperparameters, and <code>dopri5</code>). With shared weights, their logits agree to 1.5 × 10<sup>−5</sup> and <code>dopri5</code> takes identical steps (578 function evaluations). Across training runs (Table 3), the official code and PyG with the official options differ by 0.10 points per split on average and at most 0.31, while PyG's default (paper-equation) configuration was more accurate on all 10 splits. That configuration differs from the official one in five settings at once (exact versus mean-field coupling, softmax versus squareplus, normalization over targets versus sources, no clamping, and gradients through Ω), so this compares two configurations and does not show which change helps. Neither experiment varies T, so both test the fidelity of our implementation and its accuracy on Cora, not resistance to over-smoothing. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/compare_official.py">comparison script</a>, the <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/README.md#results">per-split results</a>, and the <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results">raw logs</a> are on the <code>kuramoto-gnn-comparison</code> branch.</p>
 <table>
@@ -170,6 +173,54 @@ x_T = conv(x0, data.edge_index)  # Shape [2708, 64].</code></pre>
 </tbody>
 </table>
 <p class="cap"><b>Table 3:</b> Test accuracy on Cora under the official setup (largest connected component, 10 random splits, tuned hyperparameters, <code>dopri5</code>; mean ± population std over splits, whereas Table 2 reports the sample std).</p>
+
+<p><span class="run">Which official setting matters?</span> To separate the five settings, we started from the paper equation and changed one setting at a time to its official value, under the protocol of Table 3 (the same splits, initializations, and dropout masks for every configuration; Table 4). Normalizing attention over source nodes is the setting that matters: it lowers accuracy on every split, by 4.5 points on average, and makes <code>dopri5</code> take about ten times longer. With this normalization, the coefficients of a node can sum to much more than one, which makes the dynamics stiff around high-degree nodes. The other four settings each change accuracy by less than 0.4 points on their own, which is within the variation between splits. The settings also interact: within the official configuration, replacing the mean-field coupling with the exact one costs 1.6 points (78.92 versus 80.54).</p>
+<table>
+<thead><tr><th>Configuration</th><th>Test acc. (%)</th><th>Δ</th><th>Better / worse splits</th></tr></thead>
+<tbody>
+<tr><td>Paper equation (default)</td><td>81.61 ± 1.58</td><td>–</td><td>–</td></tr>
+<tr><td>+ mean-field coupling</td><td>81.46 ± 1.90</td><td>−0.15</td><td>4 / 6</td></tr>
+<tr><td>+ squareplus</td><td>81.56 ± 1.58</td><td>−0.05</td><td>3 / 7</td></tr>
+<tr><td>+ clamped X(0)</td><td>81.47 ± 1.57</td><td>−0.14</td><td>3 / 7</td></tr>
+<tr><td>+ detached Ω</td><td>81.99 ± 1.79</td><td>+0.38</td><td>7 / 3</td></tr>
+<tr><td>+ normalization over sources</td><td>77.08 ± 1.64</td><td><b>−4.54</b></td><td>0 / 10</td></tr>
+<tr><td>Official options, exact coupling</td><td>78.92 ± 1.37</td><td>−2.69</td><td>0 / 10</td></tr>
+<tr><td>Official options (Table 3)</td><td>80.54 ± 1.49</td><td>−1.07</td><td>0 / 10</td></tr>
+</tbody>
+</table>
+<p class="cap"><b>Table 4:</b> One-at-a-time ablation of the official settings on Cora (protocol of Table 3). Δ is the mean per-split difference from the paper equation.</p>
+
+<h2>Does it resist over-smoothing?</h2>
+<p><span class="run">Long integration times.</span> To test the paper's claim, we trained the model of Table 2 for integration times T from 1 to 64, with two controls that each differ from it in one respect. The first is KuramotoGNN with all natural frequencies set to zero, whose only stable state is phase synchronization. The second is attention-based graph diffusion (Equation (1), GRAND-l [2]) with the same attention, solver, and settings. For comparison, we also stacked L = 2 to 64 GCN layers with 64 hidden channels. Everything else follows the protocol of Table 2. As measures of over-smoothing, we report the Dirichlet energy [9] of the decoder input, which we divide by its squared norm so that it does not depend on scale, and its mean average cosine distance (MAD) [8]; both approach zero as node representations become indistinguishable (Figure 2, Table 5).</p>
+<figure><img src="oversmoothing.png" alt="Three panels versus integration time T or number of layers L, from 1 to 64 on a log scale: test accuracy, Dirichlet energy, and MAD. KuramotoGNN with learned frequencies stays near 81% from T = 4 to 64; with zero frequencies and with diffusion, accuracy falls to about 75%; GCN falls to about 24% beyond 8 layers, with MAD near zero."></figure>
+<p class="cap"><b>Figure 2:</b> Test accuracy, Dirichlet energy, and MAD of the decoder input versus integration time T (KuramotoGNN, diffusion) or number of layers L (GCN) on the Cora public split (mean over 3 seeds; bands span the range over seeds).</p>
+<table>
+<thead><tr><th>Model</th><th>T or L = 2</th><th>4</th><th>16</th><th>64</th></tr></thead>
+<tbody>
+<tr><td>KuramotoGNN (learned ω)</td><td>80.5 ± 1.0</td><td>81.7 ± 0.7</td><td>81.5 ± 0.4</td><td><b>80.9 ± 0.2</b></td></tr>
+<tr><td>KuramotoGNN (ω = 0)</td><td>81.1 ± 0.2</td><td>81.4 ± 0.4</td><td>79.3 ± 0.5</td><td>74.1 ± 0.8</td></tr>
+<tr><td>Diffusion (GRAND-l)</td><td>81.1 ± 0.1</td><td>81.8 ± 0.2</td><td>79.6 ± 1.5</td><td>75.5 ± 2.0</td></tr>
+<tr><td>GCN (L layers)</td><td>82.6 ± 0.1</td><td>77.2 ± 1.5</td><td>24.0 ± 4.8</td><td>24.4 ± 7.7</td></tr>
+</tbody>
+</table>
+<p class="cap"><b>Table 5:</b> Test accuracy (%) on the Cora public split versus integration time T or number of layers L (3 seeds, mean ± sample std).</p>
+<p>With learned natural frequencies, accuracy stays within one point of its best from T = 4 to T = 64. Both equal-frequency models lose 6–7 points over the same range, and they track each other closely at every T, as the paper's analysis predicts: diffusion is the linearization of the Kuramoto model with equal frequencies near synchronization. GCN collapses beyond 4 layers, and at 16 or more layers its representations are almost parallel (MAD ≤ 0.04).</p>
+<p>Two caveats keep this from being a clean measurement of over-smoothing. First, deep GCNs also fail to fit the training nodes (training loss ≈ 1.8, close to uniform predictions), so their collapse mixes over-smoothing with trainability; we did not add residual connections or normalization. Second, our measures do not show the representations of the equal-frequency models becoming smoother: their MAD grows with T, while their training loss rises from 0.23–0.25 at T ≤ 4 to 0.40–0.43 at T = 64. On Cora, the benefit of distinct frequencies thus shows up in accuracy and in how well the model fits the training nodes, rather than in measurably smoother representations at the selected epoch. The Dirichlet energy also does not order the models by accuracy, since deep GCNs add the same bias to every node in each layer, which keeps the energy of their nearly parallel representations away from zero.</p>
+
+<p><span class="run">What do the trained dynamics look like?</span> We trained KuramotoGNN with learned and with zero natural frequencies at T = 16 (seed 0; 81.1% and 78.7% test accuracy at the epoch selected by validation accuracy) and recorded their phases at every solver step (Figures 3 and 4).</p>
+<ul>
+<li><b>Zero frequencies.</b> The dynamics come to rest: by T = 16, the spread of phase velocities across nodes has fallen to 9% of its initial value. The phases do not collapse to a single value, though. Neighbors align (the Dirichlet energy falls by 43%), while the spread of phases across all nodes roughly doubles.</li>
+<li><b>Learned frequencies.</b> The phases never settle. They move apart almost linearly in t, to 11.5 times their initial spread at T = 16, and the phase velocities keep 70% of their initial spread, so the coupling (K = 1) is too weak to lock the natural frequencies. Neighbors still align relative to the overall spread (the Dirichlet energy falls by 56%).</li>
+</ul>
+<p>Within T = 16, the trained model thus does not reach the frequency synchronization sketched in Figure 1(b). Its distinct frequencies keep the representations moving apart, which is consistent with its accuracy holding up at long integration times.</p>
+<figure><img src="synchronization.png" alt="Three line charts over time t from 0 to 16. Spread of phases: grows linearly to about 11.5 with learned frequencies, and to about 1.9 with zero frequencies. Spread of phase velocities: falls slowly to 0.70 with learned frequencies, and quickly to 0.09 with zero frequencies. Dirichlet energy of phases: falls from about 0.17 to 0.08 with learned and to 0.10 with zero frequencies."></figure>
+<p class="cap"><b>Figure 3:</b> Phase dynamics of trained KuramotoGNNs on Cora (T = 16, RK4 with step size 1, as in training). Left: standard deviation of the phases across nodes, relative to t = 0; it would vanish under phase synchronization. Middle: standard deviation of the phase velocities across nodes, relative to the first step; it would vanish under frequency synchronization. Right: Dirichlet energy of the phases. All are averaged over the 64 channels.</p>
+<figure><img src="synchronization.gif" alt="Animation of one channel's phases over time, minus their mean, one row of dots per class. With learned frequencies, the dots spread apart steadily; with zero frequencies, they move at first and then nearly stop."></figure>
+<p class="cap"><b>Figure 4:</b> The phases of one channel over time, minus their mean, with one row per class (with vertical jitter): learned (left) and zero (right) natural frequencies. Each panel shows the channel with the largest initial spread for that model and keeps one horizontal scale for all t; the two panels' scales differ. For smoother motion, the animation integrates with step size 0.25, which gives the same test accuracy as the trained step size 1.</p>
+
+<h2>Practical notes</h2>
+<p><span class="run">Solvers and cost.</span> With the default normalization over target nodes, the dynamics are not stiff: at T = 8, Euler with step size 1 (8 function evaluations), RK4 (32), and <code>dopri5</code> (38) all reach 81.5–81.7%, and Euler is three times faster than the default RK4. With normalization over source nodes, fixed-step solvers need small steps: at T = 8, Euler trains only with step size 0.1 (79.8 ± 0.7%), while steps from 1 to 0.25 end near uniform predictions (41–46%) without any loss becoming infinite. Time per epoch grows linearly with T. Direct backpropagation stores every solver stage, so memory also grows linearly with T (240 MiB at T = 8 to 1.3 GiB at T = 64 on Cora); <code>adjoint=True</code> keeps it at 126 MiB for about 35% more time per step. The sparse CSR path uses 15–25% less GPU memory than <code>edge_index</code>, but is 2× slower on a GPU and 3.5× slower on a CPU, since backpropagating to the values of <code>torch.sparse</code> matrices is slow.</p>
+<p>The commands, per-seed results, and raw logs of Tables 4 and 5, Figure 2, and these measurements are in <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md"><code>EXPERIMENTS.md</code></a> on the <code>kuramoto-gnn-comparison</code> branch.</p>
 
 <p><span class="run">Testing.</span> Unit tests check against a small dense reference implementation (across solvers, mean-field, and normalization options), equivalence of sparse and <code>edge_index</code> inputs, that uncoupled oscillators rotate at their natural frequencies, that strongly coupled oscillators frequency-synchronize while keeping distinct phases, gradient propagation, agreement of adjoint and direct gradients, and <code>torch.compile</code> compatibility for the built-in RK4 solver.</p>
 
@@ -184,6 +235,9 @@ x_T = conv(x0, data.edge_index)  # Shape [2708, 64].</code></pre>
 <p id="ref4">[4] FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
 <p id="ref5">[5] Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
 <p id="ref6">[6] Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
+<p id="ref7">[7] Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. Graph attention networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2018.</p>
+<p id="ref8">[8] Deli Chen, Yankai Lin, Wei Li, Peng Li, Jie Zhou, and Xu Sun. Measuring and relieving the over-smoothing problem for graph neural networks from the topological view. In <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, volume 34, pages 3438–3445, 2020.</p>
+<p id="ref9">[9] T. Konstantin Rusch, Michael M. Bronstein, and Siddhartha Mishra. A survey on oversmoothing in graph neural networks. <em>arXiv preprint arXiv:2303.10993</em>, 2023.</p>
 </div>
 </main>
 </body>
