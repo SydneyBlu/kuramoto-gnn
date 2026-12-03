@@ -5,6 +5,7 @@ All experiments follow the protocol of Table 2 of the blog post (see
 epochs of Adam (lr 0.01, weight decay 5e-4), and test accuracy at the first
 epoch with the best validation accuracy.
 """
+import copy
 import os.path as osp
 import random
 import time
@@ -157,13 +158,15 @@ def smoothness(h, edge_index):
 
 
 def train_eval(model, data, adj, epochs=200, lr=0.01, weight_decay=5e-4,
-               edge_index=None):
+               edge_index=None, restore_best=False):
     r"""Trains :obj:`model` (returning :obj:`(logits, representation)`) and
-    returns accuracies and over-smoothing measures at the best epoch."""
+    returns accuracies and over-smoothing measures at the best epoch.
+    If :obj:`restore_best=True`, :obj:`model` ends with the weights of that
+    epoch instead of those of the last epoch."""
     edge_index = data.edge_index if edge_index is None else edge_index
     optimizer = torch.optim.Adam(model.parameters(), lr=lr,
                                  weight_decay=weight_decay)
-    best_val_acc, best, times = 0.0, None, []
+    best_val_acc, best, best_state, times = 0.0, None, None, []
     masks = [data.train_mask, data.val_mask, data.test_mask]
     for epoch in range(1, epochs + 1):
         start = time.perf_counter()
@@ -185,6 +188,10 @@ def train_eval(model, data, adj, epochs=200, lr=0.01, weight_decay=5e-4,
             best_val_acc = accs[1]
             best = dict(epoch=epoch, train=accs[0], val=accs[1],
                         test=accs[2], **smoothness(h, edge_index))
+            if restore_best:
+                best_state = copy.deepcopy(model.state_dict())
+    if restore_best:
+        model.load_state_dict(best_state)
     best['final_loss'] = float(loss)
     best['time_per_epoch'] = float(np.median(times))
     return best

@@ -15,9 +15,11 @@ trained layer from X(0) on a time grid and records, per time t:
 * `order`: the order parameter |mean_i exp(i x_i(t))|, averaged over
   channels. It is close to 1 whenever the phases of a channel span much less
   than 2 pi, as they do here, so it is recorded but not plotted.
-The grid uses RK4 with step size `--grid_step` (the model is trained with
-step size 1); `test_fine_grid` is the test accuracy of the final grid state,
-which checks that the finer discretization follows the trained dynamics.
+The model keeps the weights of the epoch selected by validation accuracy, at
+which `test` is measured. The grid uses RK4 with step size `--grid_step`
+(default: 1, the step size of training); `test_grid` is the test accuracy of
+the final grid state, which equals `test` at step size 1 and checks whether a
+finer grid follows the trained dynamics.
 
 Writes `metrics.json`, `trajectories.pt` (one channel per model),
 `synchronization.png` and `phases.gif` (that channel's phases minus their
@@ -36,7 +38,7 @@ import torch
 parser = argparse.ArgumentParser()
 parser.add_argument('--time', type=float, default=16.0)
 parser.add_argument('--seed', type=int, default=0)
-parser.add_argument('--grid_step', type=float, default=0.25)
+parser.add_argument('--grid_step', type=float, default=1.0)
 parser.add_argument('--epochs', type=int, default=200)
 parser.add_argument('--out_dir', type=str, required=True)
 parser.add_argument('--plot_only', action='store_true')
@@ -66,7 +68,8 @@ def run():
         seed_everything(args.seed)
         model = make_kuramoto(dataset, time=args.time,
                               zero_omega=zero_omega).to(device)
-        res = train_eval(model, data, adj_t, epochs=args.epochs)
+        res = train_eval(model, data, adj_t, epochs=args.epochs,
+                         restore_best=True)
         print(f'{name} frequencies: test {100 * res["test"]:.1f}% '
               f'(epoch {res["epoch"]})', flush=True)
         model.eval()
@@ -84,7 +87,7 @@ def run():
             h = states[-1] if model.act is None else model.act(states[-1])
             pred = model.decoder(h).argmax(dim=-1)
             mask = data.test_mask
-            test_fine = (pred[mask] == data.y[mask]).float().mean().item()
+            test_grid = (pred[mask] == data.y[mask]).float().mean().item()
         xs = torch.stack(states).double().cpu()  # [times, nodes, channels]
         vel = (xs[1:] - xs[:-1]) / args.grid_step
         std = xs.std(dim=1)  # [times, channels]
@@ -92,7 +95,7 @@ def run():
         edge_index = data.edge_index.cpu()
         metrics[name] = dict(
             test=res['test'], best_epoch=res['epoch'],
-            test_fine_grid=test_fine, time=grid,
+            test_grid=test_grid, time=grid,
             spread=(std.mean(-1) / std[0].mean()).tolist(),
             velocity_time=[t + args.grid_step / 2 for t in grid[:-1]],
             velocity_spread=(vel_std.mean(-1) / vel_std[0].mean()).tolist(),
@@ -104,7 +107,7 @@ def run():
         trajectories[name] = dict(channel=channel,
                                   phases=xs[:, :, channel].float())
         print(f'  test accuracy at grid step {args.grid_step}: '
-              f'{100 * test_fine:.1f}%, relative spread at T: '
+              f'{100 * test_grid:.1f}%, relative spread at T: '
               f'{metrics[name]["spread"][-1]:.3f}, relative velocity spread '
               f'at T: {metrics[name]["velocity_spread"][-1]:.3f}', flush=True)
 
@@ -185,8 +188,8 @@ def plot():
         return list(scatters.values()) + [stamp]
 
     anim = FuncAnimation(fig, update, frames=len(grid), blit=False)
-    anim.save(osp.join(args.out_dir, 'phases.gif'),
-              writer=PillowWriter(fps=12))
+    anim.save(osp.join(args.out_dir, 'phases.gif'),  # About 6 s per loop.
+              writer=PillowWriter(fps=max(2, round(len(grid) / 6))))
     print('wrote', sorted(os.listdir(args.out_dir)))
 
 
