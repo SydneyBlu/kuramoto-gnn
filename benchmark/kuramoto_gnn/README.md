@@ -49,6 +49,8 @@ and is fed `edge_index.flip(0)`, since the official code aggregates from `edge_i
 
 Per run, official and `PyG (official options)` differ by 0.10 points on average (at most 0.31), and their training losses by at most `5.6e-3`.
 `PyG (paper equation)` is ahead of the official configuration on all 10 splits and trains 11–21x faster than the two mean-field models on the same machine.
+Note that this is a comparison of two configurations that differ in five settings at once (exact vs. mean-field coupling, softmax vs. squareplus, target vs. source normalization, no clamp, and gradients through the natural frequencies), so it does not show which of these changes causes the difference.
+None of these experiments varies the integration time, so they test the fidelity of the implementation and its accuracy on Cora, not resistance to over-smoothing.
 
 | Run | Split seed | Official | PyG (official options) | PyG (paper equation) | Max train-loss diff |
 | --- | --- | --- | --- | --- | --- |
@@ -67,5 +69,6 @@ Runs 0–3 ran on a laptop CPU and runs 4–9 on Stanford FarmShare CPU nodes, a
 Each run trains all three models on the same machine, so per-run comparisons are unaffected; absolute training times are not comparable across runs.
 The raw logs of all runs are in [`results/`](results), with [`results/run_all.sh`](results/run_all.sh) for the laptop runs and [`results/status.txt`](results/status.txt) recording where each run finished (runs 4 and 5 ran out of memory on the laptop and were rerun on FarmShare).
 
-**Code version.** These runs used the `KuramotoGNN` code on this branch, which branches off `kuramoto-gnn` at `114e95ed1` and thus predates four later commits there (`827d809c2`, `dc34b1df6`, `f18bf1c82` and `bdca20a70`: sparse-input gradients, documentation, edge weights in place of attention, and input validation with edge-case fixes).
-Loading the same weights into both versions and evaluating both PyG configurations on Cora (eval mode) gives bitwise identical logits and parameter gradients, so the results above apply unchanged to `bdca20a70`.
+**Code version.** These runs used the `KuramotoGNN` code of `114e95ed1` with the benchmark scripts of `78769f21c` (run 0 may have started just before that commit, which only reduces the memory use of the numerics check).
+That code predates five later commits on `kuramoto-gnn` (`827d809c2`, `dc34b1df6`, `f18bf1c82`, `bdca20a70` and `ab160ff54`: sparse-input gradients, documentation, edge weights in place of attention, and input validation with edge-case fixes), which were merged into this branch afterwards.
+Loading the same weights into both versions and evaluating both PyG configurations on Cora (eval mode) gives bitwise identical logits and parameter gradients, so the results above apply unchanged to the submitted code.
