@@ -1,0 +1,7 @@
+host sh04-18n31.int job 54521360 commit c8ac8f0cf (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn ab160ff54; base ea2c5f62d)
+23:29:27 build_pytorch_scatter exit 0
+23:35:37 build_pytorch_sparse exit 0
+23:35:38 sparse_install exit 0
+23:36:18 sparse_conditioning_check exit 0
+23:36:19 sparse_uninstall exit 0
+23:36:19 done exit 0

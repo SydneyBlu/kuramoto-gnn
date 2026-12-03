@@ -1,0 +1,12 @@
+Looking in links: $SCRATCH/kura-sh/bundleE/wheels
+Processing $SCRATCH/kura-sh/bundleE/src/pyg_sphinx_theme
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pyg_sphinx_theme
+  Building wheel for pyg_sphinx_theme (pyproject.toml): started
+  Building wheel for pyg_sphinx_theme (pyproject.toml): finished with status 'done'
+  Created wheel for pyg_sphinx_theme: filename=pyg_sphinx_theme-0.1.1-py3-none-any.whl size=3787827 sha256=d584d6f5fae9b4b5ef58b0b5def9187200ba92e01e40a2174375307f64b4d900
+  Stored in directory: /tmp/pip-ephem-wheel-cache-piyym74j/wheels/a8/a6/99/95895d47bdb95ff771611b08eb27f9743d2033d9196082e98a
+Successfully built pyg_sphinx_theme
+Installing collected packages: pyg_sphinx_theme
+Successfully installed pyg_sphinx_theme-0.1.1

@@ -1,0 +1,61 @@
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- $HOME/kura-sh-venv/bin/python
+rootdir: $L_SCRATCH_JOB/pyg
+configfile: pyproject.toml
+[1mcollecting ... [0mcollected 45 items
+
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_weight [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_uncoupled [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_frequency_synchronization [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradients [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_last_step [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_invalid_arguments [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_size_mismatch[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_size_mismatch[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_fixed_step[euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_fixed_step[rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_adaptive[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_adaptive[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_sparse [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_empty_graph [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[target-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[target-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[source-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[source-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_compile_kuramoto_conv W1202 23:21:16.240000 2426 torch/utils/cpp_extension.py:118] [1/0_1] No CUDA runtime is found, using CUDA_HOME='/share/software/user/open/cuda/12.8.0'
+[32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn[False] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn[True] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_clamp [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_edge_weight [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_lazy [32mPASSED[0m
+
+[33m=============================== warnings summary ===============================[0m
+test/contrib/nn/conv/test_kuramoto_conv.py: 1065 warnings
+test/contrib/nn/models/test_kuramoto_gnn.py: 100 warnings
+  $L_SCRATCH_JOB/pyg/torch_geometric/inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+    return typing._eval_type(value, _globals, None)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[33m====================== [32m45 passed[0m, [33m[1m1165 warnings[0m[33m in 37.66s[0m[33m ======================[0m

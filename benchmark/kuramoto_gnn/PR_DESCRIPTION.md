@@ -88,12 +88,12 @@ The layer defaults follow the paper's equation. Each official setting is availab
 * **Example.**
   * On a CUDA GPU (A30 MIG slice): 82.6% test accuracy on Cora with `edge_index` (0.039 s/epoch), 81.9% with `--sparse`.
   * On CPU, KuramotoGNN gets 81.4 ± 0.6 on the public split over 3 seeds, vs. 82.4 ± 0.8 for the 2-layer GCN under the same protocol.
-* **CI checks on the PR files** (pending, fill in before opening):
-  * `pytest` in a fresh environment;
-  * `pre-commit run --files <PR files>` (passed on a fresh clone of the PR branch);
-  * the documentation build with `-W`;
-  * `mypy` as in `linting.yml`;
-  * the `torch_sparse` test run.
+* **Checks as in CI**, on Python 3.14 with PyTorch 2.10 (details and the deviations from CI's setup are in EXPERIMENTS, linked below):
+  * `pytest` with `FULL_TEST=1`: 45 passed, without and with `torch_sparse` (built from source);
+  * `pre-commit run --files <PR files>` on a fresh clone of the PR branch: passed;
+  * the documentation build with `-W`: no warnings beyond those of the base commit in the same environment, and both classes are rendered in `modules/contrib.html`;
+  * `mypy` as in `linting.yml`: the same errors as the base commit in the same environment, none in the PR's files.
+* **Sparse inputs in float64 on Cora.** `SparseTensor` and `torch.sparse` CSR inputs agree with `edge_index` inputs to 1e-16 in logits and gradients when the attention coefficients of each node sum to one. With coefficient sums far above one (attention normalized over source nodes, or large edge weights), RK4 with step size 1 is outside its stability region and amplifies rounding differences to 1e-9 to 1e-6. `edge_index` inputs alone change by as much under a 1e-15 perturbation of the input, and with step size 0.02 all inputs agree to 1e-15 again.
 
 Strict `mypy` (PyG's settings without the override that skips `contrib`) reports nine errors in the two new modules. All are of kinds that existing layers also have:
 

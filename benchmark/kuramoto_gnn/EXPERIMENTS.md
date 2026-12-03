@@ -1,7 +1,7 @@
 # KuramotoGNN experiments on Cora
 
 The experiments behind the blog post, beyond the comparison with the official code in [`README.md`](README.md).
-All of them use the `KuramotoGNN` code of the submission (branch `kuramoto-gnn` at `ab160ff54`; `torch_geometric/` on this branch is identical), and the raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C) and [`results/sherlock_D`](results/sherlock_D).
+All of them use the `KuramotoGNN` code of the submission (branch `kuramoto-gnn` at `ab160ff54`; `torch_geometric/` on this branch is identical), and the raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F) and [`results/sherlock_G`](results/sherlock_G).
 
 ## Protocol
 
@@ -22,15 +22,22 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 | A | Sherlock `sh03-17n14` | NVIDIA A30, MIG 1g.6gb slice; CPU runs single-threaded | `c08d9dee1` | GPU experiments, public split, fast ablation configurations, blog snippets, example |
 | B | Sherlock `sh04-18n31` | CPU, single-threaded | `4b2f52bf4` | numerics vs. official code, slow ablation configurations |
 | C | Sherlock `sh03-17n14` | A30 MIG slice | `afb390806` | diffusion control, stiffness over seeds |
-| D | Sherlock (see `results/sherlock_D/status.txt`) | A30 MIG slice; CPU | `6098629ba` | synchronization at the selected epoch, figures, tests, documentation build, mypy, `torch_sparse` |
+| D | Sherlock `sh03-17n14` | A30 MIG slice | `6098629ba` | synchronization at the selected epoch, figures |
+| E | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | over-smoothing figure, tests, documentation build, installation steps of the blog |
+| F | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | `mypy`, `torch_sparse` path |
+| G | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | conditioning of the `torch_sparse` comparison |
 
-Jobs A–D use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; job D adds `py-matplotlib/3.10.8_py314` and `gcc/14.2.0`. The full package lists are in each job's `versions.log`.
+Jobs A–E use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D and E add `py-matplotlib/3.10.8_py314`, and jobs F and G use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
 The commits differ only in the experiment scripts:
 * `4b2f52bf4` changes plotting only;
 * `afb390806` adds the diffusion control and runs the stiffness study for each seed;
-* `6098629ba` makes the synchronization study use the weights of the epoch selected by validation accuracy.
+* `6098629ba` makes the synchronization study use the weights of the epoch selected by validation accuracy;
+* `c8ac8f0cf` draws the bands of the over-smoothing figure over the range of seeds.
+
+The check scripts [`snippet_test.py`](snippet_test.py), [`sparse_tensor_check.py`](sparse_tensor_check.py) and [`sparse_conditioning_check.py`](sparse_conditioning_check.py) were added to this directory after the jobs that ran them, unchanged except for their usage lines.
 
 Job C also tried to build a `python:3.12` container for a clean-environment check, which failed when Apptainer's `mksquashfs` crashed (`results/sherlock_C/container_pull.log`). Its synchronization run used the weights of the last epoch and is superseded by job D.
+In job D, the compute node could not reach PyPI or GitHub, so the steps that install packages (tests in a fresh environment, documentation build, `mypy`, `torch_sparse`) failed; jobs E–G redo them with packages downloaded before the job (`results/sherlock_E/pip_freeze.log`).
 
 ## Public split and matched baselines
 
@@ -224,10 +231,32 @@ The PR files of every commit above are identical to `kuramoto-gnn` at `ab160ff54
 
 | Check | Job | Result |
 | --- | --- | --- |
-| Code blocks of the blog post (`snippet_test.py`; the installation block is skipped since it is run separately) | A | passed |
+| Code blocks of the blog post ([`snippet_test.py`](snippet_test.py); the installation block is skipped since it is run separately) | A | passed (the code blocks have not changed since, except for the line `pip install scipy` of the installation block) |
 | `examples/contrib/kuramoto_gnn.py` on CUDA | A | 82.6% with `edge_index` (0.039 s/epoch), 81.9% with `--sparse` (0.068 s/epoch), 82.0% with `dopri5` (20 epochs) |
 | Numerics against the official code (shared weights, eval mode) | B | logits agree to 1.6e-5, NFE 578 vs. 578, gradients to 1e-8; over 10 training epochs, training losses agree to 2.4e-7 |
 | `pre-commit run --files <PR files>` on a fresh clone of `kuramoto-gnn` | B | all hooks passed |
 | `mypy` with PyG's strict settings, without the override that skips `contrib`, on the two new modules | B | 9 errors, all of kinds that existing layers also have (signature overrides of `MessagePassing` hooks, untyped `**kwargs` and `reset_parameters`, union attributes narrowed by a flag) |
+| Tests of the PR with `FULL_TEST=1`, as in CI | E | 45 passed; the 1,165 warnings are all one Python 3.14 `DeprecationWarning` from `torch_geometric/inspector.py`, outside the PR |
+| Documentation build with `-W --keep-going`, for the PR tree and for the PyG commit it is based on (`ea2c5f62d`) | E | the same 14 warnings in both trees, none in the PR's files; `KuramotoConv` and `KuramotoGNN` are documented in `modules/contrib.html` |
+| Installation steps of the blog post in a fresh venv, from the `kuramoto-gnn` tree | E | `pip install -e .` installs PyG; the example then fails while reading Cora (`No module named 'scipy'`), runs without `torchdiffeq` once SciPy is available (5 epochs), and reaches 80.2% after `pip install torchdiffeq` (200 epochs, 0.16 s/epoch on 4 CPU threads) |
+| `mypy` as in `linting.yml` (the whole package, with PyG's settings), for the PR tree and for its base | F | the same 9 errors in both trees, all in modules that the PR does not touch (6 unused `type: ignore` comments and 3 errors in `link_pred.py` and `molecule_gpt_dataset.py`, which depend on the environment: mypy 2.4.1, Python 3.14, optional packages not installed); none from the PR |
+| `mypy` with PyG's strict settings on the two new modules | F | the same 9 errors as in job B |
+| Tests of the PR with `torch_sparse` | F | `WITH_TORCH_SPARSE` is true, so the `SparseTensor` branches of 4 tests run; 45 passed |
+| `sparse_tensor_check.py`: `SparseTensor` and `torch.sparse` CSR inputs vs. `edge_index` inputs on Cora in float64, and 50 epochs of training | F | 4 of 9 comparisons agree to 6e-17 (attention normalized over target nodes); the other 5 differ by 2e-9 to 2e-6 and miss the script's threshold of 1e-10 (explained by job G); training reaches 81.5% with both inputs |
+| `sparse_conditioning_check.py`: the configurations of `sparse_tensor_check.py` with other solver settings | G | see below |
 
-Not yet run in a fresh environment: the tests of the PR, the documentation build with `-W`, `mypy` as in CI, the `torch_sparse` path, and the blog's installation commands with a pip-installed PyTorch. On Sherlock, current PyTorch, NumPy and matplotlib wheels need a newer glibc than the system's 2.17 (job B), building a container failed (job C), and the compute node could not reach PyPI or GitHub in job D.
+The 5 comparisons that miss the threshold are those where the coupling coefficients of a node sum to much more than one: up to 34.8 with attention normalized over source nodes, and 87.6 with the random edge weights (1.0 with attention normalized over target nodes). For sparse inputs, `KuramotoConv` computes the sum of a_ij sin(x_j − x_i) as cos(x_i) Σ_j a_ij sin(x_j) − sin(x_i) Σ_j a_ij cos(x_j), so its rounding differs from that of `edge_index` inputs. RK4 with step size 1 amplifies such differences when the coefficient sums are large, since its steps are then outside its stability region (as in the stiffness study above). Job G shows this for each of the 5 configurations (largest difference to `edge_index` inputs, logits / relative gradients):
+
+| Configuration | One evaluation of the vector field | RK4, step 1 (as in `sparse_tensor_check.py`) | RK4, step 0.02 | `edge_index` inputs, input perturbed by 1e-15 (relative), RK4 step 1 |
+| --- | --- | --- | --- | --- |
+| attention over sources | 2e-16 / 3e-16 | 2e-9 / 1e-9 | 6e-17 / 7e-16 | 9e-10 / 3e-10 |
+| attention over sources, mean-field | 2e-15 / 6e-16 | 2e-9 / 6e-10 | 2e-16 / 2e-16 | 5e-9 / 1e-9 |
+| random edge weights | 6e-16 / 3e-16 | 2e-6 / 4e-8 | 3e-17 / 5e-16 | 2e-6 / 2e-7 |
+
+`SparseTensor` and CSR inputs give the same differences. A single evaluation, and the integration with a stable step size, agree to rounding. With step size 1, `edge_index` inputs change as much under a perturbation of a few units in the last place as the sparse inputs differ from them. The differences are therefore the conditioning of the integration, not an error of the sparse code path.
+
+Compromises, all forced by Sherlock (glibc 2.17, and no outbound network in job D):
+* PyTorch and SciPy come from Sherlock's modules rather than from pip, also in the fresh venv of the installation check, where the module SciPy stands in for `pip install scipy`. Every other package is installed by pip, offline from wheels downloaded before the job.
+* `torch_scatter` and `torch_sparse` are built from source (CPU only; commits in `results/sherlock_F/versions.log`), since PyG's wheels need glibc 2.32. CI installs PyG's wheels instead.
+* `mypy` runs with a copy of `pyproject.toml` without `install_types` and `non_interactive`, which require `mypy` to download stubs; the stubs come from the wheels instead (`types-requests`). Otherwise the settings are those of CI.
+* The documentation build uses Python 3.14 and Sphinx 9.2.0 rather than CI's Python 3.10 and Sphinx 5.1.1 (which Python 3.13 and later cannot run), and a stand-in for `nbsphinx`, which needs `pyzmq` (no wheel for this platform). The stand-in only registers the configuration value that `conf.py` sets, so the tutorials' `nbgallery` directive is unknown (4 errors) and the 8 tutorials it lists are outside any toctree (8 warnings). The other 2 warnings come from building in parallel (`-j 4`), which CI does not do. A build without warnings therefore has to wait for CI.

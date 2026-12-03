@@ -1,0 +1,35 @@
+[tool.mypy]
+files = ["torch_geometric"]
+ignore_missing_imports = true
+show_error_codes = true
+warn_redundant_casts = true
+warn_unused_configs = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+follow_imports = "silent"
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:213: error: Function is missing a type annotation for one or more parameters  [no-untyped-def]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:275: error: Function is missing a return type annotation  [no-untyped-def]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:275: note: Use "-> None" if function does not return a value
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:311: error: Item "Tensor" of "Tensor | Any" has no attribute "sparse_sizes"  [union-attr]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:329: error: Item "Tensor" of "Tensor | Any" has no attribute "coo"  [union-attr]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:450: error: Signature of "edge_update" incompatible with supertype "torch_geometric.nn.conv.message_passing.MessagePassing"  [override]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:450: note:      Superclass:
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:450: note:          def edge_update(self) -> Tensor
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:450: note:      Subclass:
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:450: note:          def edge_update(self, query_i: Tensor, key_j: Tensor, index: Tensor, edge_index_j: Tensor, dim_size: int | None, size_j: int | None) -> Tensor
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:465: error: Signature of "message" incompatible with supertype "torch_geometric.nn.conv.message_passing.MessagePassing"  [override]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:465: note:      Superclass:
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:465: note:          def message(self, x_j: Tensor) -> Tensor
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:465: note:      Subclass:
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:465: note:          def message(self, x_i: Tensor | None, x_j: Tensor | None, h_j: Tensor | None, edge_weight: Tensor | None) -> Tensor
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:474: error: Signature of "message_and_aggregate" incompatible with supertype "torch_geometric.nn.conv.message_passing.MessagePassing"  [override]
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:474: note:      Superclass:
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:474: note:          def message_and_aggregate(self, edge_index: Tensor | Any) -> Tensor
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:474: note:      Subclass:
+torch_geometric/contrib/nn/conv/kuramoto_conv.py:474: note:          def message_and_aggregate(self, adj_t: Tensor | Any, x: Tensor | None, h: Tensor | None) -> Tensor
+torch_geometric/contrib/nn/models/kuramoto_gnn.py:67: error: Function is missing a type annotation for one or more parameters  [no-untyped-def]
+torch_geometric/contrib/nn/models/kuramoto_gnn.py:100: error: Function is missing a return type annotation  [no-untyped-def]
+torch_geometric/contrib/nn/models/kuramoto_gnn.py:100: note: Use "-> None" if function does not return a value
+Found 9 errors in 2 files (checked 2 source files)

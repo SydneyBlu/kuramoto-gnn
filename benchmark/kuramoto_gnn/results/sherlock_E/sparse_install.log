@@ -1,0 +1,6 @@
+Looking in links: $SCRATCH/kura-sh/bundleE/wheels
+Processing $SCRATCH/kura-sh/bundleE/wheels/torch_sparse-0.6.18+pt210cu128-cp314-cp314-linux_x86_64.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/torch_scatter-2.1.2+pt210cu128-cp314-cp314-linux_x86_64.whl
+Installing collected packages: torch_sparse, torch_scatter
+
+Successfully installed torch_scatter-2.1.2+pt210cu128 torch_sparse-0.6.18+pt210cu128

@@ -1,0 +1,6 @@
+Found existing installation: torch_sparse 0.6.18+pt210cu128
+Uninstalling torch_sparse-0.6.18+pt210cu128:
+  Successfully uninstalled torch_sparse-0.6.18+pt210cu128
+Found existing installation: torch_scatter 2.1.2+pt210cu128
+Uninstalling torch_scatter-2.1.2+pt210cu128:
+  Successfully uninstalled torch_scatter-2.1.2+pt210cu128

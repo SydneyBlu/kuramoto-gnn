@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/_ops.py", line 1442, in load_library
+    ctypes.CDLL(path)
+    ~~~~~~~~~~~^^^^^^
+  File "/share/software/user/open/python/3.14.2/lib/python3.14/ctypes/__init__.py", line 433, in __init__
+    self._handle = self._load_library(name, mode, handle, winmode)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/software/user/open/python/3.14.2/lib/python3.14/ctypes/__init__.py", line 473, in _load_library
+    return _dlopen(name, mode)
+OSError: /lib64/libc.so.6: version `GLIBC_2.32' not found (required by $HOME/kura-sh-venv/lib/python3.14/site-packages/torch_sparse/_version_cuda.so)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "$SCRATCH/kura-sh/bundleE/sparse_tensor_check.py", line 16, in <module>
+    import torch_sparse
+  File "$HOME/kura-sh-venv/lib/python3.14/site-packages/torch_sparse/__init__.py", line 18, in <module>
+    torch.ops.load_library(spec.origin)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/_ops.py", line 1444, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: $HOME/kura-sh-venv/lib/python3.14/site-packages/torch_sparse/_version_cuda.so

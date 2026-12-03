@@ -1,0 +1,41 @@
+Looking in links: $SCRATCH/kura-sh/bundleE/wheels
+Processing $SCRATCH/kura-sh/bundleE/wheels/pytest-9.2.0-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/mypy-2.4.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/types_requests-2.33.0.20261030-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinx-9.2.0-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinx_rtd_theme-3.1.0-py2.py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinx_copybutton-0.5.2-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinx_autodoc_typehints-3.17.7-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleE/wheels/iniconfig-2.3.1-py3-none-any.whl (from pytest)
+Requirement already satisfied: packaging>=24 in /share/software/user/open/py-matplotlib/3.10.8_py314/lib/python3.14/site-packages (from pytest) (25.0)
+Processing $SCRATCH/kura-sh/bundleE/wheels/pluggy-1.7.0-py3-none-any.whl (from pytest)
+Processing $SCRATCH/kura-sh/bundleE/wheels/pygments-2.21.0-py3-none-any.whl (from pytest)
+Requirement already satisfied: typing_extensions>=4.6.0 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from mypy) (4.16.0)
+Processing $SCRATCH/kura-sh/bundleE/wheels/mypy_extensions-1.2.0-py3-none-any.whl (from mypy)
+Processing $SCRATCH/kura-sh/bundleE/wheels/pathspec-1.1.1-py3-none-any.whl (from mypy)
+Processing $SCRATCH/kura-sh/bundleE/wheels/librt-0.17.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from mypy)
+Processing $SCRATCH/kura-sh/bundleE/wheels/ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from mypy)
+Requirement already satisfied: urllib3>=2 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from types-requests) (2.8.0)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (from sphinx)
+Requirement already satisfied: Jinja2>=3.1 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from sphinx) (3.1.6)
+Processing $SCRATCH/kura-sh/bundleE/wheels/docutils-0.23.1-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/snowballstemmer-3.2.1-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/babel-2.19.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/alabaster-1.0.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/imagesize-2.0.1-py3-none-any.whl (from sphinx)
+Requirement already satisfied: requests>=2.32.5 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from sphinx) (2.34.2)
+Processing $SCRATCH/kura-sh/bundleE/wheels/roman_numerals-4.1.0-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/docutils-0.22.4-py3-none-any.whl (from sphinx)
+Processing $SCRATCH/kura-sh/bundleE/wheels/sphinxcontrib_jquery-4.1-py2.py3-none-any.whl (from sphinx_rtd_theme)
+Requirement already satisfied: MarkupSafe>=2.0 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from Jinja2>=3.1->sphinx) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from requests>=2.32.5->sphinx) (3.5.2)
+Requirement already satisfied: idna<4,>=2.5 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from requests>=2.32.5->sphinx) (3.20)
+Requirement already satisfied: certifi>=2023.5.7 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from requests>=2.32.5->sphinx) (2026.10.23)
+Installing collected packages: types-requests, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, snowballstemmer, roman-numerals, pygments, pluggy, pathspec, mypy_extensions, iniconfig, imagesize, docutils, babel, ast-serialize, alabaster, sphinx, pytest, librt, sphinxcontrib-jquery, sphinx-copybutton, sphinx-autodoc-typehints, mypy, sphinx_rtd_theme
+
+Successfully installed alabaster-1.0.0 ast-serialize-0.13.1 babel-2.19.0 docutils-0.22.4 imagesize-2.0.1 iniconfig-2.3.1 librt-0.17.0 mypy-2.4.1 mypy_extensions-1.2.0 pathspec-1.1.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 roman-numerals-4.1.0 snowballstemmer-3.2.1 sphinx-9.2.0 sphinx-autodoc-typehints-3.17.7 sphinx-copybutton-0.5.2 sphinx_rtd_theme-3.1.0 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jquery-4.1 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 types-requests-2.33.0.20261030

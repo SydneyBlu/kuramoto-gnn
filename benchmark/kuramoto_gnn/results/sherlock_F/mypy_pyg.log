@@ -1,0 +1,11 @@
+torch_geometric/visualization/graph.py:364: error: Unused "type: ignore" comment  [unused-ignore]
+torch_geometric/utils/smiles.py:151: error: Unused "type: ignore" comment  [unused-ignore]
+torch_geometric/datasets/qm9.py:205: error: Unused "type: ignore" comment  [unused-ignore]
+torch_geometric/datasets/git_mol_dataset.py:105: error: Unused "type: ignore" comment  [unused-ignore]
+torch_geometric/datasets/entities.py:142: error: Unused "type: ignore" comment  [unused-ignore]
+torch_geometric/datasets/molecule_gpt_dataset.py:391: error: Argument 1 to "map" of "Pool" has incompatible type "Callable[[int], None]"; expected "Callable[[signedinteger[Any]], None]"  [arg-type]
+torch_geometric/metrics/link_pred.py:15: error: Unused "type: ignore" comment  [unused-ignore]
+torch_geometric/metrics/link_pred.py:154: error: Variable "torch_geometric.metrics.link_pred.BaseMetric" is not valid as a type  [valid-type]
+torch_geometric/metrics/link_pred.py:154: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#variables-vs-type-aliases
+torch_geometric/metrics/link_pred.py:154: error: Invalid base class "BaseMetric"  [misc]
+Found 9 errors in 7 files (checked 658 source files)

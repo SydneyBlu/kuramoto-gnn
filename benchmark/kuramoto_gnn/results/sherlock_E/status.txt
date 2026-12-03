@@ -1,0 +1,17 @@
+host sh04-18n31.int job 54519086 commit c8ac8f0cf (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn ab160ff54; base ea2c5f62d)
+22:57:47 oversmoothing_plot exit 0
+22:58:37 pip_tools exit 0
+22:58:40 pip_theme exit 0
+22:59:36 pytest exit 0
+22:59:36 mypy exit 2
+22:59:36 mypy_contrib exit 2
+23:01:03 sphinx_pyg exit 1
+23:02:31 sphinx_base exit 1
+23:02:31 sphinx_compare exit 0
+23:03:23 install_check exit 0
+23:03:25 sparse_install exit 0
+23:03:27 sparse_typing exit 1
+23:03:45 sparse_pytest exit 0
+23:03:46 sparse_tensor_check exit 1
+23:03:47 sparse_uninstall exit 0
+23:03:47 done exit 0
