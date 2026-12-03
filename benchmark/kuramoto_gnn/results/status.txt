@@ -1,0 +1,13 @@
+run 0 exit 0
+run 1 exit 0
+run 2 exit 0
+run 3 exit 0
+run 4 exit 137
+run 5 exit 137
+resumed 2026-12-02T10:35:26-08:00 at 78769f21c
+farmshare: run 9 exit 0 wall 515s on oat-05
+farmshare: run 6 exit 0 wall 529s on oat-05
+farmshare: run 7 exit 0 wall 532s on oat-05
+farmshare: run 8 exit 0 wall 552s on oat-05
+farmshare: run 4 exit 0 wall 1204s on wheat-04
+farmshare: run 5 exit 0 wall 1426s on wheat-06

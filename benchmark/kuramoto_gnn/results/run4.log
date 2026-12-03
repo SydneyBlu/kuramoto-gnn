@@ -1,0 +1,10 @@
+Cora: 2485 nodes (LCC), 10138 edges, T=8.0, K=0.9, hidden=16, epochs=100
+
+== Training (shared init, splits and dropout masks) ==
+Run 04 (split seed 122): official 0.8000 (621s), PyG (official options) 0.8000 (538s), PyG (paper equation) 0.8020 (33s), max train-loss diff official/PyG 1.3e-03
+
+== Test accuracy over 1 runs ==
+official                 80.00 ± 0.00
+PyG (official options)   80.00 ± 0.00
+PyG (paper equation)     80.20 ± 0.00
+Per-run |official - PyG (official options)|: max 0.00 points

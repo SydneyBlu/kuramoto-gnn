@@ -65,3 +65,7 @@ Per run, official and `PyG (official options)` differ by 0.10 points on average 
 
 Runs 0–3 ran on a laptop CPU and runs 4–9 on Stanford FarmShare CPU nodes, all with `torch==2.14.1` and `torchdiffeq==0.2.5`.
 Each run trains all three models on the same machine, so per-run comparisons are unaffected; absolute training times are not comparable across runs.
+The raw logs of all runs are in [`results/`](results), with [`results/run_all.sh`](results/run_all.sh) for the laptop runs and [`results/status.txt`](results/status.txt) recording where each run finished (runs 4 and 5 ran out of memory on the laptop and were rerun on FarmShare).
+
+**Code version.** These runs used the `KuramotoGNN` code on this branch, which branches off `kuramoto-gnn` at `114e95ed1` and thus predates four later commits there (`827d809c2`, `dc34b1df6`, `f18bf1c82` and `bdca20a70`: sparse-input gradients, documentation, edge weights in place of attention, and input validation with edge-case fixes).
+Loading the same weights into both versions and evaluating both PyG configurations on Cora (eval mode) gives bitwise identical logits and parameter gradients, so the results above apply unchanged to `bdca20a70`.
