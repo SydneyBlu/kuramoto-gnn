@@ -1,0 +1,7 @@
+5 code blocks
+[0] excerpt of KuramotoConv.edge_update: matches
+[1] excerpt of KuramotoConv.message_and_aggregate: matches
+[2] skipped (shell): git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuram
+[3] executed OK {'out': (2708, 7), 'x_T': (2708, 64)}
+[4] executed OK {'x_T': (2708, 64)}
+SNIPPETS PASSED

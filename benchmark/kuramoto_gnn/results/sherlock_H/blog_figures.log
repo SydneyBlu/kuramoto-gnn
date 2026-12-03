@@ -1,0 +1,12 @@
+GCN, 2 layers, 16 hidden: [81.7, 82.3, 83.2] -> 82.4 ± 0.8
+GCN, 2 layers, 64 hidden: [83.4, 82.3, 81.9] -> 82.5 ± 0.8
+GAT, 8 heads × 8 hidden: [83.3, 82.3, 83.4] -> 83.0 ± 0.6
+KuramotoGNN, T = 8: [81.5, 80.7, 81.9] -> 81.4 ± 0.6
++ mean-field coupling: mean -0.15 (-0.91 to +0.30), 4 better, 6 worse
++ squareplus: mean -0.05 (-0.71 to +0.20), 1 better, 1 worse
++ clamped X(0): mean -0.14 (-0.61 to +0.30), 3 better, 7 worse
++ detached Ω: mean +0.38 (-1.42 to +1.22), 6 better, 3 worse
++ normalization over sources: mean -4.54 (-7.31 to -2.13), 0 better, 10 worse
+official options, exact coupling: mean -2.69 (-4.06 to -1.12), 0 better, 10 worse
+official options: mean -1.08 (-3.35 to -0.10), 0 better, 10 worse
+wrote $SCRATCH/kura-sh/out/H/results/blog

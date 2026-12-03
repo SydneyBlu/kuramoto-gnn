@@ -1,0 +1,5 @@
+host sh04-18n31.int job 54569070 base c8ac8f0cf + overlay
+10:45:45 embedding exit 0
+10:45:46 blog_figures exit 0
+10:45:50 snippets exit 0
+10:45:50 done exit 0

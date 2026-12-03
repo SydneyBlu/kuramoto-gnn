@@ -1,6 +1,6 @@
 """Shared helpers for the KuramotoGNN experiments on the Cora public split.
 
-All experiments follow the protocol of Table 2 of the blog post (see
+All experiments follow the protocol of Figure 3 of the blog post (see
 `public_split.py`): row-normalized features, the fixed public split, 200
 epochs of Adam (lr 0.01, weight decay 5e-4), and test accuracy at the first
 epoch with the best validation accuracy.
@@ -68,7 +68,7 @@ class KuramotoNet(KuramotoGNN):
 
 
 def make_kuramoto(dataset, time=8.0, zero_omega=False, **kwargs):
-    r"""The configuration of Table 2 (that of `examples/contrib`)."""
+    r"""The configuration of blog Figure 3 (that of `examples/contrib`)."""
     options = dict(coupling=1.0, input_dropout=0.5, dropout=0.5,
                    method='rk4', step_size=1.0, heads=8)
     options.update(kwargs)

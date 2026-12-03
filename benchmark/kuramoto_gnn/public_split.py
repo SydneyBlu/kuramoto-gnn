@@ -1,4 +1,4 @@
-"""Reproduces Table 2 of the blog post: Cora, Planetoid public split.
+"""Reproduces Figure 3 of the blog post: Cora, Planetoid public split.
 
 Protocol: row-normalized features (`NormalizeFeatures`), the fixed public
 split (140 / 500 / 1000 nodes), 200 epochs of Adam (lr 0.01, weight decay

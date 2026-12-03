@@ -1,8 +1,8 @@
 """Phase vs. frequency synchronization of trained KuramotoGNNs on Cora.
 
 Trains KuramotoGNN with learned natural frequencies and with all natural
-frequencies set to zero (T = 16, protocol of Table 2), then integrates the
-trained layer from X(0) on a time grid and records, per time t:
+frequencies set to zero (T = 16, protocol of blog Figure 3), then integrates
+the trained layer from X(0) on a time grid and records, per time t:
 * `spread`: the standard deviation over nodes of the phases x_i(t), averaged
   over channels, relative to t = 0. It tends to 0 under phase
   synchronization (all nodes of a channel share one phase).

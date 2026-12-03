@@ -1,6 +1,7 @@
 """Accuracy and over-smoothing of KuramotoGNN vs. integration time.
 
-Trains on the Cora public split (protocol of Table 2) for each value of T:
+Trains on the Cora public split (protocol of Figure 3 of the blog post) for
+each value of T:
 * `kuramoto`: KuramotoGNN with learned natural frequencies (Omega = X(0)).
 * `kuramoto_omega0`: the same model with all natural frequencies set to
   zero, which removes frequency synchronization and leaves only phase

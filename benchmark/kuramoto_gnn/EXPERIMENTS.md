@@ -1,11 +1,11 @@
 # KuramotoGNN experiments on Cora
 
 The experiments behind the blog post, beyond the comparison with the official code in [`README.md`](README.md).
-All of them use the `KuramotoGNN` code of the submission (branch `kuramoto-gnn` at `ab160ff54`; `torch_geometric/` on this branch is identical), and the raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F) and [`results/sherlock_G`](results/sherlock_G).
+All of them use the `KuramotoGNN` code of the submission (branch `kuramoto-gnn` at `ab160ff54`; `torch_geometric/` on this branch is identical), and the raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F), [`results/sherlock_G`](results/sherlock_G) and [`results/sherlock_H`](results/sherlock_H).
 
 ## Protocol
 
-Unless noted, every experiment follows the protocol of blog Table 2 (shared code in [`common.py`](common.py)):
+Unless noted, every experiment follows the protocol of blog Figure 3 (shared code in [`common.py`](common.py)):
 the Planetoid public split of Cora (140 / 500 / 1,000 nodes) with row-normalized features, 200 epochs of Adam (learning rate 0.01, weight decay 5e-4 on all parameters), and test accuracy at the first epoch with the best validation accuracy.
 Each run seeds `random`, `numpy` and `torch` with its seed (0, 1 or 2) before building the model.
 `KuramotoGNN` uses 64 hidden channels, 8 heads, K = 1, RK4 with step size 1, and dropout 0.5 on its input and on the decoder input.
@@ -26,14 +26,16 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 | E | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | over-smoothing figure, tests, documentation build, installation steps of the blog |
 | F | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | `mypy`, `torch_sparse` path |
 | G | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | conditioning of the `torch_sparse` comparison |
+| H | Sherlock `sh04-18n31` | CPU, 4 threads | `c8ac8f0cf` with the scripts of this directory | embeddings, blog Figures 3, 4 and 6, code blocks of the blog |
 
-Jobs A–E use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D and E add `py-matplotlib/3.10.8_py314`, and jobs F and G use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
+Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, and jobs F and G use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
 The commits differ only in the experiment scripts:
 * `4b2f52bf4` changes plotting only;
 * `afb390806` adds the diffusion control and runs the stiffness study for each seed;
 * `6098629ba` makes the synchronization study use the weights of the epoch selected by validation accuracy;
 * `c8ac8f0cf` draws the bands of the over-smoothing figure over the range of seeds.
 
+Job H ran [`embedding.py`](embedding.py) and [`plot_blog_figures.py`](plot_blog_figures.py) on top of `c8ac8f0cf`, whose other experiment scripts have changed only in their docstrings since. After job H, Figures 4 and 6 were redrawn from its results with the final layout of the two scripts (`embedding.py --replot` and `plot_blog_figures.py`, in a one-minute step of a dev allocation); `results/sherlock_H` holds the redrawn figures.
 The check scripts [`snippet_test.py`](snippet_test.py), [`sparse_tensor_check.py`](sparse_tensor_check.py) and [`sparse_conditioning_check.py`](sparse_conditioning_check.py) were added to this directory after the jobs that ran them, unchanged except for their usage lines.
 
 Job C also tried to build a `python:3.12` container for a clean-environment check, which failed when Apptainer's `mksquashfs` crashed (`results/sherlock_C/container_pull.log`). Its synchronization run used the weights of the last epoch and is superseded by job D.
@@ -56,7 +58,8 @@ python public_split.py --model gat --seeds 0 1 2 --threads 1
 | KuramotoGNN, T = 8 | 81.5 | 80.7 | 81.9 | 81.4 ± 0.6 |
 
 CPU, single-threaded (job A).
-The KuramotoGNN and 16-hidden GCN rows reproduce blog Table 2 exactly, with a different PyTorch version (2.10 instead of 2.14) on a different machine.
+The KuramotoGNN and 16-hidden GCN rows reproduce exactly the earlier runs that the blog post first reported, with a different PyTorch version (2.10 instead of 2.14) on a different machine.
+Blog Figure 3 plots these runs (`plot_blog_figures.py`, job H).
 The GAT uses its own learning rate (0.005) and dropout (0.6), as in `examples/gat.py`, with the protocol above otherwise.
 
 ## Over-smoothing vs. integration time
@@ -112,6 +115,29 @@ Mean ± sample std over 3 seeds (GPU; job A, and job C for the diffusion control
 * For both equal-frequency models, the loss of accuracy at long T comes with a worse fit of the training nodes (training loss 0.23–0.25 at T ≤ 4 vs. 0.40–0.43 at T = 64), while neither measure shows their representations becoming smoother (the MAD grows from 0.26 at T = 1 to 0.40–0.41 at T = 64). On Cora, long integration times without distinct frequencies thus show up as a harder optimization problem rather than as measurably smoother representations at the selected epoch.
 * GCN accuracy collapses beyond 4 layers, and at 16 or more layers its representations are almost parallel (MAD ≤ 0.04). Their training loss after 200 epochs also stays at about 1.8, close to that of uniform predictions (ln 7 ≈ 1.95), so deep GCNs fail to train here as well, which these results do not separate from over-smoothing.
 * The Dirichlet energy does not order the models by accuracy: deep GCNs add the same bias to all nodes in every layer, which keeps the energy of their nearly parallel representations away from zero. MAD is the more telling measure here.
+
+## Embeddings of shallow and deep models
+
+```bash
+python embedding.py --out results/embedding
+```
+
+`embedding.py` trains three models of the over-smoothing study at a shallow and a deep setting (seed 0, `edge_index` input): GCN with 2 and 64 layers, and KuramotoGNN with zero and with learned natural frequencies at T = 4 and T = 64.
+Each run keeps the weights of the epoch selected by validation accuracy (in all six runs, their test accuracy, `test_restored` in `embedding.json`, equals that of the selected epoch) and embeds the decoder input of all 2,708 nodes in two dimensions with t-SNE (scikit-learn, perplexity 30, the cosine distance that the MAD averages, PCA initialization).
+Results (CPU, 4 threads, job H; blog Figure 6):
+
+| Model | T or L | Selected epoch | Train acc. (%) | Test acc. (%) | MAD | Dirichlet energy | Final training loss | t-SNE KL divergence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GCN | 2 | 61 | 97.9 | 83.4 | 0.15 | 0.064 | 0.21 | 1.24 |
+| | 64 | 199 | 22.9 | 24.3 | 0.08 | 0.201 | 1.73 | 0.52 |
+| KuramotoGNN, zero frequencies | 4 | 127 | 99.3 | 80.0 | 0.32 | 0.118 | 0.24 | 0.80 |
+| | 64 | 114 | 79.3 | 75.9 | 0.34 | 0.092 | 0.42 | 0.55 |
+| KuramotoGNN | 4 | 165 | 100.0 | 82.2 | 0.36 | 0.100 | 0.10 | 1.12 |
+| | 64 | 14 | 84.3 | 80.8 | 0.28 | 0.071 | 0.13 | 0.63 |
+
+* The shallow models separate the classes into clusters. The 64-layer GCN places the nodes along thin filaments with the classes mixed, while both KuramotoGNN variants at T = 64 still cluster nodes by class, in line with their MAD. t-SNE preserves neighborhoods rather than distances between clusters, so the figure is qualitative.
+* These runs differ from seed 0 of the over-smoothing study (GPU, CSR input) by up to 1.4 points for the models that train, since rounding differences change the training trajectory, and by 7.3 points for the 64-layer GCN (17.0% there), which fails to train in both.
+* With learned frequencies at T = 64, validation accuracy peaks at epoch 14, before the model fits the training nodes (84.3% training accuracy at that epoch).
 
 ## Synchronization of the trained dynamics
 
@@ -172,7 +198,7 @@ With normalization over target nodes (the default), the dynamics are not stiff: 
 * At T = 8, Euler trains only with step size 0.1. With larger steps, no run diverges (all losses are finite), but training ends near uniform predictions (training loss 1.75–2.03 vs. 0.07) with almost parallel representations (MAD 0.01–0.11 vs. 0.28–0.35).
 * At T = 4, accuracy is not monotone in the step size: step 1 trains (74–75%), steps 0.5 and 0.25 do not (46–65%), and step 0.1 does best (78%). A coarse step can thus happen to work, so a step size validated at one T does not carry over to another.
 * `dopri5` handles this setting, at about ten times the cost of normalization over targets (see the ablation below).
-* GPU runs are not bitwise reproducible. Seed 0 ran in both job A (`c08d9dee1`) and job C with the same code. Configurations that train agree within 0.4 points (step 0.1) and 1.6 points (T = 4, step 1), but those that fail to train differ by up to 7.9 points. The other GPU tables report means over seeds; the CPU results of Table 2 reproduce exactly.
+* GPU runs are not bitwise reproducible. Seed 0 ran in both job A (`c08d9dee1`) and job C with the same code. Configurations that train agree within 0.4 points (step 0.1) and 1.6 points (T = 4, step 1), but those that fail to train differ by up to 7.9 points. The other GPU tables report means over seeds; the CPU runs of the public split reproduce exactly.
 
 **Input layout** (T = 8 and 32, one training step, median of 5, job A):
 
@@ -202,24 +228,26 @@ Direct backpropagation stores every solver stage, so its memory grows linearly w
 
 ```bash
 python ablation.py --official_src /path/to/official/src --out results/ablation/ablation.jsonl
+python plot_blog_figures.py --out results/blog  # Blog Figures 3 and 4, from the results of jobs A and B
 ```
 
 `compare_official.py` compares the official options with the paper equation, which differ in five settings at once.
 `ablation.py` reuses its protocol (the official Cora setup: largest connected component, 10 random splits, the official tuned hyperparameters and `dopri5`, with the same splits, initialization and dropout masks for every configuration) and changes one setting at a time from the paper equation to its official value.
 Test accuracy over the 10 splits, mean ± population std as in `README.md`; Δ is the mean per-split difference from the paper equation (CPU, single-threaded; fast configurations in job A, the two with normalization over source nodes in job B):
 
-| Configuration | Test acc. (%) | Δ (min to max) | Splits better / worse | s/run |
+| Configuration | Test acc. (%) | Δ (min to max) | Splits better / worse (equal) | s/run |
 | --- | --- | --- | --- | --- |
 | Paper equation | 81.61 ± 1.58 | – | – | 24 |
-| + mean-field coupling | 81.46 ± 1.90 | −0.15 (−0.92 to +0.30) | 4 / 6 | 28 |
-| + squareplus | 81.56 ± 1.58 | −0.05 (−0.71 to +0.21) | 3 / 7 | 24 |
+| + mean-field coupling | 81.46 ± 1.90 | −0.15 (−0.91 to +0.30) | 4 / 6 | 28 |
+| + squareplus | 81.56 ± 1.58 | −0.05 (−0.71 to +0.20) | 1 / 1 (8) | 24 |
 | + clamped X(0) | 81.47 ± 1.57 | −0.14 (−0.61 to +0.30) | 3 / 7 | 24 |
-| + detached Ω | 81.99 ± 1.79 | +0.38 (−1.42 to +1.22) | 7 / 3 | 23 |
-| + normalization over sources | 77.08 ± 1.64 | −4.54 (−7.31 to −2.14) | 0 / 10 | 260 |
-| Official options, exact coupling | 78.92 ± 1.37 | −2.69 (−4.06 to −1.11) | 0 / 10 | 264 |
-| Official options (`README.md`) | 80.54 ± 1.49 | −1.07 | 0 / 10 | – |
+| + detached Ω | 81.99 ± 1.79 | +0.38 (−1.42 to +1.22) | 6 / 3 (1) | 23 |
+| + normalization over sources | 77.08 ± 1.64 | −4.54 (−7.31 to −2.13) | 0 / 10 | 260 |
+| Official options, exact coupling | 78.92 ± 1.37 | −2.69 (−4.06 to −1.12) | 0 / 10 | 264 |
+| Official options (`README.md`) | 80.54 ± 1.49 | −1.08 (−3.35 to −0.10) | 0 / 10 | – |
 
 * The paper-equation configuration reproduces `README.md` exactly on all 10 splits.
+* `plot_blog_figures.py` prints the Δ, range and split counts of this table from the raw results (job H, `blog_figures.log`). An earlier version of the table gave 3 / 7 splits for squareplus and 7 / 3 for detached Ω, −1.07 for the official options, and three range ends that were off by 0.01.
 * Normalizing attention over source nodes, as the official Cora setup does, is the setting that matters: it lowers accuracy on every split, by 4.5 points on average, and makes `dopri5` take about ten times longer, since coefficients that sum to much more than one per node make the dynamics stiff.
 * The other four settings change accuracy by less than 0.4 points on average when changed alone, which is within the variation between splits.
 * The settings interact: with normalization over sources, mean-field coupling recovers 1.6 points (78.92 vs. 80.54).
@@ -231,7 +259,8 @@ The PR files of every commit above are identical to `kuramoto-gnn` at `ab160ff54
 
 | Check | Job | Result |
 | --- | --- | --- |
-| Code blocks of the blog post ([`snippet_test.py`](snippet_test.py); the installation block is skipped since it is run separately) | A | passed (the code blocks have not changed since, except for the line `pip install scipy` of the installation block) |
+| Code blocks of the blog post ([`snippet_test.py`](snippet_test.py); the installation block is skipped since it is run separately) | A | passed |
+| The same check on the revised blog post, which adds the line `pip install scipy` to the installation block and a code block (`dopri5` with the adjoint, the `omega` argument, `attention=False` on a CSR matrix) | H | passed |
 | `examples/contrib/kuramoto_gnn.py` on CUDA | A | 82.6% with `edge_index` (0.039 s/epoch), 81.9% with `--sparse` (0.068 s/epoch), 82.0% with `dopri5` (20 epochs) |
 | Numerics against the official code (shared weights, eval mode) | B | logits agree to 1.6e-5, NFE 578 vs. 578, gradients to 1e-8; over 10 training epochs, training losses agree to 2.4e-7 |
 | `pre-commit run --files <PR files>` on a fresh clone of `kuramoto-gnn` | B | all hooks passed |

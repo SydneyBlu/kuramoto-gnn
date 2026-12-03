@@ -2,7 +2,7 @@
 
 Compares `torch_geometric.contrib.nn.models.KuramotoGNN` against the [official KuramotoGNN code](https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach) on Cora.
 This directory is not part of the upstream PR (it lives on the `kuramoto-gnn-comparison` branch).
-Further experiments behind the blog post (public split with matched baselines, over-smoothing vs. integration time, synchronization, solvers and cost, and an ablation of the official settings) are in [`EXPERIMENTS.md`](EXPERIMENTS.md).
+Further experiments behind the blog post (public split with matched baselines, over-smoothing vs. integration time, embeddings of shallow and deep models, synchronization, solvers and cost, and an ablation of the official settings) are in [`EXPERIMENTS.md`](EXPERIMENTS.md).
 
 ## Setup
 

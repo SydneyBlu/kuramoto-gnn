@@ -1,6 +1,6 @@
 """Solver, stiffness and efficiency study of KuramotoGNN on Cora.
 
-Uses the configuration of Table 2 of the blog post unless noted:
+Uses the configuration of Figure 3 of the blog post unless noted:
 * `methods`: Euler and RK4 at several step sizes and adaptive `dopri5` (with
   the official tolerances) at T = 8: test accuracy, time per epoch, and ODE
   function evaluations (NFE) per forward pass. Uses `edge_index` inputs.
