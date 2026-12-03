@@ -40,13 +40,13 @@ svg{width:100%;height:auto}
 <main>
 <h1>Implementing KuramotoGNN in PyTorch Geometric</h1>
 <p class="sub">Reducing over-smoothing in graph neural networks by treating nodes as coupled oscillators.</p>
-<div class="byline"><b>Michael Liu</b> and <b>SydneyBlu Garcia-Yao</b> · Stanford CS224W, Fall 2026</div>
+<div class="byline">By <b>Michael Liu</b> and <b>SydneyBlu Garcia-Yao</b> as part of the Stanford CS224W course project.</div>
 
-<p class="tldr"><b>TL;DR.</b> KuramotoGNN [Nguyen et al., 2024] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>. On the Cora public split, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a standard 2-layer GCN baseline (82.4 ± 0.8%) under the same protocol. The paper's claimed advantage is resistance to over-smoothing at large depth, which this shallow-depth comparison does not test.</p>
+<p class="tldr"><b>TL;DR.</b> KuramotoGNN [1] models node representations as Kuramoto oscillators with distinct natural frequencies, which lets nodes synchronize in frequency rather than collapse to a single phase. We implemented it as <code>KuramotoConv</code> and <code>KuramotoGNN</code> in <code>torch_geometric.contrib</code>. On the Cora public split, our untuned KuramotoGNN reaches 81.4 ± 0.6% test accuracy, about one point below a standard 2-layer GCN baseline (82.4 ± 0.8%) under the same protocol. The paper's claimed advantage is resistance to over-smoothing at large depth, which this shallow-depth comparison does not test.</p>
 
 <h2>Over-smoothing as synchronization</h2>
-<p><em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> introduces a continuous-depth graph neural network designed to reduce the over-smoothing problem [Nguyen et al., 2024]. Traditional GNNs aggregate information from neighboring nodes through a fixed number of message-passing layers. However, as depth increases, repeated aggregation can make node representations too similar, making it harder to distinguish between nodes of different classes (over-smoothing).</p>
-<p>One way to study this problem is through dynamical systems, where GNN architectures are viewed as discretizations of ordinary differential equations (ODEs). Continuous-depth GNNs explicitly model the evolution of node representations over a continuous integration time rather than a fixed number of layers; longer integration times correspond to greater depth. One example is Graph Neural Diffusion (GRAND) [Chamberlain et al., 2021], which in its simplest form is described by</p>
+<p><em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> introduces a continuous-depth graph neural network designed to reduce the over-smoothing problem [1]. Traditional GNNs aggregate information from neighboring nodes through a fixed number of message-passing layers. However, as depth increases, repeated aggregation can make node representations too similar, making it harder to distinguish between nodes of different classes (over-smoothing).</p>
+<p>One way to study this problem is through dynamical systems, where GNN architectures are viewed as discretizations of ordinary differential equations (ODEs). Continuous-depth GNNs explicitly model the evolution of node representations over a continuous integration time rather than a fixed number of layers; longer integration times correspond to greater depth. One example is Graph Neural Diffusion (GRAND) [2], which in its simplest form is described by</p>
 <div class="eq"><span class="m">dx<sub>i</sub>(t)/dt = Σ<sub>j</sub> a<sub>ij</sub> (x<sub>j</sub>(t) − x<sub>i</sub>(t)),</span><span class="tag">(1)</span></div>
 <p>where x<sub>i</sub>(t) is the representation of node i at time t and a<sub>ij</sub> is the normalized attention weight between neighboring nodes. Diffusion drives connected nodes toward a common value, so long integration times lead to over-smoothing.</p>
 <p>Using the Kuramoto model of coupled oscillators, the authors show that over-smoothing can be understood as <em>phase synchronization</em>, in which oscillators converge to the same phase. They also show that GRAND is a linear approximation of the Kuramoto model near synchronization when all oscillators share the same natural frequency. To reduce over-smoothing, KuramotoGNN instead uses <em>frequency synchronization</em> by assigning nodes different learned natural frequencies:</p>
@@ -71,7 +71,7 @@ svg{width:100%;height:auto}
 <p>This approach connects GNNs to synchronization theory and allows information to propagate over long integration times while preserving differences between nodes. We implemented the learned encoder, attention-based Kuramoto dynamics, ODE integration, and classification decoder in PyTorch Geometric (PyG).</p>
 
 <h2>Building KuramotoGNN in PyG</h2>
-<p><span class="run">High-level API.</span> We implemented two reusable modules in <code>torch_geometric.contrib</code>, building on PyG's <code>MessagePassing</code> framework and sparse aggregation utilities, PyTorch's linear layers and automatic differentiation, and <code>torchdiffeq</code> for ODE integration [Chen et al., 2018].</p>
+<p><span class="run">High-level API.</span> We implemented two reusable modules in <code>torch_geometric.contrib</code>, building on PyG's <code>MessagePassing</code> framework and sparse aggregation utilities, PyTorch's linear layers and automatic differentiation, and <code>torchdiffeq</code> for ODE integration [3].</p>
 <ul>
 <li><code>KuramotoConv(MessagePassing)</code> in <code>torch_geometric/contrib/nn/conv/kuramoto_conv.py</code> integrates Equation (2) from t = 0 to T. By default ω<sub>i</sub> = x<sub>i</sub>(0), but users may pass natural frequencies separately. The <code>method</code> argument selects the built-in <code>euler</code> or <code>rk4</code> solvers, or any <code>torchdiffeq</code> method (e.g., <code>dopri5</code>, used in the paper), with optional adjoint integration.</li>
 <li><code>KuramotoGNN(torch.nn.Module)</code> in <code>torch_geometric/contrib/nn/models/kuramoto_gnn.py</code> combines optional input dropout, a linear encoder (X(0) = Ω), one <code>KuramotoConv</code>, a ReLU activation (by default), optional dropout, and a linear decoder.</li>
@@ -100,7 +100,7 @@ svg{width:100%;height:auto}
 
 <p><span class="run">ODE integration.</span> The built-in RK4 solver uses the 3/8 rule to match <code>torchdiffeq</code>'s <code>rk4</code> exactly, keeping the default path dependency-free and compatible with <code>torch.compile</code>. Setting <code>adjoint=True</code> uses <code>odeint_adjoint</code>, whose memory does not grow with the number of solver steps. Since Ω = X(0) also determines the attention, Ω enters the vector field as a separate graph node so that the gradient through the attention is not counted twice.</p>
 
-<p><span class="run">Reproducing the official code.</span> The official implementation [FPT Software AI Center, 2024] differs from Equation (2) in several places. We expose the main differences as opt-in flags (Table 1); exact reproduction also uses the official 10<sup>−5</sup> constant query/key initialization and a flipped <code>edge_index</code> (since the official code aggregates into <code>edge_index[0]</code>), while some official dataset settings use cosine or Pearson attention, which <code>KuramotoConv</code> does not implement.</p>
+<p><span class="run">Reproducing the official code.</span> The official implementation [4] differs from Equation (2) in several places. We expose the main differences as opt-in flags (Table 1); exact reproduction also uses the official 10<sup>−5</sup> constant query/key initialization and a flipped <code>edge_index</code> (since the official code aggregates into <code>edge_index[0]</code>), while some official dataset settings use cosine or Pearson attention, which <code>KuramotoConv</code> does not implement.</p>
 <table>
 <thead><tr><th>Option</th><th>Effect</th></tr></thead>
 <tbody>
@@ -113,6 +113,16 @@ svg{width:100%;height:auto}
 </table>
 <p class="cap"><b>Table 1:</b> Options for reproducing the official implementation.</p>
 <p>In the mean-field formulation, r<sub>i</sub> = |Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup>| and φ<sub>i</sub> = Σ<sub>j</sub> a<sub>ij</sub> x<sub>j</sub>, so the coupling is not differentiable where Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup> vanishes; we found this through a flaky gradient test and documented it. The default coupling in Equation (2) is smooth everywhere.</p>
+
+<p><span class="run">Installation.</span> Our modules are not yet part of a PyG release, so install PyG from our branch after installing PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>):</p>
+<pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
+cd kuramoto-gnn
+pip install -e .          # PyG including KuramotoConv and KuramotoGNN
+pip install torchdiffeq   # optional: adaptive solvers (e.g., dopri5), adjoint
+
+# Train KuramotoGNN on Cora with the setup of Table 2:
+python examples/contrib/kuramoto_gnn.py --dataset Cora</code></pre>
+<p>The script prints the loss and accuracies after every epoch, and reports test accuracy at the epoch with the best validation accuracy. It does not fix a random seed, so results vary by about one point between runs. Adding <code>--sparse</code> uses a sparse CSR adjacency matrix instead of <code>edge_index</code>. The comparison with the official code (Table 3) is in <code>benchmark/kuramoto_gnn</code> on the <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn"><code>kuramoto-gnn-comparison</code></a> branch.</p>
 
 <p><span class="run">Usage.</span> The API lets users apply these modules directly to PyG graphs:</p>
 <pre><code>from torch_geometric.contrib.nn.conv import KuramotoConv
@@ -135,7 +145,7 @@ out = model(data.x, data.edge_index)</code></pre>
 <tr><td>KuramotoGNN (ours, T = 8)</td><td>81.5</td><td>80.7</td><td>81.9</td><td>81.4 ± 0.6</td></tr>
 </tbody>
 </table>
-<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). The GCN baseline uses 16 hidden channels and dropout 0.5 with the same optimizer, epochs, and model selection as <code>KuramotoGNN</code> (unlike Kipf and Welling [2017], who regularize only the first layer, weight decay 5 × 10<sup>−4</sup> is applied to all parameters).</p>
+<p class="cap"><b>Table 2:</b> Test accuracy on Cora (public split, 3 seeds, mean ± sample std). The GCN baseline uses 16 hidden channels and dropout 0.5 with the same optimizer, epochs, and model selection as <code>KuramotoGNN</code> (unlike Kipf and Welling [5], who regularize only the first layer, weight decay 5 × 10<sup>−4</sup> is applied to all parameters).</p>
 <p>Under this protocol, the GCN baseline outperforms our KuramotoGNN by about one point. We did not tune KuramotoGNN's hyperparameters, and Cora's short-range structure favors shallow models; the paper's advantage is expected at long integration times, where diffusion-based models over-smooth.</p>
 <p>Training takes 0.4–0.8 s per epoch on a laptop CPU. The paper reports results on random splits with tuned hyperparameters and the mean-field configuration, so these numbers are not directly comparable.</p>
 
@@ -143,7 +153,7 @@ out = model(data.x, data.edge_index)</code></pre>
 <table>
 <thead><tr><th>Model</th><th>Test acc. (%)</th></tr></thead>
 <tbody>
-<tr><td>Official code [FPT Software AI Center, 2024]</td><td>80.56 ± 1.50</td></tr>
+<tr><td>Official code [4]</td><td>80.56 ± 1.50</td></tr>
 <tr><td>PyG KuramotoGNN (official options)</td><td>80.54 ± 1.49</td></tr>
 <tr><td>PyG KuramotoGNN (default, paper equation)</td><td><b>81.61 ± 1.58</b></td></tr>
 </tbody>
@@ -153,16 +163,16 @@ out = model(data.x, data.edge_index)</code></pre>
 <p><span class="run">Testing.</span> Unit tests check against a small dense reference implementation (across solvers, mean-field, and normalization options), equivalence of sparse and <code>edge_index</code> inputs, that uncoupled oscillators rotate at their natural frequencies, that strongly coupled oscillators frequency-synchronize while keeping distinct phases, gradient propagation, agreement of adjoint and direct gradients, and <code>torch.compile</code> compatibility for the built-in RK4 solver.</p>
 
 <h2>What this adds to PyG</h2>
-<p>PyG's closest existing ODE-inspired layer is <code>AntiSymmetricConv</code> [Gravina et al., 2023], which iterates a fixed number of forward-Euler steps with anti-symmetric channel mixing rather than coupled phase oscillators or general ODE solvers. To our knowledge, PyG did not previously provide a Kuramoto-based convolution layer. Our implementation makes KuramotoGNN usable in PyG with one import, supporting continuous-depth propagation designed to reduce over-smoothing, with integration time as a tunable hyperparameter. Our code is available at <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a> on the <code>kuramoto-gnn</code> branch.</p>
+<p>PyG's closest existing ODE-inspired layer is <code>AntiSymmetricConv</code> [6], which iterates a fixed number of forward-Euler steps with anti-symmetric channel mixing rather than coupled phase oscillators or general ODE solvers. To our knowledge, PyG did not previously provide a Kuramoto-based convolution layer. Our implementation makes KuramotoGNN usable in PyG with one import, supporting continuous-depth propagation designed to reduce over-smoothing, with integration time as a tunable hyperparameter. Our code is available at <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a> on the <code>kuramoto-gnn</code> branch.</p>
 
 <div class="refs">
 <h2>References</h2>
-<p>Ben Chamberlain, James Rowbottom, Maria I. Gorinova, Stefan Webb, Emanuele Rossi, and Michael M. Bronstein. GRAND: Graph neural diffusion. In <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, volume 139 of <em>Proceedings of Machine Learning Research</em>, pages 1407–1418. PMLR, 2021.</p>
-<p>Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud. Neural ordinary differential equations. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 31, 2018.</p>
-<p>FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
-<p>Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
-<p>Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
-<p>Tuan Nguyen, Hirotada Honda, Takashi Sano, Vinh Nguyen, Shugo Nakamura, and Tan M. Nguyen. From coupled oscillators to graph neural networks: Reducing over-smoothing via a Kuramoto model-based approach. In <em>Proceedings of the 27th International Conference on Artificial Intelligence and Statistics (AISTATS)</em>, volume 238 of <em>Proceedings of Machine Learning Research</em>, pages 2710–2718. PMLR, 2024.</p>
+<p id="ref1">[1] Tuan Nguyen, Hirotada Honda, Takashi Sano, Vinh Nguyen, Shugo Nakamura, and Tan M. Nguyen. From coupled oscillators to graph neural networks: Reducing over-smoothing via a Kuramoto model-based approach. In <em>Proceedings of the 27th International Conference on Artificial Intelligence and Statistics (AISTATS)</em>, volume 238 of <em>Proceedings of Machine Learning Research</em>, pages 2710–2718. PMLR, 2024.</p>
+<p id="ref2">[2] Ben Chamberlain, James Rowbottom, Maria I. Gorinova, Stefan Webb, Emanuele Rossi, and Michael M. Bronstein. GRAND: Graph neural diffusion. In <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, volume 139 of <em>Proceedings of Machine Learning Research</em>, pages 1407–1418. PMLR, 2021.</p>
+<p id="ref3">[3] Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud. Neural ordinary differential equations. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 31, 2018.</p>
+<p id="ref4">[4] FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
+<p id="ref5">[5] Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
+<p id="ref6">[6] Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
 </div>
 </main>
 </body>
