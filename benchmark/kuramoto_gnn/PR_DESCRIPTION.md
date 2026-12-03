@@ -88,12 +88,12 @@ The layer defaults follow the paper's equation. Each official setting is availab
 * **Example.**
   * On a CUDA GPU (A30 MIG slice): 82.6% test accuracy on Cora with `edge_index` (0.039 s/epoch), 81.9% with `--sparse`.
   * On CPU, KuramotoGNN gets 81.4 ± 0.6 on the public split over 3 seeds, vs. 82.4 ± 0.8 for the 2-layer GCN under the same protocol.
-* **Checks as in CI**, on Python 3.14 with PyTorch 2.10 (details and the deviations from CI's setup are in EXPERIMENTS, linked below):
+* **CI's checks, run in our environment**, on Python 3.14 with PyTorch 2.10 (details and the deviations from CI's setup are in EXPERIMENTS, linked below). PyG's own CI has not run on this PR yet:
   * `pytest` with `FULL_TEST=1`: 45 passed, without and with `torch_sparse` (built from source);
   * `pre-commit run --files <PR files>` on a fresh clone of the PR branch: passed;
-  * the documentation build with `-W`: no warnings beyond those of the base commit in the same environment, and both classes are rendered in `modules/contrib.html`;
-  * `mypy` as in `linting.yml`: the same errors as the base commit in the same environment, none in the PR's files.
-* **Sparse inputs in float64 on Cora.** `SparseTensor` and `torch.sparse` CSR inputs agree with `edge_index` inputs to 1e-16 in logits and gradients when the attention coefficients of each node sum to one. With coefficient sums far above one (attention normalized over source nodes, or large edge weights), RK4 with step size 1 is outside its stability region and amplifies rounding differences to 1e-9 to 1e-6. `edge_index` inputs alone change by as much under a 1e-15 perturbation of the input, and with step size 0.02 all inputs agree to 1e-15 again.
+  * the documentation build with `-W`: does not pass cleanly in this environment, but reports the same 14 warnings as the base commit, none in the PR's files; both classes are rendered in `modules/contrib.html`;
+  * `mypy` as in `linting.yml`: does not pass cleanly in this environment, but reports the same 9 errors as the base commit, none in the PR's files.
+* **Sparse inputs in float64 on Cora.** `SparseTensor` and `torch.sparse` CSR inputs agree with `edge_index` inputs to 1e-16 in logits and gradients when the attention coefficients of each node sum to one. With coefficient sums far above one (attention normalized over source nodes, or large edge weights), RK4 with step size 1 amplifies rounding differences to 1e-9 to 1e-6. `edge_index` inputs alone change by as much under a 1e-15 perturbation of the input, and with step size 0.02 all inputs agree to 1e-15 again.
 
 Strict `mypy` (PyG's settings without the override that skips `contrib`) reports nine errors in the two new modules. All are of kinds that existing layers also have:
 
@@ -109,7 +109,7 @@ The benchmark and experiment scripts behind these numbers, with raw logs, are on
 
 * **Memory.** Direct backpropagation stores every solver stage, so memory grows linearly with `time / step_size` (240 MiB at T = 8 to 1.3 GiB at T = 64 on Cora). `adjoint=True` keeps memory constant (126 MiB) at about 35% more time per step.
 * **Sparse inputs.** The `torch.sparse` path uses 15–25% less GPU memory on Cora. It is about 2x slower on GPU and 3.5x slower on CPU than `edge_index`, because backpropagating to `torch.sparse` values is slow. The docstring notes this.
-* **Stiffness.** `normalize_over="source"` lets a target node's coefficients sum to much more than one, which makes the dynamics stiff around high-degree nodes. On Cora at T = 8, Euler trains only with step size 0.1. The docstring warns about this.
+* **Step size with `normalize_over="source"`.** A node's coupling coefficients can then sum to much more than one (up to 34.8 on Cora), and fixed-step solvers need much smaller steps: on Cora at T = 8, Euler trains only with step size 0.1. The docstring warns about this.
 * **Differentiability.** `mean_field=True` is not differentiable where `Σ_j a_ij exp(i x_j)` vanishes, as in the official code.
 * **Not ported.** The official code also has cosine and Pearson attention variants, and initializes the query and key weights to 1e-5; the PR doesn't implement these. The docstring mentions the initialization.
 

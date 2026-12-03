@@ -21,7 +21,7 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 | --- | --- | --- | --- | --- |
 | A | Sherlock `sh03-17n14` | NVIDIA A30, MIG 1g.6gb slice; CPU runs single-threaded | `c08d9dee1` | GPU experiments, public split, fast ablation configurations, blog snippets, example |
 | B | Sherlock `sh04-18n31` | CPU, single-threaded | `4b2f52bf4` | numerics vs. official code, slow ablation configurations |
-| C | Sherlock `sh03-17n14` | A30 MIG slice | `afb390806` | diffusion control, stiffness over seeds |
+| C | Sherlock `sh03-17n14` | A30 MIG slice | `afb390806` | diffusion control, step-size study over seeds |
 | D | Sherlock `sh03-17n14` | A30 MIG slice | `6098629ba` | synchronization at the selected epoch, figures |
 | E | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | over-smoothing figure, tests, documentation build, installation steps of the blog |
 | F | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | `mypy`, `torch_sparse` path |
@@ -31,7 +31,7 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, and jobs F and G use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
 The commits differ only in the experiment scripts:
 * `4b2f52bf4` changes plotting only;
-* `afb390806` adds the diffusion control and runs the stiffness study for each seed;
+* `afb390806` adds the diffusion control and runs the step-size study for each seed;
 * `6098629ba` makes the synchronization study use the weights of the epoch selected by validation accuracy;
 * `c8ac8f0cf` draws the bands of the over-smoothing figure over the range of seeds.
 
@@ -73,7 +73,7 @@ python plot_results.py results/oversmoothing/*.json --out results/oversmoothing/
 ```
 
 `kuramoto` is the model above for T ∈ {1, 2, 4, …, 64}.
-`kuramoto_omega0` sets all natural frequencies to zero, which leaves phase synchronization as the only stable behavior of the dynamics.
+`kuramoto_omega0` sets all natural frequencies to zero. This control removes heterogeneous natural frequencies, which tests their contribution to accuracy at long integration times.
 `diffusion` is a control: the same model with zero frequencies and the coupling sin(x_j − x_i) replaced by x_j − x_i, *i.e.*, attention-based graph diffusion (GRAND-l, Chamberlain et al., ICML 2021), with the same attention, solver and settings (`DiffusionConv` in [`common.py`](common.py)).
 `gcn` stacks L ∈ {2, 4, …, 64} GCN layers with 64 hidden channels and dropout 0.5 before each.
 All models except GCN get the sparse CSR adjacency matrix as input.
@@ -184,9 +184,9 @@ python solvers.py --parts stiffness --out results/solvers/stiffness.json
 | RK4 | 0.5 | 81.6 ± 0.4 | 64 | 0.071 |
 | `dopri5` | adaptive | 81.7 ± 0.5 | 38 | 0.084 |
 
-With normalization over target nodes (the default), the dynamics are not stiff: all solvers reach the same accuracy, and Euler with step size 1 is three times faster than the default RK4.
+With normalization over target nodes (the default), the solver matters little: all solvers reach the same accuracy, and Euler with step size 1 is three times faster than the default RK4.
 
-**Stiffness with normalization over source nodes** (`normalize_over="source"`, the official Cora setting; Euler, 3 seeds, GPU, job C). Test accuracy (%):
+**Step size with normalization over source nodes** (`normalize_over="source"`, the official Cora setting; part `stiffness` of `solvers.py`; Euler, 3 seeds, GPU, job C). Test accuracy (%):
 
 | Normalization | T | Step 1 | Step 0.5 | Step 0.25 | Step 0.1 |
 | --- | --- | --- | --- | --- | --- |
@@ -248,7 +248,7 @@ Test accuracy over the 10 splits, mean ± population std as in `README.md`; Δ i
 
 * The paper-equation configuration reproduces `README.md` exactly on all 10 splits.
 * `plot_blog_figures.py` prints the Δ, range and split counts of this table from the raw results (job H, `blog_figures.log`). An earlier version of the table gave 3 / 7 splits for squareplus and 7 / 3 for detached Ω, −1.07 for the official options, and three range ends that were off by 0.01.
-* Normalizing attention over source nodes, as the official Cora setup does, is the setting that matters: it lowers accuracy on every split, by 4.5 points on average, and makes `dopri5` take about ten times longer, since coefficients that sum to much more than one per node make the dynamics stiff.
+* Normalizing attention over source nodes, as the official Cora setup does, gives by far the largest single-setting decrease: it lowers accuracy on every split, by 4.5 points on average, and makes `dopri5` take about ten times longer. With this setting, the coupling coefficients of a node can sum to much more than one (up to 34.8 on Cora; see the validation section below), and the step-size study above shows that Euler then trains only with much smaller steps. These results do not establish why the accuracy drops.
 * The other four settings change accuracy by less than 0.4 points on average when changed alone, which is within the variation between splits.
 * The settings interact: with normalization over sources, mean-field coupling recovers 1.6 points (78.92 vs. 80.54).
 * Mean-field coupling alone costs about 15% more time per run, so the speed difference between the two configurations in `README.md` comes from the normalization, not from the mean-field formulation.
@@ -274,7 +274,7 @@ The PR files of every commit above are identical to `kuramoto-gnn` at `ab160ff54
 | `sparse_tensor_check.py`: `SparseTensor` and `torch.sparse` CSR inputs vs. `edge_index` inputs on Cora in float64, and 50 epochs of training | F | 4 of 9 comparisons agree to 6e-17 (attention normalized over target nodes); the other 5 differ by 2e-9 to 2e-6 and miss the script's threshold of 1e-10 (explained by job G); training reaches 81.5% with both inputs |
 | `sparse_conditioning_check.py`: the configurations of `sparse_tensor_check.py` with other solver settings | G | see below |
 
-The 5 comparisons that miss the threshold are those where the coupling coefficients of a node sum to much more than one: up to 34.8 with attention normalized over source nodes, and 87.6 with the random edge weights (1.0 with attention normalized over target nodes). For sparse inputs, `KuramotoConv` computes the sum of a_ij sin(x_j − x_i) as cos(x_i) Σ_j a_ij sin(x_j) − sin(x_i) Σ_j a_ij cos(x_j), so its rounding differs from that of `edge_index` inputs. RK4 with step size 1 amplifies such differences when the coefficient sums are large, since its steps are then outside its stability region (as in the stiffness study above). Job G shows this for each of the 5 configurations (largest difference to `edge_index` inputs, logits / relative gradients):
+The 5 comparisons that miss the threshold are those where the coupling coefficients of a node sum to much more than one: up to 34.8 with attention normalized over source nodes, and 87.6 with the random edge weights (1.0 with attention normalized over target nodes). For sparse inputs, `KuramotoConv` computes the sum of a_ij sin(x_j − x_i) as cos(x_i) Σ_j a_ij sin(x_j) − sin(x_i) Σ_j a_ij cos(x_j), so its rounding differs from that of `edge_index` inputs. RK4 with step size 1 amplifies such differences when the coefficient sums are large, and with a small step size they vanish (as Euler needs small steps in the step-size study above). Job G shows this for each of the 5 configurations (largest difference to `edge_index` inputs, logits / relative gradients):
 
 | Configuration | One evaluation of the vector field | RK4, step 1 (as in `sparse_tensor_check.py`) | RK4, step 0.02 | `edge_index` inputs, input perturbed by 1e-15 (relative), RK4 step 1 |
 | --- | --- | --- | --- | --- |
@@ -282,7 +282,7 @@ The 5 comparisons that miss the threshold are those where the coupling coefficie
 | attention over sources, mean-field | 2e-15 / 6e-16 | 2e-9 / 6e-10 | 2e-16 / 2e-16 | 5e-9 / 1e-9 |
 | random edge weights | 6e-16 / 3e-16 | 2e-6 / 4e-8 | 3e-17 / 5e-16 | 2e-6 / 2e-7 |
 
-`SparseTensor` and CSR inputs give the same differences. A single evaluation, and the integration with a stable step size, agree to rounding. With step size 1, `edge_index` inputs change as much under a perturbation of a few units in the last place as the sparse inputs differ from them. The differences are therefore the conditioning of the integration, not an error of the sparse code path.
+`SparseTensor` and CSR inputs give the same differences. A single evaluation, and the integration with a small step size, agree to rounding. With step size 1, `edge_index` inputs change as much under a perturbation of a few units in the last place as the sparse inputs differ from them. The differences are therefore the conditioning of the integration, not an error of the sparse code path.
 
 Compromises, all forced by Sherlock (glibc 2.17, and no outbound network in job D):
 * PyTorch and SciPy come from Sherlock's modules rather than from pip, also in the fresh venv of the installation check, where the module SciPy stands in for `pip install scipy`. Every other package is installed by pip, offline from wheels downloaded before the job.
