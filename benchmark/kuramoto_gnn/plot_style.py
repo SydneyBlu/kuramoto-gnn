@@ -7,7 +7,8 @@ and grids and axes are recessive hairlines.
 SERIES = {  # name: (color, marker, label)
     'kuramoto': ('#257de0', 'o', 'KuramotoGNN, learned frequencies'),
     'kuramoto_omega0': ('#f47230', 's', 'KuramotoGNN, zero frequencies'),
-    'gcn': ('#00b894', '^', 'GCN'),
+    'diffusion': ('#00b894', 'D', 'Diffusion (GRAND-l)'),
+    'gcn': ('#f2a600', '^', 'GCN'),
 }
 TEXT, TEXT_SECONDARY, GRID, AXIS = '#191919', '#666666', '#e6e6e6', '#bdbdbd'
 

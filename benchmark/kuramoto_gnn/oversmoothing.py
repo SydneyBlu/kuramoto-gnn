@@ -5,8 +5,13 @@ Trains on the Cora public split (protocol of Table 2) for each value of T:
 * `kuramoto_omega0`: the same model with all natural frequencies set to
   zero, which removes frequency synchronization and leaves only phase
   synchronization, the regime the paper relates to over-smoothing.
+* `diffusion`: the same model with zero natural frequencies and the coupling
+  sin(x_j - x_i) replaced by x_j - x_i, i.e., graph diffusion with the same
+  attention, encoder, decoder and solver (GRAND-l), which over-smooths as T
+  grows.
 * `gcn`: GCNs with an increasing number of layers (64 hidden channels), the
-  standard discrete-depth reference for over-smoothing.
+  standard discrete-depth reference for over-smoothing. Deep GCNs are also
+  hard to train, which these results do not separate from over-smoothing.
 
 For each run, the test accuracy and the over-smoothing measures of the
 decoder input (see `common.smoothness`) are taken at the best validation
@@ -28,14 +33,17 @@ from common import (
     DeepGCN,
     get_device,
     load_cora,
+    make_diffusion,
     make_kuramoto,
     seed_everything,
     train_eval,
 )
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--models', nargs='+',
-                    default=['kuramoto', 'kuramoto_omega0', 'gcn'])
+parser.add_argument(
+    '--models', nargs='+',
+    default=['kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn'],
+    choices=['kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn'])
 parser.add_argument('--times', type=float, nargs='+',
                     default=[1, 2, 4, 8, 16, 32, 64])
 parser.add_argument('--depths', type=int, nargs='+',
@@ -60,6 +68,9 @@ for name in args.models:
                 model = DeepGCN(dataset.num_features, 64, dataset.num_classes,
                                 num_layers=int(value)).to(device)
                 adj = data.edge_index
+            elif name == 'diffusion':
+                model = make_diffusion(dataset, time=float(value))
+                model, adj = model.to(device), adj_t
             else:
                 model = make_kuramoto(dataset, time=float(value),
                                       zero_omega=name == 'kuramoto_omega0')

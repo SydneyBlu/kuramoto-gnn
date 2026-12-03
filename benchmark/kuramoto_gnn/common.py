@@ -14,10 +14,11 @@ import torch
 import torch.nn.functional as F
 
 import torch_geometric.transforms as T
+from torch_geometric.contrib.nn.conv import KuramotoConv
 from torch_geometric.contrib.nn.models import KuramotoGNN
 from torch_geometric.datasets import Planetoid
 from torch_geometric.nn import GCNConv
-from torch_geometric.utils import degree
+from torch_geometric.utils import degree, spmm
 
 ROOT = osp.join(osp.dirname(osp.realpath(__file__)), '..', '..')
 
@@ -72,6 +73,38 @@ def make_kuramoto(dataset, time=8.0, zero_omega=False, **kwargs):
     options.update(kwargs)
     return KuramotoNet(dataset.num_features, 64, dataset.num_classes,
                        time=time, zero_omega=zero_omega, **options)
+
+
+class DiffusionConv(KuramotoConv):
+    r""":class:`KuramotoConv` with the coupling :math:`\sin(x_j - x_i)`
+    replaced by :math:`x_j - x_i`, *i.e.*, graph diffusion with the same
+    attention coefficients and solver (GRAND-l, Chamberlain et al., 2021).
+    """
+    def message(self, x_i, x_j, h_j, edge_weight):
+        out = x_j - x_i
+        return out if edge_weight is None else edge_weight.view(-1, 1) * out
+
+    def message_and_aggregate(self, adj_t, x, h):
+        out = spmm(adj_t, torch.cat([x, torch.ones_like(x[:, :1])], dim=-1))
+        return out[:, :-1] - out[:, -1:] * x  # A x - deg(A) x.
+
+
+def make_diffusion(dataset, time=8.0, **kwargs):
+    r""":obj:`make_kuramoto` with zero natural frequencies and the coupling
+    of :class:`DiffusionConv`, all other settings unchanged."""
+    model = make_kuramoto(dataset, time=time, zero_omega=True, **kwargs)
+    conv = model.conv
+    assert not conv.mean_field
+    model.conv = DiffusionConv(
+        conv.in_channels, coupling=conv.coupling, time=conv.time,
+        method=conv.method, step_size=conv.step_size,
+        attention=conv.attention, heads=conv.heads,
+        attention_channels=conv.attention_channels,
+        normalization=conv.normalization,
+        normalize_over=conv.normalize_over,
+        detach_omega=conv.detach_omega, add_self_loops=conv.add_self_loops,
+        adjoint=conv.adjoint, solver_kwargs=conv.solver_kwargs)
+    return model
 
 
 class DeepGCN(torch.nn.Module):

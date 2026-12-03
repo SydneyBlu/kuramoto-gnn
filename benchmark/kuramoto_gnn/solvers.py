@@ -6,7 +6,7 @@ Uses the configuration of Table 2 of the blog post unless noted:
   function evaluations (NFE) per forward pass. Uses `edge_index` inputs.
 * `stiffness`: `normalize_over="source"` (the official Cora setting), whose
   coefficients may sum to much more than one per node, with Euler at several
-  step sizes and T in {4, 8}.
+  step sizes and T in {4, 8}, for each seed.
 * `layouts`: time per training step and peak GPU memory of `edge_index` vs.
   sparse CSR inputs (and time per step on the CPU).
 * `adjoint`: peak GPU memory and time per training step of direct vs. adjoint
@@ -21,6 +21,7 @@ import math
 import os
 import os.path as osp
 import time
+from itertools import product
 
 import torch
 import torch.nn.functional as F
@@ -124,15 +125,15 @@ def methods():
 def stiffness():
     for normalization in ['softmax', 'squareplus']:
         for T in [4.0, 8.0]:
-            for step in [1.0, 0.5, 0.25, 0.1]:
-                seed_everything(0)
+            for step, seed in product([1.0, 0.5, 0.25, 0.1], args.seeds):
+                seed_everything(seed)
                 model = make_kuramoto(dataset, time=T, method='euler',
                                       step_size=step, normalize_over='source',
                                       normalization=normalization).to(device)
                 res = train_eval(model, data, adj_t, epochs=args.epochs)
                 res.update(normalization=normalization, time=T,
-                           step_size=step, diverged=not math.isfinite(
-                               res['final_loss']))
+                           step_size=step, seed=seed,
+                           diverged=not math.isfinite(res['final_loss']))
                 record('stiffness', res)
 
 

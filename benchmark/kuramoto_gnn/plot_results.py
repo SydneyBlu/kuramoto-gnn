@@ -81,6 +81,6 @@ for ax, (key, title, _) in zip(axes, METRICS):
         label_ends(ax, ends, 0.07 * (high - low))
 fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center', ncol=3,
            bbox_to_anchor=(0.5, 1.02))
-fig.tight_layout(rect=(0, 0, 0.88, 0.9))
+fig.tight_layout(rect=(0, 0, 0.86, 0.9))
 fig.savefig(args.out, dpi=150)
 print('wrote', args.out)
