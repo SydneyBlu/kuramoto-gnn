@@ -115,41 +115,47 @@ def run():
 
 
 def plot():
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
     from matplotlib.animation import FuncAnimation, PillowWriter
+    from plot_style import SERIES, TEXT_SECONDARY, label_ends, setup
+    plt = setup()
 
     with open(METRICS) as f:
         metrics = json.load(f)
     saved = torch.load(TRAJECTORIES)
     trajectories, y, grid = saved['trajectories'], saved['y'], saved['time']
 
+    series = {'learned': SERIES['kuramoto'], 'zero': SERIES['kuramoto_omega0']}
     labels = {'learned': 'learned frequencies', 'zero': 'zero frequencies'}
-    colors = {'learned': '#2f7d6a', 'zero': '#c0533a'}
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.4))
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.3))
     for name, m in metrics.items():
-        kw = dict(color=colors[name], label=labels[name])
+        color, marker, _ = series[name]
+        kw = dict(color=color, label=labels[name])
         axes[0].plot(m['time'], m['spread'], **kw)
         axes[1].plot(m['velocity_time'], m['velocity_spread'], **kw)
         axes[2].plot(m['time'], m['dirichlet'], **kw)
     titles = [
-        'Spread of phases, relative to t = 0\n(0 = phase synchronization)',
-        'Spread of phase velocities, relative\n(0 = frequency '
-        'synchronization)',
+        'Spread of phases (relative to t = 0)\n0 = phase synchronization',
+        'Spread of phase velocities (relative)\n0 = frequency '
+        'synchronization',
         'Dirichlet energy of phases',
     ]
     for ax, title in zip(axes, titles):
-        ax.set_title(title, fontsize=10)
-        ax.set_xlabel('t')
+        ax.set_title(title)
+        ax.set_xlabel('time t')
         ax.set_ylim(bottom=0)
-    axes[0].legend(frameon=False, fontsize=9)
-    fig.tight_layout()
+        ax.set_xlim(0, grid[-1])
+    top = max(max(m['dirichlet']) for m in metrics.values())
+    label_ends(axes[2], [(m['time'][-1], m['dirichlet'][-1], labels[name])
+                         for name, m in metrics.items()], 0.07 * top)
+    fig.legend(*axes[2].get_legend_handles_labels(), loc='upper center',
+               ncol=2, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 0.88, 0.92))
     fig.savefig(osp.join(args.out_dir, 'synchronization.png'), dpi=150)
     plt.close(fig)
 
     # One row per class, with vertical jitter; phases are centered on their
-    # mean, and each panel keeps one horizontal scale for all t.
+    # mean, and each panel keeps one horizontal scale for all t. Rows carry
+    # the class, so color only identifies the model.
     generator = torch.Generator().manual_seed(0)
     rows = y + 0.6 * (torch.rand(y.size(0), generator=generator) - 0.5)
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), sharey=True)
@@ -161,15 +167,14 @@ def plot():
         ax.set_xlim(-limit, limit)
         ax.set_ylim(-0.6, int(y.max()) + 0.6)
         ax.set_yticks(range(int(y.max()) + 1))
-        ax.set_xlabel('phase minus mean phase')
-        ax.set_title(f'{labels[name]} '
-                     f'(channel {trajectories[name]["channel"]})',
-                     fontsize=10)
-        scatters[name] = ax.scatter(centered[name][0], rows, c=y,
-                                    cmap='tab10', s=4, alpha=0.6, vmin=0,
-                                    vmax=9)
+        ax.grid(False)
+        ax.set_xlabel('phase minus mean phase (one channel)')
+        ax.set_title(labels[name])
+        scatters[name] = ax.scatter(centered[name][0], rows,
+                                    color=series[name][0], s=5, alpha=0.5,
+                                    linewidths=0)
     axes[0].set_ylabel('class')
-    stamp = fig.text(0.5, 0.01, '', ha='center')
+    stamp = fig.text(0.5, 0.01, '', ha='center', color=TEXT_SECONDARY)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
 
     def update(i):
