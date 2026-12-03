@@ -4,17 +4,18 @@ from typing import Any, Callable, Dict, Optional, Tuple
 import torch
 from torch import Tensor
 
+from torch_geometric.index import index2ptr
 from torch_geometric.nn.conv import MessagePassing
 from torch_geometric.nn.dense.linear import Linear
 from torch_geometric.typing import Adj, OptTensor, SparseTensor
 from torch_geometric.utils import (
     add_remaining_self_loops,
+    index_sort,
     is_torch_sparse_tensor,
     scatter,
     softmax,
     spmm,
     to_edge_index,
-    to_torch_csr_tensor,
 )
 
 # Methods that `torchdiffeq` integrates on a fixed grid of size `step_size`:
@@ -81,18 +82,34 @@ class KuramotoConv(MessagePassing):
     .. math::
         a_{i,j} = \frac{1}{H} \sum_{h=1}^H \textrm{softmax}_j \left(
         \frac{(\mathbf{W}^{(h)}_Q \mathbf{x}_i(0))^{\top}
-        (\mathbf{W}^{(h)}_K \mathbf{x}_j(0))}{\sqrt{d}} \right).
+        (\mathbf{W}^{(h)}_K \mathbf{x}_j(0))}{\sqrt{d}} \right),
 
-    If :obj:`attention=False`, :math:`a_{i,j}` is instead given by the edge
-    weights (or one if no edge weights are given), which recovers the
-    classical Kuramoto model on a (weighted) graph.
+    where :math:`d` denotes the number of attention channels per head.
+    Users may instead pass :obj:`edge_weight`, in which case :math:`a_{i,j}`
+    is given by the edge weights. If :obj:`attention=False`, the edge weights
+    (or one if no edge weights are given) are always used, which recovers the
+    classical Kuramoto model on a (weighted) graph. For sparse adjacency
+    inputs, the edge weights are given by the values of the matrix and require
+    :obj:`attention=False`.
+
+    With the default :obj:`flow="source_to_target"`, node :math:`i` is coupled
+    to the source nodes :math:`j` of edges :math:`(j, i)`, *i.e.*, messages
+    flow from :obj:`edge_index[0]` to :obj:`edge_index[1]`.
+    Sparse adjacency matrices follow PyG's transposed layout, in which entry
+    :math:`(i, j)` holds the coupling of node :math:`i` to node :math:`j`
+    (*e.g.*, as returned by
+    :class:`~torch_geometric.transforms.ToSparseTensor`).
 
     For sparse adjacency inputs, each evaluation of the vector field reduces
     to a single sparse-dense matrix product
     :math:`\mathbf{A} [\sin(\mathbf{X}) \, \Vert \, \cos(\mathbf{X})]` via
     :math:`\sin(\mathbf{x}_j - \mathbf{x}_i) = \sin(\mathbf{x}_j)
     \cos(\mathbf{x}_i) - \cos(\mathbf{x}_j) \sin(\mathbf{x}_i)`, which avoids
-    materializing per-edge messages at every solver stage.
+    materializing per-edge messages at every solver stage and thus reduces
+    memory consumption during training.
+    Note that backpropagating to the values of :class:`torch.sparse` matrices
+    can be slow on CPUs, such that :obj:`edge_index` or
+    :class:`torch_sparse.SparseTensor` inputs may train faster there.
 
     If :obj:`mean_field=True`, the coupling term is replaced by the
     mean-field formulation of the official implementation
@@ -108,6 +125,20 @@ class KuramotoConv(MessagePassing):
     not identical to the equation above. Unlike the equation above, it is not
     differentiable where :math:`\sum_j a_{i,j} e^{\iota \mathbf{x}_j}`
     vanishes.
+
+    .. note::
+
+        The `official implementation
+        <https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-
+        Model-based-Approach>`_ always uses :obj:`mean_field=True` and
+        :obj:`detach_omega=True`, and clamps :math:`\mathbf{X}(0)` to
+        :math:`[0, \pi]` (see :obj:`clamp` in
+        :class:`~torch_geometric.contrib.nn.models.KuramotoGNN`).
+        The attention normalization and direction are dataset-specific
+        hyperparameters there, *e.g.*, :obj:`normalization="squareplus"` and
+        :obj:`normalize_over="source"` on Cora.
+        It further initializes the query and key weights to :math:`10^{-5}`,
+        such that attention coefficients start out (almost) uniform.
 
     .. note::
 
@@ -129,8 +160,9 @@ class KuramotoConv(MessagePassing):
         step_size (float, optional): The step size of fixed-step solvers.
             The last step is shortened to end exactly at :obj:`time`.
             (default: :obj:`1.0`)
-        attention (bool, optional): If set to :obj:`False`, will use edge
-            weights instead of learned attention coefficients.
+        attention (bool, optional): If set to :obj:`False`, will always use
+            edge weights instead of learned attention coefficients. If set to
+            :obj:`True`, the values of sparse input matrices are ignored.
             (default: :obj:`True`)
         heads (int, optional): Number of attention heads :math:`H`.
             (default: :obj:`1`)
@@ -144,7 +176,10 @@ class KuramotoConv(MessagePassing):
         normalize_over (str, optional): Whether attention coefficients sum to
             one over the incoming edges of each target node
             (:obj:`"target"`) or over the outgoing edges of each source node
-            (:obj:`"source"`). (default: :obj:`"target"`)
+            (:obj:`"source"`). With :obj:`"source"`, the coefficients of a
+            target node may sum to much more than one, which makes the
+            dynamics stiff around high-degree nodes, such that fixed-step
+            solvers may require small step sizes. (default: :obj:`"target"`)
         mean_field (bool, optional): If set to :obj:`True`, will use the
             mean-field formulation of the official implementation.
             (default: :obj:`False`)
@@ -257,20 +292,32 @@ class KuramotoConv(MessagePassing):
         Args:
             x (torch.Tensor): The initial phases :math:`\mathbf{X}(0)`.
             edge_index (torch.Tensor or SparseTensor): The edge indices.
-            edge_weight (torch.Tensor, optional): The edge weights, which are
-                only supported if :obj:`attention=False`.
-                (default: :obj:`None`)
+            edge_weight (torch.Tensor, optional): The edge weights. If given,
+                they are used as coupling coefficients :math:`a_{i,j}` in place
+                of attention. (default: :obj:`None`)
             omega (torch.Tensor, optional): The natural frequencies
                 :math:`\boldsymbol{\Omega}`. If set to :obj:`None`, will use
                 :math:`\mathbf{X}(0)`. (default: :obj:`None`)
         """
-        if self.attention and edge_weight is not None:
-            raise ValueError(f"'{self.__class__.__name__}' does not support "
-                             f"'edge_weight' when 'attention=True'. Set "
-                             f"'attention=False' to use edge weights as "
-                             f"coupling coefficients")
+        is_sparse_tensor = isinstance(edge_index, SparseTensor)
+        is_torch_sparse = is_torch_sparse_tensor(edge_index)
+        if (is_sparse_tensor or is_torch_sparse) and edge_weight is not None:
+            raise ValueError(f"'{self.__class__.__name__}' expects the edge "
+                             f"weights of sparse adjacency matrices as their "
+                             f"values (with 'attention=False')")
 
         num_nodes = x.size(0)
+        if is_sparse_tensor or is_torch_sparse:
+            size = (edge_index.sparse_sizes()
+                    if is_sparse_tensor else tuple(edge_index.size()))
+            if size != (num_nodes, num_nodes):
+                raise ValueError(
+                    f"'edge_index' must have size {(num_nodes, num_nodes)} "
+                    f'(got {size})')
+
+        # Given edge weights are used in place of attention coefficients:
+        use_attention = self.attention and edge_weight is None
+
         omega = x if omega is None else omega
         if self.detach_omega:
             omega = omega.detach()
@@ -278,23 +325,26 @@ class KuramotoConv(MessagePassing):
         # Self-loops and coupling coefficients are computed on the edge list.
         # Sparse inputs are converted back afterwards, such that each
         # evaluation of the vector field is a single sparse matrix product:
-        is_sparse_tensor = isinstance(edge_index, SparseTensor)
-        is_torch_sparse = is_torch_sparse_tensor(edge_index)
         if is_sparse_tensor:
             row, col, edge_weight = edge_index.coo()
             edge_index = torch.stack([col, row], dim=0)
+        elif is_torch_sparse and edge_index.layout == torch.sparse_coo:
+            # `to_edge_index` marks COO matrices as coalesced in-place, which
+            # does not support backpropagation to their values:
+            coo = edge_index.coalesce()
+            edge_index, edge_weight = coo.indices().flip([0]), coo.values()
         elif is_torch_sparse:
             edge_index, edge_weight = to_edge_index(edge_index)
             edge_index = edge_index.flip([0])
 
-        if self.attention:  # Values of sparse inputs are ignored.
+        if use_attention:  # Values of sparse inputs are ignored.
             edge_weight = None
 
         if self.add_self_loops:
             edge_index, edge_weight = add_remaining_self_loops(
                 edge_index, edge_weight, fill_value=1.0, num_nodes=num_nodes)
 
-        if self.attention:
+        if use_attention:
             assert self.lin_query is not None and self.lin_key is not None
             H, C = self.heads, self.attention_channels // self.heads
             query = self.lin_query(x).view(-1, H, C)
@@ -308,14 +358,19 @@ class KuramotoConv(MessagePassing):
 
         adj: Adj = edge_index
         edge_weight = alpha
+        csr: Optional[Tuple[Tensor, Tensor, Tensor]] = None
         if is_sparse_tensor:
             adj = SparseTensor(row=edge_index[1], col=edge_index[0],
                                value=alpha,
                                sparse_sizes=(num_nodes, num_nodes))
             edge_weight = None
         elif is_torch_sparse:
-            adj = to_torch_csr_tensor(edge_index.flip([0]), alpha,
-                                      size=(num_nodes, num_nodes))
+            # Sort the edges by target node once to obtain the CSR layout of
+            # the transposed adjacency matrix:
+            row, col = edge_index[1], edge_index[0]
+            _, perm = index_sort(row * num_nodes + col,
+                                 max_value=num_nodes * num_nodes)
+            csr = (index2ptr(row[perm], num_nodes), col[perm], alpha[perm])
             edge_weight = None
 
         if self.adjoint:
@@ -327,9 +382,19 @@ class KuramotoConv(MessagePassing):
             omega = omega.view_as(omega)
 
         def vector_field(x: Tensor) -> Tensor:
-            return omega + self.coupling * self._coupling(x, adj, edge_weight)
+            adj_t = adj
+            if csr is not None:
+                # A new sparse matrix is created for every evaluation, since
+                # backpropagating through a single one used at every solver
+                # stage sums up sparse gradients, which PyTorch does not
+                # support on CPUs without MKL (*e.g.*, on Apple silicon):
+                adj_t = torch.sparse_csr_tensor(*csr,
+                                                size=(num_nodes, num_nodes))
+            return omega + self.coupling * self._coupling(
+                x, adj_t, edge_weight)
 
-        adjoint_params = tuple(t for t in (alpha, omega) if t.requires_grad)
+        adjoint_params = tuple(t for t in (alpha, omega)
+                               if t.requires_grad and t.numel() > 0)
         return self._integrate(vector_field, x, adjoint_params)
 
     def _coupling(self, x: Tensor, adj: Adj, edge_weight: OptTensor) -> Tensor:

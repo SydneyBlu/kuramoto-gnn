@@ -80,7 +80,6 @@ class KuramotoGNN(torch.nn.Module):
     ):
         super().__init__()
 
-        self.in_channels = in_channels
         self.hidden_channels = hidden_channels
         self.out_channels = out_channels
         self.input_dropout = input_dropout
@@ -92,6 +91,11 @@ class KuramotoGNN(torch.nn.Module):
                                  **kwargs)
         self.act = activation_resolver(act, **(act_kwargs or {}))
         self.decoder = Linear(hidden_channels, out_channels)
+
+    @property
+    def in_channels(self) -> int:
+        r"""Size of each input sample."""
+        return self.encoder.in_channels
 
     def reset_parameters(self):
         r"""Resets all learnable parameters of the module."""
@@ -110,8 +114,8 @@ class KuramotoGNN(torch.nn.Module):
         Args:
             x (torch.Tensor): The input node features.
             edge_index (torch.Tensor or SparseTensor): The edge indices.
-            edge_weight (torch.Tensor, optional): The edge weights, which are
-                only supported if :obj:`attention=False`.
+            edge_weight (torch.Tensor, optional): The edge weights. If given,
+                they are used as coupling coefficients in place of attention.
                 (default: :obj:`None`)
         """
         x = F.dropout(x, p=self.input_dropout, training=self.training)

@@ -4,12 +4,14 @@ import pytest
 import torch
 
 import torch_geometric.typing
+from torch_geometric import EdgeIndex
 from torch_geometric.contrib.nn.conv import KuramotoConv
 from torch_geometric.testing import onlyFullTest, onlyLinux, withPackage
 from torch_geometric.typing import SparseTensor
 from torch_geometric.utils import (
     add_remaining_self_loops,
     to_dense_adj,
+    to_torch_coo_tensor,
     to_torch_csc_tensor,
     to_torch_csr_tensor,
 )
@@ -86,8 +88,15 @@ def test_kuramoto_conv():
         adj3 = SparseTensor.from_edge_index(edge_index, sparse_sizes=(6, 6))
         assert torch.allclose(conv(x, adj3.t()), out, atol=1e-6)
 
-    with pytest.raises(ValueError, match="does not support 'edge_weight'"):
-        conv(x, edge_index, torch.rand(edge_index.size(1)))
+    # Given edge weights are used in place of attention coefficients:
+    edge_weight = torch.rand(edge_index.size(1))
+    conv2 = KuramotoConv(8, time=2.0, step_size=0.5, attention=False)
+    out = conv(x, edge_index, edge_weight)
+    assert torch.allclose(out, conv2(x, edge_index, edge_weight))
+    assert not torch.allclose(out, conv(x, edge_index))
+
+    with pytest.raises(ValueError, match='as their values'):
+        conv(x, adj1.t(), edge_weight)
 
 
 @pytest.mark.parametrize('method', ['euler', 'rk4'])
@@ -220,6 +229,24 @@ def test_kuramoto_conv_invalid_arguments():
         KuramotoConv(8, time=0.0)
 
 
+@pytest.mark.parametrize('attention', [True, False])
+def test_kuramoto_conv_sparse_size_mismatch(attention):
+    _, edge_index = get_graph()
+    x = torch.randn(4, 8)
+    adj = to_torch_csr_tensor(edge_index.flip([0]), size=(6, 6))
+
+    conv = KuramotoConv(8, attention=attention)
+    with pytest.raises(ValueError,
+                       match=r'must have size \(4, 4\) \(got \(6, 6\)\)'):
+        conv(x, adj)
+
+    if torch_geometric.typing.WITH_TORCH_SPARSE:
+        adj_t = SparseTensor.from_edge_index(edge_index, sparse_sizes=(6, 6))
+        with pytest.raises(ValueError,
+                           match=r'must have size \(4, 4\) \(got \(6, 6\)\)'):
+            conv(x, adj_t.t())
+
+
 @withPackage('torchdiffeq')
 @pytest.mark.parametrize('method', ['euler', 'rk4'])
 def test_kuramoto_conv_torchdiffeq_fixed_step(method):
@@ -284,6 +311,97 @@ def test_kuramoto_conv_adjoint_sparse():
     out.sum().backward()
     assert conv.lin_query.weight.grad is not None
     assert conv.lin_query.weight.grad.abs().sum() > 0
+
+
+@withPackage('torchdiffeq')
+def test_kuramoto_conv_adjoint_empty_graph():
+    x = torch.randn(4, 8, requires_grad=True)
+    edge_index = torch.empty(2, 0, dtype=torch.long)
+
+    conv1 = KuramotoConv(8, time=1.0, method='rk4', step_size=0.5,
+                         add_self_loops=False, adjoint=False)
+    conv2 = KuramotoConv(8, time=1.0, method='rk4', step_size=0.5,
+                         add_self_loops=False, adjoint=True)
+    conv2.load_state_dict(conv1.state_dict())
+
+    out1 = conv1(x, edge_index)
+    out2 = conv2(x, edge_index)
+    assert torch.allclose(out1, x + 1.0 * x, atol=1e-6)
+    assert torch.allclose(out2, out1, atol=1e-6)
+
+    grad1, = torch.autograd.grad(out1.sum(), x)
+    grad2, = torch.autograd.grad(out2.sum(), x)
+    assert torch.allclose(grad2, grad1, atol=1e-6)
+    assert torch.allclose(grad2, torch.full_like(x, 2.0), atol=1e-6)
+
+
+@pytest.mark.parametrize('mean_field', [False, True])
+@pytest.mark.parametrize('normalize_over', ['target', 'source'])
+def test_kuramoto_conv_directed_graph(normalize_over, mean_field):
+    # Node 4 has no incoming edges and node 5 is isolated:
+    x = torch.randn(6, 8)
+    edge_index = torch.tensor([[0, 1, 2, 3, 4, 4], [1, 2, 0, 0, 1, 3]])
+    conv = KuramotoConv(8, time=1.0, method='rk4', step_size=0.25, heads=2,
+                        normalize_over=normalize_over, mean_field=mean_field)
+
+    A = dense_attention(conv, x, edge_index)
+    expected = dense_integrate(
+        lambda h: dense_vector_field(h, x, A, 1.0, mean_field),
+        x,
+        time=1.0,
+        num_steps=4,
+        method='rk4',
+    )
+    assert torch.allclose(conv(x, edge_index), expected, atol=1e-5)
+
+    adj = to_torch_csr_tensor(edge_index.flip([0]), size=(6, 6))
+    assert torch.allclose(conv(x, adj), expected, atol=1e-5)
+    adj = EdgeIndex(edge_index, sparse_size=(6, 6))
+    assert torch.allclose(conv(x, adj), expected, atol=1e-5)
+
+
+@pytest.mark.parametrize('mean_field', [False, True])
+@pytest.mark.parametrize('attention', [True, False])
+def test_kuramoto_conv_sparse_gradients(attention, mean_field):
+    # Gradients agree for all input formats. For `torch.sparse` inputs, this
+    # requires a new sparse matrix per solver stage on PyTorch builds without
+    # MKL (*e.g.*, on Apple silicon), which cannot accumulate the sparse
+    # gradients of a sparse matrix that is used multiple times:
+    x, edge_index = get_graph()
+    conv = KuramotoConv(8, time=1.0, method='rk4', step_size=0.25, heads=2,
+                        attention=attention, mean_field=mean_field)
+
+    layouts = [None, torch.sparse_csr, torch.sparse_coo]
+    if torch_geometric.typing.WITH_TORCH_SPARSE:
+        layouts.append('sparse_tensor')
+
+    grads = []
+    for layout in layouts:
+        x_ = x.clone().requires_grad_()
+        edge_weight = torch.linspace(0.5, 1.5, edge_index.size(1))
+        edge_weight.requires_grad_()
+        value = None if attention else edge_weight
+        index_t = edge_index.flip([0])
+
+        if layout is None:
+            adj, weight = edge_index, value
+        elif layout == 'sparse_tensor':
+            adj = SparseTensor.from_edge_index(index_t, value, (6, 6))
+            weight = None
+        elif layout == torch.sparse_csr:
+            adj, weight = to_torch_csr_tensor(index_t, value, (6, 6)), None
+        else:
+            adj, weight = to_torch_coo_tensor(index_t, value, (6, 6)), None
+        out = conv(x_, adj, weight)
+
+        inputs = [x_] + list(conv.parameters())
+        if not attention:
+            inputs.append(edge_weight)
+        grads.append(torch.autograd.grad(out.sin().sum(), inputs))
+
+    for grad in grads[1:]:
+        for actual, expected in zip(grad, grads[0]):
+            assert torch.allclose(actual, expected, atol=1e-5)
 
 
 @onlyLinux
