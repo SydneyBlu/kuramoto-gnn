@@ -1,8 +1,9 @@
 """Figure of the over-smoothing experiment (`oversmoothing.py`).
 
 Plots test accuracy, the Dirichlet energy and the MAD of the decoder input
-(mean and standard deviation over seeds) against the integration time T of
-KuramotoGNN and the number of layers of GCN, and prints the numbers.
+(mean over seeds, with a band spanning their range) against the integration
+time T of KuramotoGNN and the number of layers of GCN, and prints the numbers
+(mean and standard deviation over seeds).
 
 Example:
     python plot_results.py results/oversmoothing/*.json \
@@ -38,6 +39,7 @@ for name in SERIES:
             xs = [scale * r[key] for r in runs]
             row[key] = (statistics.mean(xs),
                         statistics.stdev(xs) if len(xs) > 1 else 0.0)
+            row[key, 'range'] = (min(xs), max(xs))
         row['seeds'] = len(runs)
         row['sec'] = statistics.mean(r['time_per_epoch'] for r in runs)
         summary[name, value] = row
@@ -56,15 +58,16 @@ ticks = sorted({value for _, value in summary})
 for ax, (key, title, _) in zip(axes, METRICS):
     ends = []
     for name, (color, marker, label) in SERIES.items():
-        points = [(v, summary[n, v][key]) for n, v in summary if n == name]
-        if not points:
+        rows = [(v, summary[n, v]) for n, v in summary if n == name]
+        if not rows:
             continue
-        xs = [v for v, _ in points]
-        mean = [m for _, (m, _) in points]
-        std = [s for _, (_, s) in points]
-        ax.fill_between(xs, [m - s for m, s in zip(mean, std)],
-                        [m + s for m, s in zip(mean, std)], color=color,
-                        alpha=0.15, linewidth=0)
+        xs = [v for v, _ in rows]
+        mean = [row[key][0] for _, row in rows]
+        # The band spans the seeds' range, which stays positive on the
+        # logarithmic axis (mean - std does not for deep GCNs):
+        ax.fill_between(xs, [row[key, 'range'][0] for _, row in rows],
+                        [row[key, 'range'][1] for _, row in rows],
+                        color=color, alpha=0.15, linewidth=0)
         ax.plot(xs, mean, color=color, marker=marker, label=label)
         ends.append((xs[-1], mean[-1], label.replace('KuramotoGNN, ', '')))
     ax.set_xscale('log', base=2)
