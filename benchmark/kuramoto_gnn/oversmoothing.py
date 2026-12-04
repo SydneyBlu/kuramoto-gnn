@@ -1,26 +1,35 @@
-"""Accuracy and over-smoothing of KuramotoGNN vs. integration time.
+"""Accuracy and over-smoothing of KuramotoGNN vs. integration time or depth.
 
-Trains on the Cora public split (protocol of Figure 3 of the blog post) for
-each value of T:
+Trains on a Planetoid public split (Cora, CiteSeer or PubMed; protocol of
+Figure 3 of the blog post) for each integration time T or depth L:
 * `kuramoto`: KuramotoGNN with learned natural frequencies (Omega = X(0)).
 * `kuramoto_omega0`: the same model with all natural frequencies set to
-  zero, which removes frequency synchronization and leaves only phase
-  synchronization, the regime the paper relates to over-smoothing.
+  zero. This control removes heterogeneous natural frequencies, which tests
+  their contribution to accuracy at long integration times.
 * `diffusion`: the same model with zero natural frequencies and the coupling
   sin(x_j - x_i) replaced by x_j - x_i, i.e., graph diffusion with the same
-  attention, encoder, decoder and solver (GRAND-l), which over-smooths as T
-  grows.
+  attention, encoder, decoder and solver (GRAND-l), which the paper relates
+  to over-smoothing at long integration times.
 * `gcn`: GCNs with an increasing number of layers (64 hidden channels), the
   standard discrete-depth reference for over-smoothing. Deep GCNs are also
   hard to train, which these results do not separate from over-smoothing.
+* `antisymmetric`: `AntiSymmetricConv` between a linear encoder and decoder,
+  with `num_iters = L`, its default epsilon and gamma, and dropout 0.5 on
+  the input and on the decoder input.
+* `gcnii`: L layers of `GCN2Conv` (alpha = 0.1, theta = 0.5, shared weights,
+  normalized) between linear input and output layers, trained under the same
+  protocol as the other models (unlike `examples/gcn2_cora.py`).
 
 For each run, the test accuracy and the over-smoothing measures of the
 decoder input (see `common.smoothness`) are taken at the best validation
-epoch. KuramotoGNN uses the sparse CSR input, which keeps memory constant in
-the number of edges per solver stage.
+epoch. KuramotoGNN and diffusion use the sparse CSR input, which keeps memory
+constant in the number of edges per solver stage; the depth baselines take
+`data.edge_index`.
 
-Example:
+Usage:
     python oversmoothing.py --out results/oversmoothing/runs.json
+    python oversmoothing.py --dataset CiteSeer --models kuramoto gcnii \
+        --out results/oversmoothing/citeseer.json
 """
 import argparse
 import json
@@ -31,20 +40,29 @@ import statistics
 import torch
 
 from common import (
+    AntiSymmetricNet,
     DeepGCN,
+    GCNIINet,
     get_device,
-    load_cora,
+    load_planetoid,
     make_diffusion,
     make_kuramoto,
     seed_everything,
     train_eval,
 )
 
+DEPTH_MODELS = {'gcn', 'antisymmetric', 'gcnii'}
+
 parser = argparse.ArgumentParser()
+parser.add_argument('--dataset', default='Cora',
+                    choices=['Cora', 'CiteSeer', 'PubMed'])
 parser.add_argument(
     '--models', nargs='+',
     default=['kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn'],
-    choices=['kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn'])
+    choices=[
+        'kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn', 'antisymmetric',
+        'gcnii'
+    ])
 parser.add_argument('--times', type=float, nargs='+',
                     default=[1, 2, 4, 8, 16, 32, 64])
 parser.add_argument('--depths', type=int, nargs='+',
@@ -55,19 +73,31 @@ parser.add_argument('--out', type=str, required=True)
 args = parser.parse_args()
 
 device = get_device()
-dataset, data, adj_t = load_cora(device)
-print(f'device: {device}', flush=True)
+dataset, data, adj_t = load_planetoid(args.dataset, device)
+print(f'device: {device}, dataset: {args.dataset}', flush=True)
 os.makedirs(osp.dirname(osp.abspath(args.out)), exist_ok=True)
 
 records = []
 for name in args.models:
-    values = args.depths if name == 'gcn' else args.times
+    values = args.depths if name in DEPTH_MODELS else args.times
     for value in values:
         for seed in args.seeds:
             seed_everything(seed)
             if name == 'gcn':
                 model = DeepGCN(dataset.num_features, 64, dataset.num_classes,
                                 num_layers=int(value)).to(device)
+                adj = data.edge_index
+            elif name == 'antisymmetric':
+                model = AntiSymmetricNet(dataset.num_features, 64,
+                                         dataset.num_classes,
+                                         num_iters=int(value)).to(device)
+                adj = data.edge_index
+            elif name == 'gcnii':
+                # `examples/gcn2_cora.py` uses dropout 0.6, 1000 epochs, and
+                # weight decay 0.01 on convs; here all models share the
+                # project protocol (`train_eval`, dropout 0.5).
+                model = GCNIINet(dataset.num_features, 64, dataset.num_classes,
+                                 num_layers=int(value)).to(device)
                 adj = data.edge_index
             elif name == 'diffusion':
                 model = make_diffusion(dataset, time=float(value))
@@ -80,7 +110,8 @@ for name in args.models:
                 res = train_eval(model, data, adj, epochs=args.epochs)
             except torch.cuda.OutOfMemoryError:
                 res = dict(error='out of GPU memory')
-            res.update(model=name, value=value, seed=seed)
+            res.update(dataset=args.dataset, model=name, value=value,
+                       seed=seed)
             records.append(res)
             print(json.dumps(res), flush=True)
             del model
@@ -91,7 +122,7 @@ for name in args.models:
 
 print('\nmodel            T/layers  test acc (%)   Dirichlet   MAD    s/epoch')
 for name in args.models:
-    for value in (args.depths if name == 'gcn' else args.times):
+    for value in (args.depths if name in DEPTH_MODELS else args.times):
         runs = [r for r in records
                 if r['model'] == name and r['value'] == value and
                 'error' not in r]

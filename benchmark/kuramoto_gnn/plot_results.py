@@ -2,10 +2,11 @@
 
 Plots test accuracy, the Dirichlet energy and the MAD of the decoder input
 (mean over seeds, with a band spanning their range) against the integration
-time T of KuramotoGNN and the number of layers of GCN, and prints the numbers
-(mean and standard deviation over seeds).
+time T of KuramotoGNN and diffusion and the depth L of GCN, Anti-Symmetric
+DGN and GCNII, and prints the numbers (mean and standard deviation over
+seeds). Adds the dataset name as figure title for datasets other than Cora.
 
-Example:
+Usage:
     python plot_results.py results/oversmoothing/*.json \
         --out results/oversmoothing/oversmoothing.png
 """
@@ -24,6 +25,11 @@ records = []
 for path in args.runs:
     with open(path) as f:
         records += [r for r in json.load(f) if 'error' not in r]
+
+datasets = sorted({r.get('dataset', 'Cora') for r in records})
+if len(datasets) > 1:
+    raise ValueError(f'Input files mix datasets: {", ".join(datasets)}')
+dataset = datasets[0] if datasets else 'Cora'
 
 METRICS = [('test', 'Test accuracy (%)', 100.0),
            ('dirichlet', 'Dirichlet energy of the decoder input', 1.0),
@@ -53,8 +59,12 @@ for (name, value), row in summary.items():
           f'{row["mad"][0]:.3f} ± {row["mad"][1]:.3f}  {row["sec"]:.3f}')
 
 plt = setup()
-fig, axes = plt.subplots(1, 3, figsize=(11, 3.4))
+show_title = dataset != 'Cora'
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.7 if show_title else 3.4))
 ticks = sorted({value for _, value in summary})
+has_deep = any(n in {'antisymmetric', 'gcnii'} for n, _ in summary)
+xlabel = ('T (continuous) or depth L'
+          if has_deep else 'T (KuramotoGNN) or layers (GCN)')
 for ax, (key, title, _) in zip(axes, METRICS):
     ends = []
     for name, (color, marker, label) in SERIES.items():
@@ -74,7 +84,7 @@ for ax, (key, title, _) in zip(axes, METRICS):
     ax.set_xticks(ticks, [f'{t:g}' for t in ticks])
     ax.minorticks_off()
     ax.set_title(title)
-    ax.set_xlabel('T (KuramotoGNN) or layers (GCN)')
+    ax.set_xlabel(xlabel)
     if key == 'dirichlet':
         ax.set_yscale('log')
     elif key == 'mad':
@@ -82,8 +92,14 @@ for ax, (key, title, _) in zip(axes, METRICS):
         # Direct labels on the rightmost panel, which has room to its right:
         low, high = ax.get_ylim()
         label_ends(ax, ends, 0.07 * (high - low))
-fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center', ncol=3,
-           bbox_to_anchor=(0.5, 1.02))
-fig.tight_layout(rect=(0, 0, 0.86, 0.9))
+if show_title:
+    fig.suptitle(dataset, y=0.98, fontsize=11)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center',
+               ncol=3, bbox_to_anchor=(0.5, 0.93))
+    fig.tight_layout(rect=(0, 0, 0.86, 0.83))
+else:
+    fig.legend(*axes[0].get_legend_handles_labels(), loc='upper center',
+               ncol=3, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 0.86, 0.9))
 fig.savefig(args.out, dpi=150)
 print('wrote', args.out)

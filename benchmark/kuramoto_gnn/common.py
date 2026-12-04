@@ -1,4 +1,4 @@
-"""Shared helpers for the KuramotoGNN experiments on the Cora public split.
+"""Shared helpers for the KuramotoGNN experiments on Planetoid public splits.
 
 All experiments follow the protocol of Figure 3 of the blog post (see
 `public_split.py`): row-normalized features, the fixed public split, 200
@@ -18,7 +18,7 @@ import torch_geometric.transforms as T
 from torch_geometric.contrib.nn.conv import KuramotoConv
 from torch_geometric.contrib.nn.models import KuramotoGNN
 from torch_geometric.datasets import Planetoid
-from torch_geometric.nn import GCNConv
+from torch_geometric.nn import AntiSymmetricConv, GCN2Conv, GCNConv
 from torch_geometric.utils import degree, spmm
 
 ROOT = osp.join(osp.dirname(osp.realpath(__file__)), '..', '..')
@@ -34,16 +34,22 @@ def get_device():
     return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 
-def load_cora(device):
-    r"""Returns the dataset, the graph on :obj:`device`, and its sparse CSR
-    adjacency matrix in PyG's transposed layout."""
+def load_planetoid(name, device):
+    r"""Returns the Planetoid dataset :obj:`name`, the graph on :obj:`device`,
+    and its sparse CSR adjacency matrix in PyG's transposed layout."""
     path = osp.join(ROOT, 'data', 'Planetoid')
-    dataset = Planetoid(path, 'Cora', transform=T.NormalizeFeatures())
+    dataset = Planetoid(path, name, transform=T.NormalizeFeatures())
     data = dataset[0].to(device)
     to_sparse = T.ToSparseTensor(remove_edge_index=False,
                                  layout=torch.sparse_csr)
     adj_t = to_sparse(data.clone()).adj_t
     return dataset, data, adj_t
+
+
+def load_cora(device):
+    r"""Returns Cora, the graph on :obj:`device`, and its sparse CSR
+    adjacency matrix in PyG's transposed layout."""
+    return load_planetoid('Cora', device)
 
 
 class KuramotoNet(KuramotoGNN):
@@ -127,6 +133,57 @@ class DeepGCN(torch.nn.Module):
         return self.convs[-1](x, edge_index), h
 
 
+class AntiSymmetricNet(torch.nn.Module):
+    r""":class:`AntiSymmetricConv` between a linear encoder and decoder, with
+    dropout 0.5 on the input and on the decoder input."""
+    def __init__(self, in_channels, hidden_channels, out_channels, num_iters,
+                 dropout=0.5):
+        super().__init__()
+        self.dropout = dropout
+        self.encoder = torch.nn.Linear(in_channels, hidden_channels)
+        self.conv = AntiSymmetricConv(hidden_channels, num_iters=num_iters)
+        self.decoder = torch.nn.Linear(hidden_channels, out_channels)
+
+    def forward(self, x, edge_index):
+        x = F.dropout(x, p=self.dropout, training=self.training)
+        x = self.encoder(x)
+        h = self.conv(x, edge_index)
+        x = F.dropout(h, p=self.dropout, training=self.training)
+        return self.decoder(x), h
+
+
+class GCNIINet(torch.nn.Module):
+    r"""GCNII with :obj:`num_layers` :class:`GCN2Conv` layers between linear
+    input and output layers, as in :obj:`examples/gcn2_cora.py`."""
+    def __init__(self, in_channels, hidden_channels, out_channels, num_layers,
+                 alpha=0.1, theta=0.5, shared_weights=True, dropout=0.5):
+        super().__init__()
+        # `examples/gcn2_cora.py` tunes dropout (0.6), epochs (1000), and
+        # separate weight decays (0.01 on convs, 5e-4 on linear layers); here
+        # we use the shared protocol (dropout 0.5, 200 epochs, weight decay
+        # 5e-4 on all parameters) so all models are trained alike.
+        self.dropout = dropout
+        self.lins = torch.nn.ModuleList([
+            torch.nn.Linear(in_channels, hidden_channels),
+            torch.nn.Linear(hidden_channels, out_channels),
+        ])
+        self.convs = torch.nn.ModuleList([
+            GCN2Conv(hidden_channels, alpha=alpha, theta=theta,
+                     layer=layer + 1, shared_weights=shared_weights,
+                     normalize=True) for layer in range(num_layers)
+        ])
+
+    def forward(self, x, edge_index):
+        x = F.dropout(x, p=self.dropout, training=self.training)
+        x = x_0 = self.lins[0](x).relu()
+        for conv in self.convs:
+            x = F.dropout(x, p=self.dropout, training=self.training)
+            x = conv(x, x_0, edge_index).relu()
+        h = x
+        x = F.dropout(h, p=self.dropout, training=self.training)
+        return self.lins[1](x), h
+
+
 @torch.no_grad()
 def smoothness(h, edge_index):
     r"""Over-smoothing measures of node representations :obj:`h`.
@@ -152,7 +209,9 @@ def smoothness(h, edge_index):
     mad = float('nan')
     if k > 1:
         u = F.normalize(h[nonzero], dim=-1)
-        sim = (u @ u.t()).sum() - k
+        # For unit vectors, sum_{i != j} u_i . u_j = ||sum_i u_i||^2 - k,
+        # which avoids materializing the k x k similarity matrix.
+        sim = u.sum(dim=0).square().sum() - k
         mad = 1.0 - (sim / (k * (k - 1))).item()
     return dict(dirichlet=dirichlet, mad=mad, zero_rows=1.0 - k / num_nodes)
 

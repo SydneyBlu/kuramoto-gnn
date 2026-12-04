@@ -9,6 +9,8 @@ SERIES = {  # name: (color, marker, label)
     'kuramoto_omega0': ('#f47230', 's', 'KuramotoGNN, zero frequencies'),
     'diffusion': ('#00b894', 'D', 'Diffusion (GRAND-l)'),
     'gcn': ('#f2a600', '^', 'GCN'),
+    'antisymmetric': ('#7e52b5', 'v', 'Anti-Symmetric DGN'),
+    'gcnii': ('#cf427c', 'P', 'GCNII'),
 }
 TEXT, TEXT_SECONDARY, GRID, AXIS = '#191919', '#666666', '#e6e6e6', '#bdbdbd'
 
