@@ -18,6 +18,7 @@ This PR adds the Kuramoto oscillator operator and model from [From Coupled Oscil
 
 KuramotoGNN treats node features as the phases of coupled oscillators.
 With natural frequencies `Ω = X(0)`, nodes can synchronize in frequency instead of collapsing to a common phase, which is the paper's argument for reduced over-smoothing at long integration times.
+In our experiments on Cora (linked below), learned natural frequencies preserve classification accuracy at long integration times. The measurements do not isolate over-smoothing as the cause of the accuracy decline of equal-frequency controls, though, and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16).
 
 ## API
 
@@ -93,7 +94,9 @@ The layer defaults follow the paper's equation. Each official setting is availab
   * `pre-commit run --files <PR files>` on a fresh clone of the PR branch: passed;
   * the documentation build with `-W`: does not pass cleanly in this environment, but reports the same 14 warnings as the base commit, none in the PR's files; both classes are rendered in `modules/contrib.html`;
   * `mypy` as in `linting.yml`: does not pass cleanly in this environment, but reports the same 9 errors as the base commit, none in the PR's files.
-* **Sparse inputs in float64 on Cora.** `SparseTensor` and `torch.sparse` CSR inputs agree with `edge_index` inputs to 1e-16 in logits and gradients when the attention coefficients of each node sum to one. With coefficient sums far above one (attention normalized over source nodes, or large edge weights), RK4 with step size 1 amplifies rounding differences to 1e-9 to 1e-6. `edge_index` inputs alone change by as much under a 1e-15 perturbation of the input, and with step size 0.02 all inputs agree to 1e-15 again.
+* **Sparse inputs in float64 on Cora** (`SparseTensor` and `torch.sparse` CSR vs. `edge_index`, logits and gradients):
+  * *Supported setting, stable step size.* With the default attention, whose coefficients sum to one for each node, and RK4 with step size 1, all sparse inputs agree with `edge_index` to 6e-17, and 50 epochs of training reach the same accuracy (81.5%) with both. The unit tests check this agreement in the same regime (normalization over target nodes, step sizes 0.1 to 0.5).
+  * *Deliberately ill-conditioned stress cases.* With coefficient sums far above one (attention normalized over source nodes, up to 34.8 per node, or random edge weights, up to 87.6) and the same coarse step size 1, the inputs differ by 2e-9 to 2e-6. These differences are not an error of the sparse path: a single evaluation of the vector field agrees to 2e-15, `edge_index` inputs alone change as much under a 1e-15 relative perturbation of the input, and with step size 0.02 all inputs agree to 7e-16 again.
 
 Strict `mypy` (PyG's settings without the override that skips `contrib`) reports nine errors in the two new modules. All are of kinds that existing layers also have:
 

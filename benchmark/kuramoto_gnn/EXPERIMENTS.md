@@ -1,7 +1,10 @@
 # KuramotoGNN experiments on Cora
 
 The experiments behind the blog post, beyond the comparison with the official code in [`README.md`](README.md).
-All of them use the `KuramotoGNN` code of the submission (branch `kuramoto-gnn` at `ab160ff54`; `torch_geometric/` on this branch is identical), and the raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F), [`results/sherlock_G`](results/sherlock_G) and [`results/sherlock_H`](results/sherlock_H).
+
+**Summary.** On Cora, learned natural frequencies preserve classification accuracy at long integration times: KuramotoGNN stays within one point of its best accuracy up to T = 64, while the two equal-frequency controls lose 6–7 points. Our measurements do not isolate over-smoothing as the cause of the controls' accuracy decline (their representations do not get smoother by our measures, while their fit to the training nodes gets worse), and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16).
+
+**Code version.** All experiments ran the `KuramotoGNN` code of branch `kuramoto-gnn` at `ab160ff54`. The current head of `kuramoto-gnn`, `8b3c02a33`, only adds type annotations, replaces a flag by an equivalent `isinstance` check in two places, reformats three method signatures and rewords two docstrings, so the results apply to it unchanged; job I re-ran the validation checks on it (see the last section). The raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F), [`results/sherlock_G`](results/sherlock_G), [`results/sherlock_H`](results/sherlock_H) and [`results/sherlock_I`](results/sherlock_I).
 
 ## Protocol
 
@@ -273,6 +276,10 @@ The PR files of every commit above are identical to `kuramoto-gnn` at `ab160ff54
 | Tests of the PR with `torch_sparse` | F | `WITH_TORCH_SPARSE` is true, so the `SparseTensor` branches of 4 tests run; 45 passed |
 | `sparse_tensor_check.py`: `SparseTensor` and `torch.sparse` CSR inputs vs. `edge_index` inputs on Cora in float64, and 50 epochs of training | F | 4 of 9 comparisons agree to 6e-17 (attention normalized over target nodes); the other 5 differ by 2e-9 to 2e-6 and miss the script's threshold of 1e-10 (explained by job G); training reaches 81.5% with both inputs |
 | `sparse_conditioning_check.py`: the configurations of `sparse_tensor_check.py` with other solver settings | G | see below |
+
+The comparisons of sparse and `edge_index` inputs fall into two groups:
+* **Supported setting, stable step size.** With the default attention (normalized over target nodes, so the coefficients of each node sum to one) and RK4 with step size 1, the 4 comparisons agree to 6e-17 in logits and gradients, and 50 epochs of training reach the same accuracy with both inputs. The unit tests check the same agreement in this regime (normalization over target nodes, step sizes 0.1 to 0.5, tolerance 1e-6).
+* **Deliberately ill-conditioned stress cases.** The other 5 comparisons combine coefficient sums far above one with the same coarse step size. They probe the sensitivity of the integration rather than a recommended setting, and are analyzed below.
 
 The 5 comparisons that miss the threshold are those where the coupling coefficients of a node sum to much more than one: up to 34.8 with attention normalized over source nodes, and 87.6 with the random edge weights (1.0 with attention normalized over target nodes). For sparse inputs, `KuramotoConv` computes the sum of a_ij sin(x_j − x_i) as cos(x_i) Σ_j a_ij sin(x_j) − sin(x_i) Σ_j a_ij cos(x_j), so its rounding differs from that of `edge_index` inputs. RK4 with step size 1 amplifies such differences when the coefficient sums are large, and with a small step size they vanish (as Euler needs small steps in the step-size study above). Job G shows this for each of the 5 configurations (largest difference to `edge_index` inputs, logits / relative gradients):
 
