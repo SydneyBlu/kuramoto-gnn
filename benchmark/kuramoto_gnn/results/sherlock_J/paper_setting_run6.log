@@ -1,0 +1,8 @@
+Cora: 2485 nodes (LCC), 10138 edges, T=12.0, K=1.0, hidden=16, epochs=100
+
+== Training (shared init, splits and dropout masks) ==
+Run 06 (split seed 906): official 0.8000 (406s), PyG (paper equation) 0.8091 (19s)
+
+== Test accuracy over 1 runs ==
+official                 80.00 ± 0.00
+PyG (paper equation)     80.91 ± 0.00

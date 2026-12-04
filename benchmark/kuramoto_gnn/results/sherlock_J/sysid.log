@@ -1,0 +1,29 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/system_identification.py:41: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+[transition] Erdős–Rényi (N=200): 1037 edges, r(K=0)=0.058 -> r(K=2)=0.998 (14.9 s)
+[transition] KarateClub (N=34): 78 edges, r(K=0)=0.219 -> r(K=2)=0.960 (10.9 s)
+[coupling] sigma=0: K_fit=0.48908 (true 0.5, rel err 2.18%, loss 1.02e-04, 2.7 s)
+[coupling] sigma=0.05: K_fit=0.46953 (true 0.5, rel err 6.09%, loss 2.72e-03, 2.7 s)
+[coupling] sigma=0.1: K_fit=0.45484 (true 0.5, rel err 9.03%, loss 9.76e-03, 2.7 s)
+[coupling] sigma=0.2: K_fit=0.43549 (true 0.5, rel err 12.90%, loss 3.50e-02, 2.7 s)
+[weights] 78 edges: Pearson r=0.99999, rel L2=0.14%, mean rel=0.11%, loss 8.18e-08 (4.6 s)
+
+=== Summary ===
+
+(a) Synchronization transition (time-averaged order r)
+graph                   N    edges   r(K_min)  r(K_max)  K(r>=0.5)  wall (s)
+Erdős–Rényi (N=200)    200    1037      0.058     0.998       0.20      14.9
+KarateClub (N=34)       34      78      0.219     0.960       0.50      10.9
+
+(b) Global coupling recovery (KarateClub, K*=0.5, init=0.1, 80 Adam iters)
+noise   K_fit     rel_err (%)  final_loss  wall (s)
+ 0.00   0.48908       2.185     1.02e-04       2.7
+ 0.05   0.46953       6.094     2.72e-03       2.7
+ 0.10   0.45484       9.033     9.76e-03       2.7
+ 0.20   0.43549      12.902     3.50e-02       2.7
+
+(c) Edge weight recovery (KarateClub, 78 undirected edges, 200 Adam iters)
+Pearson r  rel_L2 (%)  mean_rel (%)  final_loss  wall (s)
+  0.99999       0.141         0.109    8.18e-08       4.6
+
+wrote $SCRATCH/kura-sh/out/J/results/sysid/system_identification.png

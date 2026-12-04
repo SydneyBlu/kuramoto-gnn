@@ -1,10 +1,10 @@
-# KuramotoGNN experiments on Cora
+# KuramotoGNN experiments
 
 The experiments behind the blog post, beyond the comparison with the official code in [`README.md`](README.md).
 
-**Summary.** On Cora, learned natural frequencies preserve classification accuracy at long integration times: KuramotoGNN stays within one point of its best accuracy up to T = 64, while the two equal-frequency controls lose 6–7 points. Our measurements do not isolate over-smoothing as the cause of the controls' accuracy decline (their representations do not get smoother by our measures, while their fit to the training nodes gets worse), and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16).
+**Summary.** On Cora, learned natural frequencies preserve classification accuracy at long integration times: KuramotoGNN stays within one point of its best accuracy up to T = 64, while the two equal-frequency controls lose 6–7 points. Our measurements do not isolate over-smoothing as the cause of the controls' accuracy decline (their representations do not get smoother by our measures, while their fit to the training nodes gets worse), and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16). On CiteSeer, the equal-frequency controls keep their accuracy as well as KuramotoGNN<!--PUBMED-SUM-->, and GCNII improves with depth on both datasets. Our implementation reproduces the official code, but neither reaches the Cora accuracy the paper reports (81.3% vs. 85.2% at the paper's setting, T = 12 and K = 1).
 
-**Code version.** All experiments ran the `KuramotoGNN` code of branch `kuramoto-gnn` at `ab160ff54`. The current head of `kuramoto-gnn`, `8b3c02a33`, only adds type annotations, replaces a flag by an equivalent `isinstance` check in two places, reformats three method signatures and rewords two docstrings, so the results apply to it unchanged; job I re-ran the validation checks on it (see the last section). The raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F), [`results/sherlock_G`](results/sherlock_G), [`results/sherlock_H`](results/sherlock_H) and [`results/sherlock_I`](results/sherlock_I).
+**Code version.** The experiments of jobs A–H ran the `KuramotoGNN` code of branch `kuramoto-gnn` at `ab160ff54`, and those of jobs J and K at `8b3c02a33`. The current head of `kuramoto-gnn`, `8b3c02a33`, only adds type annotations, replaces a flag by an equivalent `isinstance` check in two places, reformats three method signatures and rewords two docstrings, so the results apply to it unchanged; job I re-ran the validation checks on it (see the last section). The raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F), [`results/sherlock_G`](results/sherlock_G), [`results/sherlock_H`](results/sherlock_H), [`results/sherlock_I`](results/sherlock_I), [`results/sherlock_J`](results/sherlock_J) and [`results/sherlock_K`](results/sherlock_K).
 
 ## Protocol
 
@@ -31,8 +31,9 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 | G | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | conditioning of the `torch_sparse` comparison |
 | H | Sherlock `sh04-18n31` | CPU, 4 threads | `c8ac8f0cf` with the scripts of this directory | embeddings, blog Figures 3, 4 and 6, code blocks of the blog |
 | I | Sherlock `sh04-18n32` | CPU, 4 threads | `8b3c02a33` (the PR tree of `kuramoto-gnn`) | validation of the current head: `mypy`, tests, example, documentation build, `torch_sparse` path, lint tools |
+| J | Sherlock `sh03-17n14` | A30 MIG slice (1 thread) and CPU (3 threads), side by side | `3b84d330a` | `pre-commit`; the paper's Cora setting; over-smoothing on CiteSeer and PubMed with two deep baselines; WebKB; system identification |
 
-Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, and jobs F, G and I use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
+Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, jobs F, G and I use the first two modules only, and jobs J and K add `py-matplotlib/3.10.8_py314` and `py-pandas/2.3.3_py314` (for `ogb==1.3.6`, installed into job-local storage). The full package lists are in each job's `versions.log` or `pip_freeze.log`.
 The commits differ only in the experiment scripts:
 * `4b2f52bf4` changes plotting only;
 * `afb390806` adds the diffusion control and runs the step-size study for each seed;
@@ -256,6 +257,112 @@ Test accuracy over the 10 splits, mean ± population std as in `README.md`; Δ i
 * The other four settings change accuracy by less than 0.4 points on average when changed alone, which is within the variation between splits.
 * The settings interact: with normalization over sources, mean-field coupling recovers 1.6 points (78.92 vs. 80.54).
 * Mean-field coupling alone costs about 15% more time per run, so the speed difference between the two configurations in `README.md` comes from the normalization, not from the mean-field formulation.
+
+## The paper's Cora setting
+
+```bash
+python compare_official.py --official_src /path/to/official/src --time 12 --coupling 1.0 \
+    --first_run $run --runs 1 --skip_numerics --skip_official_options  # run = 0, ..., 9
+```
+
+The comparison above uses T = 8 and K = 0.9, since `best_params.py` stores no KuramotoGNN setting for Cora (its `time=18.29` is GRAND-l's tuned value in Table 3 of the paper, and it stores no coupling strength).
+For that setting, Table 5 of the paper reports 82.77 ± 1.29%.
+The paper's headline Cora number, 85.18 ± 1.3% in Table 1, is the setting T = 12 (Table 3) and K = 1 (Table 6), which Table 5 also lists (85.18 ± 1.35%).
+This run repeats the comparison at that setting on the same 10 splits, for the official code and the paper equation (`--skip_official_options` leaves out the PyG model with the official options, which matches the official code at T = 8 and is the slowest of the three).
+Test accuracy in % (CPU, 3 threads, job J; the T = 8 column is the official model of `README.md`):
+
+| Run | Split seed | Official, T = 8, K = 0.9 | Official, T = 12, K = 1 | PyG (paper equation), T = 12, K = 1 |
+| --- | --- | --- | --- | --- |
+| 0 | 684 | 82.03 | 83.15 | 82.34 |
+| 1 | 37 | 81.83 | 82.84 | 81.62 |
+| 2 | 168 | 80.51 | 80.51 | 80.41 |
+| 3 | 874 | 77.36 | 78.58 | 78.68 |
+| 4 | 122 | 80.00 | 80.51 | 80.10 |
+| 5 | 867 | 80.91 | 81.62 | 81.62 |
+| 6 | 906 | 80.41 | 80.00 | 80.91 |
+| 7 | 175 | 83.05 | 82.84 | 83.96 |
+| 8 | 451 | 80.30 | 81.12 | 81.93 |
+| 9 | 382 | 79.19 | 81.42 | 82.34 |
+| mean ± std | | 80.56 ± 1.50 | 81.26 ± 1.37 | 81.39 ± 1.38 |
+
+* The official code reaches 81.26% at the paper's setting, 3.9 points below the reported 85.18%. The standard error of our 10-split mean is 0.43 points.
+* At T = 8 and K = 0.9, it is 2.2 points below Table 5 of the paper.
+* The paper averages "100 splits for each dataset with 20 random seeds for each split" and does not say how the splits are drawn or which hidden size it uses. We follow `run_GNN.py` (random splits with 20 labels per class and 1,500 development nodes, 16 hidden channels). We run the official code on PyTorch 2.10 with the four `torch_sparse`/`torch_scatter` functions of its Cora path replaced (`official_compat.py`); our independent implementation computes the same outputs.
+* The paper equation and the official code agree within 1.3 points on every split (81.39 vs. 81.26% on average), at 20 s against 7 min per run.
+
+## Over-smoothing on CiteSeer and PubMed, and two deep baselines
+
+```bash
+python oversmoothing.py --dataset Cora --models antisymmetric gcnii --out results/oversmoothing_cora/baselines.json
+python oversmoothing.py --dataset CiteSeer --models $model --out results/oversmoothing_citeseer/$model.json
+python oversmoothing.py --dataset PubMed --models $model --times $T --seeds $seeds --out results/oversmoothing_pubmed/$model_T$T.json
+python plot_results.py results/oversmoothing_citeseer/*.json --out results/oversmoothing_citeseer/oversmoothing.png
+```
+
+The protocol of the over-smoothing study, on the Planetoid public splits of CiteSeer (120 / 500 / 1,000 nodes) and PubMed (60 / 500 / 1,000 nodes), with two deep GNNs of PyG designed against over-smoothing:
+`gcnii` stacks L `GCN2Conv` layers (α = 0.1, θ = 0.5, shared weights) between linear layers (Chen et al., ICML 2020), and `antisymmetric` runs one `AntiSymmetricConv` for L iterations between linear layers (Gravina et al., ICLR 2023), both with 64 hidden channels and dropout 0.5 ([`common.py`](common.py)).
+Test accuracy in %, mean ± sample std over seeds 0–2 (GPU, job J; Dirichlet energy, MAD and time per epoch are in the logs and JSON files of `results/sherlock_J`).
+
+Cora (the four other models are in the table above):
+
+| Model | 2 | 4 | 8 | 16 | 32 | 64 |
+| --- | --- | --- | --- | --- | --- | --- |
+| GCNII | 78.9 ± 1.2 | 78.7 ± 3.3 | 79.3 ± 1.0 | 79.3 ± 0.3 | 83.6 ± 0.9 | 84.3 ± 0.4 |
+| Anti-Symmetric DGN | 76.8 ± 1.2 | 78.3 ± 1.2 | 79.6 ± 0.2 | 78.8 ± 0.7 | 77.6 ± 1.8 | 77.3 ± 1.2 |
+
+CiteSeer:
+
+| Model | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KuramotoGNN | 67.9 ± 1.3 | 68.6 ± 1.4 | 69.8 ± 0.3 | 69.7 ± 0.4 | 70.3 ± 0.7 | 70.2 ± 0.5 | 69.4 ± 1.4 |
+| KuramotoGNN, zero frequencies | 69.3 ± 0.4 | 71.0 ± 0.6 | 70.4 ± 0.4 | 71.1 ± 0.8 | 71.1 ± 1.0 | 71.1 ± 0.3 | 69.6 ± 0.3 |
+| Diffusion (GRAND-l) | 68.3 ± 0.9 | 71.1 ± 0.6 | 70.8 ± 0.9 | 71.1 ± 0.7 | 71.4 ± 0.8 | 71.1 ± 0.2 | 68.9 ± 0.6 |
+| GCN | – | 71.4 ± 0.4 | 60.8 ± 4.6 | 38.9 ± 15.7 | 20.8 ± 1.2 | 22.6 ± 1.2 | 21.1 ± 1.8 |
+| GCNII | – | 65.1 ± 1.1 | 64.6 ± 1.3 | 66.5 ± 1.4 | 68.1 ± 2.4 | 70.9 ± 0.6 | 71.1 ± 0.4 |
+| Anti-Symmetric DGN | – | 67.9 ± 1.6 | 67.9 ± 2.6 | 65.4 ± 0.6 | 64.2 ± 0.6 | 63.7 ± 0.7 | 62.8 ± 1.9 |
+
+* On Cora, GCNII improves with depth, to 84.3% at 64 layers, ahead of KuramotoGNN at any T; Table 1 of the paper reports 84.02% for GCNII on its protocol. The Anti-Symmetric DGN stays between 77% and 80%.
+* On CiteSeer, all three ODE models stay within 2.5 points of their best up to T = 64, and learned natural frequencies give no advantage: at T = 64, 69.4% with learned frequencies, 69.6% with zero frequencies, 68.9% with diffusion. So the advantage of learned frequencies on Cora does not carry over to CiteSeer.
+* GCN collapses on CiteSeer from 8 layers on (MAD ≤ 0.002 from 16 layers on), as on Cora.
+
+PubMed: see the section on job K below.
+
+## Heterophilic graphs (WebKB)
+
+```bash
+python other_datasets.py --dataset $dataset --out results/other_datasets/$dataset.json  # texas, wisconsin, cornell
+```
+
+[`other_datasets.py`](other_datasets.py) trains on the 10 splits of Pei et al. (ICLR 2020) that PyG's `WebKB` provides, the splits behind Table 8 of the paper.
+`kuramoto_official` uses the official options and hyperparameters of `best_params.py` (on directed graphs with `edge_index` flipped, as in the official code), with `dopri5`, Adamax, gradient clipping at 5 and patience 100.
+`best_params.py` stores no integration time or coupling for WebKB, and `file_run_many_time_heterophilic.sh` sweeps `time` ∈ {0.01, 0.005, 0.001} and `coupling_strength` ∈ {0.5, …, 0.001} without recording the chosen values, so all three use the largest values of that grid, T = 0.01 and K = 0.5.
+`kuramoto` and `kuramoto_omega0` use the layer defaults (the paper equation), with learned and zero natural frequencies; `mlp` and `gcn` are 2-layer baselines with the same training setup.
+Test accuracy in %, mean ± population std over the 10 splits (CPU, 3 threads, job J):
+
+| Model | Texas | Wisconsin | Cornell |
+| --- | --- | --- | --- |
+| Paper, Table 8 | 85.4 ± 6.2 | 87.6 ± 3.3 | 77.49 ± 3.3 |
+| `kuramoto_official` | 81.08 ± 5.27 | 85.29 ± 4.41 | 73.24 ± 4.90 |
+| `kuramoto` | 82.70 ± 5.95 | 83.53 ± 4.31 | 75.41 ± 3.91 |
+| `kuramoto_omega0` | 83.51 ± 5.05 | 84.12 ± 4.51 | 75.95 ± 2.55 |
+| `mlp` | 82.43 ± 4.72 | 85.10 ± 3.30 | 73.51 ± 4.65 |
+| `gcn` | 57.84 ± 5.95 | 50.59 ± 4.37 | 40.00 ± 6.49 |
+
+* With the official options, KuramotoGNN lands 2–4 points below the paper, within one standard deviation.
+* At T = 0.01, the phases barely move during the integration, so all KuramotoGNN variants perform like the MLP, which ignores the graph, with or without natural frequencies. GCN, which averages over neighbors, is 25–35 points worse on these heterophilic graphs.
+
+## `KuramotoConv` as a Kuramoto simulator
+
+```bash
+python system_identification.py --out results/sysid/system_identification.json --fig results/sysid/system_identification.png
+```
+
+With `attention=False`, `KuramotoConv` integrates the classical Kuramoto model dx_i/dt = ω_i + Σ_j a_ij sin(x_j − x_i) with the given edge weights a_ij, and gradients flow through the solver to the weights, the frequencies and the initial phases.
+[`system_identification.py`](system_identification.py) uses it as a differentiable simulator (RK4, float64, CPU, 46 s in job J), with natural frequencies drawn from a standard normal distribution:
+
+* **Synchronization transition.** The order parameter r = |mean_j exp(i x_j)|, averaged over the second half of a run to t = 40, rises from 0.058 at K = 0 to 0.998 at K = 2 on an Erdős–Rényi graph (200 nodes, 1,037 edges), crossing 0.5 at K = 0.2. On KarateClub (34 nodes, 78 edges), it rises from 0.219 to 0.960 and crosses 0.5 at K = 0.5.
+* **Coupling strength.** From 10 observations (every 0.2 time units) of 3 trajectories on KarateClub with K* = 0.5, 80 Adam steps from K = 0.1 recover K = 0.489 (2.2% error). Gaussian noise on the observed phases biases the fit downward: 0.470, 0.455 and 0.435 at standard deviations 0.05, 0.1 and 0.2 (6.1%, 9.0% and 12.9% error).
+* **Edge weights.** From 16 trajectories with 5 observations each and known natural frequencies, 200 Adam steps recover all 78 edge weights of KarateClub (softplus parametrization, tied across both directions of an edge) with correlation 0.99999 and relative L2 error 0.14%.
 
 ## Validation of the submission
 
