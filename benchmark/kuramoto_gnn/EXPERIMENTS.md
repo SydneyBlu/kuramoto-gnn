@@ -2,7 +2,7 @@
 
 The experiments behind the blog post, beyond the comparison with the official code in [`README.md`](README.md).
 
-**Summary.** On Cora, learned natural frequencies preserve classification accuracy at long integration times: KuramotoGNN stays within one point of its best accuracy up to T = 64, while the two equal-frequency controls lose 6–7 points. Our measurements do not isolate over-smoothing as the cause of the controls' accuracy decline (their representations do not get smoother by our measures, while their fit to the training nodes gets worse), and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16). On CiteSeer, the equal-frequency controls keep their accuracy as well as KuramotoGNN<!--PUBMED-SUM-->, and GCNII improves with depth on both datasets. Our implementation reproduces the official code, but neither reaches the Cora accuracy the paper reports (81.3% vs. 85.2% at the paper's setting, T = 12 and K = 1).
+**Summary.** On Cora, learned natural frequencies preserve classification accuracy at long integration times: KuramotoGNN stays within one point of its best accuracy up to T = 64, while the two equal-frequency controls lose 6–7 points. Our measurements do not isolate over-smoothing as the cause of the controls' accuracy decline (their representations do not get smoother by our measures, while their fit to the training nodes gets worse), and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16). On CiteSeer, the equal-frequency controls keep their accuracy as well as KuramotoGNN; on PubMed, they fall about 3 points behind it by T = 16, a smaller version of the Cora result. GCNII, a deep GNN that PyG already has, reaches its best accuracy at 64 layers on all three datasets. Our implementation reproduces the official code, but neither reaches the Cora accuracy the paper reports (81.3% vs. 85.2% at the paper's setting, T = 12 and K = 1).
 
 **Code version.** The experiments of jobs A–H ran the `KuramotoGNN` code of branch `kuramoto-gnn` at `ab160ff54`, and those of jobs J and K at `8b3c02a33`. The current head of `kuramoto-gnn`, `8b3c02a33`, only adds type annotations, replaces a flag by an equivalent `isinstance` check in two places, reformats three method signatures and rewords two docstrings, so the results apply to it unchanged; job I re-ran the validation checks on it (see the last section). The raw logs and results are in [`results/sherlock_A`](results/sherlock_A), [`results/sherlock_B`](results/sherlock_B), [`results/sherlock_C`](results/sherlock_C), [`results/sherlock_D`](results/sherlock_D), [`results/sherlock_E`](results/sherlock_E), [`results/sherlock_F`](results/sherlock_F), [`results/sherlock_G`](results/sherlock_G), [`results/sherlock_H`](results/sherlock_H), [`results/sherlock_I`](results/sherlock_I), [`results/sherlock_J`](results/sherlock_J) and [`results/sherlock_K`](results/sherlock_K).
 
@@ -32,6 +32,7 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 | H | Sherlock `sh04-18n31` | CPU, 4 threads | `c8ac8f0cf` with the scripts of this directory | embeddings, blog Figures 3, 4 and 6, code blocks of the blog |
 | I | Sherlock `sh04-18n32` | CPU, 4 threads | `8b3c02a33` (the PR tree of `kuramoto-gnn`) | validation of the current head: `mypy`, tests, example, documentation build, `torch_sparse` path, lint tools |
 | J | Sherlock `sh03-17n14` | A30 MIG slice (1 thread) and CPU (3 threads), side by side | `3b84d330a` | `pre-commit`; the paper's Cora setting; over-smoothing on CiteSeer and PubMed with two deep baselines; WebKB; system identification |
+| K | Sherlock `sh03-17n14` | A30 MIG slice (1 thread) and CPU (3 threads), side by side | `3b84d330a` | over-smoothing on PubMed (the runs job J did not finish); ogbn-arxiv baselines |
 
 Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, jobs F, G and I use the first two modules only, and jobs J and K add `py-matplotlib/3.10.8_py314` and `py-pandas/2.3.3_py314` (for `ogb==1.3.6`, installed into job-local storage). The full package lists are in each job's `versions.log` or `pip_freeze.log`.
 The commits differ only in the experiment scripts:
@@ -325,7 +326,20 @@ CiteSeer:
 * On CiteSeer, all three ODE models stay within 2.5 points of their best up to T = 64, and learned natural frequencies give no advantage: at T = 64, 69.4% with learned frequencies, 69.6% with zero frequencies, 68.9% with diffusion. So the advantage of learned frequencies on Cora does not carry over to CiteSeer.
 * GCN collapses on CiteSeer from 8 layers on (MAD ≤ 0.002 from 16 layers on), as on Cora.
 
-PubMed: see the section on job K below.
+PubMed (jobs J and K; the T = 16 row of the ODE models has seed 0 only):
+
+| Model | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| KuramotoGNN | 78.1 ± 0.3 | 79.0 ± 0.5 | 78.6 ± 0.5 | 79.3 ± 0.2 | 79.3 | | |
+| KuramotoGNN, zero frequencies | 78.6 ± 0.1 | 78.8 ± 0.5 | 78.8 ± 0.4 | 76.9 ± 0.9 | 76.1 | | |
+| Diffusion (GRAND-l) | 78.7 ± 0.1 | 78.8 ± 0.4 | 78.7 ± 1.3 | 77.4 ± 1.5 | 76.2 | | |
+| GCN | – | 79.3 ± 0.4 | 76.9 ± 0.3 | 70.1 ± 3.7 | 38.7 ± 1.8 | 39.8 ± 3.3 | 40.9 ± 2.2 |
+| GCNII | – | 78.3 ± 0.6 | 77.9 ± 0.6 | 76.8 ± 1.1 | 79.3 ± 0.3 | 79.3 ± 1.0 | 79.7 ± 0.1 |
+| Anti-Symmetric DGN | – | 76.6 ± 0.7 | 77.9 ± 0.3 | 76.8 ± 0.7 | 77.0 ± 1.0 | 76.4 ± 1.6 | 76.7 ± 1.2 |
+
+* On PubMed, the Cora result returns on a smaller scale. Up to T = 4, the three ODE models are within one point of each other. From T = 8 on, KuramotoGNN keeps 79.3%, while zero frequencies and diffusion lose 2–3 points (76.1% and 76.2% at T = 16).
+* GCN collapses on PubMed from 16 layers on (38.7–40.9%, MAD ≤ 0.044). GCNII reaches 79.7% at 64 layers, and the Anti-Symmetric DGN stays between 76.4% and 77.9%.
+* The ODE models on PubMed ran on the 6 GB MIG slice, which cannot hold T = 64; T = 16 has one seed, because 3 seeds at T = 16 and 32 would have needed about 4.5 h more there.
 
 ## Heterophilic graphs (WebKB)
 
@@ -350,6 +364,18 @@ Test accuracy in %, mean ± population std over the 10 splits (CPU, 3 threads, j
 
 * With the official options, KuramotoGNN lands 2–4 points below the paper, within one standard deviation.
 * At T = 0.01, the phases barely move during the integration, so all KuramotoGNN variants perform like the MLP, which ignores the graph, with or without natural frequencies. GCN, which averages over neighbors, is 25–35 points worse on these heterophilic graphs.
+
+## ogbn-arxiv
+
+```bash
+python other_datasets.py --dataset ogbn-arxiv --models $model --seeds 0 --out results/other_datasets/ogbn_arxiv_$model.json  # mlp, gcn
+python other_datasets.py --dataset ogbn-arxiv --models kuramoto_official --seeds 0 --time 8 --out results/other_datasets/ogbn_arxiv_kuramoto_official_T8.json
+```
+
+On ogbn-arxiv, [`other_datasets.py`](other_datasets.py) uses the official split and the hyperparameters of `best_params.py` (64 hidden channels, Adam, 100 epochs), with `dopri5`, the adjoint method (RK4 backward, as in `run_ogb.sh`) and CSR input. Table 9 of the paper reports 69.87 ± 0.2% for KuramotoGNN at T = 8.
+
+* The 2-layer MLP and GCN baselines with the same hidden width, dropout and 100 epochs reach 48.19% and 60.60% test accuracy (seed 0, CPU, job K). Both are still improving at the last epoch, so they are undertrained reference points, not tuned baselines; the OGB paper (Hu et al., NeurIPS 2020) reports 55.50% and 71.74% for its 3-layer MLP and GCN (256 channels, 500 epochs).
+* KuramotoGNN with the official options at T = 8 ran out of memory on the 6 GB MIG slice (`results/sherlock_K/arxiv_kuramoto_official_T8.log`), so we have no KuramotoGNN result on ogbn-arxiv yet.
 
 ## `KuramotoConv` as a Kuramoto simulator
 

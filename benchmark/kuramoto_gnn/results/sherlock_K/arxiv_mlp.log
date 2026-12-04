@@ -1,0 +1,10 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/other_datasets.py:56: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv.kuramoto_conv import FIXED_GRID_METHODS
+dataset: ogbn-arxiv (169343 nodes, 2315598 edges, undirected=True), device: cpu, sparse=True, adjoint=True
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+{"dataset": "ogbn-arxiv", "model": "mlp", "split": 0, "seed": 0, "epoch": 100, "train": 0.48561155796051025, "val": 0.5019966959953308, "test": 0.48188382387161255, "epochs_run": 100, "final_loss": 1.875599980354309, "time_per_epoch": 0.2908031565602869, "peak_gpu_mib": null, "config": {"device": "cpu", "undirected": true, "flip_edge_index": false, "sparse": false, "optimizer": "adam", "lr": 0.005451476553977102, "weight_decay": 0.0, "epochs": 100, "patience": 100, "grad_clip": 5.0, "hidden_channels": 64, "input_dropout": 0.0, "dropout": 0.11594990901233933, "num_layers": 2}}
+
+== ogbn-arxiv accuracy (%, mean ± population std over 1 seeds) ==
+model                runs    val acc (%)   test acc (%)   epoch   s/epoch
+mlp                     1  50.20 ±  0.00  48.19 ±  0.00   100.0    0.2908

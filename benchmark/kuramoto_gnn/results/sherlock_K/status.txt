@@ -1,0 +1,16 @@
+== 2026-12-04 10:00:51 host sh03-17n14.int job 54702732 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:01:27 fetch_arxiv exit 0
+10:02:01 arxiv_mlp exit 0
+10:05:29 arxiv_gcn exit 0
+== 2026-12-04 10:09:09 host sh03-17n14.int job 54703507 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:23:38 pubmed_kuramoto_omega0_T8 exit 0
+10:25:33 pubmed_diffusion_T1 exit 0
+10:29:11 pubmed_diffusion_T2 exit 0
+10:36:12 pubmed_diffusion_T4 exit 0
+10:49:59 pubmed_diffusion_T8 exit 0
+10:59:20 pubmed_kuramoto_T16 exit 0
+11:08:40 pubmed_kuramoto_omega0_T16 exit 0
+11:17:50 pubmed_diffusion_T16 exit 0
+11:18:01 arxiv_kuramoto_official_T8 exit 0
+11:18:03 plot_pubmed exit 0
+11:18:03 done exit 0

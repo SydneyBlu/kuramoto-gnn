@@ -1,0 +1,14 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:18: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+device: cuda, dataset: PubMed
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:254: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  best['final_loss'] = float(loss)
+{"epoch": 114, "train": 1.0, "val": 0.8020000457763672, "test": 0.7860000133514404, "dirichlet": 0.18682299776243969, "mad": 0.21806460307614572, "zero_rows": 0.0, "final_loss": 0.10332640260457993, "time_per_epoch": 0.1847715360345319, "dataset": "PubMed", "model": "diffusion", "value": 1.0, "seed": 0}
+{"epoch": 79, "train": 1.0, "val": 0.800000011920929, "test": 0.7880000472068787, "dirichlet": 0.18462044039134495, "mad": 0.19375454463341413, "zero_rows": 0.0, "final_loss": 0.12183130532503128, "time_per_epoch": 0.18480147456284612, "dataset": "PubMed", "model": "diffusion", "value": 1.0, "seed": 1}
+{"epoch": 92, "train": 1.0, "val": 0.8020000457763672, "test": 0.7860000133514404, "dirichlet": 0.18661640102577404, "mad": 0.2178630907687783, "zero_rows": 0.0, "final_loss": 0.15248657763004303, "time_per_epoch": 0.18476302886847407, "dataset": "PubMed", "model": "diffusion", "value": 1.0, "seed": 2}
+
+model            T/layers  test acc (%)   Dirichlet   MAD    s/epoch
+diffusion               1   78.7 ± 0.1     1.86e-01  0.210   0.185

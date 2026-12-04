@@ -1,0 +1,47 @@
+[
+ {
+  "epoch": 139,
+  "train": 1.0,
+  "val": 0.8140000104904175,
+  "test": 0.7740000486373901,
+  "dirichlet": 0.1772553985410275,
+  "mad": 0.20939511883815076,
+  "zero_rows": 0.0,
+  "final_loss": 0.06514900177717209,
+  "time_per_epoch": 1.396826320560649,
+  "dataset": "PubMed",
+  "model": "kuramoto_omega0",
+  "value": 8.0,
+  "seed": 0
+ },
+ {
+  "epoch": 78,
+  "train": 1.0,
+  "val": 0.8140000104904175,
+  "test": 0.7750000357627869,
+  "dirichlet": 0.17732934352423926,
+  "mad": 0.19693542782086892,
+  "zero_rows": 0.0,
+  "final_loss": 0.06357154250144958,
+  "time_per_epoch": 1.396957278600894,
+  "dataset": "PubMed",
+  "model": "kuramoto_omega0",
+  "value": 8.0,
+  "seed": 1
+ },
+ {
+  "epoch": 50,
+  "train": 0.9166666865348816,
+  "val": 0.7860000133514404,
+  "test": 0.7590000629425049,
+  "dirichlet": 0.17609315601974154,
+  "mad": 0.2598551148498146,
+  "zero_rows": 0.0,
+  "final_loss": 0.12463697046041489,
+  "time_per_epoch": 1.3968889421084896,
+  "dataset": "PubMed",
+  "model": "kuramoto_omega0",
+  "value": 8.0,
+  "seed": 2
+ }
+]
