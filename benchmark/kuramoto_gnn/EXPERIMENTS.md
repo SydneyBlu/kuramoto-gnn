@@ -30,8 +30,9 @@ Over-smoothing is measured on the decoder input at the selected epoch:
 | F | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | `mypy`, `torch_sparse` path |
 | G | Sherlock `sh04-18n31` | CPU | `c8ac8f0cf` | conditioning of the `torch_sparse` comparison |
 | H | Sherlock `sh04-18n31` | CPU, 4 threads | `c8ac8f0cf` with the scripts of this directory | embeddings, blog Figures 3, 4 and 6, code blocks of the blog |
+| I | Sherlock `sh04-18n32` | CPU, 4 threads | `8b3c02a33` (the PR tree of `kuramoto-gnn`) | validation of the current head: `mypy`, tests, example, documentation build, `torch_sparse` path, lint tools |
 
-Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, and jobs F and G use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
+Jobs A–E and H use the Sherlock modules `py-pytorch/2.10.0_py314` (Python 3.14.2, PyTorch 2.10.0, CUDA 12.8, built with GCC 12.4.0), `py-scipy/1.16.3_py314` and `py-scikit-learn/1.8.0_py314`, with `numpy==2.3.5` and `torchdiffeq==0.2.5`; jobs D, E and H add `py-matplotlib/3.10.8_py314`, and jobs F, G and I use the first two modules only. The full package lists are in each job's `versions.log` or `pip_freeze.log`.
 The commits differ only in the experiment scripts:
 * `4b2f52bf4` changes plotting only;
 * `afb390806` adds the diffusion control and runs the step-size study for each seed;
@@ -258,7 +259,7 @@ Test accuracy over the 10 splits, mean ± population std as in `README.md`; Δ i
 
 ## Validation of the submission
 
-The PR files of every commit above are identical to `kuramoto-gnn` at `ab160ff54`, so these checks apply to the submitted code:
+Jobs A–H checked the PR files at `ab160ff54`, which the experiments above ran. Job I checked the current head of `kuramoto-gnn`, `8b3c02a33`, which annotates the two new modules for strict `mypy` (see Code version):
 
 | Check | Job | Result |
 | --- | --- | --- |
@@ -276,6 +277,14 @@ The PR files of every commit above are identical to `kuramoto-gnn` at `ab160ff54
 | Tests of the PR with `torch_sparse` | F | `WITH_TORCH_SPARSE` is true, so the `SparseTensor` branches of 4 tests run; 45 passed |
 | `sparse_tensor_check.py`: `SparseTensor` and `torch.sparse` CSR inputs vs. `edge_index` inputs on Cora in float64, and 50 epochs of training | F | 4 of 9 comparisons agree to 6e-17 (attention normalized over target nodes); the other 5 differ by 2e-9 to 2e-6 and miss the script's threshold of 1e-10 (explained by job G); training reaches 81.5% with both inputs |
 | `sparse_conditioning_check.py`: the configurations of `sparse_tensor_check.py` with other solver settings | G | see below |
+| `mypy` with PyG's strict settings on the two new modules (including `warn_unused_ignores`), with and without `torch_sparse` installed | I | no issues in both cases. Of the 9 errors of jobs B and F, `8b3c02a33` fixes 6 with annotations and `isinstance` narrowing; the other 3 are signature overrides of `edge_update`, `message` and `message_and_aggregate`, which `MessagePassing` inspects to collect their arguments, so they differ from the base class by design and carry a targeted `# type: ignore[override]` with a comment |
+| `mypy` as in `linting.yml`, for the PR tree and for its base | I | the same 9 errors in both trees as in job F, none from the PR |
+| Tests of the PR with `FULL_TEST=1`, without and with `torch_sparse` | I | 45 passed in both cases |
+| `examples/contrib/kuramoto_gnn.py`, 5 epochs on CPU | I | runs with `edge_index` (76.3% after 5 epochs) and with `--sparse` (76.4%) |
+| Documentation build with `-W --keep-going`, for the PR tree and for its base | I | the same 14 warnings in both trees as in job E (see the compromises below), none in the PR's files; `KuramotoConv` and `KuramotoGNN` are documented in `modules/contrib.html` |
+| `sparse_tensor_check.py` and `sparse_conditioning_check.py` | I | the same results as in jobs F and G |
+| The hook tools of `.pre-commit-config.yaml` from offline wheels, with the hooks' versions, on the Python files of the PR | I | `yapf`, `flake8`, `ruff`, `autoflake` and `sphinx-lint` pass. `isort` reports the import order of `torch_geometric/contrib/nn/models/__init__.py`, a false positive: PyG's `[tool.isort]` skips `__init__.py`, and the `isort` hook applies that skip to named files with `--filter-files`, which this call lacked. `pre-commit` itself could not run, since the node's `git` (1.8) is too old |
+| `pre-commit run --files <PR files>` with the hooks of `.pre-commit-config.yaml`, in a git repository of the PR tree at `8b3c02a33` (with the `git/2.45.1` module) | J | all hooks passed, including `isort`, and no file changed |
 
 The comparisons of sparse and `edge_index` inputs fall into two groups:
 * **Supported setting, stable step size.** With the default attention (normalized over target nodes, so the coefficients of each node sum to one) and RK4 with step size 1, the 4 comparisons agree to 6e-17 in logits and gradients, and 50 epochs of training reach the same accuracy with both inputs. The unit tests check the same agreement in this regime (normalization over target nodes, step sizes 0.1 to 0.5, tolerance 1e-6).

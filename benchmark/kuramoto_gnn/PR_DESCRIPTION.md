@@ -2,7 +2,7 @@
 
 Title: `Add KuramotoConv and KuramotoGNN to torch_geometric.contrib`
 
-Paste everything below the line into the PR body once the pending items are filled in, and add the PR number to the `CHANGELOG.md` entry.
+Paste everything below the line into the PR body, then add the PR number to the `CHANGELOG.md` entry.
 
 ---
 
@@ -64,7 +64,7 @@ No new required dependencies.
 
 The official code ([Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach](https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach)) differs from the paper's equation in five settings:
 
-* it uses a mean-field form of the coupling, which uses the averaged phase in place of the argument of the order parameter, so it is not identical to the equation;
+* it uses a mean-field form of the coupling, which uses the averaged phase in place of the argument of the order parameter. The paper's appendix presents this form as a rewriting of the equation, but with the averaged phase it matches the equation only when neighboring phases are close;
 * it detaches Ω;
 * it clamps `X(0)` to `[0, π]`;
 * on Cora, it uses squareplus attention normalized over source nodes.
@@ -89,22 +89,17 @@ The layer defaults follow the paper's equation. Each official setting is availab
 * **Example.**
   * On a CUDA GPU (A30 MIG slice): 82.6% test accuracy on Cora with `edge_index` (0.039 s/epoch), 81.9% with `--sparse`.
   * On CPU, KuramotoGNN gets 81.4 ± 0.6 on the public split over 3 seeds, vs. 82.4 ± 0.8 for the 2-layer GCN under the same protocol.
-* **CI's checks, run in our environment**, on Python 3.14 with PyTorch 2.10 (details and the deviations from CI's setup are in EXPERIMENTS, linked below). PyG's own CI has not run on this PR yet:
+* **CI's checks, run in our environment** on the head commit, with Python 3.14 and PyTorch 2.10 (details in EXPERIMENTS, linked below). PyG's own CI has not run on this PR yet:
   * `pytest` with `FULL_TEST=1`: 45 passed, without and with `torch_sparse` (built from source);
-  * `pre-commit run --files <PR files>` on a fresh clone of the PR branch: passed;
-  * the documentation build with `-W`: does not pass cleanly in this environment, but reports the same 14 warnings as the base commit, none in the PR's files; both classes are rendered in `modules/contrib.html`;
-  * `mypy` as in `linting.yml`: does not pass cleanly in this environment, but reports the same 9 errors as the base commit, none in the PR's files.
+  * `pre-commit run --files <PR files>` with the hooks of `.pre-commit-config.yaml`: all hooks passed, no file changed;
+  * strict `mypy` on the two new modules: no issues (see below);
+  * `mypy` as in `linting.yml`: the same 9 errors as the base commit, all in modules this PR does not touch (6 unused `type: ignore` comments and 3 errors that depend on the environment);
+  * the documentation build with `-W --keep-going`: both classes are rendered in `modules/contrib.html`, and the build reports the same 14 warnings as the base commit, none in the PR's files. They come from our environment, which cannot reproduce CI's: CI's Sphinx 5.1.1 does not run on Python 3.13 and later, so we used Sphinx 9.2.0; `nbsphinx` needs `pyzmq`, which has no wheel for our platform, so a stand-in registers only its configuration value, which leaves the tutorials' `nbgallery` directive unknown (4 errors) and the 8 tutorials it lists outside any toctree (8 warnings); and the build ran in parallel (`-j 4`, 2 warnings). A warning-free build has to be confirmed by CI.
 * **Sparse inputs in float64 on Cora** (`SparseTensor` and `torch.sparse` CSR vs. `edge_index`, logits and gradients):
   * *Supported setting, stable step size.* With the default attention, whose coefficients sum to one for each node, and RK4 with step size 1, all sparse inputs agree with `edge_index` to 6e-17, and 50 epochs of training reach the same accuracy (81.5%) with both. The unit tests check this agreement in the same regime (normalization over target nodes, step sizes 0.1 to 0.5).
   * *Deliberately ill-conditioned stress cases.* With coefficient sums far above one (attention normalized over source nodes, up to 34.8 per node, or random edge weights, up to 87.6) and the same coarse step size 1, the inputs differ by 2e-9 to 2e-6. These differences are not an error of the sparse path: a single evaluation of the vector field agrees to 2e-15, `edge_index` inputs alone change as much under a 1e-15 relative perturbation of the input, and with step size 0.02 all inputs agree to 7e-16 again.
 
-Strict `mypy` (PyG's settings without the override that skips `contrib`) reports nine errors in the two new modules. All are of kinds that existing layers also have:
-
-* three `override` errors on `MessagePassing` hooks;
-* four `no-untyped-def` errors for `**kwargs` and `reset_parameters`, as in `GCNConv` and `GATConv`;
-* two `union-attr` errors where a boolean flag, not `isinstance`, narrows the sparse type.
-
-I can annotate these if preferred.
+Strict `mypy` (PyG's settings without the override that skips `contrib`, including `warn_unused_ignores`) reports no issues in the two new modules, with and without `torch_sparse` installed. The modules annotate `**kwargs` and `reset_parameters` and narrow sparse inputs with `isinstance`. Three targeted `# type: ignore[override]` comments remain, on `edge_update`, `message` and `message_and_aggregate`: `MessagePassing` collects the arguments of these hooks from their signatures, so their signatures differ from the base class by design, as in every `MessagePassing` layer. A comment above them says so.
 
 The benchmark and experiment scripts behind these numbers, with raw logs, are on a separate branch and are not part of this PR: [kuramoto-gnn-comparison/benchmark/kuramoto_gnn](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn) ([README](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/README.md), [EXPERIMENTS](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md)).
 
@@ -118,7 +113,8 @@ The benchmark and experiment scripts behind these numbers, with raw logs, are on
 
 ## Checklist
 
-* [ ] Add the PR number to the `CHANGELOG.md` entry.
-* [ ] Fill in the pending CI checks above.
+* [x] Tests, `pre-commit`, `mypy` and the documentation build run on the head commit outside CI (see Validation).
+* [ ] Add the PR number to the `CHANGELOG.md` entry once the PR is open.
+* [ ] PyG's CI on the PR: its test jobs run only in `pyg-team/pytorch_geometric`, so they start once the PR is opened there.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
