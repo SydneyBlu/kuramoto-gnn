@@ -34,6 +34,9 @@ parser.add_argument(
     help='Index of the first run, to shard runs over processes')
 parser.add_argument('--threads', type=int, default=None)
 parser.add_argument('--skip_numerics', action='store_true')
+parser.add_argument(
+    '--skip_official_options', action='store_true',
+    help="Train only the official model and 'PyG (paper equation)'")
 parser.add_argument('--epochs', type=int, default=None,
                     help='Defaults to the official best parameters')
 parser.add_argument('--seed', type=int, default=0)
@@ -212,6 +215,8 @@ def main():
 
     print('\n== Training (shared init, splits and dropout masks) ==')
     names = ['official', 'PyG (official options)', 'PyG (paper equation)']
+    if args.skip_official_options:
+        names.remove('PyG (official options)')
     results = {name: [] for name in names}
     loss_diffs = []
     for run in range(args.first_run, args.first_run + args.runs):
@@ -220,11 +225,10 @@ def main():
                                         num_per_class=opt['split_rate'])
         torch.manual_seed(args.seed + run)
         official = GNN(opt, dataset)
-        models = [
-            official,
-            make_pyg_model(opt, dataset),
-            make_pyg_model(opt, dataset, paper_equation=True),
-        ]
+        models = [official]
+        if not args.skip_official_options:
+            models.append(make_pyg_model(opt, dataset))
+        models.append(make_pyg_model(opt, dataset, paper_equation=True))
         for model in models[1:]:
             copy_weights(official, model)
 
@@ -236,7 +240,7 @@ def main():
         def pyg_forward(model, data=data):
             return model(data.x, edge_index)
 
-        forwards = [official_forward, pyg_forward, pyg_forward]
+        forwards = [official_forward] + [pyg_forward] * (len(models) - 1)
         line, losses = [], []
         for name, model, forward in zip(names, models, forwards):
             start = time.perf_counter()
@@ -245,19 +249,23 @@ def main():
             losses.append(loss)
             line.append(
                 f'{name} {acc:.4f} ({time.perf_counter() - start:.0f}s)')
-        loss_diffs.append(
-            np.abs(np.array(losses[0]) - np.array(losses[1])).max())
+        if not args.skip_official_options:
+            loss_diffs.append(
+                np.abs(np.array(losses[0]) - np.array(losses[1])).max())
+            line.append(
+                f'max train-loss diff official/PyG {loss_diffs[-1]:.1e}')
         print(f'Run {run:02d} (split seed {split_seed:3d}): ' +
-              ', '.join(line) +
-              f', max train-loss diff official/PyG {loss_diffs[-1]:.1e}')
+              ', '.join(line))
 
     print(f'\n== Test accuracy over {args.runs} runs ==')
     for name, accs in results.items():
         accs = 100 * np.array(accs)
         print(f'{name:24s} {accs.mean():.2f} ± {accs.std():.2f}')
-    diffs = 100 * (np.array(results[names[1]]) - np.array(results[names[0]]))
-    print(f'Per-run |official - PyG (official options)|: '
-          f'max {np.abs(diffs).max():.2f} points')
+    if not args.skip_official_options:
+        diffs = 100 * (np.array(results[names[1]]) -
+                       np.array(results[names[0]]))
+        print(f'Per-run |official - PyG (official options)|: '
+              f'max {np.abs(diffs).max():.2f} points')
 
 
 if __name__ == '__main__':
