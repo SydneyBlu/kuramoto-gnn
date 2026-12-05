@@ -26,8 +26,10 @@ WebKB graphs are loaded through `torch_geometric.datasets.WebKB` with their 10
 standard splits and kept directed, matching the official `data_heterophilic.py`
 loader. `ogbn-arxiv` is loaded through `PygNodePropPredDataset` from the
 optional `ogb` package with the official split and made undirected as in the
-official `data.py`. On `ogbn-arxiv`, `--adjoint` and `--sparse` (CSR input)
-default to enabled so training fits comfortably inside a 6 GB GPU.
+official `data.py`. On `ogbn-arxiv`, `--adjoint` defaults to enabled.
+KuramotoGNN takes `edge_index` on all datasets by default: with CSR input
+(`--sparse`), PyTorch (2.10) forms the gradient w.r.t. the attention
+coefficients as a dense N x N matrix, which needs 107 GiB on ogbn-arxiv.
 
 Usage:
     python benchmark/kuramoto_gnn/other_datasets.py \
@@ -538,7 +540,7 @@ def parse_args():
     parser.add_argument('--sparse', action=argparse.BooleanOptionalAction,
                         default=None,
                         help='Pass CSR adjacency to KuramotoGNN (default: '
-                        'True for ogbn-arxiv, False for WebKB)')
+                        'False; see the module docstring)')
     parser.add_argument('--data_root', type=str,
                         default=osp.join(ROOT, 'data'))
     parser.add_argument('--threads', type=int, default=None)
@@ -561,7 +563,7 @@ def main():
     step_size = opt['step_size'] if args.step_size is None else args.step_size
     is_arxiv = (args.dataset == 'ogbn-arxiv')
     use_adjoint = is_arxiv if args.adjoint is None else args.adjoint
-    use_sparse = is_arxiv if args.sparse is None else args.sparse
+    use_sparse = bool(args.sparse)
 
     if epochs < 1:
         raise ValueError(f"'--epochs' must be positive (got {epochs})")

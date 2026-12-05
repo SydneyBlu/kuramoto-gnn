@@ -1,0 +1,58 @@
+== 2026-12-04 15:50:32 host sh03-13n07.int job 54746995 task pubmed_T32_kuramoto_omega0 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+== 2026-12-04 15:50:35 host sh03-12n15.int job 54746992 task pubmed_T32_kuramoto commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+== 2026-12-04 15:50:35 host sh03-12n09.int job 54746991 task pubmed_T16 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+== 2026-12-04 15:53:43 host sh03-12n09.int job 54746996 task pubmed_T32_diffusion commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+15:57:42 [54746991 pubmed_T16] pubmed_kuramoto_T16_seed1_2 exit 0
+16:04:07 [54746991 pubmed_T16] pubmed_kuramoto_omega0_T16_seed1_2 exit 0
+16:09:33 [54746992 pubmed_T32_kuramoto] pubmed_kuramoto_T32_seed0_1_2 exit 0
+16:09:33 [54746992 pubmed_T32_kuramoto] done exit 0
+16:10:06 [54746991 pubmed_T16] pubmed_diffusion_T16_seed1_2 exit 0
+16:10:06 [54746991 pubmed_T16] done exit 0
+16:10:08 [54746995 pubmed_T32_kuramoto_omega0] pubmed_kuramoto_omega0_T32_seed0_1_2 exit 0
+16:10:08 [54746995 pubmed_T32_kuramoto_omega0] done exit 0
+16:12:15 [54746996 pubmed_T32_diffusion] pubmed_diffusion_T32_seed0_1_2 exit 0
+16:12:15 [54746996 pubmed_T32_diffusion] done exit 0
+== 2026-12-05 01:46:48 host sh02-15n09.int job 54746985 task arxiv_seed0 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+01:47:40 [54746985 arxiv_seed0] arxiv_kuramoto_official_T8_seed0 exit 0
+01:47:40 [54746985 arxiv_seed0] done exit 0
+== 2026-12-05 01:50:29 host sh03-15n01.int job 54746986 task arxiv_seed1 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+01:51:05 [54746986 arxiv_seed1] arxiv_kuramoto_official_T8_seed1 exit 0
+01:51:05 [54746986 arxiv_seed1] done exit 0
+== 2026-12-05 02:01:16 host sh02-16n05.int job 54746987 task arxiv_seed2 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+02:02:07 [54746987 arxiv_seed2] arxiv_kuramoto_official_T8_seed2 exit 0
+02:02:07 [54746987 arxiv_seed2] done exit 0
+== 2026-12-05 02:04:46 host sh02-16n05.int job 54746997 task pubmed_T64 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+02:16:10 [54746997 pubmed_T64] pubmed_kuramoto_T64_seed0 exit 0
+02:26:57 [54746997 pubmed_T64] pubmed_kuramoto_omega0_T64_seed0 exit 0
+02:37:37 [54746997 pubmed_T64] pubmed_diffusion_T64_seed0 exit 0
+02:37:37 [54746997 pubmed_T64] done exit 0
+== 2026-12-05 02:41:14 host sh02-02n47.int job 54746998 task plot_pubmed commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+02:41:54 [54746998 plot_pubmed] plot_pubmed exit 0
+02:41:54 [54746998 plot_pubmed] done exit 0
+== 2026-12-05 10:09:18 host sh02-13n13.int job 54826687 task pubmed_T64_seed1 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+== 2026-12-05 10:15:15 host sh02-16n06.int job 54826688 task pubmed_T64_seed2 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+== 2026-12-05 10:15:15 host sh02-13n12.int job 54827112 task arxiv_edge_seed0 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:20:18 [54826687 pubmed_T64_seed1] pubmed_kuramoto_T64_seed1 exit 0
+10:21:13 [54827112 arxiv_edge_seed0] arxiv_kuramoto_official_T8_edge_seed0 exit 0
+10:21:13 [54827112 arxiv_edge_seed0] done exit 0
+10:26:39 [54826688 pubmed_T64_seed2] pubmed_kuramoto_T64_seed2 exit 0
+== 2026-12-05 10:26:59 host sh02-16n05.int job 54827114 task arxiv_edge_seed1 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:30:39 [54826687 pubmed_T64_seed1] pubmed_kuramoto_omega0_T64_seed1 exit 0
+10:32:53 [54827114 arxiv_edge_seed1] arxiv_kuramoto_official_T8_edge_seed1 exit 0
+10:32:53 [54827114 arxiv_edge_seed1] done exit 0
+10:37:26 [54826688 pubmed_T64_seed2] pubmed_kuramoto_omega0_T64_seed2 exit 0
+10:40:49 [54826687 pubmed_T64_seed1] pubmed_diffusion_T64_seed1 exit 0
+10:40:49 [54826687 pubmed_T64_seed1] done exit 0
+== 2026-12-05 10:44:16 host sh02-13n13.int job 54827116 task arxiv_edge_seed2 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:48:07 [54826688 pubmed_T64_seed2] pubmed_diffusion_T64_seed2 exit 0
+10:48:07 [54826688 pubmed_T64_seed2] done exit 0
+10:50:03 [54827116 arxiv_edge_seed2] arxiv_kuramoto_official_T8_edge_seed2 exit 0
+10:50:03 [54827116 arxiv_edge_seed2] done exit 0
+== 2026-12-05 10:51:29 host sh02-02n48.int job 54826689 task plot_pubmed commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:52:17 [54826689 plot_pubmed] plot_pubmed exit 0
+10:52:17 [54826689 plot_pubmed] done exit 0
+== 2026-12-05 10:54:35 host sh02-13n13.int job 54827118 task arxiv_edge_kuramoto commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+10:59:45 [54827118 arxiv_edge_kuramoto] arxiv_kuramoto_T8_edge_seed0 exit 0
+11:04:18 [54827118 arxiv_edge_kuramoto] arxiv_kuramoto_T8_edge_seed1 exit 0
+11:08:31 [54827118 arxiv_edge_kuramoto] arxiv_kuramoto_T8_edge_seed2 exit 0
+11:08:31 [54827118 arxiv_edge_kuramoto] done exit 0

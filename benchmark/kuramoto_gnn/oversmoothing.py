@@ -22,9 +22,11 @@ Figure 3 of the blog post) for each integration time T or depth L:
 
 For each run, the test accuracy and the over-smoothing measures of the
 decoder input (see `common.smoothness`) are taken at the best validation
-epoch. KuramotoGNN and diffusion use the sparse CSR input, which keeps memory
-constant in the number of edges per solver stage; the depth baselines take
-`data.edge_index`.
+epoch. KuramotoGNN and diffusion use the sparse CSR input, which keeps the
+memory of each forward solver stage constant in the number of edges; the depth
+baselines take `data.edge_index`. Their backward pass forms the gradient w.r.t.
+the attention coefficients as a dense N x N matrix (1.5 GB on PubMed; see
+`other_datasets.py`).
 
 Usage:
     python oversmoothing.py --out results/oversmoothing/runs.json

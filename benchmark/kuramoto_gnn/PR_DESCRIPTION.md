@@ -106,7 +106,7 @@ The benchmark and experiment scripts behind these numbers, with raw logs, are on
 ## Limitations
 
 * **Memory.** Direct backpropagation stores every solver stage, so memory grows linearly with `time / step_size` (240 MiB at T = 8 to 1.3 GiB at T = 64 on Cora). `adjoint=True` keeps memory constant (126 MiB) at about 35% more time per step.
-* **Sparse inputs.** The `torch.sparse` path uses 15–25% less GPU memory on Cora. It is about 2x slower on GPU and 3.5x slower on CPU than `edge_index`, because backpropagating to `torch.sparse` values is slow. The docstring notes this.
+* **Sparse inputs.** The `torch.sparse` path uses 15–25% less GPU memory on Cora. It is about 2x slower on GPU and 3.5x slower on CPU than `edge_index`. With attention (the default), the backward pass of `torch.sparse.mm` (PyTorch 2.10) forms the gradient w.r.t. the coupling coefficients as a dense N × N matrix: 29 MB on Cora, 1.5 GB on PubMed, and 107 GiB on ogbn-arxiv. The docstring therefore recommends `edge_index` or `SparseTensor` inputs for large graphs; with `edge_index`, training on ogbn-arxiv needs 5.4–9.5 GiB.
 * **Step size with `normalize_over="source"`.** A node's coupling coefficients can then sum to much more than one (up to 34.8 on Cora), and fixed-step solvers need much smaller steps: on Cora at T = 8, Euler trains only with step size 0.1. The docstring warns about this.
 * **Differentiability.** `mean_field=True` is not differentiable where `Σ_j a_ij exp(i x_j)` vanishes, as in the official code.
 * **Not ported.** The official code also has cosine and Pearson attention variants, and initializes the query and key weights to 1e-5; the PR doesn't implement these. The docstring mentions the initialization.

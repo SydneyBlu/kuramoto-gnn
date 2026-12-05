@@ -1,0 +1,55 @@
+[
+ {
+  "dataset": "ogbn-arxiv",
+  "model": "kuramoto",
+  "split": 0,
+  "seed": 1,
+  "epoch": 100,
+  "train": 0.6745691895484924,
+  "val": 0.6725728511810303,
+  "test": 0.6662551760673523,
+  "epochs_run": 100,
+  "final_loss": 1.1695131063461304,
+  "time_per_epoch": 2.7497755330987275,
+  "peak_gpu_mib": 5575.83837890625,
+  "config": {
+   "device": "cuda",
+   "undirected": true,
+   "flip_edge_index": false,
+   "sparse": false,
+   "optimizer": "adam",
+   "lr": 0.005451476553977102,
+   "weight_decay": 0.0,
+   "epochs": 100,
+   "patience": 100,
+   "grad_clip": 5.0,
+   "hidden_channels": 64,
+   "coupling": 0.9,
+   "time": 8.0,
+   "input_dropout": 0.0,
+   "dropout": 0.11594990901233933,
+   "method": "dopri5",
+   "step_size": null,
+   "heads": 2,
+   "attention_channels": 32,
+   "add_self_loops": true,
+   "adjoint": true,
+   "solver_kwargs": {
+    "rtol": 1.1353558848254958e-05,
+    "atol": 0.0011353558848254956,
+    "adjoint_method": "rk4",
+    "adjoint_options": {
+     "step_size": 1.0
+    },
+    "adjoint_rtol": 1e-09,
+    "adjoint_atol": 1e-07
+   },
+   "zero_omega": false,
+   "normalization": "softmax",
+   "normalize_over": "target",
+   "mean_field": false,
+   "detach_omega": false,
+   "clamp": false
+  }
+ }
+]

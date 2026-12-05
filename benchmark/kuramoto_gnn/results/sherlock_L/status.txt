@@ -1,0 +1,6 @@
+== 2026-12-05 01:39:54 host sh03-15n01.int job 54712703 commit 3b84d330a (kuramoto-gnn-comparison; torch_geometric/ identical to kuramoto-gnn 8b3c02a33)
+01:40:33 fetch_arxiv exit 0
+01:40:48 arxiv_mlp_e500 exit 0
+01:41:46 arxiv_gcn_e500 exit 0
+01:41:54 arxiv_kuramoto_T8 exit 0
+01:41:54 done exit 0

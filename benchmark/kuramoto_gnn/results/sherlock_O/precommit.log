@@ -1,0 +1,42 @@
+Collecting pre-commit
+  Using cached pre_commit-4.7.0-py2.py3-none-any.whl.metadata (1.2 kB)
+Collecting cfgv>=2.0.0 (from pre-commit)
+  Using cached cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+Collecting identify>=1.0.0 (from pre-commit)
+  Using cached identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+Collecting nodeenv>=0.11.1 (from pre-commit)
+  Using cached nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+Requirement already satisfied: pyyaml>=5.1 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from pre-commit) (6.0.3)
+Collecting virtualenv>=20.10.0 (from pre-commit)
+  Downloading virtualenv-21.16.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit)
+  Using cached distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+Requirement already satisfied: filelock<5,>=3.24.2 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from virtualenv>=20.10.0->pre-commit) (4.2.4)
+Requirement already satisfied: packaging>=26.3 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from virtualenv>=20.10.0->pre-commit) (26.3)
+Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit)
+  Using cached platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit)
+  Downloading python_discovery-1.9.10-py3-none-any.whl.metadata (4.2 kB)
+Using cached pre_commit-4.7.0-py2.py3-none-any.whl (226 kB)
+Using cached cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+Using cached identify-2.6.20-py2.py3-none-any.whl (99 kB)
+Using cached nodeenv-1.12.0-py3-none-any.whl (39 kB)
+Downloading virtualenv-21.16.0-py3-none-any.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 20.6 MB/s  0:00:00
+Using cached distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+Using cached platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Downloading python_discovery-1.9.10-py3-none-any.whl (100 kB)
+Installing collected packages: distlib, python-discovery, platformdirs, nodeenv, identify, cfgv, virtualenv, pre-commit
+
+Successfully installed cfgv-3.5.0 distlib-0.4.4 identify-2.6.20 nodeenv-1.12.0 platformdirs-4.14.9 pre-commit-4.7.0 python-discovery-1.9.10 virtualenv-21.16.0
+An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?
+Check the log at $L_SCRATCH_JOB/pre-commit-home/pre-commit.log
+bash: line 3: docs/source/modules/contrib.rst: Permission denied
+bash: line 4: examples/contrib/README.md: Permission denied
+bash: line 5: examples/contrib/kuramoto_gnn.py: Permission denied
+bash: line 6: test/contrib/nn/conv/test_kuramoto_conv.py: Permission denied
+bash: line 7: test/contrib/nn/models/test_kuramoto_gnn.py: Permission denied
+bash: line 8: torch_geometric/contrib/nn/conv/__init__.py: Permission denied
+bash: line 9: torch_geometric/contrib/nn/conv/kuramoto_conv.py: Permission denied
+bash: line 10: torch_geometric/contrib/nn/models/__init__.py: Permission denied
+bash: line 11: torch_geometric/contrib/nn/models/kuramoto_gnn.py: Permission denied

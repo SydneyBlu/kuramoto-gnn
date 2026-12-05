@@ -1,0 +1,13 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:18: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+device: cuda, dataset: PubMed
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:254: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  best['final_loss'] = float(loss)
+{"epoch": 155, "train": 1.0, "val": 0.800000011920929, "test": 0.7860000133514404, "dirichlet": 0.1778142487397238, "mad": 0.19703062456155696, "zero_rows": 0.0, "final_loss": 0.07296035438776016, "time_per_epoch": 0.8841711757704616, "dataset": "PubMed", "model": "diffusion", "value": 16.0, "seed": 1}
+{"epoch": 188, "train": 1.0, "val": 0.8040000200271606, "test": 0.7870000600814819, "dirichlet": 0.17715595308752982, "mad": 0.19983643991477784, "zero_rows": 0.0, "final_loss": 0.032633330672979355, "time_per_epoch": 0.8836697689257562, "dataset": "PubMed", "model": "diffusion", "value": 16.0, "seed": 2}
+
+model            T/layers  test acc (%)   Dirichlet   MAD    s/epoch
+diffusion              16   78.7 ± 0.1     1.77e-01  0.198   0.884

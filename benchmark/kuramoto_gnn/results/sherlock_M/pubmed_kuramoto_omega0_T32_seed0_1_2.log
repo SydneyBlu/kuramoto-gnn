@@ -1,0 +1,24 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:18: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.test.index
+Processing...
+Done!
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+device: cuda, dataset: PubMed
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:254: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  best['final_loss'] = float(loss)
+{"epoch": 138, "train": 0.98333340883255, "val": 0.7800000309944153, "test": 0.7520000338554382, "dirichlet": 0.177612979914983, "mad": 0.2314085331546888, "zero_rows": 0.0, "final_loss": 0.08668966591358185, "time_per_epoch": 1.887928724521771, "dataset": "PubMed", "model": "kuramoto_omega0", "value": 32.0, "seed": 0}
+{"epoch": 77, "train": 0.9500000476837158, "val": 0.7500000596046448, "test": 0.7190000414848328, "dirichlet": 0.17391050247352793, "mad": 0.20958473406169698, "zero_rows": 0.0, "final_loss": 0.08455805480480194, "time_per_epoch": 1.887829658575356, "dataset": "PubMed", "model": "kuramoto_omega0", "value": 32.0, "seed": 1}
+{"epoch": 133, "train": 0.98333340883255, "val": 0.7820000648498535, "test": 0.7490000128746033, "dirichlet": 0.17665540720025802, "mad": 0.2281943471857999, "zero_rows": 0.0, "final_loss": 0.03276943042874336, "time_per_epoch": 1.888066333020106, "dataset": "PubMed", "model": "kuramoto_omega0", "value": 32.0, "seed": 2}
+
+model            T/layers  test acc (%)   Dirichlet   MAD    s/epoch
+kuramoto_omega0        32   74.0 ± 1.8     1.76e-01  0.223   1.888

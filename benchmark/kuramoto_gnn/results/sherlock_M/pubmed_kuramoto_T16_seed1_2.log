@@ -1,0 +1,23 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:18: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.test.index
+Processing...
+Done!
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+device: cuda, dataset: PubMed
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:254: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  best['final_loss'] = float(loss)
+{"epoch": 166, "train": 1.0, "val": 0.812000036239624, "test": 0.784000039100647, "dirichlet": 0.17874301868386705, "mad": 0.3008637208403566, "zero_rows": 0.0, "final_loss": 0.05237893387675285, "time_per_epoch": 0.9206703202798963, "dataset": "PubMed", "model": "kuramoto", "value": 16.0, "seed": 1}
+{"epoch": 30, "train": 0.98333340883255, "val": 0.8180000185966492, "test": 0.7930000424385071, "dirichlet": 0.17742822418822193, "mad": 0.3331194830790368, "zero_rows": 0.0, "final_loss": 0.03588126599788666, "time_per_epoch": 0.9209367875009775, "dataset": "PubMed", "model": "kuramoto", "value": 16.0, "seed": 2}
+
+model            T/layers  test acc (%)   Dirichlet   MAD    s/epoch
+kuramoto               16   78.9 ± 0.6     1.78e-01  0.317   0.921
