@@ -82,14 +82,14 @@ Exact agreement with the official code also requires two steps outside the layer
 * With shared weights in eval mode, logits agree to 1.5e-5 (maximum absolute value 6.3), gradients of the training loss agree to 1e-8, and both take exactly 578 ODE function evaluations.
 * Trained on the same 10 random splits, with the same initializations and dropout masks, the official code reaches 80.56 ± 1.50% and this PR with the official options 80.54 ± 1.49% (mean ± population std over the splits). Per-split differences are 0.10 points on average and at most 0.30 points (3 of 985 test nodes). With the paper equation, this PR reaches 81.61 ± 1.58%.
 
-**Completed locally** (Python 3.14, PyTorch 2.10) on `24e49ee11`, which differs from `e0cd40a4e` only in the line wrapping of one help text. The two later commits (`4fe7a74ed`, `b581d4d16`) change the layer and add tests, so these checks have to be rerun on the final head:
-* `pytest` with `FULL_TEST=1`: 45 passed, without and with `torch_sparse`;
-* `pre-commit run --files <PR files>`: all hooks passed and no file changed on `8b3c02a33`. On `24e49ee11`, where `pre-commit` itself could not run, the hook tools run one by one passed except `yapf`, which asked to re-wrap the new help text; `e0cd40a4e` applies that wrapping;
+**Completed outside CI** (Python 3.14, PyTorch 2.10, a CPU node) on the head commit, `08ad2b28d`:
+* `pytest` with `FULL_TEST=1`: 53 passed, without and with `torch_sparse`;
+* `pre-commit run --files <PR files>` with the hooks of `.pre-commit-config.yaml`: all hooks passed and no file changed;
 * strict `mypy` on the two new modules: no issues, with and without `torch_sparse`. Three targeted `# type: ignore[override]` comments remain on `edge_update`, `message` and `message_and_aggregate`, whose signatures differ from the base class by design, since `MessagePassing` collects their arguments from them;
 * `mypy` as in `linting.yml`: the same 9 errors as on the base commit, none in the PR's files;
 * documentation build with `-W --keep-going`: both classes render in `modules/contrib.html`; the same 14 warnings as on the base commit, none in the PR's files, all caused by our environment (details in EXPERIMENTS);
 * `SparseTensor` and `torch.sparse` CSR against `edge_index` on Cora in float64: logits agree to 6e-17 and gradients to 5e-16 (relative) with the default attention, and 50 epochs of training in float32 reach the same accuracy (81.5%) with `SparseTensor` and `edge_index` inputs;
-* the example on CPU and on a GPU, with and without `--sparse`.
+* the example on CPU, with and without `--sparse` (and on a GPU at an earlier commit).
 
 **Pending upstream CI.** PyG's CI has not run on this PR. Its test jobs start once the PR is opened in `pyg-team/pytorch_geometric`, and a warning-free documentation build has to be confirmed there.
 
@@ -109,7 +109,7 @@ The scripts, per-seed results, and raw logs are on a separate branch and are not
 
 ## Checklist
 
-* [ ] Rerun the tests, `pre-commit`, `mypy`, and the documentation build outside CI on the final head commit (last runs: `24e49ee11`, and `8b3c02a33` for `pre-commit`; see Tests and checks).
+* [x] Rerun the tests, `pre-commit`, `mypy`, and the documentation build outside CI on the final head commit (`08ad2b28d`; see Tests and checks).
 * [ ] Add the PR number to the `CHANGELOG.md` entry once the PR is open.
 * [ ] PyG's CI on the PR.
 
