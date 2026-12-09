@@ -1,9 +1,9 @@
 # Protocol: does preserving variation help, and at what cost?
 
-**Status: v0 draft (pilot pending).** This protocol is frozen as v1 after the
-pilot (Section 8) and before any tuning or final run. Its SHA-256 is then
-recorded in every result. Later changes go to the deviations log (Section 11)
-with a date and a reason; they are never silent.
+**Status: v1, frozen on 2026-12-09** after the pilot (Section 8) and before
+any tuning or final run. Its SHA-256 is recorded in every result. Later
+changes go to the deviations log (Section 11) with a date and a reason; they
+are never silent.
 
 This study extends the reproduction of KuramotoGNN (Nguyen et al., AISTATS
 2024) in PyTorch Geometric. It does not claim the method as ours. It asks one
@@ -14,10 +14,19 @@ question:
 
 ## 1. Implementation version
 
-All runs use `KuramotoConv` / `KuramotoGNN` from branch `kuramoto-gnn` at the
-commit `LAYER_COMMIT` (filled in after the correctness fixes pass the
-validation job). Every result record stores the harness commit, the layer
-commit, the PyTorch and PyG versions, the device name and the protocol hash.
+All runs use `KuramotoConv` / `KuramotoGNN` at layer commit `8145167d1`:
+branch `kuramoto-gnn` (08ad2b28d) plus the correctness fixes (per-graph
+squareplus shift with an optional `batch`, edge weights only without
+attention and cast to the feature dtype, checks for non-finite time and step
+and for `node_dim`). Validation job 55243430 passed its tests, strict typing,
+documentation build and examples. Two checks fail there exactly as on the
+unfixed base commit (a float64 tolerance check for sparse inputs with
+source normalization or without attention, and import sorting in a file the
+fixes do not touch), and a diagnostic script that calls the internal
+`edge_updater` needs the new `batch=None` argument; none of these paths is
+used here (edge_index inputs, target normalization, softmax). Every result
+record stores the harness commit, the layer commit, the PyTorch and PyG
+versions, the device name and the protocol hash.
 
 ## 2. Hypotheses
 
@@ -245,7 +254,8 @@ without failures. Changes made after it, before the freeze:
 Observations recorded for the write-up, not acted on: GCN with 4 or more
 layers falls to chance level on Actor (selected epoch 1 to 5) with the pilot
 hyperparameters; the KuramotoGNN step check (0.5 vs. 1.0) agreed to three
-decimals on Cora.
+decimals on Cora, while on Actor at T = 32 the single runs differed by one
+point of test accuracy (selected epochs 82 and 241).
 
 ## 9. Reporting
 
