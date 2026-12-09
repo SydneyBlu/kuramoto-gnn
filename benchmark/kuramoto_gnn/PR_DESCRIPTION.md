@@ -79,7 +79,7 @@ Exact agreement with the official code also requires two steps outside the layer
 * `KuramotoGNN`, including clamping, edge weights, and lazy initialization.
 
 **Agreement with the official code.** This was tested in one configuration only: Cora, the official options, T = 8, K = 0.9, and `dopri5`. The environment was adapted: the official code targets PyTorch 1.8.1 and PyG 1.7, and we ran it on PyTorch 2.14.1 (a 9-epoch check also on PyTorch 2.10) with the three `torch_sparse` / `torch_scatter` functions it calls replaced by PyG equivalents.
-* With shared weights in eval mode, logits agree to 1.5e-5 (maximum absolute value 6.3), gradients of the training loss agree to 1e-8, and both take exactly 578 ODE function evaluations.
+* With shared weights in eval mode, logits agree to 1.6e-5 (maximum absolute value 6.3), gradients of the training loss agree to 1e-8, and both take exactly 578 ODE function evaluations.
 * Trained on the same 10 random splits, with the same initializations and dropout masks, the official code reaches 80.56 ± 1.50% and this PR with the official options 80.54 ± 1.49% (mean ± population std over the splits). Per-split differences are 0.10 points on average and at most 0.30 points (3 of 985 test nodes). With the paper equation, this PR reaches 81.61 ± 1.58%.
 
 **Completed outside CI** (Python 3.14, PyTorch 2.10, a CPU node) on the head commit, `08ad2b28d`:
