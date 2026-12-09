@@ -1,0 +1,13 @@
+torch 2.10.0 | torch_sparse 0.6.18
+Differences to edge_index inputs, as max |logit diff| / max relative gradient diff:
+Traceback (most recent call last):
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/sparse_conditioning_check.py", line 117, in <module>
+    f'{max_coefficient_sum(model):.1f}')
+       ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/sparse_conditioning_check.py", line 76, in max_coefficient_sum
+    alpha = conv.edge_updater(edge_index,
+                              query=conv.lin_query(h).view(-1, H, C),
+                              key=conv.lin_key(h).view(-1, H, C))
+TypeError: edge_updater() missing 1 required positional argument: 'batch'

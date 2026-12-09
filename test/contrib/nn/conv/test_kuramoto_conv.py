@@ -6,6 +6,7 @@ import torch
 import torch_geometric.typing
 from torch_geometric import EdgeIndex
 from torch_geometric.contrib.nn.conv import KuramotoConv
+from torch_geometric.contrib.nn.conv.kuramoto_conv import squareplus
 from torch_geometric.testing import onlyFullTest, onlyLinux, withPackage
 from torch_geometric.typing import SparseTensor
 from torch_geometric.utils import (
@@ -70,6 +71,66 @@ def get_graph():
     return x, edge_index
 
 
+def test_squareplus():
+    src = torch.randn(10, 2)
+    index = torch.tensor([0, 0, 1, 1, 1, 2, 2, 3, 3, 3])
+    out = squareplus(src, index)
+    assert out.size() == (10, 2)
+
+    # Agrees with the direct formula after the global shift:
+    expected = src - src.max()
+    expected = (expected + (expected.square() + 4).sqrt()) / 2
+    expected_sum = torch.zeros(4, 2).index_add(0, index, expected)
+    assert torch.allclose(out, expected / expected_sum[index], atol=1e-6)
+    out_sum = torch.zeros(4, 2).index_add(0, index, out)
+    assert torch.allclose(out_sum, torch.ones(4, 2))
+
+    empty = torch.empty(0, dtype=torch.long)
+    assert squareplus(torch.empty(0), empty).numel() == 0
+
+
+@pytest.mark.parametrize('shape', [(4, ), (4, 2)])
+def test_squareplus_batch(shape):
+    src1 = torch.randn(shape, requires_grad=True)
+    src2 = torch.randn((3, *shape[1:]), requires_grad=True) + 20.0
+    index1 = torch.tensor([0, 0, 1, 1])
+    index2 = torch.tensor([0, 1, 1])
+
+    out1 = squareplus(src1, index1)
+    out2 = squareplus(src2, index2)
+    expected = torch.cat([out1, out2], dim=0)
+
+    # Single graph with all-zero batch matches the unbatched result exactly:
+    assert torch.equal(
+        squareplus(src1, index1, batch=torch.zeros(4, dtype=torch.long)),
+        out1,
+    )
+
+    src = torch.cat([src1, src2], dim=0)
+    index = torch.cat([index1, index2 + 2])
+    batch = torch.tensor([0, 0, 0, 0, 1, 1, 1])
+
+    out = squareplus(src, index, batch=batch)
+    torch.testing.assert_close(out, expected, rtol=1e-5, atol=1e-6)
+    assert not torch.allclose(squareplus(src, index)[:4], out1)
+
+    grad1, grad2 = torch.autograd.grad(out.square().sum(), [src1, src2])
+    assert torch.isfinite(grad1).all() and torch.isfinite(grad2).all()
+
+
+@pytest.mark.parametrize('gap', [1e4, 1e20])
+def test_squareplus_large_score_gap(gap):
+    # Scores far below the global maximum keep their relative weights. The
+    # direct formula cancels to zero for `gap=1e4` and overflows for `1e20`:
+    src = torch.tensor([0.0, -gap, -gap], requires_grad=True)
+    index = torch.tensor([0, 1, 1])
+    out = squareplus(src, index)
+    assert torch.allclose(out, torch.tensor([1.0, 0.5, 0.5]))
+
+    grad, = torch.autograd.grad((out * torch.tensor([1., 2., 3.])).sum(), src)
+    assert torch.isfinite(grad).all()
+
+
 def test_kuramoto_conv():
     x, edge_index = get_graph()
     adj1 = to_torch_csc_tensor(edge_index, size=(6, 6))
@@ -88,12 +149,10 @@ def test_kuramoto_conv():
         adj3 = SparseTensor.from_edge_index(edge_index, sparse_sizes=(6, 6))
         assert torch.allclose(conv(x, adj3.t()), out, atol=1e-6)
 
-    # Given edge weights are used in place of attention coefficients:
+    # Edge weights require `attention=False`:
     edge_weight = torch.rand(edge_index.size(1))
-    conv2 = KuramotoConv(8, time=2.0, step_size=0.5, attention=False)
-    out = conv(x, edge_index, edge_weight)
-    assert torch.allclose(out, conv2(x, edge_index, edge_weight))
-    assert not torch.allclose(out, conv(x, edge_index))
+    with pytest.raises(ValueError, match="with 'attention=False'"):
+        conv(x, edge_index, edge_weight)
 
     with pytest.raises(ValueError, match='as their values'):
         conv(x, adj1.t(), edge_weight)
@@ -150,6 +209,40 @@ def test_kuramoto_conv_edge_weight():
     assert torch.allclose(out, expected, atol=1e-6)
 
 
+def test_kuramoto_conv_edge_weight_dtype():
+    _, edge_index = get_graph()
+    x = torch.randn(6, 8, dtype=torch.double)
+    edge_weight_f32 = torch.rand(edge_index.size(1), dtype=torch.float32)
+    edge_weight_f64 = edge_weight_f32.double()
+
+    conv = KuramotoConv(8, coupling=0.5, time=1.0, step_size=0.1,
+                        attention=False)
+    expected = conv(x, edge_index, edge_weight_f64)
+    assert expected.dtype == torch.double
+
+    # A float32 `edge_weight` is cast to `x.dtype` (float64 and float16):
+    out = conv(x, edge_index, edge_weight_f32)
+    assert out.dtype == torch.double
+    assert torch.allclose(out, expected, atol=1e-12)
+    out_f16 = conv(x.half(), edge_index, edge_weight_f32)
+    assert out_f16.dtype == torch.float16
+
+    # A float32-valued CSR adjacency is cast to `x.dtype` (float64):
+    adj_csr = to_torch_csr_tensor(edge_index.flip([0]), edge_weight_f32,
+                                  size=(6, 6))
+    out_csr = conv(x, adj_csr)
+    assert out_csr.dtype == torch.double
+    assert torch.allclose(out_csr, expected, atol=1e-12)
+
+    if torch_geometric.typing.WITH_TORCH_SPARSE:
+        # With `requires_grad`, `spmm` does not cast the values itself:
+        value = edge_weight_f32.clone().requires_grad_()
+        adj_t = SparseTensor.from_edge_index(edge_index, value, (6, 6)).t()
+        out_st = conv(x, adj_t)
+        assert out_st.dtype == torch.double
+        assert torch.allclose(out_st, expected, atol=1e-12)
+
+
 def test_kuramoto_conv_uncoupled():
     x, edge_index = get_graph()
     omega = torch.randn_like(x)
@@ -159,6 +252,39 @@ def test_kuramoto_conv_uncoupled():
     assert torch.allclose(conv(x, edge_index), x + 2.5 * x, atol=1e-6)
     out = conv(x, edge_index, omega=omega)
     assert torch.allclose(out, x + 2.5 * omega, atol=1e-6)
+
+
+@pytest.mark.parametrize('mean_field', [False, True])
+def test_kuramoto_conv_no_edges(mean_field):
+    # Without edges and self-loops, phases rotate with their natural
+    # frequencies exactly, and gradients stay finite:
+    x = torch.randn(4, 8, dtype=torch.double, requires_grad=True)
+    edge_index = torch.empty(2, 0, dtype=torch.long)
+    conv = KuramotoConv(8, time=1.0, step_size=0.25, attention=False,
+                        mean_field=mean_field, add_self_loops=False)
+
+    out = conv(x, edge_index)
+    assert torch.allclose(out, 2.0 * x, rtol=0, atol=1e-12)
+    grad, = torch.autograd.grad(out.sum(), x)
+    assert torch.allclose(grad, torch.full_like(x, 2.0), rtol=0, atol=1e-12)
+
+
+def test_kuramoto_conv_mean_field_zero_magnitude():
+    # Node 0 is coupled to two nodes of equal phase with opposite weights,
+    # such that `sum_j a_0j exp(i x_j) = 0`. The mean-field coupling term then
+    # vanishes, and backpropagation through `r_0 = 0` stays finite:
+    x = torch.randn(3, 8, dtype=torch.double)
+    x[2] = x[1]
+    x.requires_grad_()
+    edge_index = torch.tensor([[1, 2], [0, 0]])
+    edge_weight = torch.tensor([1.0, -1.0], dtype=torch.double)
+    conv = KuramotoConv(8, time=1.0, step_size=0.25, attention=False,
+                        mean_field=True, add_self_loops=False)
+
+    out = conv(x, edge_index, edge_weight)
+    assert torch.allclose(out, 2.0 * x, rtol=0, atol=1e-12)
+    grad, = torch.autograd.grad(out.sum(), x)
+    assert torch.allclose(grad, torch.full_like(x, 2.0), rtol=0, atol=1e-12)
 
 
 def test_kuramoto_conv_frequency_synchronization():
@@ -200,22 +326,71 @@ def test_kuramoto_conv_gradients():
     assert torch.allclose(x.grad, torch.ones_like(x))
 
 
-def test_kuramoto_conv_last_step():
+@pytest.mark.parametrize('method', ['euler', 'rk4'])
+def test_kuramoto_conv_last_step(method):
     x, edge_index = get_graph()
-    conv1 = KuramotoConv(8, time=1.25, method='euler', step_size=0.5)
-    conv2 = KuramotoConv(8, time=1.25, method='euler', step_size=0.25)
-    conv2.load_state_dict(conv1.state_dict())
+    conv = KuramotoConv(8, time=1.25, method=method, step_size=0.5)
+    out = conv(x, edge_index)
 
-    # Two steps of size 0.5 followed by one step of size 0.25:
-    out = conv1(x, edge_index)
-    conv1.time = 1.0
-    out1 = conv1(x, edge_index)
-    conv2.time = 1.0
-    conv2.step_size = 0.5
-    assert torch.allclose(conv2(x, edge_index), out1)
-    conv2.time = 1.25
-    assert not torch.allclose(conv2(x, edge_index), out1)
-    assert torch.allclose(conv2(x, edge_index), out)
+    A = dense_attention(conv, x, edge_index)
+
+    def func(h):
+        return dense_vector_field(h, x, A, conv.coupling)
+
+    # Two steps of size 0.5 followed by a shortened step of size 0.25:
+    expected = dense_integrate(func, x, time=1.0, num_steps=2, method=method)
+    expected = dense_integrate(func, expected, time=0.25, num_steps=1,
+                               method=method)
+    assert torch.allclose(out, expected, atol=1e-5)
+
+    # A full third step would end at time 1.5 instead:
+    overshoot = dense_integrate(func, x, time=1.5, num_steps=3, method=method)
+    assert not torch.allclose(out, overshoot, atol=1e-3)
+
+
+@pytest.mark.parametrize('normalize_over', ['target', 'source'])
+def test_kuramoto_conv_squareplus_batch(normalize_over):
+    torch.manual_seed(0)
+    x1 = torch.randn(4, 8)
+    edge_index1 = torch.tensor([[0, 1, 2, 3], [1, 2, 3, 0]])
+    x2 = torch.randn(5, 8) * 10.0
+    edge_index2 = torch.tensor([[0, 1, 2, 3, 4], [1, 2, 3, 4, 0]])
+
+    conv = KuramotoConv(8, time=1.0, step_size=0.5, heads=2,
+                        normalization='squareplus',
+                        normalize_over=normalize_over)
+    out1 = conv(x1, edge_index1)
+    out2 = conv(x2, edge_index2)
+    expected = torch.cat([out1, out2], dim=0)
+
+    x = torch.cat([x1, x2], dim=0)
+    edge_index = torch.cat([edge_index1, edge_index2 + x1.size(0)], dim=1)
+    batch = torch.cat([
+        torch.zeros(x1.size(0), dtype=torch.long),
+        torch.ones(x2.size(0), dtype=torch.long),
+    ])
+
+    out = conv(x, edge_index, batch=batch)
+    torch.testing.assert_close(out, expected, rtol=1e-5, atol=1e-6)
+
+    # Without `batch`, the larger scores of graph 2 change graph 1's output:
+    out_no_batch = conv(x, edge_index)
+    assert not torch.allclose(out_no_batch[:x1.size(0)], out1)
+
+    # Softmax still works when `batch` is passed:
+    conv_softmax = KuramotoConv(8, time=1.0, step_size=0.5, heads=2,
+                                normalization='softmax',
+                                normalize_over=normalize_over)
+    expected_sm = torch.cat([
+        conv_softmax(x1, edge_index1),
+        conv_softmax(x2, edge_index2),
+    ], dim=0)
+    torch.testing.assert_close(
+        conv_softmax(x, edge_index, batch=batch),
+        expected_sm,
+        rtol=1e-5,
+        atol=1e-6,
+    )
 
 
 def test_kuramoto_conv_invalid_arguments():
@@ -227,6 +402,42 @@ def test_kuramoto_conv_invalid_arguments():
         KuramotoConv(8, normalize_over='both')
     with pytest.raises(ValueError, match="'time' must be positive"):
         KuramotoConv(8, time=0.0)
+    with pytest.raises(ValueError, match="'time' must be positive"):
+        KuramotoConv(8, time=float('nan'))
+    with pytest.raises(ValueError, match="'time' must be positive"):
+        KuramotoConv(8, time=float('inf'))
+    with pytest.raises(ValueError, match="'step_size' must be positive"):
+        KuramotoConv(8, step_size=0.0)
+    with pytest.raises(ValueError, match="'step_size' must be positive"):
+        KuramotoConv(8, step_size=float('nan'))
+    with pytest.raises(ValueError, match="'step_size' must be positive"):
+        KuramotoConv(8, step_size=float('inf'))
+    with pytest.raises(ValueError, match="'in_channels' must be positive"):
+        KuramotoConv(-1)
+    with pytest.raises(ValueError, match="'heads' must be positive"):
+        KuramotoConv(8, heads=0)
+    with pytest.raises(ValueError, match="'attention_channels' must be"):
+        KuramotoConv(8, attention_channels=0)
+    with pytest.raises(ValueError, match="only supports aggr='add'"):
+        KuramotoConv(8, aggr='mean')
+    with pytest.raises(ValueError, match="only supports node_dim=0"):
+        KuramotoConv(8, node_dim=1)
+    with pytest.raises(ValueError, match="'decomposed_layers' > 1"):
+        KuramotoConv(8, decomposed_layers=2)
+
+    # The default aggregation and node_dim can also be passed explicitly:
+    assert KuramotoConv(8, aggr='add').aggr == 'add'
+    assert KuramotoConv(8, aggr='sum').aggr == 'sum'
+    assert KuramotoConv(8, node_dim=0).node_dim == 0
+
+    x, edge_index = get_graph()
+    conv = KuramotoConv(8)
+    with pytest.raises(ValueError, match=r"'batch' must have shape \[6\]"):
+        conv(x, edge_index, batch=torch.zeros(5, dtype=torch.long))
+    with pytest.raises(ValueError, match=r"'batch' must have shape \[6\]"):
+        conv(x, edge_index, batch=torch.zeros(7, dtype=torch.long))
+    with pytest.raises(ValueError, match=r"'batch' must have shape \[6\]"):
+        conv(x, edge_index, batch=torch.zeros(6, 1, dtype=torch.long))
 
 
 @pytest.mark.parametrize('attention', [True, False])

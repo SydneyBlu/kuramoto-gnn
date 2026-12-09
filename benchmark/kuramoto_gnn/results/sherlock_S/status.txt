@@ -1,0 +1,115 @@
+== 2026-12-09 00:22:31 host sh03-12n11.int [55243540 pilot cora shard 0]
+== 2026-12-09 00:22:31 host sh03-12n11.int [55243543 pilot actor shard 0]
+00:30:08 [55243540 pilot cora shard 0] run pilot cora (15 tasks) exit 0
+00:30:57 [55243540 pilot cora shard 0] cost pilot cora exit 0
+00:30:57 [55243540 pilot cora shard 0] done exit 0
+00:42:57 [55243543 pilot actor shard 0] run pilot actor (15 tasks) exit 0
+00:44:17 [55243543 pilot actor shard 0] cost pilot actor exit 0
+00:44:17 [55243543 pilot actor shard 0] done exit 0
+== 2026-12-09 01:14:21 host sh03-12n08.int [55246276 run tune cora 6 shard 0]
+== 2026-12-09 01:14:21 host sh03-12n08.int [55246277 run tune cora 6 shard 1]
+== 2026-12-09 01:14:24 host sh03-12n08.int [55248401 run tune cora 6 shard 2]
+== 2026-12-09 01:17:38 host sh03-12n04.int [55248644 run tune cora 6 shard 3]
+== 2026-12-09 01:17:38 host sh03-12n11.int [55248645 run tune cora 6 shard 4]
+== 2026-12-09 01:20:17 host sh03-13n06.int [55248403 run tune actor 12 shard 0]
+== 2026-12-09 01:22:53 host sh03-13n06.int [55248404 run tune actor 12 shard 1]
+== 2026-12-09 01:22:53 host sh03-12n03.int [55246273 run tune cora 6 shard 5]
+== 2026-12-09 01:22:53 host sh03-12n16.int [55248813 run tune actor 12 shard 2]
+== 2026-12-09 01:22:53 host sh03-12n16.int [55249196 run tune actor 12 shard 3]
+== 2026-12-09 01:28:17 host sh03-12n14.int [55249203 run tune actor 12 shard 4]
+== 2026-12-09 01:31:22 host sh03-12n15.int [55249204 run tune actor 12 shard 5]
+01:33:18 [55246276 run tune cora 6 shard 0] run tune cora shard 0/6 exit 0
+01:33:18 [55246276 run tune cora 6 shard 0] done exit 0
+01:34:13 [55246277 run tune cora 6 shard 1] run tune cora shard 1/6 exit 0
+01:34:13 [55246277 run tune cora 6 shard 1] done exit 0
+01:34:35 [55248644 run tune cora 6 shard 3] run tune cora shard 3/6 exit 0
+01:34:35 [55248644 run tune cora 6 shard 3] done exit 0
+== 2026-12-09 01:34:35 host sh03-12n06.int [55249715 run tune actor 12 shard 6]
+01:35:11 [55248645 run tune cora 6 shard 4] run tune cora shard 4/6 exit 0
+01:35:11 [55248645 run tune cora 6 shard 4] done exit 0
+01:36:22 [55248401 run tune cora 6 shard 2] run tune cora shard 2/6 exit 0
+01:36:22 [55248401 run tune cora 6 shard 2] done exit 0
+== 2026-12-09 01:37:12 host sh03-12n04.int [55249946 run tune actor 12 shard 7]
+== 2026-12-09 01:37:12 host sh03-12n07.int [55250135 run tune actor 12 shard 8]
+== 2026-12-09 01:37:12 host sh03-12n11.int [55250365 run tune actor 12 shard 9]
+== 2026-12-09 01:39:50 host sh03-12n08.int [55250371 run tune actor 12 shard 10]
+== 2026-12-09 01:39:50 host sh03-12n08.int [55246278 run tune actor 12 shard 11]
+01:40:10 [55246273 run tune cora 6 shard 5] run tune cora shard 5/6 exit 0
+01:40:10 [55246273 run tune cora 6 shard 5] done exit 0
+01:45:09 [55248813 run tune actor 12 shard 2] run tune actor shard 2/12 exit 0
+01:45:09 [55248813 run tune actor 12 shard 2] done exit 0
+01:45:53 [55249196 run tune actor 12 shard 3] run tune actor shard 3/12 exit 0
+01:45:53 [55249196 run tune actor 12 shard 3] done exit 0
+01:46:05 [55248403 run tune actor 12 shard 0] run tune actor shard 0/12 exit 0
+01:46:05 [55248403 run tune actor 12 shard 0] done exit 0
+01:47:34 [55248404 run tune actor 12 shard 1] run tune actor shard 1/12 exit 0
+01:47:34 [55248404 run tune actor 12 shard 1] done exit 0
+== 2026-12-09 01:51:00 host sh03-13n06.int [55251612 run final cora 5 shard 3]
+== 2026-12-09 01:51:00 host sh03-12n16.int [55250936 run final cora 5 shard 1]
+== 2026-12-09 01:51:00 host sh03-13n06.int [55251611 run final cora 5 shard 2]
+== 2026-12-09 01:51:00 host sh03-12n16.int [55250935 run final cora 5 shard 0]
+== 2026-12-09 01:51:01 host sh03-12n16.int [55250930 post cora shard 0]
+01:52:28 [55249203 run tune actor 12 shard 4] run tune actor shard 4/12 exit 0
+01:52:28 [55249203 run tune actor 12 shard 4] done exit 0
+== 2026-12-09 01:53:46 host sh03-12n14.int [55250929 run final cora 5 shard 4]
+01:56:09 [55249204 run tune actor 12 shard 5] run tune actor shard 5/12 exit 0
+01:56:09 [55249204 run tune actor 12 shard 5] done exit 0
+01:56:14 [55249715 run tune actor 12 shard 6] run tune actor shard 6/12 exit 0
+01:56:14 [55249715 run tune actor 12 shard 6] done exit 0
+01:57:38 [55250930 post cora shard 0] run ksweep cora (18 tasks) exit 0
+01:58:29 [55250930 post cora shard 0] cost final cora exit 0
+01:58:29 [55250930 post cora shard 0] done exit 0
+01:59:37 [55249946 run tune actor 12 shard 7] run tune actor shard 7/12 exit 0
+01:59:37 [55249946 run tune actor 12 shard 7] done exit 0
+01:59:50 [55250135 run tune actor 12 shard 8] run tune actor shard 8/12 exit 0
+01:59:50 [55250135 run tune actor 12 shard 8] done exit 0
+02:00:51 [55250365 run tune actor 12 shard 9] run tune actor shard 9/12 exit 0
+02:00:51 [55250365 run tune actor 12 shard 9] done exit 0
+02:02:38 [55246278 run tune actor 12 shard 11] run tune actor shard 11/12 exit 0
+02:02:38 [55246278 run tune actor 12 shard 11] done exit 0
+02:02:44 [55250371 run tune actor 12 shard 10] run tune actor shard 10/12 exit 0
+02:02:44 [55250371 run tune actor 12 shard 10] done exit 0
+02:04:50 [55251611 run final cora 5 shard 2] run final cora shard 2/5 exit 0
+02:04:50 [55251611 run final cora 5 shard 2] done exit 0
+02:04:58 [55251612 run final cora 5 shard 3] run final cora shard 3/5 exit 0
+02:04:58 [55251612 run final cora 5 shard 3] done exit 0
+02:05:25 [55250935 run final cora 5 shard 0] run final cora shard 0/5 exit 0
+02:05:25 [55250935 run final cora 5 shard 0] done exit 0
+02:05:54 [55250936 run final cora 5 shard 1] run final cora shard 1/5 exit 0
+02:05:54 [55250936 run final cora 5 shard 1] done exit 0
+== 2026-12-09 02:07:02 host sh03-12n03.int [55252741 run final actor 10 shard 1]
+== 2026-12-09 02:07:02 host sh03-12n10.int [55252976 run final actor 10 shard 2]
+== 2026-12-09 02:07:02 host sh03-13n06.int [55252740 run final actor 10 shard 0]
+== 2026-12-09 02:07:02 host sh03-13n06.int [55252738 post actor shard 0]
+02:08:18 [55250929 run final cora 5 shard 4] run final cora shard 4/5 exit 0
+02:08:18 [55250929 run final cora 5 shard 4] done exit 0
+== 2026-12-09 02:09:27 host sh03-12n16.int [55252986 run final actor 10 shard 4]
+== 2026-12-09 02:09:27 host sh03-12n16.int [55253200 run final actor 10 shard 5]
+== 2026-12-09 02:09:27 host sh03-12n02.int [55252985 run final actor 10 shard 3]
+== 2026-12-09 02:11:54 host sh03-12n14.int [55253204 run final actor 10 shard 6]
+== 2026-12-09 02:17:13 host sh03-12n15.int [55253205 run final actor 10 shard 7]
+02:20:22 [55252738 post actor shard 0] run ksweep actor (18 tasks) exit 0
+02:21:44 [55252738 post actor shard 0] cost final actor exit 0
+02:21:44 [55252738 post actor shard 0] done exit 0
+== 2026-12-09 02:25:29 host sh03-13n06.int [55253576 run final actor 10 shard 8]
+02:26:29 [55252740 run final actor 10 shard 0] run final actor shard 0/10 exit 0
+02:26:29 [55252740 run final actor 10 shard 0] done exit 0
+== 2026-12-09 02:28:14 host sh03-13n06.int [55252737 run final actor 10 shard 9]
+02:28:18 [55252741 run final actor 10 shard 1] run final actor shard 1/10 exit 0
+02:28:18 [55252741 run final actor 10 shard 1] done exit 0
+02:28:31 [55253200 run final actor 10 shard 5] run final actor shard 5/10 exit 0
+02:28:31 [55253200 run final actor 10 shard 5] done exit 0
+02:30:57 [55252986 run final actor 10 shard 4] run final actor shard 4/10 exit 0
+02:30:57 [55252986 run final actor 10 shard 4] done exit 0
+02:31:39 [55253204 run final actor 10 shard 6] run final actor shard 6/10 exit 0
+02:31:39 [55253204 run final actor 10 shard 6] done exit 0
+02:33:25 [55252976 run final actor 10 shard 2] run final actor shard 2/10 exit 0
+02:33:25 [55252976 run final actor 10 shard 2] done exit 0
+02:36:17 [55252985 run final actor 10 shard 3] run final actor shard 3/10 exit 0
+02:36:17 [55252985 run final actor 10 shard 3] done exit 0
+02:42:06 [55253205 run final actor 10 shard 7] run final actor shard 7/10 exit 0
+02:42:06 [55253205 run final actor 10 shard 7] done exit 0
+02:44:10 [55253576 run final actor 10 shard 8] run final actor shard 8/10 exit 0
+02:44:10 [55253576 run final actor 10 shard 8] done exit 0
+02:47:09 [55252737 run final actor 10 shard 9] run final actor shard 9/10 exit 0
+02:47:09 [55252737 run final actor 10 shard 9] done exit 0
