@@ -2,25 +2,23 @@
 
 Title: `Add KuramotoConv and KuramotoGNN to torch_geometric.contrib`
 
-Paste everything below the line into the PR body, then add the PR number to the `CHANGELOG.md` entry.
+Before opening: replace `<MEDIUM_DRAFT_LINK>` with the blog's Medium draft link. Paste everything below the line into the PR body, then add the PR number to the `CHANGELOG.md` entry.
 
 ---
 
 ## Summary
 
-This PR adds the Kuramoto oscillator operator and model from [From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach](https://arxiv.org/abs/2311.03260) (Nguyen et al., AISTATS 2024) to `torch_geometric.contrib`:
+This PR adds the Kuramoto oscillator operator and model from [From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach](https://arxiv.org/abs/2311.03260) (Nguyen et al., AISTATS 2024) to `torch_geometric.contrib`. The model treats node features as the phases of coupled oscillators with natural frequencies `Ω = X(0)`. The paper argues that this lets nodes synchronize in frequency instead of collapsing to a common phase, which reduces over-smoothing at long integration times.
 
-* `torch_geometric.contrib.nn.conv.KuramotoConv`: integrates
+* `torch_geometric.contrib.nn.conv.KuramotoConv`, a `MessagePassing` layer that integrates
   `dx_i/dt = ω_i + K Σ_j a_ij sin(x_j − x_i)` from `X(0)` to `X(T)` and returns `X(T)`.
-* `torch_geometric.contrib.nn.models.KuramotoGNN`: a linear encoder, one `KuramotoConv` and a linear decoder, as in the paper.
-* `examples/contrib/kuramoto_gnn.py`: Cora or another Planetoid dataset, with `edge_index` or sparse input (`--sparse`).
-* Tests in `test/contrib/nn/conv/test_kuramoto_conv.py` and `test/contrib/nn/models/test_kuramoto_gnn.py`, plus entries in `docs/source/modules/contrib.rst`, `examples/contrib/README.md` and `CHANGELOG.md`.
+* `torch_geometric.contrib.nn.models.KuramotoGNN`: a linear encoder, one `KuramotoConv`, an activation (ReLU by default), and a linear decoder, as in the paper.
+* `examples/contrib/kuramoto_gnn.py`: node classification on Cora or another Planetoid dataset, with `edge_index` or sparse input (`--sparse`).
+* Tests in `test/contrib/nn/conv/test_kuramoto_conv.py` and `test/contrib/nn/models/test_kuramoto_gnn.py`, entries in `examples/contrib/README.md` and `CHANGELOG.md`, and `edge_update` added to the excluded members in `docs/source/modules/contrib.rst` (the classes are documented through its existing `automodule` entries).
 
-KuramotoGNN treats node features as the phases of coupled oscillators.
-With natural frequencies `Ω = X(0)`, nodes can synchronize in frequency instead of collapsing to a common phase, which is the paper's argument for reduced over-smoothing at long integration times.
-In our experiments on Cora (linked below), learned natural frequencies preserve classification accuracy at long integration times. The measurements do not isolate over-smoothing as the cause of the accuracy decline of equal-frequency controls, though, and the trained dynamics do not reach frequency synchronization within the measured interval (T = 16).
+No new required dependencies. The blog post explaining the method and the implementation is at <MEDIUM_DRAFT_LINK>.
 
-## API
+## Public API
 
 ```python
 from torch_geometric.contrib.nn.conv import KuramotoConv
@@ -35,86 +33,84 @@ out = conv(x, edge_index, omega=omega)  # custom natural frequencies
 
 model = KuramotoGNN(dataset.num_features, 64, dataset.num_classes, time=8.0,
                     input_dropout=0.5, dropout=0.5, heads=8)
-logits = model(data.x, data.edge_index)
+logits = model(data.x, data.edge_index)  # [num_nodes, num_classes]
 ```
 
-Conventions, all stated in the docstrings:
+`KuramotoGNN` forwards every argument it does not use itself (e.g. `heads`, `method`, `adjoint`) to `KuramotoConv`, and accepts `in_channels=-1` for lazy initialization.
 
-* **Shapes.** Node features and natural frequencies are `[num_nodes, F]`; the output has the same shape as the input. `edge_index` is `[2, num_edges]`, `edge_weight` is `[num_edges]`.
-* **Direction.** With the default `flow="source_to_target"`, node `i` is coupled to the sources `j` of edges `(j, i)`, so messages flow from `edge_index[0]` to `edge_index[1]`.
-* **Sparse layout.** Sparse inputs use PyG's transposed layout: entry `(i, j)` holds the coupling of node `i` to node `j`, as returned by `ToSparseTensor`. For sparse inputs, each evaluation of the vector field is a single sparse–dense product `A [sin X ‖ cos X]`, using `sin(x_j − x_i) = sin x_j cos x_i − cos x_j sin x_i`, so no per-edge messages are materialized at each solver stage.
-* **Coupling coefficients.**
-  * By default, `a_ij` is scaled dot-product attention, computed once from `X(0)`, normalized per target node, and averaged over heads.
-  * Given `edge_weight` replaces attention. With `attention=False`, edge weights (or ones) are always used, which is the classical Kuramoto model on a weighted graph.
-  * For sparse inputs, the matrix values are the edge weights and require `attention=False`. With `attention=True`, sparse values are ignored.
-* **Solvers.**
-  * `euler` and `rk4` (the 3/8 rule, matching `torchdiffeq`) are built in. The last step is shortened to end exactly at `time`.
-  * Any other method (e.g. `dopri5`, as in the paper), and `adjoint=True`, go through `torchdiffeq.odeint` or `odeint_adjoint`, with `solver_kwargs` passed through.
+## Integration with PyG
 
-Options for the official implementation's settings: `mean_field`, `detach_omega`, `normalization="squareplus"`, `normalize_over="source"`, and `clamp` (on `KuramotoGNN`).
+* `KuramotoConv` subclasses `MessagePassing` (`aggr='add'`, `node_dim=0`) and follows its conventions. With the default `flow="source_to_target"`, node `i` is coupled to the sources `j` of edges `(j, i)`, i.e. messages flow from `edge_index[0]` to `edge_index[1]`. Sparse inputs use PyG's transposed layout, as returned by `ToSparseTensor`: entry `(i, j)` holds the coupling of node `i` to node `j`.
+* **Attention.** The coefficients `a_ij` are computed once per forward pass, from `X(0)`, through the `edge_updater` / `edge_update` hook and `torch_geometric.utils.softmax` (normalized over each target's incoming edges and averaged over heads), and reused at every solver stage.
+* **Coupling.** For `edge_index` inputs, `propagate` calls `message`, which computes `a_ij sin(x_j − x_i)` per edge. For sparse inputs, `message_and_aggregate` uses `sin(x_j − x_i) = sin x_j cos x_i − cos x_j sin x_i` to compute the coupling with a single `torch_geometric.utils.spmm` of `A` with `[sin X ‖ cos X]`, followed by elementwise operations, so no per-edge messages are materialized at each solver stage.
+* **Utilities.** Self-loops come from `add_remaining_self_loops`. `torch.sparse` inputs are converted with `to_edge_index` and re-sorted into CSR order once per forward pass with `index_sort` and `index2ptr`. The linear layers are `torch_geometric.nn.dense.linear.Linear`, and the activation comes from `activation_resolver`.
+* **Gradients.** By default, gradients flow to `X(0)` through all three of its roles: initial state, natural frequencies, and attention. With `adjoint=True`, the natural frequencies enter the vector field as a view (`omega.view_as(omega)`), so that `odeint_adjoint` does not count the path through the attention twice. A test checks adjoint against ordinary gradients.
 
-## Dependencies
+## Supported inputs and solvers
 
-No new required dependencies.
-
-* `torchdiffeq` is optional. It is imported only for methods other than `euler` and `rk4`, and for `adjoint=True`, with a clear error if it is missing. The default `rk4` path and the example's default settings run without it.
-* `torch_sparse` is optional, as everywhere in PyG. `SparseTensor` inputs are supported when it is installed, and the tests cover that path when `WITH_TORCH_SPARSE` is true.
+* **Graphs:** `edge_index` (also as `EdgeIndex`) with optional `edge_weight`; `torch.sparse` COO, CSR and CSC matrices; and `torch_sparse.SparseTensor` when `torch_sparse` is installed. For sparse matrices, the values are the edge weights and are used with `attention=False`; with `attention=True`, they are ignored.
+* **Coupling coefficients:** scaled dot-product attention (default); given `edge_weight`; or, with `attention=False`, the edge weights or ones (the classical Kuramoto model on a weighted graph).
+* **Natural frequencies:** `Ω = X(0)` by default, or any tensor of the same shape via `omega`.
+* **Solvers:** built-in `euler` and `rk4` (the 3/8 rule, matching `torchdiffeq`'s `rk4`), whose last step is shortened to end exactly at `time`, and which work with `torch.compile`. Any other `torchdiffeq` method (e.g. the paper's `dopri5`) and `adjoint=True` go through `torchdiffeq.odeint` / `odeint_adjoint`, with `solver_kwargs` passed through. `torchdiffeq` is optional and imported only then, with a clear error if it is missing.
 
 ## Paper equation vs. official implementation
 
-The official code ([Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach](https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach)) differs from the paper's equation in five settings:
+The layer defaults follow the paper's equation. The official code ([Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach](https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach)) differs in five settings, each available as an opt-in option and documented in the docstrings:
 
-* it uses a mean-field form of the coupling, which uses the averaged phase in place of the argument of the order parameter. The paper's appendix presents this form as a rewriting of the equation, but with the averaged phase it matches the equation only when neighboring phases are close;
-* it detaches Ω;
-* it clamps `X(0)` to `[0, π]`;
-* on Cora, it uses squareplus attention normalized over source nodes.
+| Option | Official behavior |
+| --- | --- |
+| `mean_field=True` | mean-field coupling `r_i sin(φ_i − x_i)` with the averaged phase `φ_i = Σ_j a_ij x_j`, which matches the equation only when neighboring phases are close |
+| `normalization="squareplus"` | squareplus instead of softmax attention (Cora) |
+| `normalize_over="source"` | attention normalized over each source node's outgoing edges (Cora) |
+| `detach_omega=True` | no gradient through `Ω` |
+| `clamp=True` (`KuramotoGNN`) | `X(0)` clamped to `[0, π]` |
 
-The layer defaults follow the paper's equation. Each official setting is available as an option and documented in the class docstring, so both can be used.
+Exact agreement with the official code also requires two steps outside the layer: initializing the query and key weights to `1e-5` (mentioned in the docstring), and passing `edge_index.flip(0)` on directed graphs, since the official code aggregates into `edge_index[0]`.
 
-## Validation
+**Not implemented:** cosine and Pearson attention (the official PubMed and Amazon Photo settings), batch normalization after the encoder and test-time early stopping of the integration (ogbn-arxiv), and the official guard that aborts after 10,000 evaluations of the vector field.
 
-* **Unit tests (20 test functions, parametrized).**
-  * They check against a dense reference implementation of the equation, for both solvers, both couplings, both normalizations and both directions.
-  * They check that `edge_index`, `edge_weight`, `torch.sparse` and `SparseTensor` inputs agree, including gradients with respect to the sparse values.
-  * They cover directed graphs, the uncoupled case (`dx/dt = ω`), frequency synchronization, shortening of the last step, invalid arguments and sparse size mismatches.
-  * They also cover `torchdiffeq` fixed-step and adaptive solvers, the adjoint (also on edgeless graphs), and `torch.compile`.
-* **Against the official code** (shared weights, eval mode, `dopri5`, the official Cora configuration):
-  * logits agree to 1.5e-5 (maximum absolute value 6.3);
-  * gradients of the training loss agree to 1e-8;
-  * both take exactly 578 ODE function evaluations.
-* **Training against the official code** (same 10 random splits, initializations and dropout masks, official training loop):
-  * official 80.56 ± 1.50 vs. this PR with the official options 80.54 ± 1.49;
-  * per-split differences of 0.10 points on average (at most 0.31);
-  * with the paper equation, 81.61 ± 1.58.
-* **Example.**
-  * On a CUDA GPU (A30 MIG slice): 82.6% test accuracy on Cora with `edge_index` (0.039 s/epoch), 81.9% with `--sparse`.
-  * On CPU, KuramotoGNN gets 81.4 ± 0.6 on the public split over 3 seeds, vs. 82.4 ± 0.8 for the 2-layer GCN under the same protocol.
-* **CI's checks, run in our environment** on the head commit, with Python 3.14 and PyTorch 2.10 (details in EXPERIMENTS, linked below). PyG's own CI has not run on this PR yet:
-  * `pytest` with `FULL_TEST=1`: 45 passed, without and with `torch_sparse` (built from source);
-  * `pre-commit run --files <PR files>` with the hooks of `.pre-commit-config.yaml`: all hooks passed, no file changed;
-  * strict `mypy` on the two new modules: no issues (see below);
-  * `mypy` as in `linting.yml`: the same 9 errors as the base commit, all in modules this PR does not touch (6 unused `type: ignore` comments and 3 errors that depend on the environment);
-  * the documentation build with `-W --keep-going`: both classes are rendered in `modules/contrib.html`, and the build reports the same 14 warnings as the base commit, none in the PR's files. They come from our environment, which cannot reproduce CI's: CI's Sphinx 5.1.1 does not run on Python 3.13 and later, so we used Sphinx 9.2.0; `nbsphinx` needs `pyzmq`, which has no wheel for our platform, so a stand-in registers only its configuration value, which leaves the tutorials' `nbgallery` directive unknown (4 errors) and the 8 tutorials it lists outside any toctree (8 warnings); and the build ran in parallel (`-j 4`, 2 warnings). A warning-free build has to be confirmed by CI.
-* **Sparse inputs in float64 on Cora** (`SparseTensor` and `torch.sparse` CSR vs. `edge_index`, logits and gradients):
-  * *Supported setting, stable step size.* With the default attention, whose coefficients sum to one for each node, and RK4 with step size 1, all sparse inputs agree with `edge_index` to 6e-17, and 50 epochs of training reach the same accuracy (81.5%) with both. The unit tests check this agreement in the same regime (normalization over target nodes, step sizes 0.1 to 0.5).
-  * *Deliberately ill-conditioned stress cases.* With coefficient sums far above one (attention normalized over source nodes, up to 34.8 per node, or random edge weights, up to 87.6) and the same coarse step size 1, the inputs differ by 2e-9 to 2e-6. These differences are not an error of the sparse path: a single evaluation of the vector field agrees to 2e-15, `edge_index` inputs alone change as much under a 1e-15 relative perturbation of the input, and with step size 0.02 all inputs agree to 7e-16 again.
+## Tests and checks
 
-Strict `mypy` (PyG's settings without the override that skips `contrib`, including `warn_unused_ignores`) reports no issues in the two new modules, with and without `torch_sparse` installed. The modules annotate `**kwargs` and `reset_parameters` and narrow sparse inputs with `isinstance`. Three targeted `# type: ignore[override]` comments remain, on `edge_update`, `message` and `message_and_aggregate`: `MessagePassing` collects the arguments of these hooks from their signatures, so their signatures differ from the base class by design, as in every `MessagePassing` layer. A comment above them says so.
+**Unit tests** (25 test functions, parametrized):
+* agreement with a dense reference implementation of the equation, for both built-in solvers, both couplings, both normalizations, and both normalization directions;
+* agreement of `edge_index`, `edge_weight`, `torch.sparse`, `EdgeIndex`, and `SparseTensor` inputs, including gradients with respect to the sparse values;
+* directed graphs, the uncoupled case (`dx/dt = ω`), frequency synchronization of strongly coupled oscillators, shortening of the last step, invalid arguments, and sparse size mismatches;
+* the built-in solvers against `torchdiffeq`'s fixed-step solvers, adaptive solvers, adjoint against ordinary gradients, the adjoint on edgeless graphs, and `torch.compile`;
+* `KuramotoGNN`, including clamping, edge weights, and lazy initialization.
 
-The benchmark and experiment scripts behind these numbers, with raw logs, are on a separate branch and are not part of this PR: [kuramoto-gnn-comparison/benchmark/kuramoto_gnn](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn) ([README](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/README.md), [EXPERIMENTS](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md)).
+**Agreement with the official code.** This was tested in one configuration only: Cora, the official options, T = 8, K = 0.9, and `dopri5`. The environment was adapted: the official code targets PyTorch 1.8.1 and PyG 1.7, and we ran it on PyTorch 2.14.1 (a 9-epoch check also on PyTorch 2.10) with the three `torch_sparse` / `torch_scatter` functions it calls replaced by PyG equivalents.
+* With shared weights in eval mode, logits agree to 1.5e-5 (maximum absolute value 6.3), gradients of the training loss agree to 1e-8, and both take exactly 578 ODE function evaluations.
+* Trained on the same 10 random splits, with the same initializations and dropout masks, the official code reaches 80.56 ± 1.50% and this PR with the official options 80.54 ± 1.49% (mean ± population std over the splits). Per-split differences are 0.10 points on average and at most 0.30 points (3 of 985 test nodes). With the paper equation, this PR reaches 81.61 ± 1.58%.
 
-## Limitations
+**Completed outside CI** (Python 3.14, PyTorch 2.10, a CPU node) on the head commit, `08ad2b28d`:
+* `pytest` with `FULL_TEST=1`: 53 passed, without and with `torch_sparse`;
+* `pre-commit run --files <PR files>` with the hooks of `.pre-commit-config.yaml`: all hooks passed and no file changed;
+* strict `mypy` on the two new modules: no issues, with and without `torch_sparse`. Three targeted `# type: ignore[override]` comments remain on `edge_update`, `message` and `message_and_aggregate`, whose signatures differ from the base class by design, since `MessagePassing` collects their arguments from them;
+* `mypy` as in `linting.yml`: the same 9 errors as on the base commit, none in the PR's files;
+* documentation build with `-W --keep-going`: both classes render in `modules/contrib.html`; the same 14 warnings as on the base commit, none in the PR's files, all caused by our environment (details in EXPERIMENTS);
+* `SparseTensor` and `torch.sparse` CSR against `edge_index` on Cora in float64: logits agree to 6e-17 and gradients to 5e-16 (relative) with the default attention, and 50 epochs of training in float32 reach the same accuracy (81.5%) with `SparseTensor` and `edge_index` inputs;
+* the example on CPU, with and without `--sparse` (and on a GPU at an earlier commit).
 
-* **Memory.** Direct backpropagation stores every solver stage, so memory grows linearly with `time / step_size` (240 MiB at T = 8 to 1.3 GiB at T = 64 on Cora). `adjoint=True` keeps memory constant (126 MiB) at about 35% more time per step.
-* **Sparse inputs.** The `torch.sparse` path uses 15–25% less GPU memory on Cora. It is about 2x slower on GPU and 3.5x slower on CPU than `edge_index`. With attention (the default), the backward pass of `torch.sparse.mm` (PyTorch 2.10) forms the gradient w.r.t. the coupling coefficients as a dense N × N matrix: 29 MB on Cora, 1.5 GB on PubMed, and 107 GiB on ogbn-arxiv. The docstring therefore recommends `edge_index` or `SparseTensor` inputs for large graphs; with `edge_index`, training on ogbn-arxiv needs 5.4–9.5 GiB.
-* **Step size with `normalize_over="source"`.** A node's coupling coefficients can then sum to much more than one (up to 34.8 on Cora), and fixed-step solvers need much smaller steps: on Cora at T = 8, Euler trains only with step size 0.1. The docstring warns about this.
-* **Differentiability.** `mean_field=True` is not differentiable where `Σ_j a_ij exp(i x_j)` vanishes, as in the official code.
-* **Not ported.** The official code also has cosine and Pearson attention variants, and initializes the query and key weights to 1e-5; the PR doesn't implement these. The docstring mentions the initialization.
+**Pending upstream CI.** PyG's CI has not run on this PR. Its test jobs start once the PR is opened in `pyg-team/pytorch_geometric`, and a warning-free documentation build has to be confirmed there.
+
+## Experimental findings
+
+On the Planetoid public splits (3 seeds), KuramotoGNN keeps its accuracy at long integration times on Cora and PubMed. At T = 64, it reaches 80.9% on Cora and 78.9% on PubMed, while controls with zero natural frequencies (`Ω = 0`, with sine or with linear diffusion coupling) fall to 74–75% and 72%. On CiteSeer, the controls hold their accuracy too. Setting `Ω = 0` removes both the differences between the nodes' frequencies and the input-dependent driving term `Ω = X(0)`, so the controls do not isolate the effect of distinct frequencies. GCNII with 64 layers matches or beats KuramotoGNN at its best T on all three datasets. In our measurements, the controls do not get smoother beyond T = 8 as they lose accuracy, and the trained dynamics do not frequency-synchronize within T = 16, so the results do not isolate the paper's proposed mechanism. Neither this PR nor the official code reached the paper's reported Cora accuracy in our runs (81.39% and 81.26% against 85.18% at T = 12, K = 1).
+
+The scripts, per-seed results, and raw logs are on a separate branch and are not part of this PR: [kuramoto-gnn-comparison/benchmark/kuramoto_gnn](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn) ([README](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/README.md), [EXPERIMENTS](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md)).
+
+## Known limitations
+
+* **Memory.** Direct backpropagation stores every solver stage, so memory grows linearly with `time / step_size`: on Cora (RK4, step size 1, CSR input, an A30 MIG slice), one training step peaks at 240 MiB at T = 8 and 1.3 GiB at T = 64. `adjoint=True` keeps it at 126 MiB, at about 35% more time per step.
+* **Sparse inputs on large graphs.** With attention, PyTorch (2.10) backpropagates to the values of a `torch.sparse` matrix through a dense N × N gradient: 28 MiB on Cora, 1.4 GiB on PubMed, and 107 GiB on ogbn-arxiv. The docstring therefore recommends `edge_index` or `SparseTensor` inputs for large graphs. With `edge_index`, training on ogbn-arxiv takes 5.4–9.5 GiB on a V100. On Cora (one training step at T = 8 and 32), the `torch.sparse` path uses 15–25% less GPU memory than `edge_index` but is about 2x slower on the GPU and 3.5x slower on one CPU thread.
+* **Step size with `normalize_over="source"`.** A node's coefficients can then sum to much more than one (up to 34.8 on Cora), and fixed-step solvers need much smaller steps: at T = 8, Euler trains only with step size 0.1. The docstring warns about this.
+* **Differentiability.** With `mean_field=True`, the magnitude `r_i = |Σ_j a_ij exp(i x_j)|` is not differentiable where the sum vanishes. This implementation backpropagates the subgradient zero there, while the official code's square root gives NaN gradients. The default coupling is smooth everywhere.
+* **Not ported.** The official settings listed above under "Not implemented".
 
 ## Checklist
 
-* [x] Tests, `pre-commit`, `mypy` and the documentation build run on the head commit outside CI (see Validation).
+* [x] Rerun the tests, `pre-commit`, `mypy`, and the documentation build outside CI on the final head commit (`08ad2b28d`; see Tests and checks).
 * [ ] Add the PR number to the `CHANGELOG.md` entry once the PR is open.
-* [ ] PyG's CI on the PR: its test jobs run only in `pyg-team/pytorch_geometric`, so they start once the PR is opened there.
+* [ ] PyG's CI on the PR.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
