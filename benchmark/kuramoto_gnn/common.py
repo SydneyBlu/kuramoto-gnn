@@ -52,16 +52,43 @@ def load_cora(device):
     return load_planetoid('Cora', device)
 
 
+OMEGA_MODES = ('x0', 'zero', 'shared', 'permuted')
+
+
 class KuramotoNet(KuramotoGNN):
-    r""":class:`KuramotoGNN` that also returns the decoder input, optionally
-    with all natural frequencies set to zero (phase synchronization)."""
-    def __init__(self, *args, zero_omega=False, **kwargs):
+    r""":class:`KuramotoGNN` that also returns the decoder input and supports
+    configurable natural frequencies :obj:`omega_mode` (:obj:`'x0'`,
+    :obj:`'zero'`, :obj:`'shared'`, or :obj:`'permuted'`)."""
+    def __init__(self, *args, zero_omega=False, omega_mode=None, **kwargs):
+        if omega_mode is None:
+            omega_mode = 'zero' if zero_omega else 'x0'
+        elif omega_mode not in OMEGA_MODES:
+            raise ValueError(f"Unknown omega_mode {omega_mode!r}; "
+                             f"expected one of {OMEGA_MODES}.")
+        elif zero_omega and omega_mode != 'zero':
+            raise ValueError(f"Cannot combine zero_omega=True with "
+                             f"omega_mode={omega_mode!r}.")
         super().__init__(*args, **kwargs)
-        self.zero_omega = zero_omega
+        self.omega_mode = omega_mode
+        self.zero_omega = omega_mode == 'zero'
+        self.register_buffer('_perm', None, persistent=False)
 
     def phases(self, x, adj):
         x = self.encoder(x)
-        omega = torch.zeros_like(x) if self.zero_omega else None
+        if self.omega_mode == 'x0':
+            omega = None
+        elif self.omega_mode == 'zero':
+            omega = torch.zeros_like(x)
+        elif self.omega_mode == 'shared':
+            omega = x.mean(dim=0, keepdim=True).expand_as(x)
+        else:  # 'permuted'
+            if self._perm is None or self._perm.size(0) != x.size(0):
+                gen = torch.Generator(device='cpu').manual_seed(0)
+                self._perm = torch.randperm(
+                    x.size(0), generator=gen, device='cpu').to(x.device)
+            elif self._perm.device != x.device:
+                self._perm = self._perm.to(x.device)
+            omega = x[self._perm]
         return x, omega
 
     def forward(self, x, adj):
@@ -73,13 +100,15 @@ class KuramotoNet(KuramotoGNN):
         return self.decoder(x), h
 
 
-def make_kuramoto(dataset, time=8.0, zero_omega=False, **kwargs):
+def make_kuramoto(dataset, time=8.0, zero_omega=False, omega_mode=None,
+                  **kwargs):
     r"""The configuration of blog Figure 5 (that of `examples/contrib`)."""
     options = dict(coupling=1.0, input_dropout=0.5, dropout=0.5,
                    method='rk4', step_size=1.0, heads=8)
     options.update(kwargs)
     return KuramotoNet(dataset.num_features, 64, dataset.num_classes,
-                       time=time, zero_omega=zero_omega, **options)
+                       time=time, zero_omega=zero_omega, omega_mode=omega_mode,
+                       **options)
 
 
 class DiffusionConv(KuramotoConv):
@@ -96,10 +125,12 @@ class DiffusionConv(KuramotoConv):
         return out[:, :-1] - out[:, -1:] * x  # A x - deg(A) x.
 
 
-def make_diffusion(dataset, time=8.0, **kwargs):
-    r""":obj:`make_kuramoto` with zero natural frequencies and the coupling
-    of :class:`DiffusionConv`, all other settings unchanged."""
-    model = make_kuramoto(dataset, time=time, zero_omega=True, **kwargs)
+def make_diffusion(dataset, time=8.0, omega_mode='zero', **kwargs):
+    r""":obj:`make_kuramoto` with the coupling of :class:`DiffusionConv` and
+    natural frequencies / source term controlled by :obj:`omega_mode`
+    (default :obj:`'zero'`, pure diffusion; :obj:`'x0'` adds the source term
+    :math:`\mathbf{X}(0)`), all other settings unchanged."""
+    model = make_kuramoto(dataset, time=time, omega_mode=omega_mode, **kwargs)
     conv = model.conv
     assert not conv.mean_field
     model.conv = DiffusionConv(
@@ -219,7 +250,8 @@ def smoothness(h, edge_index):
 def train_eval(model, data, adj, epochs=200, lr=0.01, weight_decay=5e-4,
                edge_index=None, restore_best=False):
     r"""Trains :obj:`model` (returning :obj:`(logits, representation)`) and
-    returns accuracies and over-smoothing measures at the best epoch.
+    returns accuracies, eval-mode training cross-entropy
+    (:obj:`train_loss_eval`), and over-smoothing measures at the best epoch.
     If :obj:`restore_best=True`, :obj:`model` ends with the weights of that
     epoch instead of those of the last epoch."""
     edge_index = data.edge_index if edge_index is None else edge_index
@@ -245,8 +277,11 @@ def train_eval(model, data, adj, epochs=200, lr=0.01, weight_decay=5e-4,
         times.append(time.perf_counter() - start)
         if best is None or accs[1] > best_val_acc:
             best_val_acc = accs[1]
+            train_loss_eval = float(
+                F.cross_entropy(out[data.train_mask], data.y[data.train_mask]))
             best = dict(epoch=epoch, train=accs[0], val=accs[1],
-                        test=accs[2], **smoothness(h, edge_index))
+                        test=accs[2], train_loss_eval=train_loss_eval,
+                        **smoothness(h, edge_index))
             if restore_best:
                 best_state = copy.deepcopy(model.state_dict())
     if restore_best:

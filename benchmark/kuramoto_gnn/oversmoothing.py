@@ -4,12 +4,21 @@ Trains on a Planetoid public split (Cora, CiteSeer or PubMed; protocol of
 Figure 5 of the blog post) for each integration time T or depth L:
 * `kuramoto`: KuramotoGNN with learned natural frequencies (Omega = X(0)).
 * `kuramoto_omega0`: the same model with all natural frequencies set to
-  zero. This control removes heterogeneous natural frequencies, which tests
-  their contribution to accuracy at long integration times.
+  zero. This removes both the differences between the nodes' frequencies
+  and the input-dependent driving term Omega = X(0).
+* `kuramoto_shared`: the same model with identical natural frequencies across
+  nodes (the node-wise mean of X(0) per channel). With the sine coupling,
+  this equals `kuramoto_omega0` plus a drift common to all nodes.
+* `kuramoto_permuted`: the same model with natural frequencies given by a
+  fixed random node permutation of X(0): heterogeneous frequencies with the
+  distribution of X(0), but not tied to each node's own features.
 * `diffusion`: the same model with zero natural frequencies and the coupling
   sin(x_j - x_i) replaced by x_j - x_i, i.e., graph diffusion with the same
   attention, encoder, decoder and solver (GRAND-l), which the paper relates
   to over-smoothing at long integration times.
+* `diffusion_source`: the same diffusion model with the source term
+  Omega = X(0), which keeps re-injecting each node's input without the
+  oscillator coupling.
 * `gcn`: GCNs with an increasing number of layers (64 hidden channels), the
   standard discrete-depth reference for over-smoothing. Deep GCNs are also
   hard to train, which these results do not separate from over-smoothing.
@@ -62,8 +71,9 @@ parser.add_argument(
     '--models', nargs='+',
     default=['kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn'],
     choices=[
-        'kuramoto', 'kuramoto_omega0', 'diffusion', 'gcn', 'antisymmetric',
-        'gcnii'
+        'kuramoto', 'kuramoto_omega0', 'kuramoto_shared',
+        'kuramoto_permuted', 'diffusion', 'diffusion_source', 'gcn',
+        'antisymmetric', 'gcnii'
     ])
 parser.add_argument('--times', type=float, nargs='+',
                     default=[1, 2, 4, 8, 16, 32, 64])
@@ -101,8 +111,14 @@ for name in args.models:
                 model = GCNIINet(dataset.num_features, 64, dataset.num_classes,
                                  num_layers=int(value)).to(device)
                 adj = data.edge_index
-            elif name == 'diffusion':
-                model = make_diffusion(dataset, time=float(value))
+            elif name in ('diffusion', 'diffusion_source'):
+                omega_mode = 'zero' if name == 'diffusion' else 'x0'
+                model = make_diffusion(dataset, time=float(value),
+                                       omega_mode=omega_mode)
+                model, adj = model.to(device), adj_t
+            elif name in ('kuramoto_shared', 'kuramoto_permuted'):
+                model = make_kuramoto(dataset, time=float(value),
+                                      omega_mode=name.split('_', 1)[1])
                 model, adj = model.to(device), adj_t
             else:
                 model = make_kuramoto(dataset, time=float(value),
