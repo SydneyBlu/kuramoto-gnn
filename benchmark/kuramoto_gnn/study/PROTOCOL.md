@@ -1,0 +1,228 @@
+# Protocol: does preserving variation help, and at what cost?
+
+**Status: v0 draft (pilot pending).** This protocol is frozen as v1 after the
+pilot (Section 8) and before any tuning or final run. Its SHA-256 is then
+recorded in every result. Later changes go to the deviations log (Section 11)
+with a date and a reason; they are never silent.
+
+This study extends the reproduction of KuramotoGNN (Nguyen et al., AISTATS
+2024) in PyTorch Geometric. It does not claim the method as ours. It asks one
+question:
+
+> Does preserving variation between node representations actually improve
+> prediction, and at what computational cost?
+
+## 1. Implementation version
+
+All runs use `KuramotoConv` / `KuramotoGNN` from branch `kuramoto-gnn` at the
+commit `LAYER_COMMIT` (filled in after the correctness fixes pass the
+validation job). Every result record stores the harness commit, the layer
+commit, the PyTorch and PyG versions, the device name and the protocol hash.
+
+## 2. Hypotheses
+
+They are hypotheses, not conclusions the write-up must reach. A supported
+negative result is reported as such.
+
+| | Question | Hypothesis | Evidence that would support it |
+|---|---|---|---|
+| H1 | Does Kuramoto propagation preserve distinctions between nodes? | KuramotoGNN's representations stay distinguishable over longer horizons than standard smoothing (GCN). | Relative spread `S` (Section 6.2) falls with GCN depth L = 2 → 16 but falls clearly less (or not at all) with KuramotoGNN horizon T over its range. Reported against each family's own axis and against propagation operations, never by equating T with L. |
+| H2 | Does that preservation help classification? | Preserved variation improves held-out accuracy rather than merely retaining irrelevant differences. | KuramotoGNN (K = 1) beats both the zero-coupling control and GCN at matched or larger propagation, with 95% paired bootstrap CIs excluding 0, **and** the Fisher class-separation `J` moves with accuracy. Higher `S` without higher accuracy or `J` counts **against** H2. |
+| H3 | Is the benefit worth the cost? | Any accuracy or stability benefit remains meaningful when runtime and memory are considered. | KuramotoGNN configurations lie on the accuracy-vs-cost Pareto front (training time per epoch, inference time, peak memory) rather than being dominated by MLP or GCN. |
+
+## 3. Datasets
+
+| | Cora (paper) | Actor (not in the paper) |
+|---|---|---|
+| Loader | `Planetoid(name='Cora')` | `torch_geometric.datasets.Actor` |
+| Size | 2,708 nodes, 1,433 features, 7 classes | 7,600 nodes, 932 features, 5 classes |
+| Split | public Planetoid split (140 / 500 / 1,000) | 10 fixed 60/20/20 splits (Pei et al., 2020) |
+| Edge homophily (literature) | 0.81 | 0.22 |
+| Run *r* = 0..9 | public split, seed *r* | split *r*, seed *r* |
+| Variability | initialization only | splits **and** initialization |
+
+Preprocessing, identical for both: row-normalized features
+(`NormalizeFeatures`), self-loops removed, edges made undirected
+(`to_undirected`). The edge homophily of the processed graphs is computed and
+reported, not just the literature values. Actor tests transfer to a graph
+whose connected nodes mostly have *different* labels, where smoothing along
+edges is expected to hurt.
+
+## 4. Models
+
+All models have hidden width 64, ReLU, and a node-wise `Linear(64, C)`
+classifier. The **representation `h`** is the classifier's input (after the
+last ReLU, before the last dropout), so it means the same thing for every
+model. Dropout `p` is applied to the input and to `h`.
+
+| Model | Architecture | Propagation |
+|---|---|---|
+| MLP | dropout → `Linear(F, 64)` → ReLU → `h` → dropout → `Linear(64, C)` | none |
+| GCN-L, L ∈ {2, 4, 8, 16} | dropout → `GCNConv(F, 64)` → ReLU → [dropout → `GCNConv(64, 64)` → ReLU] × (L−1) → `h` → dropout → `Linear(64, C)` | L sparse products |
+| KuramotoGNN-T, T ∈ {4, 8, 16, 32} | `KuramotoGNN`: dropout → `Linear(F, 64)` → `KuramotoConv` (K = 1, RK4, step 1.0, 8 heads, softmax over targets, self-loops) → ReLU → `h` → dropout → `Linear(64, C)` | 4·T/step vector-field evaluations, one sparse aggregation each |
+| K0-T, T ∈ {4, 8, 16, 32} | the same module with `coupling=0` | as KuramotoGNN-T (computed, multiplied by 0) |
+| Step check | KuramotoGNN-T with step 0.5 for T ∈ {8, 32} | twice as many evaluations |
+
+Notes that the write-up must carry:
+
+- **GCN differs from the textbook GCN**, whose last convolution outputs the
+  classes. Here every model shares a `Linear` head on a 64-dimensional `h`,
+  and L counts message-passing layers.
+- **T is not a depth.** The horizons bracket the earlier configuration (T = 8)
+  and extend to where the earlier Cora sweep separated the models. Results are
+  plotted per family on its own axis and against measured computation.
+- **The zero-coupling control is not the MLP.** With K = 0 and Ω = X(0),
+  dx/dt = X(0) integrates to X(T) = (1 + T) X(0) (RK4 is exact on constants).
+  Since ReLU is positively homogeneous, K0-T computes the same *function class*
+  as the MLP with `h` scaled by 1 + T. It differs in optimization: the scale
+  interacts with weight decay and the effective step size, and the unused
+  attention projections still exist (they get zero gradient and only weight
+  decay). So MLP vs. K0 measures parameterization effects, and K0 vs.
+  KuramotoGNN isolates the oscillator interaction. The K0 cost numbers are
+  not the cost of an MLP, since the coupling is still computed.
+- **Parameter counts** are reported (total, and the parameters that receive a
+  nonzero gradient), since equal widths do not mean equal capacity.
+
+## 5. Training and evaluation (identical for all models)
+
+- Full-batch training with `edge_index` input for every model (no CSR, which
+  backpropagates through a dense N×N gradient in PyTorch 2.10).
+- Adam, 300 epochs, no early stopping, cross-entropy on the training nodes.
+- **Checkpoint rule:** the epoch with the highest validation accuracy (earliest
+  on ties). Its weights are restored, and test accuracy, training accuracy and
+  all representation metrics are computed from them in eval mode. The
+  selected-epoch training loss is also recorded in eval mode.
+- float32. `torch.use_deterministic_algorithms(True, warn_only=True)` with
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8`; CUDA scatter reductions remain
+  nondeterministic, and the write-up says so.
+- Every run is appended to a JSON-lines file, **including failed runs** (NaN
+  loss, divergence, out of memory), with a `status` field and the error.
+
+## 6. Measurements
+
+### 6.1 Prediction
+
+Validation-selected test accuracy, as mean ± sample standard deviation
+(ddof = 1) over the 10 runs. Comparisons are paired by run *r*: mean paired
+difference, a 95% percentile bootstrap CI (10,000 resamples of the 10 pairs),
+and the number of runs where each model wins.
+
+### 6.2 Representation
+
+Computed on `h` of all nodes, in float64, at the selected checkpoint. Let
+`E` be the set of undirected edges without self-loops (each edge once), `N`
+the number of nodes and `h̄` the mean row.
+
+- **Normalized Dirichlet energy (edge-to-random-pair ratio)**
+
+  `R(H) = [ (1/|E|) Σ_{(i,j)∈E} ‖h_i − h_j‖² ] / [ (1/(N(N−1))) Σ_{i≠j} ‖h_i − h_j‖² ]`,
+
+  with the denominator computed as `(2N/(N−1)) · (1/N) Σ_i ‖h_i − h̄‖²`.
+  It is the graph Dirichlet energy `tr(Hᵀ L H)` per edge, divided by the mean
+  squared distance between random node pairs. It is invariant to scaling and
+  translation of `H`. `R < 1` means neighbours are more alike than random
+  pairs, and `R ≈ 1` means no alignment with the graph. It is undefined
+  (reported as NaN) when all rows are identical.
+- **Relative spread (collapse)**
+
+  `S(H) = Σ_i ‖h_i − h̄‖² / Σ_i ‖h_i‖² ∈ [0, 1]`.
+
+  It is scale-invariant and 0 exactly when all rows are equal, so
+  over-smoothing to a common vector drives it to 0. `R` cannot detect that
+  collapse, because it divides it out.
+- **Class separation (Fisher ratio)** on the test nodes:
+
+  `J(H) = Σ_c n_c ‖μ_c − μ‖² / Σ_c Σ_{i∈c} ‖h_i − μ_c‖²`.
+
+  It is scale-invariant and label-aware: it asks whether the variation that
+  remains lies between classes. It is descriptive only and never used for
+  selection.
+- **Continuity with the earlier sweep:** the degree-normalized Dirichlet
+  energy and MAD of `common.smoothness`, and the fraction of all-zero rows.
+
+Limitations, stated in the write-up:
+
+- High variation alone does not show useful information: `S` and `R` are
+  label-blind.
+- Low edgewise variation (`R < 1`) can be *desirable* within-class smoothing
+  on a homophilous graph such as Cora.
+- `J` measures linear, between-class scatter only.
+- All metrics describe the post-ReLU representation, at one checkpoint.
+
+### 6.3 Computation
+
+Measured in one dedicated job, on one GPU model, with nothing else running on
+the job's GPU. Each configuration uses its final hyperparameters, seed 0, run
+0's split, and the whole graph.
+
+- **Training time per epoch:** the median over 50 epochs (after 5 warm-up
+  epochs) of forward + backward + optimizer step, with
+  `torch.cuda.synchronize()`.
+- **Inference time:** the median over 50 full-graph eval-mode forward passes
+  under `torch.no_grad()`, after 5 warm-ups.
+- **Peak memory:** `torch.cuda.max_memory_allocated()` after
+  `reset_peak_memory_stats()`, separately for one training step and one
+  inference pass, in MiB (2²⁰ bytes), minus the memory allocated before the
+  step.
+- **Propagation operations:** sparse aggregations per forward pass (L for
+  GCN; counted vector-field evaluations for KuramotoGNN), checked against
+  4·⌈T/step⌉ for RK4.
+- The accuracy runs also record their total wall time and device name, as a
+  secondary measure.
+
+## 7. Tuning (validation data only; the same budget for every configuration)
+
+- Grid: lr ∈ {0.01, 0.005} × weight decay ∈ {5e-4, 5e-5} × dropout p ∈
+  {0.2, 0.5}, so 8 combinations.
+- Each of the 13 configurations per dataset (MLP, 4 GCN, 4 KuramotoGNN, 4 K0)
+  is tuned independently on 3 tuning runs: seeds 100–102, with the public
+  split on Cora and splits 0–2 on Actor. That is 8 × 3 = 24 runs per
+  configuration.
+- Selection: the highest mean validation accuracy over the 3 tuning runs; ties
+  go to the earlier combination in grid order. Test accuracy of tuning runs is
+  not recorded.
+- The step-0.5 variants reuse the hyperparameters of their step-1.0
+  configuration, since they test integration error, not tuning.
+- Final runs: r = 0..9 with the selected hyperparameters, so 15
+  configurations × 10 runs per dataset.
+
+## 8. Pilot (debugging and cost estimate only)
+
+One run (r = 0) per configuration, with lr 0.01, weight decay 5e-4 and
+p = 0.5, on both datasets, plus the cost pass. It checks for crashes, NaNs,
+chance-level accuracy and runtime. Pilot results are stored and their
+existence disclosed, but they are not evidence, and the protocol is frozen
+before the tuning runs.
+
+## 9. Reporting
+
+- **Figure A (prediction):** test accuracy vs. propagation, with one panel per
+  dataset, GCN against L and KuramotoGNN/K0 against T on separate axes, and
+  the MLP as a horizontal band (mean ± std).
+- **Figure B (representation):** `S`, `R` and `J` on the same axes as Figure A.
+- **Figure C (cost):** test accuracy against training time per epoch,
+  inference time and peak memory (log x), with the Pareto front marked.
+- A full table with every configuration, every metric, the parameter counts
+  and the number of failed runs. Failed or unstable configurations are shown,
+  never dropped; means are over the successful runs, with the failure count.
+
+## 10. Conditional: learnable coupling (exploratory, separate)
+
+A diagnostic coupling sweep K ∈ {0, 0.25, 0.5, 1, 2, 4} at T = 8 runs on the
+tuning runs only (validation accuracy, with the K = 1 hyperparameters). It is
+outside the main comparison, which keeps K = 1 as in the earlier experiments.
+
+- **Trigger:** the validation accuracy spans more than 2 points across K on
+  either dataset. Only then is a learnable scalar coupling investigated, on a
+  separate branch.
+- **What that variant needs:** a literature check before any novelty claim; a
+  stated initialization and constraint (e.g. K = softplus(κ), initialized at
+  K = 1); a test that gradients reach κ; a comparison against the
+  validation-tuned fixed K, not the default; and the learned K reported per
+  seed.
+- **No trigger, or no consistent gain:** that is a result, and no further
+  mechanism is added.
+
+## 11. Deviations log
+
+(empty)
