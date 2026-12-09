@@ -9,8 +9,20 @@
 Example:
     python compare_official.py --official_src \
         ~/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach/src
+
+Besides Cora, this runs the other datasets of Table 1 of the paper
+(`Citeseer`, `Pubmed`, `Computers`, `Photo` and `CoauthorCS`) with the
+official loader and split protocol. Their stored settings partly use
+attention types and batch normalization that `KuramotoGNN` does not
+implement (cosine similarity on `Pubmed`, Pearson correlation and batch
+normalization on `Photo`). For those, `--attention_type scaled_dot
+--no-batch_norm` compares both implementations under a setting that both
+support, and `--official_only` trains the official model alone with its
+stored settings.
 """
 import argparse
+import json
+import os
 import os.path as osp
 import time
 
@@ -19,6 +31,7 @@ import official_compat
 import torch
 import torch.nn.functional as F
 
+from torch_geometric.contrib.nn.conv.kuramoto_conv import FIXED_GRID_METHODS
 from torch_geometric.contrib.nn.models import KuramotoGNN
 
 parser = argparse.ArgumentParser()
@@ -41,6 +54,21 @@ parser.add_argument('--epochs', type=int, default=None,
                     help='Defaults to the official best parameters')
 parser.add_argument('--seed', type=int, default=0)
 parser.add_argument(
+    '--attention_type', type=str, default=None,
+    choices=['scaled_dot', 'cosine_sim', 'pearson'],
+    help="Override the stored attention type ('KuramotoConv' implements "
+    "'scaled_dot' only)")
+parser.add_argument(
+    '--batch_norm', action=argparse.BooleanOptionalAction, default=None,
+    help='Override the stored batch normalization after the encoder '
+    "('KuramotoGNN' has none)")
+parser.add_argument(
+    '--official_only', action='store_true',
+    help='Train only the official model, e.g., with stored settings that '
+    "'KuramotoGNN' cannot express")
+parser.add_argument('--out', type=str, default=None,
+                    help='JSON file for the per-run results (optional)')
+parser.add_argument(
     '--data_root', type=str,
     default=osp.join(osp.dirname(osp.realpath(__file__)), '..', '..', 'data',
                      'official'))
@@ -62,10 +90,28 @@ def make_opt():
                hidden_dim=args.hidden_dim, add_source=False,
                coupling_strength=args.coupling, kuramoto=1, is_webKB=False,
                split_rate=20, beltrami=False)
+    if args.attention_type is not None:
+        opt['attention_type'] = args.attention_type
+    if args.batch_norm is not None:
+        opt['batch_norm'] = args.batch_norm
     assert opt['block'] == 'attention' and opt['function'] == 'laplacian'
-    assert opt['attention_type'] == 'scaled_dot' and not opt['use_mlp']
-    assert not opt['batch_norm'] and not opt['fc_out']
+    assert not opt['use_mlp'] and not opt['fc_out']
+    if not args.official_only:  # Settings that `KuramotoGNN` can express:
+        assert opt['attention_type'] == 'scaled_dot', opt['attention_type']
+        assert not opt['batch_norm']
     return opt
+
+
+def make_solver_kwargs(opt):
+    kwargs = dict(rtol=opt['tol_scale'] * 1e-9, atol=opt['tol_scale'] * 1e-7)
+    if opt['adjoint']:  # As in `forward()` of the official `AttODEblock`:
+        kwargs.update(adjoint_method=opt['adjoint_method'],
+                      adjoint_rtol=opt['tol_scale_adjoint'] * 1e-9,
+                      adjoint_atol=opt['tol_scale_adjoint'] * 1e-7)
+        if opt['adjoint_method'] in FIXED_GRID_METHODS:
+            kwargs['adjoint_options'] = dict(
+                step_size=opt['adjoint_step_size'])
+    return kwargs
 
 
 def make_pyg_model(opt, dataset, paper_equation=False):
@@ -92,8 +138,7 @@ def make_pyg_model(opt, dataset, paper_equation=False):
         attention_channels=opt['attention_dim'],
         add_self_loops=opt['self_loop_weight'] > 0,
         adjoint=opt['adjoint'],
-        solver_kwargs=dict(rtol=opt['tol_scale'] * 1e-9,
-                           atol=opt['tol_scale'] * 1e-7),
+        solver_kwargs=make_solver_kwargs(opt),
         **kwargs,
     )
 
@@ -205,7 +250,10 @@ def main():
           f'{data.edge_index.size(1)} edges, T={args.time}, '
           f'K={args.coupling}, hidden={args.hidden_dim}, epochs={epochs}')
 
-    if not args.skip_numerics:
+    print(f"attention_type={opt['attention_type']}, "
+          f"batch_norm={opt['batch_norm']}, adjoint={opt['adjoint']}")
+
+    if not args.skip_numerics and not args.official_only:
         torch.manual_seed(args.seed)
         official = GNN(opt, dataset)
         model = make_pyg_model(opt, dataset)
@@ -215,20 +263,28 @@ def main():
 
     print('\n== Training (shared init, splits and dropout masks) ==')
     names = ['official', 'PyG (official options)', 'PyG (paper equation)']
-    if args.skip_official_options:
+    if args.skip_official_options or args.official_only:
         names.remove('PyG (official options)')
+    if args.official_only:
+        names.remove('PyG (paper equation)')
+    with_options = 'PyG (official options)' in names
     results = {name: [] for name in names}
-    loss_diffs = []
+    loss_diffs, records = [], []
+    # As in the official `data.py`, which draws the splits of the datasets
+    # without public splits (here with a new seed per run, as for Cora):
+    num_development = 5000 if args.dataset == 'CoauthorCS' else 1500
     for run in range(args.first_run, args.first_run + args.runs):
         split_seed = np.random.RandomState(args.seed + run).randint(0, 1000)
-        data = set_train_val_test_split(split_seed, data, num_development=1500,
+        data = set_train_val_test_split(split_seed, data,
+                                        num_development=num_development,
                                         num_per_class=opt['split_rate'])
         torch.manual_seed(args.seed + run)
         official = GNN(opt, dataset)
         models = [official]
-        if not args.skip_official_options:
+        if with_options:
             models.append(make_pyg_model(opt, dataset))
-        models.append(make_pyg_model(opt, dataset, paper_equation=True))
+        if 'PyG (paper equation)' in names:
+            models.append(make_pyg_model(opt, dataset, paper_equation=True))
         for model in models[1:]:
             copy_weights(official, model)
 
@@ -242,26 +298,48 @@ def main():
 
         forwards = [official_forward] + [pyg_forward] * (len(models) - 1)
         line, losses = [], []
+        record = dict(run=run, split_seed=int(split_seed), test_acc={},
+                      seconds={})
         for name, model, forward in zip(names, models, forwards):
             start = time.perf_counter()
             acc, loss = train_and_test(model, forward, data, opt, epochs, run)
+            seconds = time.perf_counter() - start
             results[name].append(acc)
             losses.append(loss)
-            line.append(
-                f'{name} {acc:.4f} ({time.perf_counter() - start:.0f}s)')
-        if not args.skip_official_options:
+            record['test_acc'][name] = acc
+            record['seconds'][name] = seconds
+            line.append(f'{name} {acc:.4f} ({seconds:.0f}s)')
+        if with_options:
             loss_diffs.append(
                 np.abs(np.array(losses[0]) - np.array(losses[1])).max())
+            record['max_train_loss_diff'] = float(loss_diffs[-1])
             line.append(
                 f'max train-loss diff official/PyG {loss_diffs[-1]:.1e}')
-        print(f'Run {run:02d} (split seed {split_seed:3d}): ' +
-              ', '.join(line))
+        print(
+            f'Run {run:02d} (split seed {split_seed:3d}): ' + ', '.join(line),
+            flush=True)
+        records.append(record)
+        if args.out is not None:  # Written after every run:
+            os.makedirs(osp.dirname(osp.abspath(args.out)), exist_ok=True)
+            settings = {
+                key: opt[key]
+                for key in ('dataset', 'time', 'coupling_strength',
+                            'hidden_dim', 'attention_type', 'batch_norm',
+                            'adjoint', 'adjoint_method', 'square_plus',
+                            'attention_norm_idx', 'optimizer', 'lr', 'decay')
+            }
+            settings.update(epochs=epochs, num_development=num_development,
+                            num_nodes=int(data.num_nodes),
+                            num_edges=int(data.edge_index.size(1)),
+                            official_only=args.official_only)
+            with open(args.out, 'w') as f:
+                json.dump(dict(settings=settings, runs=records), f, indent=1)
 
     print(f'\n== Test accuracy over {args.runs} runs ==')
     for name, accs in results.items():
         accs = 100 * np.array(accs)
         print(f'{name:24s} {accs.mean():.2f} ± {accs.std():.2f}')
-    if not args.skip_official_options:
+    if with_options:
         diffs = 100 * (np.array(results[names[1]]) -
                        np.array(results[names[0]]))
         print(f'Per-run |official - PyG (official options)|: '

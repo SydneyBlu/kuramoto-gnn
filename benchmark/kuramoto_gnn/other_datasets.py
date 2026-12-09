@@ -1,5 +1,6 @@
-r"""Evaluates PyG's `KuramotoGNN` on WebKB (Texas, Wisconsin, Cornell) and
-ogbn-arxiv, alongside matched 2-layer MLP and GCN baselines.
+r"""Evaluates PyG's `KuramotoGNN` on WebKB (Texas, Wisconsin, Cornell),
+ogbn-arxiv, and the heterophilous graphs roman-empire and amazon-ratings,
+alongside matched 2-layer MLP and GCN baselines.
 
 Reuses the hyperparameter mapping of `compare_official.py` for the official
 per-dataset configurations (`best_params.py`, `file_run_many_time_heterophilic`
@@ -27,6 +28,11 @@ standard splits and kept directed, matching the official `data_heterophilic.py`
 loader. `ogbn-arxiv` is loaded through `PygNodePropPredDataset` from the
 optional `ogb` package with the official split and made undirected as in the
 official `data.py`. On `ogbn-arxiv`, `--adjoint` defaults to enabled.
+`roman-empire` and `amazon-ratings` (Platonov et al., ICLR 2023; Table 7 of
+the paper) are loaded through `HeterophilousGraphDataset` (undirected) with
+their 10 standard splits. The official repository has no loader or settings
+for them, so they use the setup of `examples/contrib/kuramoto_gnn.py` (see
+`OFFICIAL_PARAMS`) and support all models except `kuramoto_official`.
 KuramotoGNN takes `edge_index` on all datasets by default: with CSR input
 (`--sparse`), PyTorch (2.10) forms the gradient w.r.t. the attention
 coefficients as a dense N x N matrix, which needs 107 GiB on ogbn-arxiv.
@@ -41,6 +47,9 @@ Usage:
     python benchmark/kuramoto_gnn/other_datasets.py \
         --dataset ogbn-arxiv --seeds 0 1 2 \
         --out results/other_datasets/ogbn_arxiv.json
+    python benchmark/kuramoto_gnn/other_datasets.py \
+        --dataset roman-empire --models kuramoto kuramoto_omega0 mlp gcn \
+        --out results/other_datasets/roman_empire.json
 """
 import argparse
 import contextlib
@@ -64,14 +73,16 @@ from torch_geometric.data.storage import (
     GlobalStorage,
     NodeStorage,
 )
-from torch_geometric.datasets import WebKB
+from torch_geometric.datasets import HeterophilousGraphDataset, WebKB
 from torch_geometric.nn import GCN
 from torch_geometric.utils import to_torch_csr_tensor, to_undirected
 
 from common import ROOT, get_device, seed_everything
 
 WEBKB_DATASETS = ('texas', 'wisconsin', 'cornell')
-ALL_DATASETS = WEBKB_DATASETS + ('ogbn-arxiv', )
+HETEROPHILOUS_DATASETS = ('roman-empire', 'amazon-ratings')
+SPLIT_DATASETS = WEBKB_DATASETS + HETEROPHILOUS_DATASETS  # 10 splits each
+ALL_DATASETS = WEBKB_DATASETS + ('ogbn-arxiv', ) + HETEROPHILOUS_DATASETS
 ALL_MODELS = ('kuramoto_official', 'kuramoto', 'kuramoto_omega0', 'mlp', 'gcn')
 KURAMOTO_MODELS = ('kuramoto_official', 'kuramoto', 'kuramoto_omega0')
 
@@ -86,7 +97,39 @@ KURAMOTO_MODELS = ('kuramoto_official', 'kuramoto', 'kuramoto_omega0')
 # `time` around 3.6760155951687636 (the value of `best_params.py`) and
 # `coupling_strength` in {0.5, 0.7, 0.9} on ogbn-arxiv; K = 0.9 is the
 # largest of these. All fields below are stored in each JSON record, and
-# `time`/`coupling`/`method`/`step_size`/`epochs`/`patience` can be overridden.
+# `time`/`coupling`/`method`/`step_size`/`epochs`/`patience`/`adjoint_method`/
+# `adjoint_step_size` can be overridden. The official repository has no
+# settings for roman-empire and amazon-ratings; their entries follow
+# `examples/contrib/kuramoto_gnn.py` (64 hidden channels, 8 heads, K = 1,
+# T = 8, RK4 with step size 1, Adam with learning rate 0.01 and weight decay
+# 5e-4, dropout 0.5), with up to 500 epochs and patience 100 for these
+# larger graphs.
+_EXAMPLE_PARAMS = dict(
+    hidden_dim=64,
+    heads=8,
+    attention_dim=None,
+    attention_norm_idx=0,
+    square_plus=False,
+    self_loop_weight=1,
+    input_dropout=0.5,
+    dropout=0.5,
+    batch_norm=False,
+    optimizer='adam',
+    lr=0.01,
+    decay=5e-4,
+    epoch=500,
+    patience=100,
+    method='rk4',
+    step_size=1.0,
+    time=8.0,
+    coupling_strength=1.0,
+    tol_scale=1.0,
+    adjoint=False,
+    adjoint_method=None,
+    adjoint_step_size=1.0,
+    tol_scale_adjoint=1.0,
+    early_stop_ode=False,
+)
 OFFICIAL_PARAMS = {
     'texas': dict(
         hidden_dim=256,
@@ -193,6 +236,8 @@ OFFICIAL_PARAMS = {
         early_stop_ode=True,
     ),
 }
+for _name in HETEROPHILOUS_DATASETS:
+    OFFICIAL_PARAMS[_name] = _EXAMPLE_PARAMS
 
 
 def unsupported_official_settings(dataset_name, opt):
@@ -382,7 +427,8 @@ def make_model(model_name, num_features, num_classes, opt, method, step_size,
 
 
 def load_dataset(name, data_root, device):
-    r"""Loads WebKB or ogbn-arxiv onto :obj:`device`.
+    r"""Loads WebKB, ogbn-arxiv, roman-empire or amazon-ratings onto
+    :obj:`device`.
 
     Returns :obj:`(data, num_features, num_classes, undirected)`.
     """
@@ -392,6 +438,13 @@ def load_dataset(name, data_root, device):
         data = dataset[0].to(device)
         # Official `data_heterophilic.py` keeps WebKB graphs directed.
         return data, int(dataset.num_features), int(dataset.num_classes), False
+
+    if name in HETEROPHILOUS_DATASETS:
+        path = osp.join(data_root, 'HeterophilousGraphDataset')
+        dataset = HeterophilousGraphDataset(root=path, name=name)
+        data = dataset[0].to(device)
+        # The loader makes the graphs undirected:
+        return data, int(dataset.num_features), int(dataset.num_classes), True
 
     try:
         from ogb.nodeproppred import PygNodePropPredDataset
@@ -428,7 +481,7 @@ def load_dataset(name, data_root, device):
 
 
 def get_split_masks(data, dataset_name, split):
-    if dataset_name in WEBKB_DATASETS:
+    if dataset_name in SPLIT_DATASETS:
         return (data.train_mask[:, split], data.val_mask[:, split],
                 data.test_mask[:, split])
     return data.train_mask, data.val_mask, data.test_mask
@@ -506,20 +559,20 @@ def check_torchdiffeq(models, method, use_adjoint):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description='Evaluate KuramotoGNN and baselines on WebKB and '
-        'ogbn-arxiv.')
+        description='Evaluate KuramotoGNN and baselines on WebKB, '
+        'ogbn-arxiv, roman-empire and amazon-ratings.')
     parser.add_argument('--dataset', type=str, required=True,
                         choices=ALL_DATASETS)
     parser.add_argument('--models', nargs='+', default=list(ALL_MODELS),
                         choices=ALL_MODELS)
     parser.add_argument('--splits', type=int, nargs='+',
                         default=list(range(10)),
-                        help='WebKB split indices (0..9); ignored for '
-                        'ogbn-arxiv')
+                        help='Split indices (0..9) of WebKB, roman-empire '
+                        'and amazon-ratings; ignored for ogbn-arxiv')
     parser.add_argument('--seeds', type=int, nargs='+', default=[0, 1, 2],
                         help='Random seeds for ogbn-arxiv')
     parser.add_argument('--seed', type=int, default=0,
-                        help='Base seed for WebKB splits (seed + split)')
+                        help='Base seed for the splits (seed + split)')
     parser.add_argument('--epochs', type=int, default=None,
                         help='Override official epoch count')
     parser.add_argument('--patience', type=int, default=None,
@@ -536,7 +589,14 @@ def parse_args():
     parser.add_argument('--adjoint', action=argparse.BooleanOptionalAction,
                         default=None,
                         help='Use odeint_adjoint (default: True for '
-                        'ogbn-arxiv, False for WebKB)')
+                        'ogbn-arxiv, False otherwise)')
+    parser.add_argument(
+        '--adjoint_method', type=str, default=None,
+        help="Override the solver of the adjoint pass (opt['adjoint_method'])")
+    parser.add_argument(
+        '--adjoint_step_size', type=float, default=None,
+        help='Override the step size of a fixed-step adjoint solver '
+        "(opt['adjoint_step_size'])")
     parser.add_argument('--sparse', action=argparse.BooleanOptionalAction,
                         default=None,
                         help='Pass CSR adjacency to KuramotoGNN (default: '
@@ -554,6 +614,10 @@ def main():
         torch.set_num_threads(args.threads)
 
     opt = dict(OFFICIAL_PARAMS[args.dataset])
+    if args.adjoint_method is not None:
+        opt['adjoint_method'] = args.adjoint_method
+    if args.adjoint_step_size is not None:
+        opt['adjoint_step_size'] = args.adjoint_step_size
     epochs = opt['epoch'] if args.epochs is None else args.epochs
     patience = opt['patience'] if args.patience is None else args.patience
     time_t = opt['time'] if args.time is None else args.time
@@ -568,7 +632,11 @@ def main():
     if epochs < 1:
         raise ValueError(f"'--epochs' must be positive (got {epochs})")
     if not is_arxiv and any(s < 0 or s >= 10 for s in args.splits):
-        raise ValueError(f'WebKB splits must be in 0..9 (got {args.splits})')
+        raise ValueError(f'Splits must be in 0..9 (got {args.splits})')
+    if (args.dataset in HETEROPHILOUS_DATASETS
+            and 'kuramoto_official' in args.models):
+        raise ValueError(f"No official settings exist for '{args.dataset}'; "
+                         f"leave out 'kuramoto_official'")
 
     check_torchdiffeq(args.models, method, use_adjoint)
 
