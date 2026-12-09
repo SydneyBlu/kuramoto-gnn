@@ -13,7 +13,7 @@ Raw records and logs of the study defined in
 | `records/final_*.jsonl` | Final runs: 15 configurations × 10 runs per dataset (300 runs) |
 | `records/ksweep_*.jsonl` | Coupling sweep at T = 8: 6 values of K × 3 tuning runs per dataset (36 runs) |
 | `records/cost_final_*.jsonl` | One dedicated timing and memory pass per configuration (30 passes) |
-| `status.txt`, `logs/` | Per-job status lines, harness logs and Slurm output |
+| `status.txt`, `logs/` | Per-job status lines and harness logs |
 | `validate/` | Validation job 55243430 of the layer at `8145167d1` |
 | `report/` | Tables and Figures A–C written by `study/report.py` |
 | `blog_figures/` | Figures 11–13 of the blog, written by `study/blog_figures.py` |
