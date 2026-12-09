@@ -1,0 +1,44 @@
+== 2026-12-08 23:51:04 host sh03-12n08.int job 55241438 task controls
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+== 2026-12-08 23:53:09 host sh02-01n32.int job 55241316 task snippets
+tree tree_cmp.tgz: a14bb6855 (kuramoto-gnn-comparison)
+23:53:43 [55241316 snippets] snippet_test exit 0
+23:54:57 [55241316 snippets] blog_example exit 0
+23:55:27 [55241316 snippets] sysid_coupling_seed0 exit 0
+23:55:56 [55241316 snippets] sysid_coupling_seed1 exit 0
+23:56:27 [55241316 snippets] sysid_coupling_seed2 exit 0
+23:56:56 [55241316 snippets] sysid_coupling_seed3 exit 0
+23:57:26 [55241316 snippets] sysid_coupling_seed4 exit 0
+23:57:56 [55241316 snippets] sysid_coupling_seed5 exit 0
+23:58:26 [55241316 snippets] sysid_coupling_seed6 exit 0
+23:58:55 [55241316 snippets] sysid_coupling_seed7 exit 0
+23:59:23 [55241316 snippets] sysid_coupling_seed8 exit 0
+23:59:53 [55241316 snippets] sysid_coupling_seed9 exit 0
+00:00:22 [55241316 snippets] sysid_coupling_seed10 exit 0
+00:00:52 [55241316 snippets] sysid_coupling_seed11 exit 0
+00:01:07 [55241438 controls] cora_diffusion_source exit 0
+00:01:20 [55241316 snippets] sysid_coupling_seed12 exit 0
+00:01:47 [55241316 snippets] sysid_coupling_seed13 exit 0
+00:02:12 [55241316 snippets] sysid_coupling_seed14 exit 0
+00:02:38 [55241316 snippets] sysid_coupling_seed15 exit 0
+00:03:03 [55241316 snippets] sysid_coupling_seed16 exit 0
+00:03:28 [55241316 snippets] sysid_coupling_seed17 exit 0
+00:03:54 [55241316 snippets] sysid_coupling_seed18 exit 0
+00:04:20 [55241316 snippets] sysid_coupling_seed19 exit 0
+00:04:47 [55241316 snippets] sysid_coupling_seed20 exit 0
+00:05:15 [55241316 snippets] sysid_coupling_seed21 exit 0
+00:05:44 [55241316 snippets] sysid_coupling_seed22 exit 0
+00:06:11 [55241316 snippets] sysid_coupling_seed23 exit 0
+00:06:40 [55241316 snippets] sysid_coupling_seed24 exit 0
+00:07:08 [55241316 snippets] sysid_coupling_seed25 exit 0
+00:07:36 [55241316 snippets] sysid_coupling_seed26 exit 0
+00:08:05 [55241316 snippets] sysid_coupling_seed27 exit 0
+00:08:33 [55241316 snippets] sysid_coupling_seed28 exit 0
+00:09:02 [55241316 snippets] sysid_coupling_seed29 exit 0
+00:09:02 [55241316 snippets] done exit 0
+00:11:03 [55241438 controls] cora_kuramoto_permuted exit 0
+00:20:57 [55241438 controls] cora_kuramoto_shared exit 0
+00:30:53 [55241438 controls] cora_kuramoto exit 0
+00:40:44 [55241438 controls] cora_kuramoto_omega0 exit 0
+00:50:15 [55241438 controls] cora_diffusion exit 0
+00:50:15 [55241438 controls] done exit 0

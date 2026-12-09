@@ -1,0 +1,15 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/system_identification.py:41: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+[coupling] sigma=0: K_fit=0.50384 (true 0.5, rel err 0.77%, loss 3.88e-05, 6.1 s)
+[coupling] sigma=0.05: K_fit=0.50157 (true 0.5, rel err 0.31%, loss 2.89e-03, 6.1 s)
+[coupling] sigma=0.1: K_fit=0.49798 (true 0.5, rel err 0.40%, loss 1.13e-02, 6.1 s)
+[coupling] sigma=0.2: K_fit=0.49779 (true 0.5, rel err 0.44%, loss 4.63e-02, 6.0 s)
+
+=== Summary ===
+
+(b) Global coupling recovery (KarateClub, K*=0.5, init=0.1, 80 Adam iters)
+noise   K_fit     rel_err (%)  final_loss  wall (s)
+ 0.00   0.50384       0.769     3.88e-05       6.1
+ 0.05   0.50157       0.314     2.89e-03       6.1
+ 0.10   0.49798       0.404     1.13e-02       6.1
+ 0.20   0.49779       0.442     4.63e-02       6.0
