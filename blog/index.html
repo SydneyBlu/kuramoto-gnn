@@ -164,7 +164,7 @@ pip install torchdiffeq   # optional: dopri5 and other solvers, adjoint
 
 # Train KuramotoGNN on Cora (T = 8, 200 epochs):
 python examples/contrib/kuramoto_gnn.py --dataset Cora</code></pre>
-<p>The example trains on Cora for 200 epochs and reports the test accuracy at the best validation epoch; with no fixed seed, results vary by about a point (<code>--seed 0</code> fixes the initialization and dropout). In your own code, <code>KuramotoGNN</code> works like any PyG model:</p>
+<p>The example trains on Cora for 200 epochs, restores the weights of the best validation epoch, and reports their test accuracy; with no fixed seed, results vary by about a point (<code>--seed 0</code> fixes the initialization and dropout). In your own code, <code>KuramotoGNN</code> works like any PyG model:</p>
 <p class="codelabel">Runnable example</p>
 <pre><code>import torch_geometric.transforms as T
 from torch_geometric.contrib.nn.models import KuramotoGNN
