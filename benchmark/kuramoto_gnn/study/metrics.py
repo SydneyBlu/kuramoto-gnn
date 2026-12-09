@@ -57,8 +57,8 @@ def dirichlet_ratio(H: np.ndarray, edges: np.ndarray) -> float:
 def relative_spread(H: np.ndarray) -> float:
     """Compute the relative spread S(H) in [0, 1] (PROTOCOL Section 6.2).
 
-    Returns ``0.0`` when all rows are equal and nonzero, and ``nan`` when
-    ``H`` is empty or all rows are zero.
+    Returns ``0.0`` whenever all rows are equal (including all-zero ``H``),
+    and ``nan`` only when ``H`` is empty (or non-finite).
     """
     H = np.asarray(H, dtype=np.float64)
     if H.ndim != 2:
@@ -66,11 +66,11 @@ def relative_spread(H: np.ndarray) -> float:
     n = H.shape[0]
     if n == 0:
         return float("nan")
+    if np.all(H == H[0]):
+        return 0.0
     total_sq = float(np.sum(H * H))
     if not np.isfinite(total_sq) or total_sq <= 0.0:
         return float("nan")
-    if np.all(H == H[0]):
-        return 0.0
     centered = H - H.mean(axis=0)
     spread_sq = float(np.sum(centered * centered))
     return float(np.clip(spread_sq / total_sq, 0.0, 1.0))

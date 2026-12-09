@@ -69,7 +69,9 @@ TUNING_GRID = tuple(
 PILOT_HP = (0.01, 5e-4, 0.5)
 HIDDEN_CHANNELS = 64
 HEADS = 8
-DEFAULT_EPOCHS = 300
+DEFAULT_MAX_EPOCHS = 1000
+DEFAULT_PATIENCE = 200
+_LAYER_COMMIT_WARNED = False
 
 
 def config_name(rec):
@@ -166,6 +168,10 @@ def task_key(rec):
         float(rec["wd"]),
         float(rec["dropout"]),
         int(rec["run"]),
+        int(rec["seed"]),
+        int(rec["split"]),
+        int(rec.get("max_epochs", DEFAULT_MAX_EPOCHS)),
+        int(rec.get("patience", DEFAULT_PATIENCE)),
     )
 
 
@@ -191,6 +197,10 @@ def _lookup_selected_hp(selected, dataset, cfg):
 def build_plan(phase, dataset, selected_path=None):
     """Build the ordered list of task dicts for ``phase`` and ``dataset``."""
     tasks = []
+    budget = dict(
+        max_epochs=DEFAULT_MAX_EPOCHS,
+        patience=DEFAULT_PATIENCE,
+    )
     if phase == "pilot":
         lr, wd, dropout = PILOT_HP
         for cfg in final_configs():
@@ -205,6 +215,7 @@ def build_plan(phase, dataset, selected_path=None):
                     run=0,
                     seed=0,
                     split=0,
+                    **budget,
                 )
             )
         return tasks
@@ -225,6 +236,7 @@ def build_plan(phase, dataset, selected_path=None):
                             run=run,
                             seed=100 + run,
                             split=split,
+                            **budget,
                         )
                     )
         return tasks
@@ -250,6 +262,7 @@ def build_plan(phase, dataset, selected_path=None):
                         run=run,
                         seed=run,
                         split=split,
+                        **budget,
                     )
                 )
         return tasks
@@ -281,6 +294,7 @@ def build_plan(phase, dataset, selected_path=None):
                         run=run,
                         seed=100 + run,
                         split=split,
+                        **budget,
                     )
                 )
         return tasks
@@ -530,18 +544,23 @@ def _sync_if_cuda(device):
 
 
 def run_single_task(
-    task, ds_bundle, num_features, num_classes, device, epochs, meta
+    task, ds_bundle, num_features, num_classes, device, meta
 ):
     """Execute one training and evaluation run and return its record dict."""
     data, edges_np, y_np, homophily = ds_bundle
     split = int(task["split"])
     seed = int(task["seed"])
+    max_epochs = int(task.get("max_epochs", DEFAULT_MAX_EPOCHS))
+    patience = int(task.get("patience", DEFAULT_PATIENCE))
     masks = get_split_masks(data, split)
     train_mask, val_mask, test_mask = masks
     test_mask_np = test_mask.cpu().numpy()
 
     record = dict(task)
     record.update(
+        max_epochs=max_epochs,
+        patience=patience,
+        epochs_run=0,
         status=None,
         error=None,
         best_epoch=None,
@@ -566,7 +585,12 @@ def run_single_task(
 
     model = None
     optimizer = None
+    epochs_run = 0
     try:
+        if max_epochs < 1:
+            raise ValueError(f"max_epochs must be >= 1, got {max_epochs}")
+        if patience < 0:
+            raise ValueError(f"patience must be >= 0, got {patience}")
         set_determinism(seed)
         model = build_model(task, num_features, num_classes).to(device)
         optimizer = torch.optim.Adam(
@@ -581,11 +605,12 @@ def run_single_task(
         best_epoch = None
         best_state = None
         best_wall_time = None
+        epochs_since_best = 0
 
         _sync_if_cuda(device)
         run_start = time.perf_counter()
 
-        for epoch in range(1, epochs + 1):
+        for epoch in range(1, max_epochs + 1):
             model.train()
             optimizer.zero_grad()
             out, _ = model(data.x, data.edge_index)
@@ -608,6 +633,7 @@ def run_single_task(
                 (pred[val_mask] == data.y[val_mask]).float().mean()
             )
             _sync_if_cuda(device)
+            epochs_run = epoch
             if best_epoch is None or val_acc > best_val_acc:
                 best_val_acc = val_acc
                 best_epoch = epoch
@@ -616,6 +642,11 @@ def run_single_task(
                     for k, v in model.state_dict().items()
                 }
                 best_wall_time = time.perf_counter() - run_start
+                epochs_since_best = 0
+            else:
+                epochs_since_best += 1
+                if patience > 0 and epochs_since_best >= patience:
+                    break
 
         model.load_state_dict(best_state)
         model.eval()
@@ -647,6 +678,12 @@ def run_single_task(
                                                    y_np[test_mask_np]))
         legacy = smoothness(h, data.edge_index)
         prop_count = count_propagations(model, data)
+        expected_props = _expected_propagations(task)
+        if prop_count != expected_props:
+            raise RuntimeError(
+                f"Propagation count mismatch for {config_name(task)}: "
+                f"got {prop_count}, expected {expected_props}"
+            )
 
         _sync_if_cuda(device)
         wall_time_total = time.perf_counter() - run_start
@@ -655,6 +692,7 @@ def run_single_task(
             status="ok",
             error=None,
             best_epoch=best_epoch,
+            epochs_run=epochs_run,
             train_acc=train_acc,
             val_acc=val_acc,
             test_acc=test_acc,
@@ -674,12 +712,15 @@ def run_single_task(
     except torch.cuda.OutOfMemoryError as exc:
         record["status"] = "oom"
         record["error"] = str(exc)
+        record["epochs_run"] = epochs_run
     except FloatingPointError as exc:
         record["status"] = "nan"
         record["error"] = str(exc)
+        record["epochs_run"] = epochs_run
     except Exception as exc:
         record["status"] = "error"
         record["error"] = f"{type(exc).__name__}: {exc}"
+        record["epochs_run"] = epochs_run
     finally:
         del model, optimizer
         gc.collect()
@@ -709,13 +750,27 @@ def cmd_plan(args):
         print(json.dumps(task))
 
 
+def _get_layer_commit():
+    global _LAYER_COMMIT_WARNED
+    commit = os.environ.get("LAYER_COMMIT")
+    if not commit:
+        if not _LAYER_COMMIT_WARNED:
+            print(
+                "Warning: LAYER_COMMIT is unset; recording 'unset'.",
+                file=sys.stderr,
+            )
+            _LAYER_COMMIT_WARNED = True
+        return "unset"
+    return commit
+
+
 def _build_meta(device):
     return dict(
         device=get_device_name(device),
         torch_version=torch.__version__,
         pyg_version=torch_geometric.__version__,
         harness_commit=get_harness_commit(),
-        layer_commit=os.environ.get("LAYER_COMMIT"),
+        layer_commit=_get_layer_commit(),
         protocol_sha256=get_protocol_sha256(),
     )
 
@@ -755,6 +810,15 @@ def cmd_run(args):
 
     with open(args.out, "a") as out_f:
         for task in tasks:
+            task = dict(task)
+            if args.epochs is not None:
+                task["max_epochs"] = int(args.epochs)
+            else:
+                task.setdefault("max_epochs", DEFAULT_MAX_EPOCHS)
+            if args.patience is not None:
+                task["patience"] = int(args.patience)
+            else:
+                task.setdefault("patience", DEFAULT_PATIENCE)
             if task_key(task) in done_keys:
                 continue
             ds_name = task["dataset"]
@@ -765,7 +829,7 @@ def cmd_run(args):
                 cache[ds_name] = ((data, edges_np, y_np, hom), nf, nc)
             ds_bundle, nf, nc = cache[ds_name]
             rec = run_single_task(
-                task, ds_bundle, nf, nc, device, args.epochs, meta
+                task, ds_bundle, nf, nc, device, meta
             )
             out_f.write(json.dumps(rec) + "\n")
             out_f.flush()
@@ -926,6 +990,8 @@ def cmd_cost(args):
                 # total:
                 train_peak_mib = train_peak_abs = None
                 if device.type == "cuda":
+                    optimizer.zero_grad(set_to_none=True)
+                    _sync_if_cuda(device)
                     base_mem = torch.cuda.memory_allocated(device)
                     torch.cuda.reset_peak_memory_stats(device)
                     _train_step(model, optimizer, data, train_mask)
@@ -946,6 +1012,13 @@ def cmd_cost(args):
                     optimizer.step()
                     _sync_if_cuda(device)
                     train_times.append(time.perf_counter() - t0)
+
+                # Release gradients and optimizer state before inference.
+                optimizer.zero_grad(set_to_none=True)
+                optimizer = None
+                gc.collect()
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
 
                 # Inference warm-up and measurement.
                 model.eval()
@@ -973,6 +1046,12 @@ def cmd_cost(args):
                         infer_times.append(time.perf_counter() - t0)
 
                 prop_count = count_propagations(model, data)
+                expected_props = rec["expected_propagations"]
+                if prop_count != expected_props:
+                    raise RuntimeError(
+                        f"Propagation count mismatch for {rec['config']}: "
+                        f"got {prop_count}, expected {expected_props}"
+                    )
                 rec.update(
                     status="ok",
                     error=None,
@@ -1022,7 +1101,18 @@ def build_parser():
         default=None,
         help="0-based shard specification 'i/n' (0 <= i < n).",
     )
-    p_run.add_argument("--epochs", type=int, default=DEFAULT_EPOCHS)
+    p_run.add_argument(
+        "--epochs",
+        type=int,
+        default=None,
+        help="Override task max_epochs (smoke tests only).",
+    )
+    p_run.add_argument(
+        "--patience",
+        type=int,
+        default=None,
+        help="Override task patience (smoke tests only).",
+    )
 
     p_cost = sub.add_parser("cost", help="Measure runtime and memory costs.")
     p_cost.add_argument("--dataset", required=True, choices=DATASETS)

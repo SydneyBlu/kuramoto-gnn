@@ -2,12 +2,22 @@
 
 Implements the experiment protocol in [PROTOCOL.md](PROTOCOL.md).
 Run all commands from the repository root with `PYTHONPATH=$PWD` and
-`LAYER_COMMIT` set to the `kuramoto-gnn` layer commit hash:
+`LAYER_COMMIT` set to the `kuramoto-gnn` layer commit hash (if unset,
+`"unset"` is stored and a warning is printed once to `stderr`):
 
 ```bash
 export PYTHONPATH=$PWD
 export LAYER_COMMIT=<layer-commit-sha>
 ```
+
+## Training budget and resumability
+
+`study.py plan` sets `max_epochs = 1000` and `patience = 200` on every task:
+training stops when validation accuracy has not improved for 200 consecutive
+epochs, and the earliest epoch with the best validation accuracy is restored.
+For smoke tests only, `study.py run --epochs N --patience M` overrides the
+planned budget before deduplication keys (`task_key`, which includes
+`max_epochs`, `patience`, `seed`, and `split`) are computed.
 
 ## Run counts per phase
 
@@ -23,16 +33,22 @@ Verified from `study.py plan`:
 
 ## Workflow: pilot → freeze → tune → select → final → cost → report
 
+Keep task plans in `results/plans/` and use shard names
+`results/<phase>_<dataset>_s<i>of<n>.jsonl` so result globs never match
+task-plan files.
+
 ### 1. Pilot (debugging and cost check)
 
 ```bash
-mkdir -p results/study
+mkdir -p results/plans
 for ds in cora actor; do
   python benchmark/kuramoto_gnn/study/study.py plan \
-    --phase pilot --dataset "$ds" > "results/study/pilot_${ds}_tasks.jsonl"
+    --phase pilot --dataset "$ds" > "results/plans/pilot_${ds}_tasks.jsonl"
   python benchmark/kuramoto_gnn/study/study.py run \
-    --tasks "results/study/pilot_${ds}_tasks.jsonl" \
-    --out "results/study/pilot_${ds}.jsonl"
+    --tasks "results/plans/pilot_${ds}_tasks.jsonl" \
+    --out "results/pilot_${ds}.jsonl"
+  python benchmark/kuramoto_gnn/study/study.py cost \
+    --dataset "$ds" --out "results/cost_pilot_${ds}.jsonl"
 done
 ```
 
@@ -51,20 +67,29 @@ has `status: "ok"` in `--out`.
 ```bash
 for ds in cora actor; do
   python benchmark/kuramoto_gnn/study/study.py plan \
-    --phase tune --dataset "$ds" > "results/study/tune_${ds}_tasks.jsonl"
+    --phase tune --dataset "$ds" > "results/plans/tune_${ds}_tasks.jsonl"
   # Example with 4 shards (i = 0, 1, 2, 3):
-  python benchmark/kuramoto_gnn/study/study.py run \
-    --tasks "results/study/tune_${ds}_tasks.jsonl" \
-    --out "results/study/tune_${ds}_shard0.jsonl" --shard 0/4
+  for i in 0 1 2 3; do
+    python benchmark/kuramoto_gnn/study/study.py run \
+      --tasks "results/plans/tune_${ds}_tasks.jsonl" \
+      --out "results/tune_${ds}_s${i}of4.jsonl" --shard "${i}/4"
+  done
 done
 ```
 
 ### 4. Hyperparameter selection
 
+`report.py select` skips non-run lines without `status`, uses only
+`phase == "tune"` records, and requires runs `{0, 1, 2}` for every
+`(dataset, configuration, grid point)` after deduplication (failed runs count
+as present with validation accuracy `0`). If any run is missing, it prints
+the missing list and exits non-zero without writing `--out`, unless
+`--allow_incomplete` is passed.
+
 ```bash
 python benchmark/kuramoto_gnn/study/report.py select \
-  --tune results/study/tune_cora*.jsonl results/study/tune_actor*.jsonl \
-  --out results/study/selected.json
+  --tune results/tune_cora_s*of*.jsonl results/tune_actor_s*of*.jsonl \
+  --out results/selected.json
 ```
 
 ### 5. Final evaluation runs (`r = 0..9`)
@@ -72,11 +97,11 @@ python benchmark/kuramoto_gnn/study/report.py select \
 ```bash
 for ds in cora actor; do
   python benchmark/kuramoto_gnn/study/study.py plan \
-    --phase final --dataset "$ds" --selected results/study/selected.json \
-    > "results/study/final_${ds}_tasks.jsonl"
+    --phase final --dataset "$ds" --selected results/selected.json \
+    > "results/plans/final_${ds}_tasks.jsonl"
   python benchmark/kuramoto_gnn/study/study.py run \
-    --tasks "results/study/final_${ds}_tasks.jsonl" \
-    --out "results/study/final_${ds}.jsonl"
+    --tasks "results/plans/final_${ds}_tasks.jsonl" \
+    --out "results/final_${ds}_s0of1.jsonl" --shard 0/1
 done
 ```
 
@@ -87,8 +112,8 @@ Run on one dedicated GPU with no competing jobs:
 ```bash
 for ds in cora actor; do
   python benchmark/kuramoto_gnn/study/study.py cost \
-    --dataset "$ds" --selected results/study/selected.json \
-    --out "results/study/cost_${ds}.jsonl"
+    --dataset "$ds" --selected results/selected.json \
+    --out "results/cost_final_${ds}.jsonl"
 done
 ```
 
@@ -97,11 +122,11 @@ done
 ```bash
 for ds in cora actor; do
   python benchmark/kuramoto_gnn/study/study.py plan \
-    --phase ksweep --dataset "$ds" --selected results/study/selected.json \
-    > "results/study/ksweep_${ds}_tasks.jsonl"
+    --phase ksweep --dataset "$ds" --selected results/selected.json \
+    > "results/plans/ksweep_${ds}_tasks.jsonl"
   python benchmark/kuramoto_gnn/study/study.py run \
-    --tasks "results/study/ksweep_${ds}_tasks.jsonl" \
-    --out "results/study/ksweep_${ds}.jsonl"
+    --tasks "results/plans/ksweep_${ds}_tasks.jsonl" \
+    --out "results/ksweep_${ds}_s0of1.jsonl" --shard 0/1
 done
 ```
 
@@ -109,15 +134,15 @@ done
 
 ```bash
 python benchmark/kuramoto_gnn/study/report.py summarize \
-  --final results/study/final_cora.jsonl results/study/final_actor.jsonl \
-  --cost results/study/cost_cora.jsonl results/study/cost_actor.jsonl \
-  --ksweep results/study/ksweep_cora.jsonl results/study/ksweep_actor.jsonl \
-  --outdir results/study/report
+  --final results/final_cora_s*of*.jsonl results/final_actor_s*of*.jsonl \
+  --cost results/cost_final_cora.jsonl results/cost_final_actor.jsonl \
+  --ksweep results/ksweep_cora_s*of*.jsonl results/ksweep_actor_s*of*.jsonl \
+  --outdir results/report
 
 python benchmark/kuramoto_gnn/study/report.py figures \
-  --final results/study/final_cora.jsonl results/study/final_actor.jsonl \
-  --cost results/study/cost_cora.jsonl results/study/cost_actor.jsonl \
-  --outdir results/study/report
+  --final results/final_cora_s*of*.jsonl results/final_actor_s*of*.jsonl \
+  --cost results/cost_final_cora.jsonl results/cost_final_actor.jsonl \
+  --outdir results/report
 ```
 
 ## Unit tests

@@ -54,6 +54,7 @@ SUMMARY_METRICS = (
     "train_acc",
     "train_loss_eval",
     "best_epoch",
+    "epochs_run",
     "S",
     "R",
     "J",
@@ -63,6 +64,7 @@ SUMMARY_METRICS = (
     "wall_time_total",
     "wall_time_to_best",
 )
+FINITE_COUNT_METRICS = ("S", "R", "J")
 STATIC_FIELDS = (
     "params_total",
     "params_with_grad",
@@ -73,7 +75,9 @@ COST_FIELDS = (
     "train_time_per_epoch",
     "infer_time",
     "train_peak_mem_mib",
+    "train_peak_abs_mib",
     "infer_peak_mem_mib",
+    "infer_peak_abs_mib",
 )
 FAMILY_STYLE = {
     "mlp": ("#666666", "P", "MLP"),
@@ -105,19 +109,27 @@ def config_name(rec):
 
 
 def load_jsonl(paths):
-    """Read one or more JSON-lines files into a list of dicts."""
+    """Read JSON-lines run records, skipping lines without ``status``."""
     records = []
+    skipped = 0
     for path in paths:
         with open(path) as f:
             for line in f:
-                if line.strip():
-                    records.append(json.loads(line))
+                if not line.strip():
+                    continue
+                rec = json.loads(line)
+                if "status" not in rec or rec["status"] is None:
+                    skipped += 1
+                    continue
+                records.append(rec)
+    if skipped:
+        print(f"Skipped {skipped} non-run line(s) without status.")
     return records
 
 
 RUN_KEY_FIELDS = (
     "phase", "dataset", "model", "depth", "time", "step_size", "coupling",
-    "lr", "wd", "dropout", "run",
+    "lr", "wd", "dropout", "run", "seed", "split", "max_epochs", "patience",
 )
 
 
@@ -159,13 +171,19 @@ def _config_sort_key(name):
 
 def cmd_select(args):
     """Select best tuning hyperparameters per (dataset, configuration)."""
-    records = dedupe_runs(load_jsonl(args.tune))
+    tune_recs = [r for r in load_jsonl(args.tune) if r.get("phase") == "tune"]
+    records = dedupe_runs(tune_recs)
     by_ds = {}
     for rec in records:
         by_ds.setdefault(rec["dataset"], []).append(rec)
 
     selected = {}
-    issues = []
+    missing_issues = []
+    fail_warnings = []
+    expected_runs = {0, 1, 2}
+
+    if not by_ds:
+        missing_issues.append("No tuning records (phase == 'tune') found.")
 
     for dataset in sorted(by_ds):
         ds_recs = by_ds[dataset]
@@ -174,7 +192,9 @@ def cmd_select(args):
         )
         for exp in EXPECTED_TUNED_CONFIGS:
             if exp not in configs:
-                issues.append(f"{dataset}/{exp}: missing completely (0/24)")
+                missing_issues.append(
+                    f"{dataset}/{exp}: missing completely (0/24)"
+                )
 
         selected[dataset] = {}
         print(f"== Selection: {dataset} ==")
@@ -187,13 +207,10 @@ def cmd_select(args):
             n_total = len(cfg_recs)
             n_ok_all = sum(1 for r in cfg_recs if r.get("status") == "ok")
             n_fail_all = n_total - n_ok_all
-            if n_total < 24:
-                issues.append(
-                    f"{dataset}/{cfg}: missing runs ({n_total}/24 present)"
-                )
             if n_fail_all > 0:
-                issues.append(
-                    f"{dataset}/{cfg}: {n_fail_all} failed run(s)"
+                fail_warnings.append(
+                    f"{dataset}/{cfg}: {n_fail_all} failed run(s) "
+                    f"(counted as 0)"
                 )
 
             best_hp = None
@@ -203,6 +220,20 @@ def cmd_select(args):
                 matches = [
                     r for r in cfg_recs if _hp_match(r, lr, wd, dropout)
                 ]
+                run_ids = [int(r["run"]) for r in matches]
+                missing_runs = sorted(expected_runs - set(run_ids))
+                if missing_runs:
+                    missing_issues.append(
+                        f"{dataset}/{cfg} "
+                        f"(lr={lr:g}, wd={wd:g}, dropout={dropout:g}): "
+                        f"missing runs {missing_runs}"
+                    )
+                if len(run_ids) != len(set(run_ids)):
+                    missing_issues.append(
+                        f"{dataset}/{cfg} "
+                        f"(lr={lr:g}, wd={wd:g}, dropout={dropout:g}): "
+                        f"duplicate run ids after dedupe"
+                    )
                 # A failed run (NaN loss, out of memory) counts as validation
                 # accuracy 0, so that unstable settings are not selected on
                 # the runs that happened to succeed (PROTOCOL Section 7):
@@ -239,10 +270,22 @@ def cmd_select(args):
                 f"{100.0 * best_mean:7.2f}% {n_ok_all:3d}/{n_total:<3d}"
             )
 
-    if issues:
-        print("\nWarnings (missing or failed tuning runs):")
-        for msg in issues:
+    if fail_warnings:
+        print("\nWarnings (failed tuning runs):")
+        for msg in fail_warnings:
             print(f"  - {msg}")
+
+    if missing_issues:
+        print("\nIncomplete tuning runs:")
+        for msg in missing_issues:
+            print(f"  - {msg}")
+        if not args.allow_incomplete:
+            print(
+                f"Refusing to write {args.out} due to incomplete tuning "
+                "(pass --allow_incomplete to override).",
+                file=sys.stderr,
+            )
+            sys.exit(1)
 
     out_dir = osp.dirname(osp.abspath(args.out))
     os.makedirs(out_dir, exist_ok=True)
@@ -251,12 +294,16 @@ def cmd_select(args):
     print(f"Wrote {args.out}")
 
 
-def _mean_std(values):
-    clean = [
+def _finite_values(values):
+    return [
         float(v)
         for v in values
         if v is not None and math.isfinite(float(v))
     ]
+
+
+def _mean_std(values):
+    clean = _finite_values(values)
     if not clean:
         return float("nan"), float("nan")
     mean = float(np.mean(clean))
@@ -309,12 +356,15 @@ def _build_comparison_pairs(configs):
     """Build the ordered list of protocol-specified comparison pairs."""
     pairs = []
     kuramoto_ts = []
+    k0_ts = []
     step_half_ts = []
     for cfg in configs:
         if cfg.startswith("kuramoto-") and "-s" not in cfg:
             kuramoto_ts.append(cfg.split("-")[1])
         elif cfg.startswith("kuramoto-") and cfg.endswith("-s0.5"):
             step_half_ts.append(cfg.split("-")[1])
+        elif cfg.startswith("k0-"):
+            k0_ts.append(cfg.split("-")[1])
 
     for t_str in kuramoto_ts:
         k_cfg = f"kuramoto-{t_str}"
@@ -322,13 +372,17 @@ def _build_comparison_pairs(configs):
             pairs.append((k_cfg, f"k0-{t_str}"))
         if "mlp" in configs:
             pairs.append((k_cfg, "mlp"))
-        if "gcn-2" in configs:
-            pairs.append((k_cfg, "gcn-2"))
-        if "gcn-16" in configs:
-            pairs.append((k_cfg, "gcn-16"))
+        for depth in (2, 4, 8, 16):
+            gcn_cfg = f"gcn-{depth}"
+            if gcn_cfg in configs:
+                pairs.append((k_cfg, gcn_cfg))
+
+    for t_str in k0_ts:
+        if "mlp" in configs:
+            pairs.append((f"k0-{t_str}", "mlp"))
 
     for t_str in step_half_ts:
-        if f"kuramoto-{t_str}" in configs:
+        if t_str in ("8", "32") and f"kuramoto-{t_str}" in configs:
             pairs.append((f"kuramoto-{t_str}-s0.5", f"kuramoto-{t_str}"))
 
     return pairs
@@ -338,7 +392,8 @@ def _summarize_ksweep(ksweep_recs, outdir):
     """Write K-sweep summary and check the > 2 pp trigger (Section 10)."""
     by_ds = {}
     for rec in ksweep_recs:
-        by_ds.setdefault(rec["dataset"], []).append(rec)
+        if rec.get("phase") == "ksweep":
+            by_ds.setdefault(rec["dataset"], []).append(rec)
 
     csv_rows = []
     md_lines = ["## K-sweep summary (PROTOCOL Section 10)", ""]
@@ -350,28 +405,39 @@ def _summarize_ksweep(ksweep_recs, outdir):
         means = []
         md_lines.append(f"### {dataset}")
         md_lines.append("")
-        md_lines.append("| K | ok / total | fail | val_acc (%) |")
-        md_lines.append("|---:|---:|---:|---:|")
+        md_lines.append(
+            "| K | ok / total | fail | val_acc (fail=0, %) | "
+            "val_acc (ok-only, %) |"
+        )
+        md_lines.append("|---:|---:|---:|---:|---:|")
         for k_val in ks:
             k_recs = [
                 r
                 for r in ds_recs
                 if math.isclose(float(r["coupling"]), k_val, rel_tol=1e-9)
             ]
+            all_vals = [
+                float(r["val_acc"])
+                if r.get("status") == "ok" and r.get("val_acc") is not None
+                else 0.0
+                for r in k_recs
+            ]
             ok_vals = [
                 float(r["val_acc"])
                 for r in k_recs
                 if r.get("status") == "ok" and r.get("val_acc") is not None
             ]
-            mean_v, std_v = _mean_std(ok_vals)
-            if math.isfinite(mean_v):
-                means.append(mean_v)
+            mean_all, std_all = _mean_std(all_vals)
+            mean_ok, std_ok = _mean_std(ok_vals)
+            if math.isfinite(mean_all):
+                means.append(mean_all)
             n_ok = len(ok_vals)
             n_tot = len(k_recs)
             n_fail = n_tot - n_ok
             md_lines.append(
                 f"| {k_val:g} | {n_ok}/{n_tot} | {n_fail} | "
-                f"{_fmt_pm(mean_v, std_v, scale=100.0, fmt='.2f')} |"
+                f"{_fmt_pm(mean_all, std_all, scale=100.0, fmt='.2f')} | "
+                f"{_fmt_pm(mean_ok, std_ok, scale=100.0, fmt='.2f')} |"
             )
             csv_rows.append(
                 dict(
@@ -380,8 +446,10 @@ def _summarize_ksweep(ksweep_recs, outdir):
                     n_runs=n_tot,
                     n_ok=n_ok,
                     n_fail=n_fail,
-                    val_acc_mean=mean_v,
-                    val_acc_std=std_v,
+                    val_acc_mean=mean_all,
+                    val_acc_std=std_all,
+                    val_acc_ok_mean=mean_ok,
+                    val_acc_ok_std=std_ok,
                 )
             )
         span_pp = (
@@ -393,7 +461,8 @@ def _summarize_ksweep(ksweep_recs, outdir):
         any_triggered = any_triggered or triggered
         md_lines.append("")
         md_lines.append(
-            f"- Validation accuracy span across K: **{span_pp:.2f} pp** "
+            f"- Validation accuracy span across K (fail=0): "
+            f"**{span_pp:.2f} pp** "
             f"(trigger > 2.00 pp: **{'YES' if triggered else 'NO'}**)"
         )
         md_lines.append("")
@@ -416,6 +485,8 @@ def _summarize_ksweep(ksweep_recs, outdir):
                 "n_fail",
                 "val_acc_mean",
                 "val_acc_std",
+                "val_acc_ok_mean",
+                "val_acc_ok_std",
             ],
         )
         writer.writeheader()
@@ -427,16 +498,55 @@ def _summarize_ksweep(ksweep_recs, outdir):
     return md_lines
 
 
+def _validate_final_groups(final_recs):
+    """Ensure each (dataset, config) has one HP setting and unique run ids."""
+    groups = {}
+    for rec in final_recs:
+        key = (rec["dataset"], config_name(rec))
+        groups.setdefault(key, []).append(rec)
+    for (dataset, cfg), recs in sorted(groups.items()):
+        lr0 = float(recs[0]["lr"])
+        wd0 = float(recs[0]["wd"])
+        drop0 = float(recs[0]["dropout"])
+        for rec in recs[1:]:
+            if not _hp_match(rec, lr0, wd0, drop0):
+                raise ValueError(
+                    f"{dataset}/{cfg}: multiple (lr, wd, dropout) settings "
+                    f"in final records"
+                )
+        run_ids = [int(r["run"]) for r in recs]
+        if len(run_ids) != len(set(run_ids)):
+            raise ValueError(
+                f"{dataset}/{cfg}: duplicate run id(s) after dedupe: "
+                f"{sorted(run_ids)}"
+            )
+
+
+def _fmt_metric_n(mean, std, n_fin, n_ok, fmt=".3f"):
+    text = _fmt_pm(mean, std, fmt=fmt)
+    if n_fin < n_ok:
+        return f"{text} (n={n_fin})"
+    return text
+
+
+def _fmt_opt(val, fmt=".1f"):
+    if val is None or not math.isfinite(float(val)):
+        return "n/a"
+    return format(float(val), fmt)
+
+
 def cmd_summarize(args):
     """Write summary CSV/Markdown, paired bootstrap CIs, and K-sweep check."""
     os.makedirs(args.outdir, exist_ok=True)
     raw_final = dedupe_runs(load_jsonl(args.final))
-    final_recs = [r for r in raw_final if r.get("phase") != "ksweep"]
-    ksweep_recs = (
+    final_recs = [r for r in raw_final if r.get("phase") == "final"]
+    _validate_final_groups(final_recs)
+    ksweep_src = (
         dedupe_runs(load_jsonl(args.ksweep))
         if args.ksweep
-        else [r for r in raw_final if r.get("phase") == "ksweep"]
+        else raw_final
     )
+    ksweep_recs = [r for r in ksweep_src if r.get("phase") == "ksweep"]
     cost_recs = load_jsonl(args.cost) if args.cost else []
     cost_map = {
         (r["dataset"], config_name(r)): r
@@ -448,10 +558,14 @@ def cmd_summarize(args):
     for rec in final_recs:
         by_ds.setdefault(rec["dataset"], []).append(rec)
 
-    csv_fields = ["dataset", "config", "n_runs", "n_ok", "n_fail"]
+    csv_fields = [
+        "dataset", "config", "n_runs", "n_ok", "n_fail", "n_attempts",
+    ]
     csv_fields += list(STATIC_FIELDS) + list(COST_FIELDS)
     for m in SUMMARY_METRICS:
         csv_fields.extend([f"{m}_mean", f"{m}_std"])
+        if m in FINITE_COUNT_METRICS:
+            csv_fields.append(f"{m}_n")
 
     csv_rows = []
     md_lines = ["# KuramotoGNN Study Summary", ""]
@@ -463,31 +577,49 @@ def cmd_summarize(args):
         configs = sorted(
             {config_name(r) for r in ds_recs}, key=_config_sort_key
         )
-        md_lines.append(f"## Dataset: {dataset}")
+        hom_vals = [
+            r.get("homophily")
+            for r in ds_recs
+            if r.get("homophily") is not None
+            and math.isfinite(float(r.get("homophily")))
+        ]
+        if not hom_vals:
+            hom_vals = [
+                cost_map[(dataset, c)].get("homophily")
+                for c in configs
+                if (dataset, c) in cost_map
+                and cost_map[(dataset, c)].get("homophily") is not None
+            ]
+        hom_str = f"{float(hom_vals[0]):.4f}" if hom_vals else "n/a"
+        md_lines.append(f"## Dataset: {dataset} (homophily = {hom_str})")
         md_lines.append("")
         md_lines.append(
-            "| config | ok/tot | fail | params (grad) | prop | "
+            "| config | ok/tot | fail | attempts | params (grad) | prop | "
             "test_acc (%) | val_acc (%) | S | R | J | "
-            "train_ms | infer_ms | mem_MiB |"
+            "train_ms | infer_ms | tr_mem_MiB | tr_abs_MiB | "
+            "in_mem_MiB | in_abs_MiB |"
         )
         md_lines.append(
-            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
-            "---:|---:|---:|"
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+            "---:|---:|---:|---:|---:|---:|"
         )
 
         acc_by_cfg = {}
+        extra_rows = []
         for cfg in configs:
             cfg_recs = [r for r in ds_recs if config_name(r) == cfg]
             ok_recs = [r for r in cfg_recs if r.get("status") == "ok"]
             n_runs = len(cfg_recs)
             n_ok = len(ok_recs)
             n_fail = n_runs - n_ok
+            n_attempts = sum(int(r.get("attempts", 1)) for r in cfg_recs)
             row = dict(
                 dataset=dataset,
                 config=cfg,
                 n_runs=n_runs,
                 n_ok=n_ok,
                 n_fail=n_fail,
+                n_attempts=n_attempts,
             )
 
             first_ok = ok_recs[0] if ok_recs else {}
@@ -501,11 +633,16 @@ def cmd_summarize(args):
                 row[field] = cost_rec.get(field)
 
             stats = {}
+            fin_counts = {}
             for m in SUMMARY_METRICS:
-                mean_v, std_v = _mean_std([r.get(m) for r in ok_recs])
+                clean = _finite_values([r.get(m) for r in ok_recs])
+                mean_v, std_v = _mean_std(clean)
                 row[f"{m}_mean"] = mean_v
                 row[f"{m}_std"] = std_v
                 stats[m] = (mean_v, std_v)
+                if m in FINITE_COUNT_METRICS:
+                    row[f"{m}_n"] = len(clean)
+                    fin_counts[m] = len(clean)
             csv_rows.append(row)
 
             acc_by_cfg[cfg] = {
@@ -533,22 +670,39 @@ def cmd_summarize(args):
                 if row["infer_time"] is not None
                 else "n/a"
             )
-            mem_str = (
-                f"{row['train_peak_mem_mib']:.1f}"
-                if row["train_peak_mem_mib"] is not None
-                else "n/a"
-            )
+            s_str = _fmt_metric_n(*stats["S"], fin_counts["S"], n_ok)
+            r_str = _fmt_metric_n(*stats["R"], fin_counts["R"], n_ok)
+            j_str = _fmt_metric_n(*stats["J"], fin_counts["J"], n_ok)
             md_lines.append(
-                f"| {cfg} | {n_ok}/{n_runs} | {n_fail} | {p_str} | "
-                f"{prop_str} | "
+                f"| {cfg} | {n_ok}/{n_runs} | {n_fail} | {n_attempts} | "
+                f"{p_str} | {prop_str} | "
                 f"{_fmt_pm(*stats['test_acc'], scale=100.0, fmt='.2f')} | "
                 f"{_fmt_pm(*stats['val_acc'], scale=100.0, fmt='.2f')} | "
-                f"{_fmt_pm(*stats['S'], fmt='.3f')} | "
-                f"{_fmt_pm(*stats['R'], fmt='.3f')} | "
-                f"{_fmt_pm(*stats['J'], fmt='.3f')} | "
-                f"{tr_ms} | {in_ms} | {mem_str} |"
+                f"{s_str} | {r_str} | {j_str} | {tr_ms} | {in_ms} | "
+                f"{_fmt_opt(row['train_peak_mem_mib'])} | "
+                f"{_fmt_opt(row['train_peak_abs_mib'])} | "
+                f"{_fmt_opt(row['infer_peak_mem_mib'])} | "
+                f"{_fmt_opt(row['infer_peak_abs_mib'])} |"
+            )
+            extra_rows.append(
+                f"| {cfg} | "
+                f"{_fmt_pm(*stats['train_acc'], scale=100.0, fmt='.2f')} | "
+                f"{_fmt_pm(*stats['train_loss_eval'], fmt='.4f')} | "
+                f"{_fmt_pm(*stats['dirichlet'], fmt='.3f')} | "
+                f"{_fmt_pm(*stats['mad'], fmt='.3f')} | "
+                f"{_fmt_pm(*stats['zero_rows'], fmt='.3f')} | "
+                f"{_fmt_pm(*stats['best_epoch'], fmt='.1f')} | "
+                f"{_fmt_pm(*stats['epochs_run'], fmt='.1f')} | "
+                f"{_fmt_pm(*stats['wall_time_total'], fmt='.2f')} |"
             )
 
+        md_lines.append("")
+        md_lines.append(
+            "| config | train_acc (%) | train_loss_eval | dirichlet | "
+            "mad | zero_rows | best_epoch | epochs_run | wall_time_total (s) |"
+        )
+        md_lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        md_lines.extend(extra_rows)
         md_lines.append("")
 
         comp_md.append(f"### {dataset}")
@@ -627,10 +781,10 @@ def cmd_summarize(args):
 
 
 def _aggregate_for_figures(final_recs):
-    """Compute (mean, std) per (dataset, config) from successful runs."""
+    """Compute (mean, std) per (dataset, config) from successful final runs."""
     grouped = {}
     for rec in final_recs:
-        if rec.get("phase") == "ksweep" or rec.get("status") != "ok":
+        if rec.get("phase") != "final" or rec.get("status") != "ok":
             continue
         ds = rec["dataset"]
         cfg = config_name(rec)
@@ -845,6 +999,36 @@ def _pareto_front(points):
     return front
 
 
+def _format_log_xaxis(ax):
+    """Label only major log ticks with plain numbers to avoid overlap."""
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+
+    ax.set_xscale("log")
+    lo_x, hi_x = ax.get_xlim()
+    decades = [
+        10 ** k
+        for k in range(-12, 13)
+        if lo_x <= 10 ** k <= hi_x
+    ]
+    if len(decades) >= 2:
+        subs = (1.0,)
+    else:
+        ticks_125 = [
+            m * (10 ** k)
+            for k in range(-12, 13)
+            for m in (1.0, 2.0, 5.0)
+            if lo_x <= m * (10 ** k) <= hi_x
+        ]
+        subs = (
+            (1.0, 2.0, 5.0)
+            if len(ticks_125) >= 2
+            else (1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 7.0)
+        )
+    ax.xaxis.set_major_locator(LogLocator(base=10.0, subs=subs))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+
+
 def _figure_c(plt, agg, cost_recs, datasets, outdir):
     cost_map = {
         (r["dataset"], config_name(r)): r
@@ -854,11 +1038,11 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
     cost_specs = [
         ("train_time_per_epoch", "Train time / epoch (ms)", 1000.0),
         ("infer_time", "Inference time (ms)", 1000.0),
-        ("train_peak_mem_mib", "Peak train memory (MiB)", 1.0),
+        ("train_peak_abs_mib", "Total peak train memory (MiB)", 1.0),
     ]
     nrows = len(datasets)
     fig, axes = plt.subplots(
-        nrows, 3, figsize=(11.0, 3.4 * nrows + 0.6), squeeze=False
+        nrows, 3, figsize=(11.0, 3.4 * nrows + 0.8), squeeze=False
     )
     for r_idx, ds in enumerate(datasets):
         ds_agg = agg[ds]
@@ -866,6 +1050,8 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
             ax = axes[r_idx, c_idx]
             pts = []
             for cfg, metrics_dict in ds_agg.items():
+                if cfg.startswith("k0-"):
+                    continue
                 crec = cost_map.get((ds, cfg))
                 if crec is None or crec.get(c_key) is None:
                     continue
@@ -927,7 +1113,7 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
                         label="Pareto front",
                     )
                 if all(p[0] > 0 for p in pts):
-                    ax.set_xscale("log")
+                    _format_log_xaxis(ax)
             ax.set_xlabel(x_label)
             if c_idx == 0:
                 ax.set_ylabel("Test accuracy (%)")
@@ -947,7 +1133,17 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
             ncol=min(6, len(labels)),
             bbox_to_anchor=(0.5, 0.99),
         )
-    fig.tight_layout(rect=(0, 0, 1, 0.91))
+    fig.text(
+        0.5,
+        0.01,
+        "Note: K0 configurations are excluded because their measured cost "
+        "includes the coupling term (computed and multiplied by zero).",
+        ha="center",
+        va="bottom",
+        fontsize=8,
+        color=TEXT_SECONDARY,
+    )
+    fig.tight_layout(rect=(0, 0.04, 1, 0.91))
     _save_fig(fig, outdir, "figure_c")
     plt.close(fig)
 
@@ -955,7 +1151,9 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
 def cmd_figures(args):
     """Generate Figures A, B, and C in PNG and PDF formats."""
     os.makedirs(args.outdir, exist_ok=True)
-    final_recs = dedupe_runs(load_jsonl(args.final))
+    raw_final = dedupe_runs(load_jsonl(args.final))
+    final_recs = [r for r in raw_final if r.get("phase") == "final"]
+    _validate_final_groups(final_recs)
     agg = _aggregate_for_figures(final_recs)
     datasets = sorted(agg)
     if not datasets:
@@ -982,6 +1180,11 @@ def build_parser():
     )
     p_sel.add_argument("--tune", nargs="+", required=True)
     p_sel.add_argument("--out", required=True)
+    p_sel.add_argument(
+        "--allow_incomplete",
+        action="store_true",
+        help="Write output even if tuning runs are missing.",
+    )
 
     p_sum = sub.add_parser(
         "summarize", help="Write summary tables, CIs, and K-sweep check."

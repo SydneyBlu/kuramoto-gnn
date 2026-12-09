@@ -87,7 +87,10 @@ Notes that the write-up must carry:
 
 - Full-batch training with `edge_index` input for every model (no CSR, which
   backpropagates through a dense N×N gradient in PyTorch 2.10).
-- Adam, 300 epochs, no early stopping, cross-entropy on the training nodes.
+- Adam, cross-entropy on the training nodes, at most 1,000 epochs. Training
+  stops early once the validation accuracy has not improved (strictly) for
+  200 consecutive epochs. Every record stores the epoch budget, the patience
+  and the number of epochs run.
 - **Checkpoint rule:** the epoch with the highest validation accuracy (earliest
   on ties). Its weights are restored, and test accuracy, training accuracy and
   all representation metrics are computed from them in eval mode. The
@@ -108,7 +111,16 @@ Notes that the write-up must carry:
 Validation-selected test accuracy, as mean ± sample standard deviation
 (ddof = 1) over the 10 runs. Comparisons are paired by run *r*: mean paired
 difference, a 95% percentile bootstrap CI (10,000 resamples of the 10 pairs),
-and the number of runs where each model wins.
+and the number of runs where each model wins. The comparisons, fixed in
+advance, are:
+
+- KuramotoGNN-T against K0-T, the MLP and each GCN-L (L = 2, 4, 8, 16), for
+  every T;
+- K0-T against the MLP, for every T;
+- step 0.5 against step 1.0 at T = 8 and T = 32.
+
+A pair enters a comparison only when both runs succeeded; the number of
+pairs is reported with each comparison.
 
 ### 6.2 Representation
 
@@ -132,7 +144,8 @@ the number of nodes and `h̄` the mean row.
 
   It is scale-invariant and 0 exactly when all rows are equal, so
   over-smoothing to a common vector drives it to 0. `R` cannot detect that
-  collapse, because it divides it out.
+  collapse, because it divides it out. An all-zero `H` (every ReLU unit dead)
+  counts as collapsed, `S = 0`.
 - **Class separation (Fisher ratio)** on the test nodes:
 
   `J(H) = Σ_c n_c ‖μ_c − μ‖² / Σ_c Σ_{i∈c} ‖h_i − μ_c‖²`.
@@ -143,6 +156,9 @@ the number of nodes and `h̄` the mean row.
 - **Continuity with the earlier sweep:** the degree-normalized Dirichlet
   energy and MAD of `common.smoothness`, and the fraction of all-zero rows.
 
+Undefined values (NaN) are never imputed: each mean reports how many finite
+values it is over.
+
 Limitations, stated in the write-up:
 
 - High variation alone does not show useful information: `S` and `R` are
@@ -150,6 +166,10 @@ Limitations, stated in the write-up:
 - Low edgewise variation (`R < 1`) can be *desirable* within-class smoothing
   on a homophilous graph such as Cora.
 - `J` measures linear, between-class scatter only.
+- When `S` is near 0, `R` describes only the small variation that survived
+  the collapse. That residue is typically aligned with node degree, not with
+  the edges, so `R` can then exceed 1 (the pilot showed this for deep GCN).
+  `R` is read together with `S`, never alone.
 - All metrics describe the post-ReLU representation, at one checkpoint.
 
 ### 6.3 Computation
@@ -168,10 +188,14 @@ amounts for different operations.
 - **Peak memory:** `torch.cuda.max_memory_allocated()` after
   `reset_peak_memory_stats()`, separately for one training step and one
   inference pass, in MiB (2²⁰ bytes): both the increase over the memory
-  allocated before the step (activations and gradients) and the total.
+  allocated before the step and the total. Gradients are freed before the
+  training baseline is taken, so the increase covers activations and
+  gradients. The optimizer and gradients are freed before the inference
+  measurement, so it covers only the model, the data and the activations.
 - **Propagation operations:** sparse aggregations per forward pass (L for
-  GCN; counted vector-field evaluations for KuramotoGNN), checked against
-  4·⌈T/step⌉ for RK4.
+  GCN; counted vector-field evaluations for KuramotoGNN). In every accuracy
+  run and in the cost pass the count must equal L, or 4·⌈T/step⌉ for RK4;
+  a mismatch marks the run as failed.
 - The accuracy runs also record their total wall time and device name, as a
   secondary measure.
 
@@ -186,7 +210,8 @@ amounts for different operations.
 - Selection: the highest mean validation accuracy over the 3 tuning runs, a
   failed run counting as 0; ties go to the earlier combination in grid
   order. Tuning runs record no test-set quantity (neither test accuracy nor
-  `J`).
+  `J`). Selection refuses to run unless every configuration and grid point
+  has all 3 tuning runs recorded (successful or failed).
 - The step-0.5 variants reuse the hyperparameters of their step-1.0
   configuration, since they test integration error, not tuning.
 - Final runs: r = 0..9 with the selected hyperparameters, so 15
@@ -200,6 +225,28 @@ chance-level accuracy and runtime. Pilot results are stored and their
 existence disclosed, but they are not evidence, and the protocol is frozen
 before the tuning runs.
 
+The pilot (jobs 55243540 and 55243543, 300 epochs, harness 55a592b13) ran
+without failures. Changes made after it, before the freeze:
+
+- **Epoch budget.** Several runs selected an epoch near the 300-epoch cap
+  (e.g. GCN-4 on Cora at epoch 273, KuramotoGNN-32 on Actor at 241). The
+  fixed 300 epochs became at most 1,000 with a patience of 200 (Section 5).
+- **Harness fixes from an independent review** (no change of design):
+  tuning selection uses only tuning records and requires all of them;
+  summaries use only final records and require one hyperparameter setting
+  per configuration; an all-zero `H` gets `S = 0`; the propagation check
+  became a hard failure; cost-pass memory frees gradients and the optimizer
+  as described in Section 6.3; the comparison list, failure handling in the
+  coupling-sweep trigger and the cost figure were specified (Sections 6.1,
+  9 and 10).
+- **Interpretation note** on `R` near collapse (Section 6.2), prompted by
+  the deep-GCN pilot runs.
+
+Observations recorded for the write-up, not acted on: GCN with 4 or more
+layers falls to chance level on Actor (selected epoch 1 to 5) with the pilot
+hyperparameters; the KuramotoGNN step check (0.5 vs. 1.0) agreed to three
+decimals on Cora.
+
 ## 9. Reporting
 
 - **Figure A (prediction):** test accuracy vs. propagation, with one panel per
@@ -207,10 +254,14 @@ before the tuning runs.
   the MLP as a horizontal band (mean ± std).
 - **Figure B (representation):** `S`, `R` and `J` on the same axes as Figure A.
 - **Figure C (cost):** test accuracy against training time per epoch,
-  inference time and peak memory (log x), with the Pareto front marked.
-- A full table with every configuration, every metric, the parameter counts
-  and the number of failed runs. Failed or unstable configurations are shown,
-  never dropped; means are over the successful runs, with the failure count.
+  inference time and total training peak memory (log x), with the Pareto
+  front marked. The K0 configurations are left out, since their cost
+  includes a coupling term that is computed and then multiplied by 0; the
+  figure says so.
+- A full table with every configuration, every metric, the parameter counts,
+  the number of failed runs and the number of attempts. Failed or unstable
+  configurations are shown, never dropped; means are over the successful
+  runs, with the failure count.
 
 ## 10. Conditional: learnable coupling (exploratory, separate)
 
@@ -218,9 +269,9 @@ A diagnostic coupling sweep K ∈ {0, 0.25, 0.5, 1, 2, 4} at T = 8 runs on the
 tuning runs only (validation accuracy, with the K = 1 hyperparameters). It is
 outside the main comparison, which keeps K = 1 as in the earlier experiments.
 
-- **Trigger:** the validation accuracy spans more than 2 points across K on
-  either dataset. Only then is a learnable scalar coupling investigated, on a
-  separate branch.
+- **Trigger:** the mean validation accuracy (failed runs counting as 0, as
+  in tuning) spans more than 2 points across K on either dataset. Only then
+  is a learnable scalar coupling investigated, on a separate branch.
 - **What that variant needs:** a literature check before any novelty claim; a
   stated initialization and constraint (e.g. K = softplus(κ), initialized at
   K = 1); a test that gradients reach κ; a comparison against the

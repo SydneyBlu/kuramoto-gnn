@@ -47,7 +47,7 @@ def test_scaling_and_translation_invariance():
 
 
 def test_identical_rows():
-    """S == 0 and R is NaN when all rows of H are identical (nonzero)."""
+    """S == 0 and R is NaN when all rows are equal; S is NaN if empty."""
     H_const = np.tile(np.array([0.3, -1.2, 0.7]), (15, 1))
     edges = undirected_unique_edges(
         np.array([[0, 1, 2], [1, 2, 0]], dtype=np.int64)
@@ -56,8 +56,11 @@ def test_identical_rows():
     assert math.isnan(dirichlet_ratio(H_const, edges))
 
     H_zero = np.zeros((10, 4), dtype=np.float64)
+    assert relative_spread(H_zero) == 0.0
     assert math.isnan(dirichlet_ratio(H_zero, edges))
-    assert math.isnan(relative_spread(H_zero))
+
+    H_empty = np.zeros((0, 4), dtype=np.float64)
+    assert math.isnan(relative_spread(H_empty))
 
 
 def test_dirichlet_ratio_matches_brute_force():
