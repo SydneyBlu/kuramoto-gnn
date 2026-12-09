@@ -1,8 +1,6 @@
-# Draft PR description (not opened yet)
+# PR description
 
-Title: `Add KuramotoConv and KuramotoGNN to torch_geometric.contrib`
-
-Paste everything below the line into the PR body, then add the PR number to the `CHANGELOG.md` entry. Do not link the blog before it is published.
+Opened as [pyg-team/pytorch_geometric#10957](https://github.com/pyg-team/pytorch_geometric/pull/10957), titled "Add `KuramotoConv` and `KuramotoGNN` to `torch_geometric.contrib`". Everything below the line is the PR body as opened, kept in sync with it. Do not link the blog before it is published.
 
 ---
 
@@ -88,7 +86,7 @@ The four tests that use `torchdiffeq` (fixed-step and adaptive solvers, and both
 * With shared weights in eval mode, logits agree to 1.5e-5 (maximum absolute value 6.3), gradients of the training loss agree to 1e-8, and both take exactly 578 ODE function evaluations.
 * Trained on the same 10 random splits, with the same initializations and dropout masks, the official code reaches 80.56 ± 1.50% and this PR with the official options 80.54 ± 1.49% (mean ± population std over the splits). Per-split differences are 0.10 points on average and at most 0.30 points (3 of 985 test nodes). With the paper equation, this PR reaches 81.61 ± 1.58%.
 
-**Completed outside CI** (Python 3.14.2, PyTorch 2.10.0, `torchdiffeq` installed, a CPU node with 4 threads) on the final commit, `8145167d1`; the logs are in [`validate/`](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_S/validate) and [`validate3/`](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_S/validate3):
+**Completed outside CI** (Python 3.14.2, PyTorch 2.10.0, `torchdiffeq` installed, a CPU node with 4 threads) on `8145167d1` (the only later commit, `0ce779764`, adds this PR's number to `CHANGELOG.md`); the logs are in [`validate/`](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_S/validate) and [`validate3/`](https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_S/validate3):
 * `pytest` with `FULL_TEST=1`: 60 passed, without and with `torch_sparse` (0.6.18);
 * `pre-commit run --files <PR files>` with the hooks of `.pre-commit-config.yaml`: all hooks passed and no file changed;
 * strict `mypy` on the two new modules: no issues, with and without `torch_sparse`. Three targeted `# type: ignore[override]` comments remain on `edge_update`, `message` and `message_and_aggregate`, whose signatures differ from the base class by design, since `MessagePassing` collects their arguments from them;
@@ -117,8 +115,8 @@ The scripts, per-seed results, and raw logs are on a separate branch and are not
 
 ## Checklist
 
-* [x] Rerun the tests, `pre-commit`, `mypy`, and the documentation build outside CI on the final head commit (`8145167d1`; see Tests and checks).
-* [ ] Add the PR number to the `CHANGELOG.md` entry once the PR is open.
+* [x] Rerun the tests, `pre-commit`, `mypy`, and the documentation build outside CI on `8145167d1`, the head before the CHANGELOG-only commit (see Tests and checks).
+* [x] Add the PR number to the `CHANGELOG.md` entry (`0ce779764`).
 * [ ] PyG's CI on the PR.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

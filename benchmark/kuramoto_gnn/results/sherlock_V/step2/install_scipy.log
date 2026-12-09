@@ -1,0 +1,2 @@
+Requirement already satisfied: scipy in /share/software/user/open/py-scipy/1.16.3_py314/lib/python3.14/site-packages (1.16.3)
+Requirement already satisfied: numpy<2.6,>=1.25.2 in /share/software/user/open/py-numpy/2.3.5_py314/lib/python3.14/site-packages (from scipy) (2.3.5)

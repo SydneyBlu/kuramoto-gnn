@@ -1,0 +1,12 @@
+== 2026-12-09 11:34:17 host sh04-18n31 job 55289040
+11:34:19 modules exit 0
+11:34:19 figure1 exit 0
+11:34:21 install_clone exit 0
+11:34:24 install_venv exit 0
+11:34:29 preinstalled exit 0
+11:34:34 install_pyg exit 0
+11:34:34 install_scipy exit 0
+11:34:35 install_torchdiffeq exit 0
+11:35:28 install_example exit 0
+11:35:32 install_where exit 0
+== 2026-12-09 11:35:32 done

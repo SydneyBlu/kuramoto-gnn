@@ -1,0 +1,26 @@
+5 code blocks
+[0] excerpt of KuramotoConv.forward:
+[0] excerpt of KuramotoConv.edge_update:
+      def line: parameters match
+      all lines found
+[1] excerpt of KuramotoConv.message:
+      def line: parameters match
+[1] excerpt of KuramotoConv.message_and_aggregate:
+      def line: parameters match
+      all lines found
+[2] shell block (not executed here): git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.gi
+Processing...
+Done!
+[3] executed OK
+      data.x: (2708, 1433) OK
+      data.edge_index: (2, 10556) OK
+      logits: (2708, 7) OK
+[4] executed OK
+      edge_index: (2, 156) OK
+      x0: (34, 1) OK
+      omega: (34, 1) OK
+      weight: (156,) OK
+      x_T: (34, 1) OK
+      weight.grad: (156,) OK
+      r = 0.4888, |dr/da| max 1.077e+00, finite: True
+SNIPPETS PASSED

@@ -1,0 +1,2 @@
+2.10.0 2.3.5 1.16.3
+torch_geometric before install: ModuleSpec(name='torch_geometric', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7f92bde2d9d0>, origin='$L_SCRATCH_JOB/fresh/kuramoto-gnn/torch_geometric/__init__.py', submodule_search_locations=['$L_SCRATCH_JOB/fresh/kuramoto-gnn/torch_geometric'])

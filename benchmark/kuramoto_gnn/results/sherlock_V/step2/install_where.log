@@ -1,0 +1,2 @@
+<string>:1: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+2.9.0 0.2.5 $L_SCRATCH_JOB/fresh/kuramoto-gnn/torch_geometric/contrib/nn/conv/kuramoto_conv.py

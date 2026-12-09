@@ -1,0 +1,1 @@
+8145167d112d8ad08cc27c7b6b95bca0e1ebaa35 Shift squareplus per graph, take edge weights only without attention
