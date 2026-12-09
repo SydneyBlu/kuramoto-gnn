@@ -1,0 +1,43 @@
+WARNING: the pyg_sphinx_theme extension does not declare if it is safe for parallel reading, assuming it isn't - please ask the extension author to check and make it explicit
+WARNING: doing serial read
+$L_SCRATCH_JOB/base/docs/source/tutorial/application.rst:4: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    neighbor_loader
+    point_cloud
+    explain
+    shallow_node_embeddings
+    graph_transformer [docutils]
+$L_SCRATCH_JOB/base/docs/source/tutorial/dataset.rst:4: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    create_dataset
+    load_csv
+    dataset_splitting [docutils]
+$L_SCRATCH_JOB/base/docs/source/tutorial/distributed.rst:6: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    multi_gpu_vanilla
+    multi_node_multi_gpu_vanilla
+    distributed_pyg [docutils]
+$L_SCRATCH_JOB/base/docs/source/tutorial/gnn_design.rst:4: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    create_gnn
+    heterogeneous [docutils]
+$L_SCRATCH_JOB/base/docs/source/tutorial/dataset_splitting.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/distributed_pyg.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/graph_transformer.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/multi_gpu_vanilla.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/multi_node_multi_gpu_vanilla.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/neighbor_loader.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/point_cloud.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/base/docs/source/tutorial/shallow_node_embeddings.rst: WARNING: document isn't included in any toctree [toc.not_included]

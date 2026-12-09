@@ -1,0 +1,12 @@
+[tool.mypy]
+files = ["torch_geometric"]
+ignore_missing_imports = true
+show_error_codes = true
+warn_redundant_casts = true
+warn_unused_configs = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+follow_imports = "silent"
+Success: no issues found in 2 source files

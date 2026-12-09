@@ -1,0 +1,31 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/trajectory_prediction.py:44: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+[karate/global sigma=0.1 seed=0] extrap: grad=0.2913 reg=0.1634 orc=0.3480 (h_fit=0.05, 1.6s)
+[karate/edges sigma=0.1 seed=0] extrap: grad=0.8104 reg=0.8108 orc=0.8051 (h_fit=0.05, 1.6s)
+
+=== Sanity Checks ===
+(a) Max |x_RK4 - x_DOP853| from noiseless x0 (seed 0, [0, test_time]):
+  karate / global (h_fit=0.05): max diff = 9.156e-05
+  karate / edges  (h_fit=0.05): max diff = 1.845e-04
+(b) Regression parameter errors at noise = 0 (seed 0):
+  karate / global: K rel err = 1.18%, omega rel L2 = 0.81%
+  karate / edges : w rel L2 = 1.77%, r = 0.9983, omega rel L2 = 1.28%
+
+=== Held-Out Trajectory Prediction Summary ===
+
+[KarateClub (N=34) | Global coupling K]
+noise  method      interp_err      extrap_err      r_MAE(ex)  K_err(%)   om_L2(%)  wall(s)
+ 0.10  gradient    0.1755±0.0000   0.2913±0.0000    0.1354    10.71     30.16     1.64
+ 0.10  regression  0.0440±0.0000   0.1634±0.0000    0.1162     5.80      5.03     0.00
+ 0.10  uncoupled   0.5200±0.0000   0.8903±0.0000    0.3181      n/a     55.78     0.00
+ 0.10  oracle      0.0679±0.0000   0.3480±0.0000    0.1458      n/a       n/a     0.18
+
+[KarateClub (N=34) | Edge weights a_uv]
+noise  method      interp_err      extrap_err      r_MAE(ex)  w_L2(%)    w_r     om_L2(%)  wall(s)
+ 0.10  gradient    0.4415±0.0000   0.8104±0.0000    0.1755    71.72  0.0570    42.39     1.58
+ 0.10  regression  0.2892±0.0000   0.8108±0.0000    0.0975    30.03  0.6655    23.76     0.02
+ 0.10  uncoupled   0.5455±0.0000   0.8871±0.0000    0.3039      n/a     n/a    52.65     0.00
+ 0.10  oracle      0.2268±0.0000   0.8051±0.0000    0.0287      n/a     n/a      n/a     0.13
+[plot] --fig_graph not in results; using 'karate'
+
+wrote $SCRATCH/kura-sh/out/Q/results/heldout/quick.png

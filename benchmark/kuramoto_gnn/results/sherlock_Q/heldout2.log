@@ -1,0 +1,256 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/trajectory_prediction.py:54: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+[er/global sigma=0 seed=0] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0006/0.0006 orc=0.0000/0.0000 (h_fit=0.06667, 32.7s)
+[er/global sigma=0.05 seed=0] extrap(noisy/clean): grad=0.0240/0.0041 reg=0.0231/0.0160 orc=0.0178/0.0000 (h_fit=0.06667, 32.1s)
+[er/global sigma=0.1 seed=0] extrap(noisy/clean): grad=0.0488/0.0189 reg=0.0509/0.0242 orc=0.0311/0.0000 (h_fit=0.06667, 32.3s)
+[er/global sigma=0.2 seed=0] extrap(noisy/clean): grad=0.0637/0.0350 reg=0.1491/0.0837 orc=0.0618/0.0000 (h_fit=0.06667, 32.2s)
+[er/edges sigma=0 seed=0] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0014/0.0014 orc=0.0000/0.0000 (h_fit=0.06667, 32.4s)
+[er/edges sigma=0.05 seed=0] extrap(noisy/clean): grad=0.0151/0.0171 reg=0.0121/0.0248 orc=0.0120/0.0000 (h_fit=0.06667, 32.2s)
+[er/edges sigma=0.1 seed=0] extrap(noisy/clean): grad=0.0271/0.0208 reg=0.0286/0.0184 orc=0.0219/0.0000 (h_fit=0.06667, 32.1s)
+[er/edges sigma=0.2 seed=0] extrap(noisy/clean): grad=0.0506/0.0290 reg=0.1095/0.0776 orc=0.0381/0.0000 (h_fit=0.06667, 32.1s)
+[er/global sigma=0 seed=1] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0031/0.0031 orc=0.0000/0.0000 (h_fit=0.1, 21.0s)
+[er/global sigma=0.05 seed=1] extrap(noisy/clean): grad=0.0615/0.0183 reg=0.0595/0.0237 orc=0.0600/0.0000 (h_fit=0.1, 21.3s)
+[er/global sigma=0.1 seed=1] extrap(noisy/clean): grad=0.1737/0.0441 reg=0.0879/0.0385 orc=0.1040/0.0000 (h_fit=0.1, 21.4s)
+[er/global sigma=0.2 seed=1] extrap(noisy/clean): grad=0.2676/0.1256 reg=0.2564/0.0674 orc=0.2538/0.0000 (h_fit=0.1, 21.2s)
+[er/edges sigma=0 seed=1] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0005/0.0005 orc=0.0000/0.0000 (h_fit=0.06667, 30.2s)
+[er/edges sigma=0.05 seed=1] extrap(noisy/clean): grad=0.0833/0.0498 reg=0.0299/0.0080 orc=0.0257/0.0000 (h_fit=0.06667, 30.3s)
+[er/edges sigma=0.1 seed=1] extrap(noisy/clean): grad=0.1327/0.0863 reg=0.1125/0.0358 orc=0.0814/0.0000 (h_fit=0.06667, 30.3s)
+[er/edges sigma=0.2 seed=1] extrap(noisy/clean): grad=0.2751/0.1701 reg=0.2745/0.1581 orc=0.3637/0.0000 (h_fit=0.06667, 30.2s)
+[er/global sigma=0 seed=2] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0001/0.0001 orc=0.0000/0.0000 (h_fit=0.1, 23.5s)
+[er/global sigma=0.05 seed=2] extrap(noisy/clean): grad=0.0437/0.0103 reg=0.0475/0.0024 orc=0.0432/0.0000 (h_fit=0.1, 23.5s)
+[er/global sigma=0.1 seed=2] extrap(noisy/clean): grad=0.1134/0.0171 reg=0.1099/0.0320 orc=0.1222/0.0000 (h_fit=0.1, 23.5s)
+[er/global sigma=0.2 seed=2] extrap(noisy/clean): grad=0.1991/0.0646 reg=0.2013/0.0866 orc=0.1998/0.0000 (h_fit=0.1, 23.5s)
+[er/edges sigma=0 seed=2] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0029/0.0029 orc=0.0000/0.0000 (h_fit=0.06667, 33.8s)
+[er/edges sigma=0.05 seed=2] extrap(noisy/clean): grad=0.0356/0.0100 reg=0.0221/0.0134 orc=0.0052/0.0000 (h_fit=0.06667, 33.8s)
+[er/edges sigma=0.1 seed=2] extrap(noisy/clean): grad=0.1210/0.0201 reg=0.1129/0.0463 orc=0.0258/0.0000 (h_fit=0.06667, 33.8s)
+[er/edges sigma=0.2 seed=2] extrap(noisy/clean): grad=0.2724/0.0635 reg=0.2312/0.2557 orc=0.0733/0.0000 (h_fit=0.06667, 33.9s)
+[er/global sigma=0 seed=3] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0095/0.0095 orc=0.0000/0.0000 (h_fit=0.1, 22.4s)
+[er/global sigma=0.05 seed=3] extrap(noisy/clean): grad=0.0822/0.0232 reg=0.1136/0.0616 orc=0.0974/0.0000 (h_fit=0.1, 22.4s)
+[er/global sigma=0.1 seed=3] extrap(noisy/clean): grad=0.1356/0.0322 reg=0.1850/0.1240 orc=0.1115/0.0000 (h_fit=0.1, 22.5s)
+[er/global sigma=0.2 seed=3] extrap(noisy/clean): grad=0.2221/0.0731 reg=0.2779/0.2119 orc=0.1992/0.0000 (h_fit=0.1, 22.4s)
+[er/edges sigma=0 seed=3] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0014/0.0014 orc=0.0000/0.0000 (h_fit=0.06667, 32.2s)
+[er/edges sigma=0.05 seed=3] extrap(noisy/clean): grad=0.0551/0.0591 reg=0.0932/0.0312 orc=0.0336/0.0000 (h_fit=0.06667, 32.2s)
+[er/edges sigma=0.1 seed=3] extrap(noisy/clean): grad=0.1108/0.0986 reg=0.1272/0.0808 orc=0.1392/0.0000 (h_fit=0.06667, 32.2s)
+[er/edges sigma=0.2 seed=3] extrap(noisy/clean): grad=0.1480/0.1419 reg=0.2650/0.1280 orc=0.1734/0.0000 (h_fit=0.06667, 32.1s)
+[er/global sigma=0 seed=4] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0037/0.0037 orc=0.0000/0.0000 (h_fit=0.1, 22.6s)
+[er/global sigma=0.05 seed=4] extrap(noisy/clean): grad=0.0521/0.0134 reg=0.0513/0.0120 orc=0.0558/0.0000 (h_fit=0.1, 22.8s)
+[er/global sigma=0.1 seed=4] extrap(noisy/clean): grad=0.0646/0.0237 reg=0.0872/0.0224 orc=0.0844/0.0000 (h_fit=0.1, 22.8s)
+[er/global sigma=0.2 seed=4] extrap(noisy/clean): grad=0.1406/0.0567 reg=0.1075/0.0708 orc=0.0876/0.0000 (h_fit=0.1, 22.7s)
+[er/edges sigma=0 seed=4] extrap(noisy/clean): grad=0.0002/0.0002 reg=0.0069/0.0069 orc=0.0000/0.0000 (h_fit=0.1, 22.7s)
+[er/edges sigma=0.05 seed=4] extrap(noisy/clean): grad=0.1825/0.0318 reg=0.1742/0.0350 orc=0.1689/0.0000 (h_fit=0.1, 22.9s)
+[er/edges sigma=0.1 seed=4] extrap(noisy/clean): grad=0.2203/0.0741 reg=0.1949/0.0832 orc=0.2206/0.0000 (h_fit=0.1, 22.8s)
+[er/edges sigma=0.2 seed=4] extrap(noisy/clean): grad=0.2302/0.1507 reg=0.2406/0.1947 orc=0.2884/0.0000 (h_fit=0.1, 22.9s)
+[sbm/global sigma=0 seed=0] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0209/0.0209 orc=0.0000/0.0000 (h_fit=0.06667, 35.6s)
+[sbm/global sigma=0.05 seed=0] extrap(noisy/clean): grad=0.0136/0.0046 reg=0.0175/0.0316 orc=0.0128/0.0000 (h_fit=0.06667, 35.7s)
+[sbm/global sigma=0.1 seed=0] extrap(noisy/clean): grad=0.0613/0.0067 reg=0.0491/0.0343 orc=0.0458/0.0000 (h_fit=0.06667, 35.6s)
+[sbm/global sigma=0.2 seed=0] extrap(noisy/clean): grad=0.1781/0.0244 reg=0.1445/0.0757 orc=0.2468/0.0000 (h_fit=0.06667, 35.7s)
+[sbm/edges sigma=0 seed=0] extrap(noisy/clean): grad=0.0001/0.0001 reg=0.0018/0.0018 orc=0.0000/0.0000 (h_fit=0.06667, 35.4s)
+[sbm/edges sigma=0.05 seed=0] extrap(noisy/clean): grad=0.0792/0.0636 reg=0.0725/0.0350 orc=0.0767/0.0000 (h_fit=0.06667, 35.5s)
+[sbm/edges sigma=0.1 seed=0] extrap(noisy/clean): grad=0.1125/0.0771 reg=0.1683/0.0721 orc=0.1314/0.0000 (h_fit=0.06667, 35.4s)
+[sbm/edges sigma=0.2 seed=0] extrap(noisy/clean): grad=0.3182/0.1967 reg=0.2801/0.2357 orc=0.2049/0.0000 (h_fit=0.06667, 35.4s)
+[sbm/global sigma=0 seed=1] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0004/0.0004 orc=0.0000/0.0000 (h_fit=0.1, 22.5s)
+[sbm/global sigma=0.05 seed=1] extrap(noisy/clean): grad=0.0399/0.0073 reg=0.0297/0.0084 orc=0.0353/0.0000 (h_fit=0.1, 22.3s)
+[sbm/global sigma=0.1 seed=1] extrap(noisy/clean): grad=0.1045/0.0160 reg=0.1212/0.0270 orc=0.1002/0.0000 (h_fit=0.1, 22.2s)
+[sbm/global sigma=0.2 seed=1] extrap(noisy/clean): grad=0.1909/0.0381 reg=0.2497/0.0891 orc=0.2404/0.0000 (h_fit=0.1, 22.1s)
+[sbm/edges sigma=0 seed=1] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0047/0.0047 orc=0.0000/0.0000 (h_fit=0.1, 22.2s)
+[sbm/edges sigma=0.05 seed=1] extrap(noisy/clean): grad=0.0846/0.0214 reg=0.0581/0.0320 orc=0.0358/0.0000 (h_fit=0.1, 22.2s)
+[sbm/edges sigma=0.1 seed=1] extrap(noisy/clean): grad=0.1115/0.0819 reg=0.0692/0.0433 orc=0.0928/0.0000 (h_fit=0.1, 22.2s)
+[sbm/edges sigma=0.2 seed=1] extrap(noisy/clean): grad=0.2423/0.0872 reg=0.2172/0.1102 orc=0.1998/0.0000 (h_fit=0.1, 22.2s)
+[sbm/global sigma=0 seed=2] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0005/0.0005 orc=0.0000/0.0000 (h_fit=0.1, 22.6s)
+[sbm/global sigma=0.05 seed=2] extrap(noisy/clean): grad=0.0188/0.0011 reg=0.0288/0.0043 orc=0.0160/0.0000 (h_fit=0.1, 22.6s)
+[sbm/global sigma=0.1 seed=2] extrap(noisy/clean): grad=0.0377/0.0136 reg=0.0562/0.0251 orc=0.0436/0.0000 (h_fit=0.1, 22.5s)
+[sbm/global sigma=0.2 seed=2] extrap(noisy/clean): grad=0.0915/0.0161 reg=0.1678/0.1151 orc=0.1031/0.0000 (h_fit=0.1, 22.5s)
+[sbm/edges sigma=0 seed=2] extrap(noisy/clean): grad=0.0002/0.0002 reg=0.0109/0.0109 orc=0.0000/0.0000 (h_fit=0.06667, 32.3s)
+[sbm/edges sigma=0.05 seed=2] extrap(noisy/clean): grad=0.0307/0.0181 reg=0.0533/0.0202 orc=0.0268/0.0000 (h_fit=0.06667, 32.3s)
+[sbm/edges sigma=0.1 seed=2] extrap(noisy/clean): grad=0.0524/0.0239 reg=0.0694/0.0953 orc=0.0443/0.0000 (h_fit=0.06667, 32.3s)
+[sbm/edges sigma=0.2 seed=2] extrap(noisy/clean): grad=0.1437/0.0467 reg=0.2404/0.1868 orc=0.0690/0.0000 (h_fit=0.06667, 32.4s)
+[sbm/global sigma=0 seed=3] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0007/0.0007 orc=0.0000/0.0000 (h_fit=0.06667, 33.1s)
+[sbm/global sigma=0.05 seed=3] extrap(noisy/clean): grad=0.0981/0.0833 reg=0.0231/0.0190 orc=0.0447/0.0000 (h_fit=0.06667, 33.1s)
+[sbm/global sigma=0.1 seed=3] extrap(noisy/clean): grad=0.1238/0.1258 reg=0.0618/0.0249 orc=0.0797/0.0000 (h_fit=0.06667, 33.1s)
+[sbm/global sigma=0.2 seed=3] extrap(noisy/clean): grad=0.1235/0.1174 reg=0.1335/0.0619 orc=0.2149/0.0000 (h_fit=0.06667, 33.2s)
+[sbm/edges sigma=0 seed=3] extrap(noisy/clean): grad=0.0001/0.0001 reg=0.0002/0.0002 orc=0.0000/0.0000 (h_fit=0.06667, 33.2s)
+[sbm/edges sigma=0.05 seed=3] extrap(noisy/clean): grad=0.0277/0.0063 reg=0.0279/0.0030 orc=0.0138/0.0000 (h_fit=0.06667, 33.2s)
+[sbm/edges sigma=0.1 seed=3] extrap(noisy/clean): grad=0.0686/0.0193 reg=0.1151/0.0629 orc=0.0379/0.0000 (h_fit=0.06667, 33.2s)
+[sbm/edges sigma=0.2 seed=3] extrap(noisy/clean): grad=0.1812/0.0486 reg=0.4375/0.3208 orc=0.1234/0.0000 (h_fit=0.06667, 33.1s)
+[sbm/global sigma=0 seed=4] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0001/0.0001 orc=0.0000/0.0000 (h_fit=0.1, 22.6s)
+[sbm/global sigma=0.05 seed=4] extrap(noisy/clean): grad=0.0167/0.0044 reg=0.0146/0.0047 orc=0.0176/0.0000 (h_fit=0.1, 22.8s)
+[sbm/global sigma=0.1 seed=4] extrap(noisy/clean): grad=0.0618/0.0062 reg=0.0625/0.0095 orc=0.0556/0.0000 (h_fit=0.1, 22.7s)
+[sbm/global sigma=0.2 seed=4] extrap(noisy/clean): grad=0.1499/0.0132 reg=0.1559/0.0454 orc=0.1996/0.0000 (h_fit=0.1, 22.8s)
+[sbm/edges sigma=0 seed=4] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0004/0.0004 orc=0.0000/0.0000 (h_fit=0.1, 22.7s)
+[sbm/edges sigma=0.05 seed=4] extrap(noisy/clean): grad=0.0531/0.0397 reg=0.0535/0.0408 orc=0.0332/0.0000 (h_fit=0.1, 22.7s)
+[sbm/edges sigma=0.1 seed=4] extrap(noisy/clean): grad=0.1139/0.1015 reg=0.0941/0.0940 orc=0.0718/0.0000 (h_fit=0.1, 22.7s)
+[sbm/edges sigma=0.2 seed=4] extrap(noisy/clean): grad=0.1805/0.2816 reg=0.1721/0.1526 orc=0.0922/0.0000 (h_fit=0.1, 22.7s)
+[karate/global sigma=0 seed=0] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0015/0.0015 orc=0.0000/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0.05 seed=0] extrap(noisy/clean): grad=0.0154/0.0147 reg=0.0155/0.0116 orc=0.0156/0.0000 (h_fit=0.05, 36.7s)
+[karate/global sigma=0.1 seed=0] extrap(noisy/clean): grad=0.0204/0.0164 reg=0.0188/0.0127 orc=0.0233/0.0000 (h_fit=0.05, 36.7s)
+[karate/global sigma=0.2 seed=0] extrap(noisy/clean): grad=0.0402/0.0229 reg=0.0686/0.0351 orc=0.0535/0.0000 (h_fit=0.05, 36.9s)
+[karate/edges sigma=0 seed=0] extrap(noisy/clean): grad=0.0923/0.0923 reg=0.0017/0.0017 orc=0.0000/0.0000 (h_fit=0.05, 36.9s)
+[karate/edges sigma=0.05 seed=0] extrap(noisy/clean): grad=0.1698/0.1063 reg=0.1573/0.1017 orc=0.0757/0.0000 (h_fit=0.05, 37.0s)
+[karate/edges sigma=0.1 seed=0] extrap(noisy/clean): grad=0.1737/0.1113 reg=0.1687/0.1061 orc=0.0810/0.0000 (h_fit=0.05, 36.5s)
+[karate/edges sigma=0.2 seed=0] extrap(noisy/clean): grad=0.2307/0.1357 reg=0.2717/0.1201 orc=0.1290/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0 seed=1] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0001/0.0001 orc=0.0000/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0.05 seed=1] extrap(noisy/clean): grad=0.0072/0.0005 reg=0.0086/0.0007 orc=0.0022/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0.1 seed=1] extrap(noisy/clean): grad=0.0089/0.0073 reg=0.0110/0.0053 orc=0.0086/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0.2 seed=1] extrap(noisy/clean): grad=0.0278/0.0144 reg=0.0534/0.0375 orc=0.0238/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0 seed=1] extrap(noisy/clean): grad=0.0005/0.0005 reg=0.0061/0.0061 orc=0.0000/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0.05 seed=1] extrap(noisy/clean): grad=0.0148/0.0157 reg=0.0125/0.0149 orc=0.0073/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0.1 seed=1] extrap(noisy/clean): grad=0.0381/0.0543 reg=0.0314/0.0533 orc=0.0118/0.0000 (h_fit=0.05, 36.9s)
+[karate/edges sigma=0.2 seed=1] extrap(noisy/clean): grad=0.2564/0.2151 reg=0.1130/0.1040 orc=0.1337/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0 seed=2] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0003/0.0003 orc=0.0000/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0.05 seed=2] extrap(noisy/clean): grad=0.0732/0.0025 reg=0.0648/0.0041 orc=0.0654/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0.1 seed=2] extrap(noisy/clean): grad=0.1127/0.0264 reg=0.1260/0.0241 orc=0.1122/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0.2 seed=2] extrap(noisy/clean): grad=0.1411/0.0705 reg=0.2004/0.0978 orc=0.1374/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0 seed=2] extrap(noisy/clean): grad=0.0024/0.0024 reg=0.0028/0.0028 orc=0.0000/0.0000 (h_fit=0.05, 36.9s)
+[karate/edges sigma=0.05 seed=2] extrap(noisy/clean): grad=0.0644/0.0120 reg=0.0208/0.0098 orc=0.0632/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0.1 seed=2] extrap(noisy/clean): grad=0.2682/0.0133 reg=0.2221/0.0490 orc=0.0660/0.0000 (h_fit=0.05, 36.9s)
+[karate/edges sigma=0.2 seed=2] extrap(noisy/clean): grad=0.3257/0.0203 reg=0.3491/0.3232 orc=0.3569/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0 seed=3] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0010/0.0010 orc=0.0000/0.0000 (h_fit=0.05, 37.0s)
+[karate/global sigma=0.05 seed=3] extrap(noisy/clean): grad=0.1626/0.0200 reg=0.1233/0.0107 orc=0.1219/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0.1 seed=3] extrap(noisy/clean): grad=0.1480/0.0386 reg=0.1509/0.0267 orc=0.1350/0.0000 (h_fit=0.05, 36.9s)
+[karate/global sigma=0.2 seed=3] extrap(noisy/clean): grad=0.2025/0.0950 reg=0.2575/0.0595 orc=0.1755/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0 seed=3] extrap(noisy/clean): grad=0.0006/0.0006 reg=0.0067/0.0067 orc=0.0000/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0.05 seed=3] extrap(noisy/clean): grad=0.0478/0.0046 reg=0.0486/0.0171 orc=0.0391/0.0000 (h_fit=0.05, 37.0s)
+[karate/edges sigma=0.1 seed=3] extrap(noisy/clean): grad=0.0848/0.0198 reg=0.0792/0.0324 orc=0.0704/0.0000 (h_fit=0.05, 36.9s)
+[karate/edges sigma=0.2 seed=3] extrap(noisy/clean): grad=0.2249/0.1212 reg=0.2426/0.0950 orc=0.1419/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0 seed=4] extrap(noisy/clean): grad=0.0000/0.0000 reg=0.0013/0.0013 orc=0.0000/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0.05 seed=4] extrap(noisy/clean): grad=0.0382/0.0066 reg=0.0338/0.0048 orc=0.0306/0.0000 (h_fit=0.05, 36.7s)
+[karate/global sigma=0.1 seed=4] extrap(noisy/clean): grad=0.0655/0.0296 reg=0.0663/0.0167 orc=0.0562/0.0000 (h_fit=0.05, 36.8s)
+[karate/global sigma=0.2 seed=4] extrap(noisy/clean): grad=0.2095/0.0454 reg=0.1630/0.0696 orc=0.1550/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0 seed=4] extrap(noisy/clean): grad=0.0003/0.0003 reg=0.0007/0.0007 orc=0.0000/0.0000 (h_fit=0.05, 36.5s)
+[karate/edges sigma=0.05 seed=4] extrap(noisy/clean): grad=0.0943/0.0203 reg=0.0920/0.0206 orc=0.0546/0.0000 (h_fit=0.05, 36.8s)
+[karate/edges sigma=0.1 seed=4] extrap(noisy/clean): grad=0.1515/0.0623 reg=0.1009/0.1532 orc=0.1017/0.0000 (h_fit=0.05, 36.2s)
+[karate/edges sigma=0.2 seed=4] extrap(noisy/clean): grad=0.2468/0.0902 reg=0.1803/0.1391 orc=0.1970/0.0000 (h_fit=0.05, 36.6s)
+
+=== Sanity Checks ===
+(a) Max |x_RK4 - x_DOP853| from noiseless x0 (seed 0, [0, test_time]):
+  er     / global (h_fit=0.06667): max diff = 8.392e-05
+  er     / edges  (h_fit=0.06667): max diff = 4.503e-04
+  sbm    / global (h_fit=0.06667): max diff = 3.136e-04
+  sbm    / edges  (h_fit=0.06667): max diff = 4.498e-04
+  karate / global (h_fit=0.05): max diff = 3.144e-04
+  karate / edges  (h_fit=0.05): max diff = 2.512e-04
+(b) Regression parameter errors at noise = 0 (seed 0):
+  er     / global: K rel err = 1.19%, omega rel L2 = 0.91%
+  er     / edges : w rel L2 = 1.20%, r = 0.9998, omega rel L2 = 0.90%
+  sbm    / global: K rel err = 1.52%, omega rel L2 = 1.22%
+  sbm    / edges : w rel L2 = 1.90%, r = 0.9993, omega rel L2 = 1.37%
+  karate / global: K rel err = 1.31%, omega rel L2 = 0.83%
+  karate / edges : w rel L2 = 1.57%, r = 0.9994, omega rel L2 = 0.78%
+
+=== Held-Out Trajectory Prediction Summary ===
+
+[Erdős–Rényi (N=50) | Global coupling K]
+noise  method      in_err(noisy)   ex_err(noisy)   in_err(clean)   ex_err(clean)   r_MAE(ex)  K_err(%)   om_L2(%)  wall(s)
+ 0.00  gradient    0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000     0.00      0.00    24.45
+ 0.00  regression  0.0001±0.0000   0.0034±0.0038   0.0001±0.0000   0.0034±0.0038    0.0059     1.17      0.94     0.02
+ 0.00  uncoupled   0.4542±0.0499   0.8599±0.0773   0.4542±0.0499   0.8599±0.0773    0.5807      n/a     50.70     0.00
+ 0.00  oracle      0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000      n/a       n/a     0.11
+ 0.05  gradient    0.0135±0.0055   0.0527±0.0215   0.0012±0.0007   0.0138±0.0073    0.0333     0.22      1.32    24.43
+ 0.05  regression  0.0139±0.0056   0.0590±0.0334   0.0011±0.0006   0.0232±0.0228    0.0371     2.14      1.85     0.02
+ 0.05  uncoupled   0.4539±0.0507   0.8598±0.0786   0.4547±0.0498   0.8607±0.0779    0.5818      n/a     50.75     0.00
+ 0.05  oracle      0.0131±0.0058   0.0548±0.0289   0.0000±0.0000   0.0000±0.0000    0.0341      n/a       n/a     0.11
+ 0.10  gradient    0.0328±0.0026   0.1072±0.0512   0.0038±0.0016   0.0272±0.0111    0.0442     0.57      2.80    24.48
+ 0.10  regression  0.0340±0.0089   0.1042±0.0499   0.0049±0.0032   0.0482±0.0429    0.0511     4.88      3.76     0.02
+ 0.10  uncoupled   0.4550±0.0514   0.8602±0.0797   0.4552±0.0497   0.8615±0.0783    0.5827      n/a     50.81     0.00
+ 0.10  oracle      0.0290±0.0054   0.0906±0.0360   0.0000±0.0000   0.0000±0.0000    0.0393      n/a       n/a     0.11
+ 0.20  gradient    0.0771±0.0182   0.1786±0.0788   0.0137±0.0031   0.0710±0.0336    0.0573     1.55      6.18    24.39
+ 0.20  regression  0.0897±0.0214   0.1984±0.0714   0.0244±0.0089   0.1041±0.0608    0.0779    14.26      9.52     0.02
+ 0.20  uncoupled   0.4612±0.0524   0.8623±0.0814   0.4565±0.0495   0.8636±0.0788    0.5837      n/a     50.94     0.00
+ 0.20  oracle      0.0767±0.0189   0.1605±0.0819   0.0000±0.0000   0.0000±0.0000    0.0535      n/a       n/a     0.11
+
+[Erdős–Rényi (N=50) | Edge weights a_uv]
+noise  method      in_err(noisy)   ex_err(noisy)   in_err(clean)   ex_err(clean)   r_MAE(ex)  w_L2(%)    w_r     om_L2(%)  wall(s)
+ 0.00  gradient    0.0000±0.0000   0.0000±0.0001   0.0000±0.0000   0.0000±0.0001    0.0001     0.01  1.0000     0.00    30.25
+ 0.00  regression  0.0002±0.0001   0.0026±0.0025   0.0002±0.0001   0.0026±0.0025    0.0083     1.29  0.9998     1.09     0.24
+ 0.00  uncoupled   0.4448±0.0501   0.8427±0.0834   0.4448±0.0501   0.8427±0.0834    0.5767      n/a     n/a    51.64     0.00
+ 0.00  oracle      0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000      n/a     n/a      n/a     0.13
+ 0.05  gradient    0.0169±0.0067   0.0743±0.0655   0.0076±0.0014   0.0336±0.0209    0.0474     4.23  0.9877     1.99    30.28
+ 0.05  regression  0.0154±0.0041   0.0663±0.0682   0.0045±0.0024   0.0225±0.0115    0.0404     4.22  0.9914     2.14     0.23
+ 0.05  uncoupled   0.4444±0.0510   0.8432±0.0852   0.4452±0.0502   0.8433±0.0840    0.5779      n/a     n/a    51.68     0.00
+ 0.05  oracle      0.0132±0.0053   0.0491±0.0679   0.0000±0.0000   0.0000±0.0000    0.0253      n/a     n/a      n/a     0.13
+ 0.10  gradient    0.0388±0.0111   0.1224±0.0688   0.0203±0.0031   0.0600±0.0371    0.0589     9.25  0.9447     4.31    30.22
+ 0.10  regression  0.0373±0.0050   0.1152±0.0592   0.0150±0.0062   0.0529±0.0284    0.0633     9.27  0.9609     4.25     0.24
+ 0.10  uncoupled   0.4453±0.0518   0.8441±0.0867   0.4455±0.0503   0.8442±0.0845    0.5791      n/a     n/a    51.72     0.00
+ 0.10  oracle      0.0331±0.0097   0.0978±0.0837   0.0000±0.0000   0.0000±0.0000    0.0534      n/a     n/a      n/a     0.14
+ 0.20  gradient    0.0976±0.0295   0.1953±0.0958   0.0492±0.0138   0.1110±0.0612    0.0903    21.19  0.7899     9.59    30.23
+ 0.20  regression  0.1074±0.0202   0.2242±0.0665   0.0509±0.0157   0.1628±0.0673    0.1183    22.61  0.8157     9.82     0.23
+ 0.20  uncoupled   0.4513±0.0531   0.8475±0.0893   0.4465±0.0504   0.8464±0.0852    0.5810      n/a     n/a    51.84     0.00
+ 0.20  oracle      0.0801±0.0199   0.1874±0.1385   0.0000±0.0000   0.0000±0.0000    0.0783      n/a     n/a      n/a     0.13
+
+[SBM (N=50) | Global coupling K]
+noise  method      in_err(noisy)   ex_err(noisy)   in_err(clean)   ex_err(clean)   r_MAE(ex)  K_err(%)   om_L2(%)  wall(s)
+ 0.00  gradient    0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000     0.00      0.00    27.30
+ 0.00  regression  0.0002±0.0001   0.0045±0.0092   0.0002±0.0001   0.0045±0.0092    0.0086     1.31      1.12     0.02
+ 0.00  uncoupled   0.5211±0.0357   0.9272±0.0684   0.5211±0.0357   0.9272±0.0684    0.5616      n/a     58.01     0.00
+ 0.00  oracle      0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000      n/a       n/a     0.12
+ 0.05  gradient    0.0085±0.0046   0.0374±0.0355   0.0022±0.0036   0.0201±0.0354    0.0305     0.33      1.48    27.29
+ 0.05  regression  0.0084±0.0030   0.0227±0.0067   0.0017±0.0014   0.0136±0.0117    0.0279     2.65      2.15     0.02
+ 0.05  uncoupled   0.5223±0.0364   0.9271±0.0668   0.5207±0.0355   0.9263±0.0680    0.5614      n/a     57.99     0.00
+ 0.05  oracle      0.0073±0.0017   0.0253±0.0140   0.0000±0.0000   0.0000±0.0000    0.0236      n/a       n/a     0.12
+ 0.10  gradient    0.0297±0.0083   0.0778±0.0353   0.0061±0.0075   0.0337±0.0517    0.0511     0.58      3.12    27.24
+ 0.10  regression  0.0304±0.0066   0.0702±0.0290   0.0062±0.0037   0.0242±0.0091    0.0540     6.10      4.49     0.02
+ 0.10  uncoupled   0.5248±0.0371   0.9271±0.0651   0.5204±0.0354   0.9255±0.0677    0.5614      n/a     57.98     0.00
+ 0.10  oracle      0.0272±0.0055   0.0650±0.0244   0.0000±0.0000   0.0000±0.0000    0.0401      n/a       n/a     0.12
+ 0.20  gradient    0.0822±0.0166   0.1468±0.0404   0.0126±0.0069   0.0418±0.0433    0.0855     0.85      6.68    27.27
+ 0.20  regression  0.0979±0.0170   0.1703±0.0462   0.0296±0.0108   0.0774±0.0266    0.1080    17.23     11.60     0.02
+ 0.20  uncoupled   0.5336±0.0381   0.9276±0.0612   0.5201±0.0351   0.9238±0.0668    0.5615      n/a     57.97     0.00
+ 0.20  oracle      0.0930±0.0187   0.2010±0.0580   0.0000±0.0000   0.0000±0.0000    0.0927      n/a       n/a     0.12
+
+[SBM (N=50) | Edge weights a_uv]
+noise  method      in_err(noisy)   ex_err(noisy)   in_err(clean)   ex_err(clean)   r_MAE(ex)  w_L2(%)    w_r     om_L2(%)  wall(s)
+ 0.00  gradient    0.0000±0.0000   0.0001±0.0001   0.0000±0.0000   0.0001±0.0001    0.0009     0.32  0.9999     0.10    29.17
+ 0.00  regression  0.0003±0.0002   0.0036±0.0045   0.0003±0.0002   0.0036±0.0045    0.0085     1.54  0.9996     1.30     0.27
+ 0.00  uncoupled   0.5176±0.0356   0.9301±0.0768   0.5176±0.0356   0.9301±0.0768    0.5771      n/a     n/a    57.51     0.00
+ 0.00  oracle      0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000      n/a     n/a      n/a     0.13
+ 0.05  gradient    0.0173±0.0096   0.0551±0.0265   0.0084±0.0047   0.0298±0.0224    0.0462     4.91  0.9831     2.05    29.17
+ 0.05  regression  0.0184±0.0064   0.0531±0.0161   0.0074±0.0043   0.0262±0.0150    0.0428     5.16  0.9873     2.52     0.26
+ 0.05  uncoupled   0.5186±0.0368   0.9297±0.0760   0.5171±0.0355   0.9295±0.0768    0.5760      n/a     n/a    57.47     0.00
+ 0.05  oracle      0.0129±0.0073   0.0373±0.0236   0.0000±0.0000   0.0000±0.0000    0.0330      n/a     n/a      n/a     0.13
+ 0.10  gradient    0.0407±0.0134   0.0918±0.0292   0.0191±0.0063   0.0608±0.0369    0.0593    10.49  0.9296     4.69    29.15
+ 0.10  regression  0.0474±0.0145   0.1032±0.0411   0.0251±0.0055   0.0735±0.0219    0.0769    11.63  0.9385     5.14     0.27
+ 0.10  uncoupled   0.5208±0.0378   0.9294±0.0750   0.5167±0.0353   0.9289±0.0767    0.5750      n/a     n/a    57.43     0.00
+ 0.10  oracle      0.0328±0.0146   0.0756±0.0382   0.0000±0.0000   0.0000±0.0000    0.0505      n/a     n/a      n/a     0.13
+ 0.20  gradient    0.1120±0.0231   0.2132±0.0686   0.0436±0.0129   0.1322±0.1034    0.0879    23.24  0.7579    10.31    29.18
+ 0.20  regression  0.1297±0.0188   0.2695±0.1017   0.0728±0.0140   0.2012±0.0812    0.1178    27.95  0.7164    11.81     0.26
+ 0.20  uncoupled   0.5290±0.0396   0.9294±0.0726   0.5161±0.0351   0.9278±0.0765    0.5731      n/a     n/a    57.39     0.00
+ 0.20  oracle      0.0837±0.0207   0.1379±0.0620   0.0000±0.0000   0.0000±0.0000    0.0684      n/a     n/a      n/a     0.13
+
+[KarateClub (N=34) | Global coupling K]
+noise  method      in_err(noisy)   ex_err(noisy)   in_err(clean)   ex_err(clean)   r_MAE(ex)  K_err(%)   om_L2(%)  wall(s)
+ 0.00  gradient    0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000     0.00      0.00    36.85
+ 0.00  regression  0.0001±0.0001   0.0008±0.0006   0.0001±0.0001   0.0008±0.0006    0.0044     1.34      0.96     0.01
+ 0.00  uncoupled   0.4518±0.0188   0.8117±0.0760   0.4518±0.0188   0.8117±0.0760    0.4683      n/a     50.44     0.00
+ 0.00  oracle      0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000      n/a       n/a     0.16
+ 0.05  gradient    0.0185±0.0171   0.0593±0.0631   0.0027±0.0021   0.0089±0.0083    0.0271     0.32      1.90    36.81
+ 0.05  regression  0.0184±0.0176   0.0492±0.0468   0.0013±0.0012   0.0064±0.0046    0.0294     2.39      1.86     0.01
+ 0.05  uncoupled   0.4543±0.0179   0.8135±0.0761   0.4518±0.0185   0.8113±0.0751    0.4692      n/a     50.47     0.00
+ 0.05  oracle      0.0184±0.0174   0.0472±0.0480   0.0000±0.0000   0.0000±0.0000    0.0266      n/a       n/a     0.16
+ 0.10  gradient    0.0380±0.0289   0.0711±0.0594   0.0068±0.0036   0.0237±0.0121    0.0345     0.67      3.68    36.85
+ 0.10  regression  0.0365±0.0270   0.0746±0.0626   0.0039±0.0017   0.0171±0.0087    0.0340     5.76      4.00     0.01
+ 0.10  uncoupled   0.4581±0.0170   0.8159±0.0761   0.4519±0.0183   0.8112±0.0742    0.4700      n/a     50.51     0.00
+ 0.10  oracle      0.0353±0.0269   0.0671±0.0550   0.0000±0.0000   0.0000±0.0000    0.0332      n/a       n/a     0.16
+ 0.20  gradient    0.0774±0.0367   0.1242±0.0867   0.0155±0.0121   0.0496±0.0334    0.0452     1.78      6.67    36.83
+ 0.20  regression  0.0869±0.0372   0.1486±0.0869   0.0209±0.0065   0.0599±0.0258    0.0572    17.29     10.61     0.01
+ 0.20  uncoupled   0.4698±0.0156   0.8225±0.0756   0.4524±0.0180   0.8115±0.0723    0.4711      n/a     50.62     0.00
+ 0.20  oracle      0.0726±0.0326   0.1090±0.0665   0.0000±0.0000   0.0000±0.0000    0.0454      n/a       n/a     0.16
+
+[KarateClub (N=34) | Edge weights a_uv]
+noise  method      in_err(noisy)   ex_err(noisy)   in_err(clean)   ex_err(clean)   r_MAE(ex)  w_L2(%)    w_r     om_L2(%)  wall(s)
+ 0.00  gradient    0.0027±0.0049   0.0192±0.0409   0.0027±0.0049   0.0192±0.0409    0.0074     1.47  0.9986     0.31    36.78
+ 0.00  regression  0.0010±0.0011   0.0036±0.0027   0.0010±0.0011   0.0036±0.0027    0.0071     1.72  0.9991     1.13     0.07
+ 0.00  uncoupled   0.4523±0.0211   0.7815±0.0789   0.4523±0.0211   0.7815±0.0789    0.4636      n/a     n/a    50.50     0.00
+ 0.00  oracle      0.0000±0.0000   0.0000±0.0000   0.0000±0.0000   0.0000±0.0000    0.0000      n/a     n/a      n/a     0.16
+ 0.05  gradient    0.0233±0.0090   0.0782±0.0587   0.0117±0.0099   0.0318±0.0420    0.0361     5.72  0.9782     2.32    36.89
+ 0.05  regression  0.0203±0.0081   0.0663±0.0596   0.0116±0.0075   0.0328±0.0387    0.0366     6.37  0.9776     2.55     0.07
+ 0.05  uncoupled   0.4543±0.0205   0.7822±0.0795   0.4522±0.0210   0.7811±0.0796    0.4641      n/a     n/a    50.53     0.00
+ 0.05  oracle      0.0170±0.0094   0.0480±0.0264   0.0000±0.0000   0.0000±0.0000    0.0248      n/a     n/a      n/a     0.16
+ 0.10  gradient    0.0559±0.0264   0.1433±0.0881   0.0193±0.0104   0.0522±0.0393    0.0474    11.55  0.9180     4.62    36.69
+ 0.10  regression  0.0503±0.0237   0.1204±0.0753   0.0267±0.0081   0.0788±0.0499    0.0508    14.21  0.8912     5.02     0.07
+ 0.10  uncoupled   0.4578±0.0198   0.7836±0.0800   0.4522±0.0210   0.7810±0.0801    0.4643      n/a     n/a    50.57     0.00
+ 0.10  oracle      0.0300±0.0135   0.0662±0.0334   0.0000±0.0000   0.0000±0.0000    0.0322      n/a     n/a      n/a     0.16
+ 0.20  gradient    0.1145±0.0316   0.2569±0.0405   0.0464±0.0216   0.1165±0.0708    0.0647    25.57  0.7363     9.48    36.80
+ 0.20  regression  0.1221±0.0446   0.2313±0.0898   0.0746±0.0305   0.1563±0.0948    0.0919    32.98  0.5393    11.14     0.07
+ 0.20  uncoupled   0.4685±0.0185   0.7883±0.0801   0.4525±0.0210   0.7815±0.0811    0.4641      n/a     n/a    50.67     0.00
+ 0.20  oracle      0.0916±0.0467   0.1917±0.0963   0.0000±0.0000   0.0000±0.0000    0.0556      n/a     n/a      n/a     0.16
+
+wrote $SCRATCH/kura-sh/out/Q/results/heldout2/trajectory_prediction.png

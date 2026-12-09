@@ -1,0 +1,59 @@
+[
+ {
+  "dataset": "ogbn-arxiv",
+  "model": "kuramoto_official",
+  "split": 0,
+  "seed": 1,
+  "epoch": 97,
+  "train": 0.6612198948860168,
+  "val": 0.6682103276252747,
+  "test": 0.6589716672897339,
+  "epochs_run": 100,
+  "final_loss": 1.2380324602127075,
+  "time_per_epoch": 6.352828107541427,
+  "peak_gpu_mib": 9371.2099609375,
+  "config": {
+   "device": "cuda",
+   "undirected": true,
+   "flip_edge_index": false,
+   "sparse": false,
+   "optimizer": "adam",
+   "lr": 0.005451476553977102,
+   "weight_decay": 0.0,
+   "epochs": 100,
+   "patience": 100,
+   "grad_clip": 5.0,
+   "hidden_channels": 64,
+   "coupling": 0.9,
+   "time": 8.0,
+   "input_dropout": 0.0,
+   "dropout": 0.11594990901233933,
+   "method": "euler",
+   "step_size": 0.1,
+   "heads": 2,
+   "attention_channels": 32,
+   "add_self_loops": true,
+   "adjoint": true,
+   "solver_kwargs": {
+    "adjoint_method": "euler",
+    "adjoint_options": {
+     "step_size": 0.1
+    },
+    "adjoint_rtol": 1e-09,
+    "adjoint_atol": 1e-07
+   },
+   "zero_omega": false,
+   "normalization": "softmax",
+   "normalize_over": "target",
+   "mean_field": true,
+   "detach_omega": true,
+   "clamp": true,
+   "unsupported_official_settings": {
+    "qk_init_1e-5": "Official SpGraphTransAttentionLayer initializes Q/K weights to constant 1e-5; kept KuramotoConv default Linear initialization.",
+    "max_nfe": "Official LaplacianODEFunc aborts after max_nfe=10000 evaluations; omitted (KuramotoConv has no max_nfe guard).",
+    "batch_norm": "Official GNN applies BatchNorm1d after the linear encoder and before clamping; omitted (KuramotoGNN has no batch_norm option).",
+    "early_stop_ode": "Official run_ogb.sh omits --no_early and evaluates intermediate ODE times up to 3*T via GNNEarly; integrated to fixed T instead."
+   }
+  }
+ }
+]

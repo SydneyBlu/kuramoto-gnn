@@ -1,0 +1,37 @@
+== 2026-12-08 19:41:33 host sh03-01n52.int job 55220205 task webkb_T_texas tree tree.tgz commit eb0f17787 (exp-heldout: kuramoto-gnn-comparison 7f9016e56 + trajectory_prediction.py + paired_stats.py)
+== 2026-12-08 19:41:33 host sh03-01n49.int job 55220206 task webkb_T_wisconsin tree tree.tgz commit eb0f17787 (exp-heldout: kuramoto-gnn-comparison 7f9016e56 + trajectory_prediction.py + paired_stats.py)
+== 2026-12-08 19:41:33 host sh03-01n58.int job 55220207 task webkb_T_cornell tree tree.tgz commit eb0f17787 (exp-heldout: kuramoto-gnn-comparison 7f9016e56 + trajectory_prediction.py + paired_stats.py)
+== 2026-12-08 19:41:31 host sh02-10n46.int job 55220200 task heldout tree tree.tgz commit eb0f17787 (exp-heldout: kuramoto-gnn-comparison 7f9016e56 + trajectory_prediction.py + paired_stats.py)
+19:42:39 [55220200 heldout] heldout_quick exit 0
+19:44:28 [55220206 webkb_T_wisconsin] webkb_wisconsin_T0.1 exit 0
+19:45:06 [55220207 webkb_T_cornell] webkb_cornell_T0.1 exit 0
+19:45:08 [55220205 webkb_T_texas] webkb_texas_T0.1 exit 0
+== 2026-12-08 19:46:00 host sh03-12n05.int job 55220228 task arxiv_e500_seed1 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+== 2026-12-08 19:46:00 host sh03-13n06.int job 55220229 task arxiv_e500_seed2 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+== 2026-12-08 19:46:02 host sh03-12n10.int job 55220227 task arxiv_e500_seed0 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+== 2026-12-08 19:46:02 host sh03-12n07.int job 55220213 task arxiv_euler_kuramoto_seed1 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+== 2026-12-08 19:46:02 host sh03-12n08.int job 55220214 task arxiv_euler_kuramoto_seed2 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+19:47:01 [55220206 webkb_T_wisconsin] webkb_wisconsin_T1 exit 0
+19:47:28 [55220207 webkb_T_cornell] webkb_cornell_T1 exit 0
+19:48:11 [55220205 webkb_T_texas] webkb_texas_T1 exit 0
+19:51:35 [55220207 webkb_T_cornell] webkb_cornell_T4 exit 0
+19:52:26 [55220206 webkb_T_wisconsin] webkb_wisconsin_T4 exit 0
+19:52:35 [55220205 webkb_T_texas] webkb_texas_T4 exit 0
+== 2026-12-08 19:52:54 host sh03-12n04.int job 55220211 task arxiv_euler_kuramoto_seed0 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+19:57:20 [55220214 arxiv_euler_kuramoto_seed2] arxiv_euler_kuramoto_seed2 exit 0
+19:57:34 [55220213 arxiv_euler_kuramoto_seed1] arxiv_euler_kuramoto_seed1 exit 0
+20:03:57 [55220211 arxiv_euler_kuramoto_seed0] arxiv_euler_kuramoto_seed0 exit 0
+== 2026-12-08 20:06:54 host sh02-01n45.int job 55225571 task heldout2 tree tree_heldout2.tgz commit a7218e133 (exp-heldout on 8c2efe5ec: trajectory_prediction.py with clean-start predictions)
+20:07:45 [55225571 heldout2] heldout2_quick exit 0
+20:13:57 [55220229 arxiv_e500_seed2] arxiv_e500_kuramoto_seed2 exit 0
+20:14:11 [55220228 arxiv_e500_seed1] arxiv_e500_kuramoto_seed1 exit 0
+20:14:47 [55220227 arxiv_e500_seed0] arxiv_e500_kuramoto_seed0 exit 0
+20:14:55 [55220227 arxiv_e500_seed0] arxiv_e100_mlp exit 0
+20:15:15 [55220227 arxiv_e500_seed0] arxiv_e100_gcn exit 0
+21:12:44 [55225571 heldout2] heldout2 exit 0
+== 2026-12-08 22:24:13 host sh02-13n12.int job 55220217 task arxiv_euler_kuramoto_official_seed0 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+22:36:16 [55220217 arxiv_euler_kuramoto_official_seed0] arxiv_euler_kuramoto_official_seed0 exit 0
+== 2026-12-08 23:46:34 host sh04-01n10.int job 55220224 task arxiv_euler_kuramoto_official_seed1 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+== 2026-12-08 23:55:35 host sh02-13n12.int job 55220226 task arxiv_euler_kuramoto_official_seed2 tree tree_arxiv.tgz commit d53482eda (kuramoto-gnn-comparison: adds --adjoint_method and --adjoint_step_size to other_datasets.py)
+23:57:49 [55220224 arxiv_euler_kuramoto_official_seed1] arxiv_euler_kuramoto_official_seed1 exit 0
+00:07:28 [55220226 arxiv_euler_kuramoto_official_seed2] arxiv_euler_kuramoto_official_seed2 exit 0
