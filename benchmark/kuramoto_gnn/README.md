@@ -39,7 +39,7 @@ All PyG models start from the official model's weights, including its query and 
 
 ## Results
 
-**Numerics** (shared weights, eval mode): logits agree to `1.6e-5` (max. absolute value `6.3`), gradients of the training loss w.r.t. all shared parameters agree to `1e-8`, and both models take exactly 578 ODE function evaluations.
+**Numerics** (shared weights, eval mode): logits agree to `1.5e-5` (max. absolute value `6.3`), gradients of the training loss w.r.t. all shared parameters agree to `1e-8`, and both models take exactly 578 ODE function evaluations.
 
 **Training** (10 runs; test accuracy in %, mean ± population std over runs):
 
