@@ -1,0 +1,10 @@
+host sh02-01n56.int job 55284731 layer 8145167d1 (kuramoto-gnn = layer of kuramoto-gnn-comparison 9dd6c7300); check scripts from 9dd6c7300
+11:04:17 build_pytorch_scatter exit 0
+11:14:37 build_pytorch_sparse exit 0
+11:14:38 sparse_install exit 0
+11:14:58 sparse_typing exit 0
+11:16:23 sparse_pytest exit 0
+11:18:50 sparse_tensor_check exit 1
+11:22:31 sparse_conditioning_check exit 0
+11:22:32 sparse_uninstall exit 0
+11:22:32 done exit 0
