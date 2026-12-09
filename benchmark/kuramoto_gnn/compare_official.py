@@ -298,7 +298,7 @@ def main():
         forwards = [official_forward] + [pyg_forward] * (len(models) - 1)
         line, losses = [], []
         record = dict(run=run, split_seed=int(split_seed), test_acc={},
-                      seconds={})
+                      seconds={}, epochs={})
         for name, model, forward in zip(names, models, forwards):
             start = time.perf_counter()
             acc, loss = train_and_test(model, forward, data, opt, epochs, run)
@@ -307,13 +307,20 @@ def main():
             losses.append(loss)
             record['test_acc'][name] = acc
             record['seconds'][name] = seconds
+            record['epochs'][name] = len(loss)
             line.append(f'{name} {acc:.4f} ({seconds:.0f}s)')
         if with_options:
+            # Early stopping may end the two runs at different epochs once
+            # they diverge, so compare the epochs that both ran:
+            n = min(len(losses[0]), len(losses[1]))
             loss_diffs.append(
-                np.abs(np.array(losses[0]) - np.array(losses[1])).max())
+                np.abs(np.array(losses[0][:n]) -
+                       np.array(losses[1][:n])).max())
             record['max_train_loss_diff'] = float(loss_diffs[-1])
             line.append(
                 f'max train-loss diff official/PyG {loss_diffs[-1]:.1e}')
+            if len(losses[0]) != len(losses[1]):
+                line.append(f'epochs {len(losses[0])}/{len(losses[1])}')
         print(
             f'Run {run:02d} (split seed {split_seed:3d}): ' + ', '.join(line),
             flush=True)
