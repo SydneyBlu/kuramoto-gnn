@@ -5,6 +5,20 @@ This directory is not part of the upstream PR (it lives on the `kuramoto-gnn-com
 Further experiments behind the blog post (public split with matched baselines, over-smoothing vs. integration time, embeddings of shallow and deep models, synchronization, solvers and cost, and an ablation of the official settings) are in [`EXPERIMENTS.md`](EXPERIMENTS.md).
 Submission manifest: see [`SUBMISSION.md`](SUBMISSION.md) for the submitted revisions, validation checks, and experiment applicability.
 
+## Where each term is computed
+
+`KuramotoConv` integrates `dx_i/dt = ω_i + K Σ_j a_ij sin(x_j − x_i)` from `X(0)` to `X(T)`, with `Ω = X(0)` by default. `KuramotoGNN` wraps it between a linear encoder and a linear decoder. N is the number of nodes, C the number of channels, H the number of heads, d the channels per head, and E the number of edges, including self-loops.
+
+| Term | Where it is computed | Shape |
+| --- | --- | --- |
+| `X(0)` | `KuramotoGNN.encoder`, a `Linear` layer after input dropout | `[N, C]` |
+| `Ω` | `omega = x if omega is None else omega` in `KuramotoConv.forward` | `[N, C]` |
+| `a_ij` | `lin_query` and `lin_key`, then `edge_updater` → `edge_update`, once per forward pass | `[N, H, d]` → `[E, H]` → `[E]` |
+| `Σ_j a_ij sin(x_j − x_i)` | `propagate` → `message` for `edge_index`; `message_and_aggregate` (one sparse-dense product) for sparse matrices | `[E, C]` → `[N, C]` |
+| `ω_i + K · coupling` | the `vector_field` closure in `forward` | `[N, C]` |
+| `X(T)` | `_integrate`: built-in Euler or RK4, or `torchdiffeq` | `[N, C]` |
+| Class scores | activation (ReLU by default), dropout, `KuramotoGNN.decoder` | `[N, classes]` |
+
 ## Setup
 
 The official code targets `torch==1.8.1` / `torch-geometric==1.7.0`.
