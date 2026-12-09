@@ -1,7 +1,7 @@
 """Accuracy and over-smoothing of KuramotoGNN vs. integration time or depth.
 
 Trains on a Planetoid public split (Cora, CiteSeer or PubMed; protocol of
-Figure 3 of the blog post) for each integration time T or depth L:
+Figure 5 of the blog post) for each integration time T or depth L:
 * `kuramoto`: KuramotoGNN with learned natural frequencies (Omega = X(0)).
 * `kuramoto_omega0`: the same model with all natural frequencies set to
   zero. This control removes heterogeneous natural frequencies, which tests
