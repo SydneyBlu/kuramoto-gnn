@@ -1,0 +1,48 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:18: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.citeseer.test.index
+Processing...
+Done!
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+device: cuda, dataset: CiteSeer
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:289: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  best['final_loss'] = float(loss)
+{"epoch": 63, "train": 1.0, "val": 0.7080000042915344, "test": 0.6810000538825989, "train_loss_eval": 0.12468408048152924, "dirichlet": 0.06071953553140186, "mad": 0.15878730572235578, "zero_rows": 0.0, "final_loss": 0.12143426388502121, "time_per_epoch": 0.019899714505299926, "dataset": "CiteSeer", "model": "kuramoto", "value": 1, "seed": 0}
+{"epoch": 93, "train": 1.0, "val": 0.6940000057220459, "test": 0.6640000343322754, "train_loss_eval": 0.08973798900842667, "dirichlet": 0.06382641492902623, "mad": 0.19293719793393826, "zero_rows": 0.0, "final_loss": 0.13731686770915985, "time_per_epoch": 0.019927184330299497, "dataset": "CiteSeer", "model": "kuramoto", "value": 1, "seed": 1}
+{"epoch": 37, "train": 1.0, "val": 0.7120000123977661, "test": 0.6780000329017639, "train_loss_eval": 0.38238608837127686, "dirichlet": 0.05380346582802027, "mad": 0.11376847835279225, "zero_rows": 0.0, "final_loss": 0.1641049087047577, "time_per_epoch": 0.019924639724195004, "dataset": "CiteSeer", "model": "kuramoto", "value": 1, "seed": 2}
+{"epoch": 96, "train": 1.0, "val": 0.7140000462532043, "test": 0.6930000185966492, "train_loss_eval": 0.05932740494608879, "dirichlet": 0.05662055754225096, "mad": 0.20525428549422253, "zero_rows": 0.0, "final_loss": 0.10688924789428711, "time_per_epoch": 0.0249488172121346, "dataset": "CiteSeer", "model": "kuramoto", "value": 2, "seed": 0}
+{"epoch": 82, "train": 1.0, "val": 0.7120000123977661, "test": 0.6950000524520874, "train_loss_eval": 0.07748635858297348, "dirichlet": 0.05663943376757853, "mad": 0.22327026249249804, "zero_rows": 0.0, "final_loss": 0.11138103902339935, "time_per_epoch": 0.02499705320224166, "dataset": "CiteSeer", "model": "kuramoto", "value": 2, "seed": 1}
+{"epoch": 24, "train": 0.98333340883255, "val": 0.7200000286102295, "test": 0.7080000042915344, "train_loss_eval": 0.7537581324577332, "dirichlet": 0.047566994973193, "mad": 0.10430642306084381, "zero_rows": 0.0, "final_loss": 0.1424289345741272, "time_per_epoch": 0.025014784187078476, "dataset": "CiteSeer", "model": "kuramoto", "value": 2, "seed": 2}
+{"epoch": 199, "train": 1.0, "val": 0.718000054359436, "test": 0.706000030040741, "train_loss_eval": 0.026414373889565468, "dirichlet": 0.05391220822882706, "mad": 0.2732569322393503, "zero_rows": 0.0, "final_loss": 0.09348864108324051, "time_per_epoch": 0.03671637107618153, "dataset": "CiteSeer", "model": "kuramoto", "value": 4, "seed": 0}
+{"epoch": 24, "train": 0.98333340883255, "val": 0.718000054359436, "test": 0.7010000348091125, "train_loss_eval": 0.38466331362724304, "dirichlet": 0.046321848789397185, "mad": 0.15066166969121175, "zero_rows": 0.0, "final_loss": 0.08643743395805359, "time_per_epoch": 0.03679067641496658, "dataset": "CiteSeer", "model": "kuramoto", "value": 4, "seed": 1}
+{"epoch": 34, "train": 0.98333340883255, "val": 0.7240000367164612, "test": 0.6960000395774841, "train_loss_eval": 0.16392724215984344, "dirichlet": 0.047978332999951856, "mad": 0.1870959211526193, "zero_rows": 0.0, "final_loss": 0.10427098721265793, "time_per_epoch": 0.036616401048377156, "dataset": "CiteSeer", "model": "kuramoto", "value": 4, "seed": 2}
+{"epoch": 158, "train": 1.0, "val": 0.7140000462532043, "test": 0.6970000267028809, "train_loss_eval": 0.02466224506497383, "dirichlet": 0.04944755961118237, "mad": 0.29969286143146445, "zero_rows": 0.0, "final_loss": 0.0855398029088974, "time_per_epoch": 0.06583949411287904, "dataset": "CiteSeer", "model": "kuramoto", "value": 8, "seed": 0}
+{"epoch": 9, "train": 0.9083333611488342, "val": 0.7160000205039978, "test": 0.6930000185966492, "train_loss_eval": 1.1846717596054077, "dirichlet": 0.04363949154831167, "mad": 0.0965043286630658, "zero_rows": 0.0, "final_loss": 0.08441589772701263, "time_per_epoch": 0.06590825296007097, "dataset": "CiteSeer", "model": "kuramoto", "value": 8, "seed": 1}
+{"epoch": 16, "train": 0.9416667222976685, "val": 0.7140000462532043, "test": 0.703000009059906, "train_loss_eval": 0.5772761106491089, "dirichlet": 0.04463376669016831, "mad": 0.14884948941551157, "zero_rows": 0.0, "final_loss": 0.08964449912309647, "time_per_epoch": 0.0658571058884263, "dataset": "CiteSeer", "model": "kuramoto", "value": 8, "seed": 2}
+{"epoch": 10, "train": 0.8916667103767395, "val": 0.7140000462532043, "test": 0.706000030040741, "train_loss_eval": 0.7385437488555908, "dirichlet": 0.0442292709883722, "mad": 0.1443015596689815, "zero_rows": 0.0, "final_loss": 0.09798867255449295, "time_per_epoch": 0.12636685301549733, "dataset": "CiteSeer", "model": "kuramoto", "value": 16, "seed": 0}
+{"epoch": 7, "train": 0.8916667103767395, "val": 0.7140000462532043, "test": 0.6960000395774841, "train_loss_eval": 1.1348769664764404, "dirichlet": 0.043208716129425985, "mad": 0.11011997879013724, "zero_rows": 0.0, "final_loss": 0.08210305869579315, "time_per_epoch": 0.12636373983696103, "dataset": "CiteSeer", "model": "kuramoto", "value": 16, "seed": 1}
+{"epoch": 9, "train": 0.8833333849906921, "val": 0.7120000123977661, "test": 0.6970000267028809, "train_loss_eval": 0.91279137134552, "dirichlet": 0.043893559048161855, "mad": 0.13365115600635635, "zero_rows": 0.0, "final_loss": 0.09342298656702042, "time_per_epoch": 0.12638983596116304, "dataset": "CiteSeer", "model": "kuramoto", "value": 16, "seed": 2}
+{"epoch": 10, "train": 0.8416666984558105, "val": 0.7100000381469727, "test": 0.7080000042915344, "train_loss_eval": 0.5180978178977966, "dirichlet": 0.04438799073923304, "mad": 0.20924798238668263, "zero_rows": 0.0, "final_loss": 0.1494942307472229, "time_per_epoch": 0.24850921402685344, "dataset": "CiteSeer", "model": "kuramoto", "value": 32, "seed": 0}
+{"epoch": 7, "train": 0.8500000238418579, "val": 0.7140000462532043, "test": 0.6990000605583191, "train_loss_eval": 0.8589559197425842, "dirichlet": 0.04312591078366484, "mad": 0.14417665732118046, "zero_rows": 0.0, "final_loss": 0.09984490275382996, "time_per_epoch": 0.24831831804476678, "dataset": "CiteSeer", "model": "kuramoto", "value": 32, "seed": 1}
+{"epoch": 9, "train": 0.8416666984558105, "val": 0.7140000462532043, "test": 0.706000030040741, "train_loss_eval": 0.6771317720413208, "dirichlet": 0.04413108830112129, "mad": 0.17831929341568054, "zero_rows": 0.0, "final_loss": 0.08248542249202728, "time_per_epoch": 0.24813130707480013, "dataset": "CiteSeer", "model": "kuramoto", "value": 32, "seed": 2}
+{"epoch": 11, "train": 0.8416666984558105, "val": 0.6960000395774841, "test": 0.6810000538825989, "train_loss_eval": 0.45445963740348816, "dirichlet": 0.043282064998551126, "mad": 0.28164837135894005, "zero_rows": 0.0, "final_loss": 0.1694876104593277, "time_per_epoch": 0.4935931998770684, "dataset": "CiteSeer", "model": "kuramoto", "value": 64, "seed": 0}
+{"epoch": 7, "train": 0.8416666984558105, "val": 0.7280000448226929, "test": 0.6980000138282776, "train_loss_eval": 0.767216145992279, "dirichlet": 0.04365431036835886, "mad": 0.18942722488918062, "zero_rows": 0.0, "final_loss": 0.18454040586948395, "time_per_epoch": 0.49037778400816023, "dataset": "CiteSeer", "model": "kuramoto", "value": 64, "seed": 1}
+{"epoch": 7, "train": 0.8416666984558105, "val": 0.6940000057220459, "test": 0.6740000247955322, "train_loss_eval": 0.7220199704170227, "dirichlet": 0.04345962047496869, "mad": 0.18586312843241803, "zero_rows": 0.0, "final_loss": 0.16734914481639862, "time_per_epoch": 0.4899890848901123, "dataset": "CiteSeer", "model": "kuramoto", "value": 64, "seed": 2}
+
+model            T/layers  test acc (%)   Dirichlet   MAD    s/epoch
+kuramoto                1   67.4 ± 0.9     5.94e-02  0.155   0.020
+kuramoto                2   69.9 ± 0.8     5.36e-02  0.178   0.025
+kuramoto                4   70.1 ± 0.5     4.94e-02  0.204   0.037
+kuramoto                8   69.8 ± 0.5     4.59e-02  0.182   0.066
+kuramoto               16   70.0 ± 0.6     4.38e-02  0.129   0.126
+kuramoto               32   70.4 ± 0.5     4.39e-02  0.177   0.248
+kuramoto               64   68.4 ± 1.2     4.35e-02  0.219   0.491

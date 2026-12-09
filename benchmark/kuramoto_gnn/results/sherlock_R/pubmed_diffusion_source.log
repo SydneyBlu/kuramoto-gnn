@@ -1,0 +1,48 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:18: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.pubmed.test.index
+Processing...
+Done!
+$L_SCRATCH_JOB/pyg/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+device: cuda, dataset: PubMed
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/common.py:289: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  best['final_loss'] = float(loss)
+{"epoch": 89, "train": 1.0, "val": 0.7860000133514404, "test": 0.781000018119812, "train_loss_eval": 0.030715230852365494, "dirichlet": 0.1935498514804034, "mad": 0.24386028451357544, "zero_rows": 0.0, "final_loss": 0.05793699994683266, "time_per_epoch": 0.06049780920147896, "dataset": "PubMed", "model": "diffusion_source", "value": 1, "seed": 0}
+{"epoch": 119, "train": 1.0, "val": 0.796000063419342, "test": 0.7690000534057617, "train_loss_eval": 0.023915210738778114, "dirichlet": 0.1943920033089408, "mad": 0.24168222189456035, "zero_rows": 0.0, "final_loss": 0.049460165202617645, "time_per_epoch": 0.06078728195279837, "dataset": "PubMed", "model": "diffusion_source", "value": 1, "seed": 1}
+{"epoch": 130, "train": 1.0, "val": 0.7920000553131104, "test": 0.7880000472068787, "train_loss_eval": 0.019026270136237144, "dirichlet": 0.1940281077006964, "mad": 0.2413060555624803, "zero_rows": 0.0, "final_loss": 0.0664013996720314, "time_per_epoch": 0.06112590804696083, "dataset": "PubMed", "model": "diffusion_source", "value": 1, "seed": 2}
+{"epoch": 192, "train": 1.0, "val": 0.8060000538825989, "test": 0.7850000262260437, "train_loss_eval": 0.010086266323924065, "dirichlet": 0.1887166462377956, "mad": 0.2500094459316804, "zero_rows": 0.0, "final_loss": 0.04531233385205269, "time_per_epoch": 0.10916525730863214, "dataset": "PubMed", "model": "diffusion_source", "value": 2, "seed": 0}
+{"epoch": 105, "train": 1.0, "val": 0.8060000538825989, "test": 0.784000039100647, "train_loss_eval": 0.020410947501659393, "dirichlet": 0.1863982054829286, "mad": 0.22257354565531562, "zero_rows": 0.0, "final_loss": 0.04265759885311127, "time_per_epoch": 0.10946568753570318, "dataset": "PubMed", "model": "diffusion_source", "value": 2, "seed": 1}
+{"epoch": 127, "train": 1.0, "val": 0.8080000281333923, "test": 0.7910000085830688, "train_loss_eval": 0.015660185366868973, "dirichlet": 0.18916502439367863, "mad": 0.25751345730273645, "zero_rows": 0.0, "final_loss": 0.05104108527302742, "time_per_epoch": 0.1102427002042532, "dataset": "PubMed", "model": "diffusion_source", "value": 2, "seed": 2}
+{"epoch": 86, "train": 1.0, "val": 0.8180000185966492, "test": 0.7870000600814819, "train_loss_eval": 0.015667209401726723, "dirichlet": 0.18438228261958103, "mad": 0.28071223878029383, "zero_rows": 0.0, "final_loss": 0.03407036513090134, "time_per_epoch": 0.209834021050483, "dataset": "PubMed", "model": "diffusion_source", "value": 4, "seed": 0}
+{"epoch": 101, "train": 1.0, "val": 0.8260000348091125, "test": 0.7850000262260437, "train_loss_eval": 0.012070190161466599, "dirichlet": 0.1823099699657077, "mad": 0.24342280923822812, "zero_rows": 0.0, "final_loss": 0.029915569350123405, "time_per_epoch": 0.20982657000422478, "dataset": "PubMed", "model": "diffusion_source", "value": 4, "seed": 1}
+{"epoch": 90, "train": 1.0, "val": 0.8180000185966492, "test": 0.7830000519752502, "train_loss_eval": 0.013524054549634457, "dirichlet": 0.18427599048042403, "mad": 0.2815187072667421, "zero_rows": 0.0, "final_loss": 0.04254362732172012, "time_per_epoch": 0.20956320269033313, "dataset": "PubMed", "model": "diffusion_source", "value": 4, "seed": 2}
+{"epoch": 159, "train": 1.0, "val": 0.8140000104904175, "test": 0.7920000553131104, "train_loss_eval": 0.00708546070381999, "dirichlet": 0.18176035462314225, "mad": 0.28494693803843196, "zero_rows": 0.0, "final_loss": 0.018853088840842247, "time_per_epoch": 0.4027080279774964, "dataset": "PubMed", "model": "diffusion_source", "value": 8, "seed": 0}
+{"epoch": 57, "train": 1.0, "val": 0.812000036239624, "test": 0.7830000519752502, "train_loss_eval": 0.018327435478568077, "dirichlet": 0.17954095740843684, "mad": 0.27275631527074373, "zero_rows": 0.0, "final_loss": 0.02341834269464016, "time_per_epoch": 0.3986234194599092, "dataset": "PubMed", "model": "diffusion_source", "value": 8, "seed": 1}
+{"epoch": 88, "train": 1.0, "val": 0.8140000104904175, "test": 0.784000039100647, "train_loss_eval": 0.011439192108809948, "dirichlet": 0.18063569041475006, "mad": 0.285350876913281, "zero_rows": 0.0, "final_loss": 0.03565679490566254, "time_per_epoch": 0.39843198750168085, "dataset": "PubMed", "model": "diffusion_source", "value": 8, "seed": 2}
+{"epoch": 49, "train": 0.98333340883255, "val": 0.8180000185966492, "test": 0.7830000519752502, "train_loss_eval": 0.03039858490228653, "dirichlet": 0.177468129147964, "mad": 0.33080562402105884, "zero_rows": 0.0, "final_loss": 0.027766890823841095, "time_per_epoch": 0.7781535210087895, "dataset": "PubMed", "model": "diffusion_source", "value": 16, "seed": 0}
+{"epoch": 51, "train": 0.98333340883255, "val": 0.8200000524520874, "test": 0.7910000085830688, "train_loss_eval": 0.03309592977166176, "dirichlet": 0.17728534277381786, "mad": 0.3088686023273314, "zero_rows": 0.0, "final_loss": 0.021729212254285812, "time_per_epoch": 0.7813504701480269, "dataset": "PubMed", "model": "diffusion_source", "value": 16, "seed": 1}
+{"epoch": 46, "train": 0.98333340883255, "val": 0.812000036239624, "test": 0.7900000214576721, "train_loss_eval": 0.0333564467728138, "dirichlet": 0.17694022705471796, "mad": 0.3090724118837267, "zero_rows": 0.0, "final_loss": 0.03724111616611481, "time_per_epoch": 0.7820346131920815, "dataset": "PubMed", "model": "diffusion_source", "value": 16, "seed": 2}
+{"epoch": 81, "train": 0.98333340883255, "val": 0.8220000267028809, "test": 0.7930000424385071, "train_loss_eval": 0.03356688842177391, "dirichlet": 0.17638633621776942, "mad": 0.3567653613297892, "zero_rows": 0.0, "final_loss": 0.04136395454406738, "time_per_epoch": 1.5320620355196297, "dataset": "PubMed", "model": "diffusion_source", "value": 32, "seed": 0}
+{"epoch": 65, "train": 0.98333340883255, "val": 0.8160000443458557, "test": 0.7940000295639038, "train_loss_eval": 0.043396759778261185, "dirichlet": 0.17483099972673094, "mad": 0.30319345351555904, "zero_rows": 0.0, "final_loss": 0.06557413935661316, "time_per_epoch": 1.5319012296386063, "dataset": "PubMed", "model": "diffusion_source", "value": 32, "seed": 1}
+{"epoch": 68, "train": 0.98333340883255, "val": 0.8160000443458557, "test": 0.784000039100647, "train_loss_eval": 0.04053809493780136, "dirichlet": 0.17477201488415325, "mad": 0.36522069628414344, "zero_rows": 0.0, "final_loss": 0.11416163295507431, "time_per_epoch": 1.5334416828118265, "dataset": "PubMed", "model": "diffusion_source", "value": 32, "seed": 2}
+{"epoch": 44, "train": 0.9166666865348816, "val": 0.8260000348091125, "test": 0.7930000424385071, "train_loss_eval": 0.21253563463687897, "dirichlet": 0.17423160793391204, "mad": 0.32656340515643323, "zero_rows": 0.0, "final_loss": 0.13717120885849, "time_per_epoch": 3.0249644960276783, "dataset": "PubMed", "model": "diffusion_source", "value": 64, "seed": 0}
+{"epoch": 53, "train": 0.9166666865348816, "val": 0.8320000171661377, "test": 0.7860000133514404, "train_loss_eval": 0.16070540249347687, "dirichlet": 0.17454093853120803, "mad": 0.36050931600423497, "zero_rows": 0.0, "final_loss": 0.1726379692554474, "time_per_epoch": 3.0262510273605585, "dataset": "PubMed", "model": "diffusion_source", "value": 64, "seed": 1}
+{"epoch": 56, "train": 0.9333333969116211, "val": 0.8180000185966492, "test": 0.7900000214576721, "train_loss_eval": 0.18587109446525574, "dirichlet": 0.17386833458201592, "mad": 0.3812948181427993, "zero_rows": 0.0, "final_loss": 0.12366268038749695, "time_per_epoch": 3.027145067229867, "dataset": "PubMed", "model": "diffusion_source", "value": 64, "seed": 2}
+
+model            T/layers  test acc (%)   Dirichlet   MAD    s/epoch
+diffusion_source        1   77.9 ± 1.0     1.94e-01  0.242   0.061
+diffusion_source        2   78.7 ± 0.4     1.88e-01  0.243   0.110
+diffusion_source        4   78.5 ± 0.2     1.84e-01  0.269   0.210
+diffusion_source        8   78.6 ± 0.5     1.81e-01  0.281   0.400
+diffusion_source       16   78.8 ± 0.4     1.77e-01  0.316   0.781
+diffusion_source       32   79.0 ± 0.6     1.75e-01  0.342   1.532
+diffusion_source       64   79.0 ± 0.4     1.74e-01  0.356   3.026

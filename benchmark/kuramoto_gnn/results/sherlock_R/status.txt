@@ -42,3 +42,31 @@ tree tree_cmp.tgz: a14bb6855 (kuramoto-gnn-comparison)
 00:40:44 [55241438 controls] cora_kuramoto_omega0 exit 0
 00:50:15 [55241438 controls] cora_diffusion exit 0
 00:50:15 [55241438 controls] done exit 0
+== 2026-12-09 10:27:54 host sh03-12n16.int job 55278865 task controls_citeseer
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+10:38:50 [55278865 controls_citeseer] citeseer_kuramoto exit 0
+10:48:28 [55278865 controls_citeseer] citeseer_diffusion_source exit 0
+10:58:36 [55278865 controls_citeseer] citeseer_kuramoto_permuted exit 0
+11:08:47 [55278865 controls_citeseer] citeseer_kuramoto_omega0 exit 0
+11:18:33 [55278865 controls_citeseer] citeseer_diffusion exit 0
+11:18:33 [55278865 controls_citeseer] done exit 0
+== 2026-12-09 11:52:24 host sh02-16n06.int job 55278866 task controls_pubmed_kuramoto
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+== 2026-12-09 12:20:00 host sh02-13n13.int job 55278867 task controls_pubmed_diffusion_source
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+== 2026-12-09 12:36:40 host sh02-16n05.int job 55278868 task controls_pubmed_kuramoto_permuted
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+== 2026-12-09 12:39:04 host sh02-15n09.int job 55278869 task controls_pubmed_kuramoto_omega0
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+== 2026-12-09 12:41:19 host sh03-13n01.int job 55278870 task controls_pubmed_diffusion
+tree tree_controls.tgz: 6745a51d6 (exp-controls: kuramoto-gnn-comparison a14bb6855 + controls)
+12:58:02 [55278866 controls_pubmed_kuramoto] pubmed_kuramoto exit 0
+12:58:02 [55278866 controls_pubmed_kuramoto] done exit 0
+13:22:00 [55278867 controls_pubmed_diffusion_source] pubmed_diffusion_source exit 0
+13:22:00 [55278867 controls_pubmed_diffusion_source] done exit 0
+13:35:38 [55278870 controls_pubmed_diffusion] pubmed_diffusion exit 0
+13:35:38 [55278870 controls_pubmed_diffusion] done exit 0
+13:39:31 [55278869 controls_pubmed_kuramoto_omega0] pubmed_kuramoto_omega0 exit 0
+13:39:31 [55278869 controls_pubmed_kuramoto_omega0] done exit 0
+13:42:45 [55278868 controls_pubmed_kuramoto_permuted] pubmed_kuramoto_permuted exit 0
+13:42:45 [55278868 controls_pubmed_kuramoto_permuted] done exit 0
