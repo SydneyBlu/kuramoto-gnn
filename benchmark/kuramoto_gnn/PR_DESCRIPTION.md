@@ -95,7 +95,7 @@ The four tests that use `torchdiffeq` (fixed-step and adaptive solvers, and both
 * `SparseTensor` and `torch.sparse` CSR against `edge_index` on Cora in float64: logits agree to 6e-17 and gradients to 3e-16 (relative) with the default attention, and 50 epochs of training in float32 reach the same accuracy (81.5%) with `SparseTensor` and `edge_index` inputs. With `normalize_over="source"` (coefficient sums up to 34.8) or random edge weights (up to 87.6), RK4 at step size 1 is ill-conditioned: sparse and `edge_index` outputs differ by up to 2e-9 and 2e-6, as much as the `edge_index` output itself changes when the input is perturbed by a relative 1e-15. With one Euler step, or RK4 at step size 0.02, all differences are below 3e-15;
 * the example on CPU, with and without `--sparse` (and on a GPU at an earlier commit).
 
-**Pending upstream CI.** PyG's CI has not run on this PR. Its test jobs start once the PR is opened in `pyg-team/pytorch_geometric` (without the `torchdiffeq` tests, see above), and a warning-free documentation build has to be confirmed there.
+**Upstream CI.** On this PR, the Read the Docs build and pre-commit.ci passed. The GitHub Actions workflows (Testing, Linting, Documentation, Changelog Enforcer, PR Labeler) are waiting for a maintainer to approve runs from a first-time contributor; the tests will skip the `torchdiffeq` tests there (see above).
 
 ## Experimental findings
 
@@ -117,6 +117,7 @@ The scripts, per-seed results, and raw logs are on a separate branch and are not
 
 * [x] Rerun the tests, `pre-commit`, `mypy`, and the documentation build outside CI on `8145167d1`, the head before the CHANGELOG-only commit (see Tests and checks).
 * [x] Add the PR number to the `CHANGELOG.md` entry (`0ce779764`).
-* [ ] PyG's CI on the PR.
+* [x] Read the Docs and pre-commit.ci on the PR.
+* [ ] PyG's GitHub Actions workflows on the PR (awaiting approval to run).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
