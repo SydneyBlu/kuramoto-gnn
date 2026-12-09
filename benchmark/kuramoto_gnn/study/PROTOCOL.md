@@ -309,3 +309,9 @@ change a result.
   values, and it would need a solver step tied to K. The trigger was too
   coarse, since it included the control and an unstable endpoint. Decided by
   the authors after seeing the K-sweep; no learnable-coupling run was made.
+- **2026-12-09: correction of a description (Section 3).** The 10 Actor
+  splits of Pei et al. (PyG's `Actor` masks, files
+  `film_split_0.6_0.2_<r>.npz`) hold 3,648 / 2,432 / 1,520 nodes, that is
+  48/32/20 for training, validation and test, not 60/20/20 as Section 3
+  says. The runs used these splits as planned; only the description was
+  wrong.
