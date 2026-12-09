@@ -1,0 +1,10 @@
+host sh04-01n22.int job 55315204 layer 44530c8e7 (kuramoto-gnn: 0ce779764 + shape checks for x, omega and edge_weight, example --seed; base ea2c5f62d)
+14:59:45 build_pytorch_scatter exit 0
+15:06:23 build_pytorch_sparse exit 0
+15:06:24 sparse_install exit 0
+15:06:36 sparse_typing exit 0
+15:07:29 sparse_pytest exit 0
+15:07:56 sparse_tensor_check exit 1
+15:08:54 sparse_conditioning_check exit 0
+15:08:55 sparse_uninstall exit 0
+15:08:55 done exit 0

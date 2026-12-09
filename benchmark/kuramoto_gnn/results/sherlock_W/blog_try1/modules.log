@@ -1,0 +1,10 @@
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "py-matplotlib/3.10.8_py314"
+   Try: "module spider py-matplotlib/3.10.8_py314" to see how to load the
+module(s).
+   The requested module(s) require a toolchain that is incompatible with the
+currently loaded environment.
+
+
+devel
+math

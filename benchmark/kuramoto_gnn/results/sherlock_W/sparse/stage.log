@@ -1,0 +1,3 @@
+98b6ba6b692e2236daf34fec0f1a87f9  $SCRATCH/kura-sh/bundleW/kgnn.tgz
+3da616b241342120fa4957656f1c2320  $SCRATCH/kura-sh/bundleW/checks/sparse_conditioning_check.py
+eb7b433974590b6b2b8ca0bb0c997b82  $SCRATCH/kura-sh/bundleW/checks/sparse_tensor_check.py

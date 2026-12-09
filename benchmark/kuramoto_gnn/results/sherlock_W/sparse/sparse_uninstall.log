@@ -1,0 +1,6 @@
+Found existing installation: torch_sparse 0.6.18
+Uninstalling torch_sparse-0.6.18:
+  Successfully uninstalled torch_sparse-0.6.18
+Found existing installation: torch_scatter 2.1.2
+Uninstalling torch_scatter-2.1.2:
+  Successfully uninstalled torch_scatter-2.1.2
