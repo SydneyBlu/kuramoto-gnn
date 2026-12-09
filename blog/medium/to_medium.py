@@ -20,7 +20,7 @@ s = open(src, encoding='utf-8').read()
 title = re.search(r'<h1>(.*?)</h1>', s, flags=re.S).group(1)
 s = re.search(r'<main>(.*)</main>', s, flags=re.S).group(1)
 
-SUB = {'i': 'ᵢ', 'j': 'ⱼ', 'ij': 'ᵢⱼ'}
+SUB = {'i': 'ᵢ', 'j': 'ⱼ', 'ij': 'ᵢⱼ', 'h': 'ₕ'}
 SUP = dict(zip('0123456789+−-()in', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁽⁾ⁱⁿ'))
 s = re.sub(r'<sub>(.*?)</sub>',
            lambda m: SUB.get(m.group(1), '_' + m.group(1)), s)
