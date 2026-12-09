@@ -1,0 +1,64 @@
+Looking in links: $SCRATCH/kura-sh/bundleI/wheels
+Processing $SCRATCH/kura-sh/bundleI/wheels/yapf-0.43.0-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/toml-0.10.2-py2.py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/isort-8.0.1-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/flake8-7.3.0-py2.py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/flake8_pyproject-1.2.4-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/ruff-0.15.15-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/pyupgrade-3.21.2-py2.py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/autoflake-2.3.3-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/pre_commit_hooks-6.0.0-py2.py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/sphinx_lint-1.0.2-py3-none-any.whl
+Processing $SCRATCH/kura-sh/bundleI/wheels/platformdirs-4.14.9-py3-none-any.whl (from yapf==0.43.0)
+Processing $SCRATCH/kura-sh/bundleI/wheels/mccabe-0.7.0-py2.py3-none-any.whl (from flake8==7.3.0)
+Processing $SCRATCH/kura-sh/bundleI/wheels/pycodestyle-2.14.0-py2.py3-none-any.whl (from flake8==7.3.0)
+Processing $SCRATCH/kura-sh/bundleI/wheels/pyflakes-3.4.0-py2.py3-none-any.whl (from flake8==7.3.0)
+Processing $SCRATCH/kura-sh/bundleI/wheels/tokenize_rt-6.2.0-py2.py3-none-any.whl (from pyupgrade==3.21.2)
+Processing $SCRATCH/kura-sh/bundleI/wheels/ruamel_yaml-0.19.1-py3-none-any.whl (from pre-commit-hooks==6.0.0)
+Processing $SCRATCH/kura-sh/bundleI/wheels/polib-1.2.0-py2.py3-none-any.whl (from sphinx-lint==1.0.2)
+Processing $SCRATCH/kura-sh/bundleI/wheels/regex-2026.11.9-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from sphinx-lint==1.0.2)
+Installing collected packages: polib, toml, tokenize-rt, ruff, ruamel.yaml, regex, pyflakes, pycodestyle, platformdirs, mccabe, isort, yapf, sphinx-lint, pyupgrade, pre-commit-hooks, flake8, autoflake, Flake8-pyproject
+
+Successfully installed Flake8-pyproject-1.2.4 autoflake-2.3.3 flake8-7.3.0 isort-8.0.1 mccabe-0.7.0 platformdirs-4.14.9 polib-1.2.0 pre-commit-hooks-6.0.0 pycodestyle-2.14.0 pyflakes-3.4.0 pyupgrade-3.21.2 regex-2026.11.9 ruamel.yaml-0.19.1 ruff-0.15.15 sphinx-lint-1.0.2 tokenize-rt-6.2.0 toml-0.10.2 yapf-0.43.0
+autoflake==2.3.3
+certifi==2026.10.23
+charset-normalizer==3.5.2
+filelock==4.2.4
+flake8==7.3.0
+Flake8-pyproject==1.2.4
+fsspec==2026.9.0
+idna==3.20
+isort==8.0.1
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mccabe==0.7.0
+mpmath==1.3.0
+networkx==3.7
+ninja==1.13.2
+numpy==2.3.5
+optree==0.20.0
+packaging==26.3
+platformdirs==4.14.9
+polib==1.2.0
+pre_commit_hooks==6.0.0
+psutil==7.2.2
+pycodestyle==2.14.0
+pyflakes==3.4.0
+pyupgrade==3.21.2
+PyYAML==6.0.3
+regex==2026.11.9
+requests==2.34.2
+ruamel.yaml==0.19.1
+ruff==0.15.15
+scipy==1.16.3
+setuptools==80.10.2
+six==1.17.0
+sphinx-lint==1.0.2
+sympy==1.14.0
+tokenize_rt==6.2.0
+toml==0.10.2
+torch @ file:///dev/shm/pytorch/pytorch-v2.10.0
+triton @ file:///dev/shm/triton/triton-3.6.0-cp314-cp314-manylinux2014_x86_64.whl#sha256=a17a5d5985f0ac494ed8a8e54568f092f7057ef60e1b0fa09d3fd1512064e803
+typing_extensions==4.16.0
+urllib3==2.8.0
+yapf==0.43.0

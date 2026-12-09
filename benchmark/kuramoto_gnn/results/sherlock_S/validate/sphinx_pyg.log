@@ -1,0 +1,1157 @@
+Running Sphinx v9.2.0
+loading translations [en]... done
+making output directory... done
+[autosummary] generating autosummary for: advanced/batching.rst, advanced/compile.rst, advanced/cpu_affinity.rst, advanced/graphgym.rst, advanced/hgam.rst, advanced/jit.rst, advanced/remote.rst, advanced/sparse_tensor.rst, cheatsheet/data_cheatsheet.rst, cheatsheet/gnn_cheatsheet.rst, ..., tutorial/explain.rst, tutorial/gnn_design.rst, tutorial/graph_transformer.rst, tutorial/heterogeneous.rst, tutorial/load_csv.rst, tutorial/multi_gpu_vanilla.rst, tutorial/multi_node_multi_gpu_vanilla.rst, tutorial/neighbor_loader.rst, tutorial/point_cloud.rst, tutorial/shallow_node_embeddings.rst
+/share/software/user/open/python/3.14.2/lib/python3.14/importlib/__init__.py:88: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  return _bootstrap._gcd_import(name[level:], package, level)
+$L_SCRATCH_JOB/pyg/torch_geometric/graphgym/contrib/layer/generalconv.py:4: UserWarning: Could not define global config object. Please install 'yacs' via 'pip install yacs' in order to use GraphGym
+  from torch_geometric.graphgym.config import cfg
+$L_SCRATCH_JOB/pyg/torch_geometric/graphgym/model_builder.py:7: UserWarning: To use GraphGym, install 'pytorch_lightning' or 'lightning' via 'pip install pytorch_lightning' or 'pip install lightning'
+  from torch_geometric.graphgym.imports import LightningModule
+[autosummary] generating autosummary for: $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.EdgeIndex.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.HashTensor.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.Index.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.Batch.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.Data.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.Database.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.Dataset.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.EdgeAttr.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.FeatureStore.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.data.GraphStore.rst, ..., $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.SamplePoints.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.Spherical.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.TargetIndegree.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.ToDense.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.ToDevice.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.ToSLIC.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.ToSparseTensor.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.ToUndirected.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.TwoHop.rst, $L_SCRATCH_JOB/pyg/docs/source/generated/torch_geometric.transforms.VirtualNode.rst
+loading intersphinx inventory 'python' from https://docs.python.org/objects.inv ...
+loading intersphinx inventory 'pandas' from https://pandas.pydata.org/docs/objects.inv ...
+loading intersphinx inventory 'torch' from https://pytorch.org/docs/main/objects.inv ...
+intersphinx inventory has moved: https://docs.python.org/objects.inv -> https://docs.python.org/3/objects.inv
+intersphinx inventory has moved: https://pytorch.org/docs/main/objects.inv -> https://docs.pytorch.org/docs/main/objects.inv
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 64 source files that are out of date
+updating environment: [new config] 527 added, 0 changed, 0 removed
+reading sources... [  0%] advanced/batching
+reading sources... [  0%] advanced/compile
+reading sources... [  1%] advanced/cpu_affinity
+reading sources... [  1%] advanced/graphgym
+reading sources... [  1%] advanced/hgam
+reading sources... [  1%] advanced/jit
+reading sources... [  1%] advanced/remote
+reading sources... [  2%] advanced/sparse_tensor
+reading sources... [  2%] cheatsheet/data_cheatsheet
+reading sources... [  2%] cheatsheet/gnn_cheatsheet
+reading sources... [  2%] external/resources
+reading sources... [  2%] generated/torch_geometric.EdgeIndex
+$HOME/kura-sh-venv/lib/python3.14/site-packages/sphinx_autodoc_typehints/_render/intersphinx.py:82: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  internal_path = f"{obj.__module__}.{obj.__qualname__}"
+reading sources... [  2%] generated/torch_geometric.HashTensor
+reading sources... [  3%] generated/torch_geometric.Index
+reading sources... [  3%] generated/torch_geometric.data.Batch
+reading sources... [  3%] generated/torch_geometric.data.Data
+reading sources... [  3%] generated/torch_geometric.data.Database
+reading sources... [  3%] generated/torch_geometric.data.Dataset
+reading sources... [  4%] generated/torch_geometric.data.EdgeAttr
+reading sources... [  4%] generated/torch_geometric.data.FeatureStore
+reading sources... [  4%] generated/torch_geometric.data.GraphStore
+reading sources... [  4%] generated/torch_geometric.data.HeteroData
+reading sources... [  4%] generated/torch_geometric.data.InMemoryDataset
+reading sources... [  5%] generated/torch_geometric.data.OnDiskDataset
+reading sources... [  5%] generated/torch_geometric.data.RocksDatabase
+reading sources... [  5%] generated/torch_geometric.data.SQLiteDatabase
+reading sources... [  5%] generated/torch_geometric.data.TemporalData
+reading sources... [  5%] generated/torch_geometric.data.TensorAttr
+reading sources... [  6%] generated/torch_geometric.data.download_google_url
+reading sources... [  6%] generated/torch_geometric.data.download_url
+reading sources... [  6%] generated/torch_geometric.data.extract_bz2
+reading sources... [  6%] generated/torch_geometric.data.extract_gz
+reading sources... [  6%] generated/torch_geometric.data.extract_tar
+reading sources... [  6%] generated/torch_geometric.data.extract_zip
+reading sources... [  7%] generated/torch_geometric.data.lightning.LightningDataset
+reading sources... [  7%] generated/torch_geometric.data.lightning.LightningLinkData
+reading sources... [  7%] generated/torch_geometric.data.lightning.LightningNodeData
+reading sources... [  7%] generated/torch_geometric.data.makedirs
+reading sources... [  7%] generated/torch_geometric.datasets.AMiner
+reading sources... [  8%] generated/torch_geometric.datasets.AQSOL
+reading sources... [  8%] generated/torch_geometric.datasets.Actor
+reading sources... [  8%] generated/torch_geometric.datasets.AirfRANS
+reading sources... [  8%] generated/torch_geometric.datasets.Airports
+reading sources... [  8%] generated/torch_geometric.datasets.Amazon
+reading sources... [  9%] generated/torch_geometric.datasets.AmazonBook
+reading sources... [  9%] generated/torch_geometric.datasets.AmazonProducts
+reading sources... [  9%] generated/torch_geometric.datasets.AttributedGraphDataset
+reading sources... [  9%] generated/torch_geometric.datasets.BA2MotifDataset
+reading sources... [  9%] generated/torch_geometric.datasets.BAMultiShapesDataset
+reading sources... [  9%] generated/torch_geometric.datasets.BAShapes
+reading sources... [ 10%] generated/torch_geometric.datasets.BitcoinOTC
+reading sources... [ 10%] generated/torch_geometric.datasets.BrcaTcga
+reading sources... [ 10%] generated/torch_geometric.datasets.CWQDataset
+reading sources... [ 10%] generated/torch_geometric.datasets.CitationFull
+reading sources... [ 10%] generated/torch_geometric.datasets.CityNetwork
+reading sources... [ 11%] generated/torch_geometric.datasets.CoMA
+reading sources... [ 11%] generated/torch_geometric.datasets.Coauthor
+reading sources... [ 11%] generated/torch_geometric.datasets.CoraFull
+reading sources... [ 11%] generated/torch_geometric.datasets.CornellTemporalHyperGraphDataset
+reading sources... [ 11%] generated/torch_geometric.datasets.DBLP
+reading sources... [ 12%] generated/torch_geometric.datasets.DBP15K
+reading sources... [ 12%] generated/torch_geometric.datasets.DGraphFin
+reading sources... [ 12%] generated/torch_geometric.datasets.DeezerEurope
+reading sources... [ 12%] generated/torch_geometric.datasets.DynamicFAUST
+reading sources... [ 12%] generated/torch_geometric.datasets.EllipticBitcoinDataset
+reading sources... [ 13%] generated/torch_geometric.datasets.EllipticBitcoinTemporalDataset
+reading sources... [ 13%] generated/torch_geometric.datasets.EmailEUCore
+reading sources... [ 13%] generated/torch_geometric.datasets.Entities
+reading sources... [ 13%] generated/torch_geometric.datasets.ExplainerDataset
+reading sources... [ 13%] generated/torch_geometric.datasets.FAUST
+reading sources... [ 13%] generated/torch_geometric.datasets.FB15k_237
+reading sources... [ 14%] generated/torch_geometric.datasets.FacebookPagePage
+reading sources... [ 14%] generated/torch_geometric.datasets.FakeDataset
+reading sources... [ 14%] generated/torch_geometric.datasets.FakeHeteroDataset
+reading sources... [ 14%] generated/torch_geometric.datasets.Flickr
+reading sources... [ 14%] generated/torch_geometric.datasets.GDELT
+reading sources... [ 15%] generated/torch_geometric.datasets.GDELTLite
+reading sources... [ 15%] generated/torch_geometric.datasets.GEDDataset
+reading sources... [ 15%] generated/torch_geometric.datasets.GNNBenchmarkDataset
+reading sources... [ 15%] generated/torch_geometric.datasets.GemsecDeezer
+reading sources... [ 15%] generated/torch_geometric.datasets.GeometricShapes
+reading sources... [ 16%] generated/torch_geometric.datasets.GitHub
+reading sources... [ 16%] generated/torch_geometric.datasets.GitMolDataset
+reading sources... [ 16%] generated/torch_geometric.datasets.GraphLandDataset
+reading sources... [ 16%] generated/torch_geometric.datasets.HGBDataset
+reading sources... [ 16%] generated/torch_geometric.datasets.HM
+reading sources... [ 17%] generated/torch_geometric.datasets.HeterophilousGraphDataset
+reading sources... [ 17%] generated/torch_geometric.datasets.HydroNet
+reading sources... [ 17%] generated/torch_geometric.datasets.ICEWS18
+reading sources... [ 17%] generated/torch_geometric.datasets.IGMCDataset
+reading sources... [ 17%] generated/torch_geometric.datasets.IMDB
+reading sources... [ 17%] generated/torch_geometric.datasets.InfectionDataset
+reading sources... [ 18%] generated/torch_geometric.datasets.InstructMolDataset
+reading sources... [ 18%] generated/torch_geometric.datasets.JODIEDataset
+reading sources... [ 18%] generated/torch_geometric.datasets.KarateClub
+reading sources... [ 18%] generated/torch_geometric.datasets.LINKXDataset
+reading sources... [ 18%] generated/torch_geometric.datasets.LRGBDataset
+reading sources... [ 19%] generated/torch_geometric.datasets.LastFM
+reading sources... [ 19%] generated/torch_geometric.datasets.LastFMAsia
+reading sources... [ 19%] generated/torch_geometric.datasets.MD17
+reading sources... [ 19%] generated/torch_geometric.datasets.MNISTSuperpixels
+reading sources... [ 19%] generated/torch_geometric.datasets.MalNetTiny
+reading sources... [ 20%] generated/torch_geometric.datasets.MedShapeNet
+reading sources... [ 20%] generated/torch_geometric.datasets.MixHopSyntheticDataset
+reading sources... [ 20%] generated/torch_geometric.datasets.ModelNet
+reading sources... [ 20%] generated/torch_geometric.datasets.MoleculeGPTDataset
+reading sources... [ 20%] generated/torch_geometric.datasets.MoleculeNet
+reading sources... [ 20%] generated/torch_geometric.datasets.MovieLens
+reading sources... [ 21%] generated/torch_geometric.datasets.MovieLens100K
+reading sources... [ 21%] generated/torch_geometric.datasets.MovieLens1M
+reading sources... [ 21%] generated/torch_geometric.datasets.MyketDataset
+reading sources... [ 21%] generated/torch_geometric.datasets.NELL
+reading sources... [ 21%] generated/torch_geometric.datasets.NeuroGraphDataset
+reading sources... [ 22%] generated/torch_geometric.datasets.OGB_MAG
+reading sources... [ 22%] generated/torch_geometric.datasets.OMDB
+reading sources... [ 22%] generated/torch_geometric.datasets.OPFDataset
+reading sources... [ 22%] generated/torch_geometric.datasets.OSE_GVCS
+reading sources... [ 22%] generated/torch_geometric.datasets.PCPNetDataset
+reading sources... [ 23%] generated/torch_geometric.datasets.PCQM4Mv2
+reading sources... [ 23%] generated/torch_geometric.datasets.PPI
+reading sources... [ 23%] generated/torch_geometric.datasets.PascalPF
+reading sources... [ 23%] generated/torch_geometric.datasets.PascalVOCKeypoints
+reading sources... [ 23%] generated/torch_geometric.datasets.Planetoid
+reading sources... [ 24%] generated/torch_geometric.datasets.PolBlogs
+reading sources... [ 24%] generated/torch_geometric.datasets.ProteinMPNNDataset
+reading sources... [ 24%] generated/torch_geometric.datasets.QM7b
+reading sources... [ 24%] generated/torch_geometric.datasets.QM9
+reading sources... [ 24%] generated/torch_geometric.datasets.RCDD
+reading sources... [ 24%] generated/torch_geometric.datasets.RandomPartitionGraphDataset
+reading sources... [ 25%] generated/torch_geometric.datasets.Reddit
+reading sources... [ 25%] generated/torch_geometric.datasets.Reddit2
+reading sources... [ 25%] generated/torch_geometric.datasets.RelLinkPredDataset
+reading sources... [ 25%] generated/torch_geometric.datasets.S3DIS
+reading sources... [ 25%] generated/torch_geometric.datasets.SHREC2016
+reading sources... [ 26%] generated/torch_geometric.datasets.SNAPDataset
+reading sources... [ 26%] generated/torch_geometric.datasets.ShapeNet
+reading sources... [ 26%] generated/torch_geometric.datasets.StochasticBlockModelDataset
+reading sources... [ 26%] generated/torch_geometric.datasets.SuiteSparseMatrixCollection
+reading sources... [ 26%] generated/torch_geometric.datasets.TAGDataset
+reading sources... [ 27%] generated/torch_geometric.datasets.TOSCA
+reading sources... [ 27%] generated/torch_geometric.datasets.TUDataset
+reading sources... [ 27%] generated/torch_geometric.datasets.Taobao
+reading sources... [ 27%] generated/torch_geometric.datasets.Teeth3DS
+reading sources... [ 27%] generated/torch_geometric.datasets.Twitch
+reading sources... [ 28%] generated/torch_geometric.datasets.UPFD
+reading sources... [ 28%] generated/torch_geometric.datasets.WILLOWObjectClass
+reading sources... [ 28%] generated/torch_geometric.datasets.WebKB
+reading sources... [ 28%] generated/torch_geometric.datasets.WebQSPDataset
+reading sources... [ 28%] generated/torch_geometric.datasets.WikiCS
+reading sources... [ 28%] generated/torch_geometric.datasets.Wikidata5M
+reading sources... [ 29%] generated/torch_geometric.datasets.WikipediaNetwork
+reading sources... [ 29%] generated/torch_geometric.datasets.WordNet18
+reading sources... [ 29%] generated/torch_geometric.datasets.WordNet18RR
+reading sources... [ 29%] generated/torch_geometric.datasets.Yelp
+reading sources... [ 29%] generated/torch_geometric.datasets.ZINC
+reading sources... [ 30%] generated/torch_geometric.datasets.graph_generator.BAGraph
+reading sources... [ 30%] generated/torch_geometric.datasets.graph_generator.ERGraph
+reading sources... [ 30%] generated/torch_geometric.datasets.graph_generator.GraphGenerator
+reading sources... [ 30%] generated/torch_geometric.datasets.graph_generator.GridGraph
+reading sources... [ 30%] generated/torch_geometric.datasets.graph_generator.TreeGraph
+reading sources... [ 31%] generated/torch_geometric.datasets.motif_generator.CustomMotif
+reading sources... [ 31%] generated/torch_geometric.datasets.motif_generator.CycleMotif
+reading sources... [ 31%] generated/torch_geometric.datasets.motif_generator.GridMotif
+reading sources... [ 31%] generated/torch_geometric.datasets.motif_generator.HouseMotif
+reading sources... [ 31%] generated/torch_geometric.datasets.motif_generator.MotifGenerator
+reading sources... [ 31%] generated/torch_geometric.explain.algorithm.AttentionExplainer
+reading sources... [ 32%] generated/torch_geometric.explain.algorithm.CaptumExplainer
+reading sources... [ 32%] generated/torch_geometric.explain.algorithm.DummyExplainer
+reading sources... [ 32%] generated/torch_geometric.explain.algorithm.ExplainerAlgorithm
+reading sources... [ 32%] generated/torch_geometric.explain.algorithm.GNNExplainer
+reading sources... [ 32%] generated/torch_geometric.explain.algorithm.GraphMaskExplainer
+reading sources... [ 33%] generated/torch_geometric.explain.algorithm.PGExplainer
+reading sources... [ 33%] generated/torch_geometric.explain.metric.characterization_score
+reading sources... [ 33%] generated/torch_geometric.explain.metric.fidelity
+reading sources... [ 33%] generated/torch_geometric.explain.metric.fidelity_curve_auc
+reading sources... [ 33%] generated/torch_geometric.explain.metric.groundtruth_metrics
+reading sources... [ 34%] generated/torch_geometric.explain.metric.unfaithfulness
+reading sources... [ 34%] generated/torch_geometric.llm.models.GITMol
+reading sources... [ 34%] generated/torch_geometric.llm.models.GLEM
+reading sources... [ 34%] generated/torch_geometric.llm.models.GRetriever
+reading sources... [ 34%] generated/torch_geometric.llm.models.LLM
+reading sources... [ 35%] generated/torch_geometric.llm.models.LLMJudge
+reading sources... [ 35%] generated/torch_geometric.llm.models.MoleculeGPT
+reading sources... [ 35%] generated/torch_geometric.llm.models.ProteinMPNN
+reading sources... [ 35%] generated/torch_geometric.llm.models.SentenceTransformer
+reading sources... [ 35%] generated/torch_geometric.llm.models.TXT2KG
+reading sources... [ 35%] generated/torch_geometric.llm.models.VisionTransformer
+reading sources... [ 36%] generated/torch_geometric.llm.utils.DocumentRetriever
+reading sources... [ 36%] generated/torch_geometric.llm.utils.KNNRAGFeatureStore
+reading sources... [ 36%] generated/torch_geometric.llm.utils.NeighborSamplingRAGGraphStore
+reading sources... [ 36%] generated/torch_geometric.metrics.LinkPredAveragePopularity
+reading sources... [ 36%] generated/torch_geometric.metrics.LinkPredCoverage
+reading sources... [ 37%] generated/torch_geometric.metrics.LinkPredDiversity
+reading sources... [ 37%] generated/torch_geometric.metrics.LinkPredF1
+reading sources... [ 37%] generated/torch_geometric.metrics.LinkPredHitRatio
+reading sources... [ 37%] generated/torch_geometric.metrics.LinkPredMAP
+reading sources... [ 37%] generated/torch_geometric.metrics.LinkPredMRR
+reading sources... [ 38%] generated/torch_geometric.metrics.LinkPredMetric
+reading sources... [ 38%] generated/torch_geometric.metrics.LinkPredMetricCollection
+reading sources... [ 38%] generated/torch_geometric.metrics.LinkPredNDCG
+reading sources... [ 38%] generated/torch_geometric.metrics.LinkPredPersonalization
+reading sources... [ 38%] generated/torch_geometric.metrics.LinkPredPrecision
+reading sources... [ 39%] generated/torch_geometric.metrics.LinkPredRecall
+reading sources... [ 39%] generated/torch_geometric.nn.aggr.Aggregation
+reading sources... [ 39%] generated/torch_geometric.nn.aggr.AttentionalAggregation
+reading sources... [ 39%] generated/torch_geometric.nn.aggr.DeepSetsAggregation
+reading sources... [ 39%] generated/torch_geometric.nn.aggr.DegreeScalerAggregation
+reading sources... [ 39%] generated/torch_geometric.nn.aggr.EquilibriumAggregation
+reading sources... [ 40%] generated/torch_geometric.nn.aggr.GRUAggregation
+reading sources... [ 40%] generated/torch_geometric.nn.aggr.GraphMultisetTransformer
+reading sources... [ 40%] generated/torch_geometric.nn.aggr.LCMAggregation
+reading sources... [ 40%] generated/torch_geometric.nn.aggr.LSTMAggregation
+reading sources... [ 40%] generated/torch_geometric.nn.aggr.MLPAggregation
+reading sources... [ 41%] generated/torch_geometric.nn.aggr.MaxAggregation
+reading sources... [ 41%] generated/torch_geometric.nn.aggr.MeanAggregation
+reading sources... [ 41%] generated/torch_geometric.nn.aggr.MedianAggregation
+reading sources... [ 41%] generated/torch_geometric.nn.aggr.MinAggregation
+reading sources... [ 41%] generated/torch_geometric.nn.aggr.MulAggregation
+reading sources... [ 42%] generated/torch_geometric.nn.aggr.MultiAggregation
+reading sources... [ 42%] generated/torch_geometric.nn.aggr.PatchTransformerAggregation
+reading sources... [ 42%] generated/torch_geometric.nn.aggr.PowerMeanAggregation
+reading sources... [ 42%] generated/torch_geometric.nn.aggr.QuantileAggregation
+reading sources... [ 42%] generated/torch_geometric.nn.aggr.Set2Set
+reading sources... [ 43%] generated/torch_geometric.nn.aggr.SetTransformerAggregation
+reading sources... [ 43%] generated/torch_geometric.nn.aggr.SoftmaxAggregation
+reading sources... [ 43%] generated/torch_geometric.nn.aggr.SortAggregation
+reading sources... [ 43%] generated/torch_geometric.nn.aggr.StdAggregation
+reading sources... [ 43%] generated/torch_geometric.nn.aggr.SumAggregation
+reading sources... [ 43%] generated/torch_geometric.nn.aggr.VarAggregation
+reading sources... [ 44%] generated/torch_geometric.nn.aggr.VariancePreservingAggregation
+reading sources... [ 44%] generated/torch_geometric.nn.attention.PerformerAttention
+reading sources... [ 44%] generated/torch_geometric.nn.attention.PolynormerAttention
+reading sources... [ 44%] generated/torch_geometric.nn.attention.QFormer
+reading sources... [ 44%] generated/torch_geometric.nn.attention.SGFormerAttention
+reading sources... [ 45%] generated/torch_geometric.nn.conv.AGNNConv
+reading sources... [ 45%] generated/torch_geometric.nn.conv.APPNP
+reading sources... [ 45%] generated/torch_geometric.nn.conv.ARMAConv
+reading sources... [ 45%] generated/torch_geometric.nn.conv.AntiSymmetricConv
+reading sources... [ 45%] generated/torch_geometric.nn.conv.CGConv
+reading sources... [ 46%] generated/torch_geometric.nn.conv.ChebConv
+reading sources... [ 46%] generated/torch_geometric.nn.conv.ClusterGCNConv
+reading sources... [ 46%] generated/torch_geometric.nn.conv.CuGraphGATConv
+reading sources... [ 46%] generated/torch_geometric.nn.conv.CuGraphRGCNConv
+reading sources... [ 46%] generated/torch_geometric.nn.conv.CuGraphSAGEConv
+reading sources... [ 46%] generated/torch_geometric.nn.conv.DNAConv
+reading sources... [ 47%] generated/torch_geometric.nn.conv.DirGNNConv
+reading sources... [ 47%] generated/torch_geometric.nn.conv.DynamicEdgeConv
+reading sources... [ 47%] generated/torch_geometric.nn.conv.EGConv
+reading sources... [ 47%] generated/torch_geometric.nn.conv.EdgeConv
+reading sources... [ 47%] generated/torch_geometric.nn.conv.FAConv
+reading sources... [ 48%] generated/torch_geometric.nn.conv.FastRGCNConv
+reading sources... [ 48%] generated/torch_geometric.nn.conv.FeaStConv
+reading sources... [ 48%] generated/torch_geometric.nn.conv.FiLMConv
+reading sources... [ 48%] generated/torch_geometric.nn.conv.FusedGATConv
+reading sources... [ 48%] generated/torch_geometric.nn.conv.GATConv
+reading sources... [ 49%] generated/torch_geometric.nn.conv.GATv2Conv
+reading sources... [ 49%] generated/torch_geometric.nn.conv.GCN2Conv
+reading sources... [ 49%] generated/torch_geometric.nn.conv.GCNConv
+reading sources... [ 49%] generated/torch_geometric.nn.conv.GENConv
+reading sources... [ 49%] generated/torch_geometric.nn.conv.GINConv
+reading sources... [ 50%] generated/torch_geometric.nn.conv.GINEConv
+reading sources... [ 50%] generated/torch_geometric.nn.conv.GMMConv
+reading sources... [ 50%] generated/torch_geometric.nn.conv.GPSConv
+reading sources... [ 50%] generated/torch_geometric.nn.conv.GatedGraphConv
+reading sources... [ 50%] generated/torch_geometric.nn.conv.GeneralConv
+reading sources... [ 50%] generated/torch_geometric.nn.conv.GraphConv
+reading sources... [ 51%] generated/torch_geometric.nn.conv.GravNetConv
+reading sources... [ 51%] generated/torch_geometric.nn.conv.HANConv
+reading sources... [ 51%] generated/torch_geometric.nn.conv.HEATConv
+reading sources... [ 51%] generated/torch_geometric.nn.conv.HGTConv
+reading sources... [ 51%] generated/torch_geometric.nn.conv.HeteroConv
+reading sources... [ 52%] generated/torch_geometric.nn.conv.HypergraphConv
+reading sources... [ 52%] generated/torch_geometric.nn.conv.LEConv
+reading sources... [ 52%] generated/torch_geometric.nn.conv.LGConv
+reading sources... [ 52%] generated/torch_geometric.nn.conv.MFConv
+reading sources... [ 52%] generated/torch_geometric.nn.conv.MeshCNNConv
+reading sources... [ 53%] generated/torch_geometric.nn.conv.MessagePassing
+reading sources... [ 53%] generated/torch_geometric.nn.conv.MixHopConv
+reading sources... [ 53%] generated/torch_geometric.nn.conv.NNConv
+reading sources... [ 53%] generated/torch_geometric.nn.conv.PANConv
+reading sources... [ 53%] generated/torch_geometric.nn.conv.PDNConv
+reading sources... [ 54%] generated/torch_geometric.nn.conv.PNAConv
+reading sources... [ 54%] generated/torch_geometric.nn.conv.PPFConv
+reading sources... [ 54%] generated/torch_geometric.nn.conv.PointGNNConv
+reading sources... [ 54%] generated/torch_geometric.nn.conv.PointNetConv
+reading sources... [ 54%] generated/torch_geometric.nn.conv.PointTransformerConv
+reading sources... [ 54%] generated/torch_geometric.nn.conv.RGATConv
+reading sources... [ 55%] generated/torch_geometric.nn.conv.RGCNConv
+reading sources... [ 55%] generated/torch_geometric.nn.conv.ResGatedGraphConv
+reading sources... [ 55%] generated/torch_geometric.nn.conv.SAGEConv
+reading sources... [ 55%] generated/torch_geometric.nn.conv.SGConv
+reading sources... [ 55%] generated/torch_geometric.nn.conv.SSGConv
+reading sources... [ 56%] generated/torch_geometric.nn.conv.SignedConv
+reading sources... [ 56%] generated/torch_geometric.nn.conv.SimpleConv
+reading sources... [ 56%] generated/torch_geometric.nn.conv.SplineConv
+reading sources... [ 56%] generated/torch_geometric.nn.conv.SuperGATConv
+reading sources... [ 56%] generated/torch_geometric.nn.conv.TAGConv
+reading sources... [ 57%] generated/torch_geometric.nn.conv.TransformerConv
+reading sources... [ 57%] generated/torch_geometric.nn.conv.WLConv
+reading sources... [ 57%] generated/torch_geometric.nn.conv.WLConvContinuous
+reading sources... [ 57%] generated/torch_geometric.nn.conv.XConv
+reading sources... [ 57%] generated/torch_geometric.nn.dense.DMoNPooling
+reading sources... [ 57%] generated/torch_geometric.nn.dense.DenseGATConv
+reading sources... [ 58%] generated/torch_geometric.nn.dense.DenseGCNConv
+reading sources... [ 58%] generated/torch_geometric.nn.dense.DenseGINConv
+reading sources... [ 58%] generated/torch_geometric.nn.dense.DenseGraphConv
+reading sources... [ 58%] generated/torch_geometric.nn.dense.DenseSAGEConv
+reading sources... [ 58%] generated/torch_geometric.nn.dense.dense_diff_pool
+reading sources... [ 59%] generated/torch_geometric.nn.dense.dense_mincut_pool
+reading sources... [ 59%] generated/torch_geometric.nn.encoding.PositionalEncoding
+reading sources... [ 59%] generated/torch_geometric.nn.encoding.TemporalEncoding
+reading sources... [ 59%] generated/torch_geometric.nn.functional.bro
+reading sources... [ 59%] generated/torch_geometric.nn.functional.gini
+reading sources... [ 60%] generated/torch_geometric.nn.kge.ComplEx
+reading sources... [ 60%] generated/torch_geometric.nn.kge.DistMult
+reading sources... [ 60%] generated/torch_geometric.nn.kge.KGEModel
+reading sources... [ 60%] generated/torch_geometric.nn.kge.RotatE
+reading sources... [ 60%] generated/torch_geometric.nn.kge.TransE
+reading sources... [ 61%] generated/torch_geometric.nn.models.ARGA
+reading sources... [ 61%] generated/torch_geometric.nn.models.ARGVA
+reading sources... [ 61%] generated/torch_geometric.nn.models.ARLinkPredictor
+reading sources... [ 61%] generated/torch_geometric.nn.models.AttentiveFP
+reading sources... [ 61%] generated/torch_geometric.nn.models.CorrectAndSmooth
+reading sources... [ 61%] generated/torch_geometric.nn.models.DeepGCNLayer
+reading sources... [ 62%] generated/torch_geometric.nn.models.DeepGraphInfomax
+reading sources... [ 62%] generated/torch_geometric.nn.models.DimeNet
+reading sources... [ 62%] generated/torch_geometric.nn.models.DimeNetPlusPlus
+reading sources... [ 62%] generated/torch_geometric.nn.models.EdgeCNN
+reading sources... [ 62%] generated/torch_geometric.nn.models.GAE
+reading sources... [ 63%] generated/torch_geometric.nn.models.GAT
+reading sources... [ 63%] generated/torch_geometric.nn.models.GCN
+reading sources... [ 63%] generated/torch_geometric.nn.models.GIN
+reading sources... [ 63%] generated/torch_geometric.nn.models.GNNFF
+reading sources... [ 63%] generated/torch_geometric.nn.models.GPSE
+reading sources... [ 64%] generated/torch_geometric.nn.models.GPSENodeEncoder
+reading sources... [ 64%] generated/torch_geometric.nn.models.GraphSAGE
+reading sources... [ 64%] generated/torch_geometric.nn.models.GraphUNet
+reading sources... [ 64%] generated/torch_geometric.nn.models.GroupAddRev
+reading sources... [ 64%] generated/torch_geometric.nn.models.HeteroJumpingKnowledge
+reading sources... [ 65%] generated/torch_geometric.nn.models.InnerProductDecoder
+reading sources... [ 65%] generated/torch_geometric.nn.models.JumpingKnowledge
+reading sources... [ 65%] generated/torch_geometric.nn.models.LINKX
+reading sources... [ 65%] generated/torch_geometric.nn.models.LPFormer
+reading sources... [ 65%] generated/torch_geometric.nn.models.LabelPropagation
+reading sources... [ 65%] generated/torch_geometric.nn.models.LightGCN
+reading sources... [ 66%] generated/torch_geometric.nn.models.MLP
+reading sources... [ 66%] generated/torch_geometric.nn.models.MaskLabel
+reading sources... [ 66%] generated/torch_geometric.nn.models.MetaLayer
+reading sources... [ 66%] generated/torch_geometric.nn.models.MetaPath2Vec
+reading sources... [ 66%] generated/torch_geometric.nn.models.NeuralFingerprint
+reading sources... [ 67%] generated/torch_geometric.nn.models.Node2Vec
+reading sources... [ 67%] generated/torch_geometric.nn.models.PMLP
+reading sources... [ 67%] generated/torch_geometric.nn.models.PNA
+reading sources... [ 67%] generated/torch_geometric.nn.models.Polynormer
+reading sources... [ 67%] generated/torch_geometric.nn.models.RECT_L
+reading sources... [ 68%] generated/torch_geometric.nn.models.RENet
+reading sources... [ 68%] generated/torch_geometric.nn.models.SGFormer
+reading sources... [ 68%] generated/torch_geometric.nn.models.SchNet
+reading sources... [ 68%] generated/torch_geometric.nn.models.SignedGCN
+reading sources... [ 68%] generated/torch_geometric.nn.models.TGNMemory
+reading sources... [ 69%] generated/torch_geometric.nn.models.VGAE
+reading sources... [ 69%] generated/torch_geometric.nn.models.ViSNet
+reading sources... [ 69%] generated/torch_geometric.nn.models.captum_output_to_dicts
+reading sources... [ 69%] generated/torch_geometric.nn.models.to_captum_input
+reading sources... [ 69%] generated/torch_geometric.nn.models.to_captum_model
+reading sources... [ 69%] generated/torch_geometric.nn.norm.BatchNorm
+reading sources... [ 70%] generated/torch_geometric.nn.norm.DiffGroupNorm
+reading sources... [ 70%] generated/torch_geometric.nn.norm.GraphNorm
+reading sources... [ 70%] generated/torch_geometric.nn.norm.GraphSizeNorm
+reading sources... [ 70%] generated/torch_geometric.nn.norm.HeteroBatchNorm
+reading sources... [ 70%] generated/torch_geometric.nn.norm.HeteroLayerNorm
+reading sources... [ 71%] generated/torch_geometric.nn.norm.InstanceNorm
+reading sources... [ 71%] generated/torch_geometric.nn.norm.LayerNorm
+reading sources... [ 71%] generated/torch_geometric.nn.norm.MeanSubtractionNorm
+reading sources... [ 71%] generated/torch_geometric.nn.norm.MessageNorm
+reading sources... [ 71%] generated/torch_geometric.nn.norm.PairNorm
+reading sources... [ 72%] generated/torch_geometric.nn.pool.ASAPooling
+reading sources... [ 72%] generated/torch_geometric.nn.pool.ApproxL2KNNIndex
+reading sources... [ 72%] generated/torch_geometric.nn.pool.ApproxMIPSKNNIndex
+reading sources... [ 72%] generated/torch_geometric.nn.pool.ClusterPooling
+reading sources... [ 72%] generated/torch_geometric.nn.pool.EdgePooling
+reading sources... [ 72%] generated/torch_geometric.nn.pool.KNNIndex
+reading sources... [ 73%] generated/torch_geometric.nn.pool.L2KNNIndex
+reading sources... [ 73%] generated/torch_geometric.nn.pool.MIPSKNNIndex
+reading sources... [ 73%] generated/torch_geometric.nn.pool.MemPooling
+reading sources... [ 73%] generated/torch_geometric.nn.pool.PANPooling
+reading sources... [ 73%] generated/torch_geometric.nn.pool.SAGPooling
+reading sources... [ 74%] generated/torch_geometric.nn.pool.TopKPooling
+reading sources... [ 74%] generated/torch_geometric.nn.pool.approx_knn
+reading sources... [ 74%] generated/torch_geometric.nn.pool.approx_knn_graph
+reading sources... [ 74%] generated/torch_geometric.nn.pool.avg_pool
+reading sources... [ 74%] generated/torch_geometric.nn.pool.avg_pool_neighbor_x
+reading sources... [ 75%] generated/torch_geometric.nn.pool.avg_pool_x
+reading sources... [ 75%] generated/torch_geometric.nn.pool.fps
+reading sources... [ 75%] generated/torch_geometric.nn.pool.global_add_pool
+reading sources... [ 75%] generated/torch_geometric.nn.pool.global_max_pool
+reading sources... [ 75%] generated/torch_geometric.nn.pool.global_mean_pool
+reading sources... [ 76%] generated/torch_geometric.nn.pool.graclus
+reading sources... [ 76%] generated/torch_geometric.nn.pool.knn
+reading sources... [ 76%] generated/torch_geometric.nn.pool.knn_graph
+reading sources... [ 76%] generated/torch_geometric.nn.pool.max_pool
+reading sources... [ 76%] generated/torch_geometric.nn.pool.max_pool_neighbor_x
+reading sources... [ 76%] generated/torch_geometric.nn.pool.max_pool_x
+reading sources... [ 77%] generated/torch_geometric.nn.pool.nearest
+reading sources... [ 77%] generated/torch_geometric.nn.pool.radius
+reading sources... [ 77%] generated/torch_geometric.nn.pool.radius_graph
+reading sources... [ 77%] generated/torch_geometric.nn.pool.voxel_grid
+reading sources... [ 77%] generated/torch_geometric.nn.unpool.knn_interpolate
+reading sources... [ 78%] generated/torch_geometric.transforms.AddGPSE
+reading sources... [ 78%] generated/torch_geometric.transforms.AddLaplacianEigenvectorPE
+reading sources... [ 78%] generated/torch_geometric.transforms.AddMetaPaths
+reading sources... [ 78%] generated/torch_geometric.transforms.AddRandomMetaPaths
+reading sources... [ 78%] generated/torch_geometric.transforms.AddRandomWalkPE
+reading sources... [ 79%] generated/torch_geometric.transforms.AddRemainingSelfLoops
+reading sources... [ 79%] generated/torch_geometric.transforms.AddSelfLoops
+reading sources... [ 79%] generated/torch_geometric.transforms.BaseTransform
+reading sources... [ 79%] generated/torch_geometric.transforms.Cartesian
+reading sources... [ 79%] generated/torch_geometric.transforms.Center
+reading sources... [ 80%] generated/torch_geometric.transforms.Compose
+reading sources... [ 80%] generated/torch_geometric.transforms.ComposeFilters
+reading sources... [ 80%] generated/torch_geometric.transforms.Constant
+reading sources... [ 80%] generated/torch_geometric.transforms.Delaunay
+reading sources... [ 80%] generated/torch_geometric.transforms.Distance
+reading sources... [ 80%] generated/torch_geometric.transforms.FaceToEdge
+reading sources... [ 81%] generated/torch_geometric.transforms.FeaturePropagation
+reading sources... [ 81%] generated/torch_geometric.transforms.FixedPoints
+reading sources... [ 81%] generated/torch_geometric.transforms.GCNNorm
+reading sources... [ 81%] generated/torch_geometric.transforms.GDC
+reading sources... [ 81%] generated/torch_geometric.transforms.GenerateMeshNormals
+reading sources... [ 82%] generated/torch_geometric.transforms.GridSampling
+reading sources... [ 82%] generated/torch_geometric.transforms.HalfHop
+reading sources... [ 82%] generated/torch_geometric.transforms.IndexToMask
+reading sources... [ 82%] generated/torch_geometric.transforms.KNNGraph
+reading sources... [ 82%] generated/torch_geometric.transforms.LaplacianLambdaMax
+reading sources... [ 83%] generated/torch_geometric.transforms.LargestConnectedComponents
+reading sources... [ 83%] generated/torch_geometric.transforms.LineGraph
+reading sources... [ 83%] generated/torch_geometric.transforms.LinearTransformation
+reading sources... [ 83%] generated/torch_geometric.transforms.LocalCartesian
+reading sources... [ 83%] generated/torch_geometric.transforms.LocalDegreeProfile
+reading sources... [ 83%] generated/torch_geometric.transforms.MaskToIndex
+reading sources... [ 84%] generated/torch_geometric.transforms.NodePropertySplit
+reading sources... [ 84%] generated/torch_geometric.transforms.NormalizeFeatures
+reading sources... [ 84%] generated/torch_geometric.transforms.NormalizeRotation
+reading sources... [ 84%] generated/torch_geometric.transforms.NormalizeScale
+reading sources... [ 84%] generated/torch_geometric.transforms.OneHotDegree
+reading sources... [ 85%] generated/torch_geometric.transforms.Pad
+reading sources... [ 85%] generated/torch_geometric.transforms.PointPairFeatures
+reading sources... [ 85%] generated/torch_geometric.transforms.Polar
+reading sources... [ 85%] generated/torch_geometric.transforms.RadiusGraph
+reading sources... [ 85%] generated/torch_geometric.transforms.RandomFlip
+reading sources... [ 86%] generated/torch_geometric.transforms.RandomJitter
+reading sources... [ 86%] generated/torch_geometric.transforms.RandomLinkSplit
+reading sources... [ 86%] generated/torch_geometric.transforms.RandomNodeSplit
+reading sources... [ 86%] generated/torch_geometric.transforms.RandomRotate
+reading sources... [ 86%] generated/torch_geometric.transforms.RandomScale
+reading sources... [ 87%] generated/torch_geometric.transforms.RandomShear
+reading sources... [ 87%] generated/torch_geometric.transforms.RemoveDuplicatedEdges
+reading sources... [ 87%] generated/torch_geometric.transforms.RemoveIsolatedNodes
+reading sources... [ 87%] generated/torch_geometric.transforms.RemoveSelfLoops
+reading sources... [ 87%] generated/torch_geometric.transforms.RemoveTrainingClasses
+reading sources... [ 87%] generated/torch_geometric.transforms.RootedEgoNets
+reading sources... [ 88%] generated/torch_geometric.transforms.RootedRWSubgraph
+reading sources... [ 88%] generated/torch_geometric.transforms.SIGN
+reading sources... [ 88%] generated/torch_geometric.transforms.SVDFeatureReduction
+reading sources... [ 88%] generated/torch_geometric.transforms.SamplePoints
+reading sources... [ 88%] generated/torch_geometric.transforms.Spherical
+reading sources... [ 89%] generated/torch_geometric.transforms.TargetIndegree
+reading sources... [ 89%] generated/torch_geometric.transforms.ToDense
+reading sources... [ 89%] generated/torch_geometric.transforms.ToDevice
+reading sources... [ 89%] generated/torch_geometric.transforms.ToSLIC
+reading sources... [ 89%] generated/torch_geometric.transforms.ToSparseTensor
+reading sources... [ 90%] generated/torch_geometric.transforms.ToUndirected
+reading sources... [ 90%] generated/torch_geometric.transforms.TwoHop
+reading sources... [ 90%] generated/torch_geometric.transforms.VirtualNode
+reading sources... [ 90%] get_started/colabs
+reading sources... [ 90%] get_started/introduction
+reading sources... [ 91%] index
+reading sources... [ 91%] install/installation
+reading sources... [ 91%] modules/contrib
+reading sources... [ 91%] modules/data
+reading sources... [ 91%] modules/datasets
+reading sources... [ 91%] modules/distributed
+reading sources... [ 92%] modules/explain
+reading sources... [ 92%] modules/graphgym
+reading sources... [ 92%] modules/llm
+reading sources... [ 92%] modules/loader
+reading sources... [ 92%] modules/metrics
+reading sources... [ 93%] modules/nn
+reading sources... [ 93%] modules/profile
+reading sources... [ 93%] modules/root
+reading sources... [ 93%] modules/sampler
+reading sources... [ 93%] modules/transforms
+reading sources... [ 94%] modules/utils
+reading sources... [ 94%] notes/batching
+reading sources... [ 94%] notes/cheatsheet
+reading sources... [ 94%] notes/colabs
+reading sources... [ 94%] notes/create_dataset
+reading sources... [ 94%] notes/create_gnn
+reading sources... [ 95%] notes/data_cheatsheet
+reading sources... [ 95%] notes/explain
+reading sources... [ 95%] notes/graphgym
+reading sources... [ 95%] notes/heterogeneous
+reading sources... [ 95%] notes/installation
+reading sources... [ 96%] notes/introduction
+reading sources... [ 96%] notes/jit
+reading sources... [ 96%] notes/load_csv
+reading sources... [ 96%] notes/remote
+reading sources... [ 96%] notes/resources
+reading sources... [ 97%] notes/sparse_tensor
+reading sources... [ 97%] tutorial/application
+reading sources... [ 97%] tutorial/compile
+reading sources... [ 97%] tutorial/create_dataset
+reading sources... [ 97%] tutorial/create_gnn
+reading sources... [ 98%] tutorial/dataset
+reading sources... [ 98%] tutorial/dataset_splitting
+reading sources... [ 98%] tutorial/distributed
+reading sources... [ 98%] tutorial/distributed_pyg
+reading sources... [ 98%] tutorial/explain
+reading sources... [ 98%] tutorial/gnn_design
+reading sources... [ 99%] tutorial/graph_transformer
+reading sources... [ 99%] tutorial/heterogeneous
+reading sources... [ 99%] tutorial/load_csv
+reading sources... [ 99%] tutorial/multi_gpu_vanilla
+reading sources... [ 99%] tutorial/multi_node_multi_gpu_vanilla
+reading sources... [100%] tutorial/neighbor_loader
+reading sources... [100%] tutorial/point_cloud
+reading sources... [100%] tutorial/shallow_node_embeddings
+
+WARNING: the pyg_sphinx_theme extension does not declare if it is safe for parallel reading, assuming it isn't - please ask the extension author to check and make it explicit
+WARNING: doing serial read
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/application.rst:4: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    neighbor_loader
+    point_cloud
+    explain
+    shallow_node_embeddings
+    graph_transformer [docutils]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/dataset.rst:4: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    create_dataset
+    load_csv
+    dataset_splitting [docutils]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/distributed.rst:6: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    multi_gpu_vanilla
+    multi_node_multi_gpu_vanilla
+    distributed_pyg [docutils]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/gnn_design.rst:4: ERROR: Unknown directive type "nbgallery".
+
+.. nbgallery::
+    :name: rst-gallery
+
+    create_gnn
+    heterogeneous [docutils]
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... $L_SCRATCH_JOB/pyg/docs/source/tutorial/dataset_splitting.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/distributed_pyg.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/graph_transformer.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/multi_gpu_vanilla.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/multi_node_multi_gpu_vanilla.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/neighbor_loader.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/point_cloud.rst: WARNING: document isn't included in any toctree [toc.not_included]
+$L_SCRATCH_JOB/pyg/docs/source/tutorial/shallow_node_embeddings.rst: WARNING: document isn't included in any toctree [toc.not_included]
+done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to $L_SCRATCH_JOB/pyg/docs/build/html/_static/language_data.js
+Writing evaluated template result to $L_SCRATCH_JOB/pyg/docs/build/html/_static/documentation_options.js
+Writing evaluated template result to $L_SCRATCH_JOB/pyg/docs/build/html/_static/basic.css
+Writing evaluated template result to $L_SCRATCH_JOB/pyg/docs/build/html/_static/js/versions.js
+Writing evaluated template result to $L_SCRATCH_JOB/pyg/docs/build/html/_static/copybutton.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [  8%] advanced/compile .. generated/torch_geometric.datasets.AirfRANS
+writing output... [ 15%] generated/torch_geometric.datasets.Airports .. generated/torch_geometric.datasets.GitMolDataset
+writing output... [ 23%] generated/torch_geometric.datasets.GraphLandDataset .. generated/torch_geometric.datasets.PolBlogs
+writing output... [ 31%] generated/torch_geometric.datasets.ProteinMPNNDataset .. generated/torch_geometric.datasets.motif_generator.MotifGenerator
+writing output... [ 38%] generated/torch_geometric.explain.algorithm.AttentionExplainer .. generated/torch_geometric.nn.aggr.DeepSetsAggregation
+writing output... [ 46%] generated/torch_geometric.nn.aggr.DegreeScalerAggregation .. generated/torch_geometric.nn.conv.DynamicEdgeConv
+writing output... [ 54%] generated/torch_geometric.nn.conv.EGConv .. generated/torch_geometric.nn.conv.RGCNConv
+writing output... [ 62%] generated/torch_geometric.nn.conv.ResGatedGraphConv .. generated/torch_geometric.nn.models.GAE
+writing output... [ 69%] generated/torch_geometric.nn.models.GAT .. generated/torch_geometric.nn.norm.HeteroBatchNorm
+writing output... [ 77%] generated/torch_geometric.nn.norm.HeteroLayerNorm .. generated/torch_geometric.transforms.AddMetaPaths
+writing output... [ 85%] generated/torch_geometric.transforms.AddRandomMetaPaths .. generated/torch_geometric.transforms.RandomLinkSplit
+writing output... [ 92%] generated/torch_geometric.transforms.RandomNodeSplit .. modules/utils
+writing output... [100%] notes/batching .. tutorial/shallow_node_embeddings
+
+generating indices... genindex py-modindex done
+highlighting module code... [  0%] torch_geometric._compile
+highlighting module code... [  0%] torch_geometric.contrib.explain.pgm_explainer
+highlighting module code... [  1%] torch_geometric.contrib.nn.conv.kuramoto_conv
+highlighting module code... [  1%] torch_geometric.contrib.nn.models.kuramoto_gnn
+highlighting module code... [  1%] torch_geometric.contrib.nn.models.mgnan
+highlighting module code... [  1%] torch_geometric.contrib.nn.models.rbcd_attack
+highlighting module code... [  1%] torch_geometric.data.batch
+highlighting module code... [  2%] torch_geometric.data.data
+highlighting module code... [  2%] torch_geometric.data.database
+highlighting module code... [  2%] torch_geometric.data.dataset
+highlighting module code... [  2%] torch_geometric.data.download
+highlighting module code... [  2%] torch_geometric.data.extract
+highlighting module code... [  3%] torch_geometric.data.feature_store
+highlighting module code... [  3%] torch_geometric.data.graph_store
+highlighting module code... [  3%] torch_geometric.data.hetero_data
+highlighting module code... [  3%] torch_geometric.data.in_memory_dataset
+highlighting module code... [  3%] torch_geometric.data.lightning.datamodule
+highlighting module code... [  4%] torch_geometric.data.makedirs
+highlighting module code... [  4%] torch_geometric.data.on_disk_dataset
+highlighting module code... [  4%] torch_geometric.data.temporal
+highlighting module code... [  4%] torch_geometric.datasets.actor
+highlighting module code... [  4%] torch_geometric.datasets.airfrans
+highlighting module code... [  5%] torch_geometric.datasets.airports
+highlighting module code... [  5%] torch_geometric.datasets.amazon
+highlighting module code... [  5%] torch_geometric.datasets.amazon_book
+highlighting module code... [  5%] torch_geometric.datasets.amazon_products
+highlighting module code... [  5%] torch_geometric.datasets.aminer
+highlighting module code... [  6%] torch_geometric.datasets.aqsol
+highlighting module code... [  6%] torch_geometric.datasets.attributed_graph_dataset
+highlighting module code... [  6%] torch_geometric.datasets.ba2motif_dataset
+highlighting module code... [  6%] torch_geometric.datasets.ba_multi_shapes
+highlighting module code... [  6%] torch_geometric.datasets.bitcoin_otc
+highlighting module code... [  7%] torch_geometric.datasets.brca_tgca
+highlighting module code... [  7%] torch_geometric.datasets.citation_full
+highlighting module code... [  7%] torch_geometric.datasets.city
+highlighting module code... [  7%] torch_geometric.datasets.coauthor
+highlighting module code... [  7%] torch_geometric.datasets.coma
+highlighting module code... [  8%] torch_geometric.datasets.cornell
+highlighting module code... [  8%] torch_geometric.datasets.dblp
+highlighting module code... [  8%] torch_geometric.datasets.dbp15k
+highlighting module code... [  8%] torch_geometric.datasets.deezer_europe
+highlighting module code... [  8%] torch_geometric.datasets.dgraph
+highlighting module code... [  9%] torch_geometric.datasets.dynamic_faust
+highlighting module code... [  9%] torch_geometric.datasets.elliptic
+highlighting module code... [  9%] torch_geometric.datasets.elliptic_temporal
+highlighting module code... [  9%] torch_geometric.datasets.email_eu_core
+highlighting module code... [  9%] torch_geometric.datasets.entities
+highlighting module code... [ 10%] torch_geometric.datasets.explainer_dataset
+highlighting module code... [ 10%] torch_geometric.datasets.facebook
+highlighting module code... [ 10%] torch_geometric.datasets.fake
+highlighting module code... [ 10%] torch_geometric.datasets.faust
+highlighting module code... [ 10%] torch_geometric.datasets.flickr
+highlighting module code... [ 10%] torch_geometric.datasets.freebase
+highlighting module code... [ 11%] torch_geometric.datasets.gdelt
+highlighting module code... [ 11%] torch_geometric.datasets.gdelt_lite
+highlighting module code... [ 11%] torch_geometric.datasets.ged_dataset
+highlighting module code... [ 11%] torch_geometric.datasets.gemsec
+highlighting module code... [ 11%] torch_geometric.datasets.geometry
+highlighting module code... [ 12%] torch_geometric.datasets.git_mol_dataset
+highlighting module code... [ 12%] torch_geometric.datasets.github
+highlighting module code... [ 12%] torch_geometric.datasets.gnn_benchmark_dataset
+highlighting module code... [ 12%] torch_geometric.datasets.graph_generator.ba_graph
+highlighting module code... [ 12%] torch_geometric.datasets.graph_generator.base
+highlighting module code... [ 13%] torch_geometric.datasets.graph_generator.er_graph
+highlighting module code... [ 13%] torch_geometric.datasets.graph_generator.grid_graph
+highlighting module code... [ 13%] torch_geometric.datasets.graph_generator.tree_graph
+highlighting module code... [ 13%] torch_geometric.datasets.graphland
+highlighting module code... [ 13%] torch_geometric.datasets.heterophilous_graph_dataset
+highlighting module code... [ 14%] torch_geometric.datasets.hgb_dataset
+highlighting module code... [ 14%] torch_geometric.datasets.hm
+highlighting module code... [ 14%] torch_geometric.datasets.hydro_net
+highlighting module code... [ 14%] torch_geometric.datasets.icews
+highlighting module code... [ 14%] torch_geometric.datasets.igmc_dataset
+highlighting module code... [ 15%] torch_geometric.datasets.imdb
+highlighting module code... [ 15%] torch_geometric.datasets.infection_dataset
+highlighting module code... [ 15%] torch_geometric.datasets.instruct_mol_dataset
+highlighting module code... [ 15%] torch_geometric.datasets.jodie
+highlighting module code... [ 15%] torch_geometric.datasets.karate
+highlighting module code... [ 16%] torch_geometric.datasets.last_fm
+highlighting module code... [ 16%] torch_geometric.datasets.lastfm_asia
+highlighting module code... [ 16%] torch_geometric.datasets.linkx_dataset
+highlighting module code... [ 16%] torch_geometric.datasets.lrgb
+highlighting module code... [ 16%] torch_geometric.datasets.malnet_tiny
+highlighting module code... [ 17%] torch_geometric.datasets.md17
+highlighting module code... [ 17%] torch_geometric.datasets.medshapenet
+highlighting module code... [ 17%] torch_geometric.datasets.mixhop_synthetic_dataset
+highlighting module code... [ 17%] torch_geometric.datasets.mnist_superpixels
+highlighting module code... [ 17%] torch_geometric.datasets.modelnet
+highlighting module code... [ 18%] torch_geometric.datasets.molecule_gpt_dataset
+highlighting module code... [ 18%] torch_geometric.datasets.molecule_net
+highlighting module code... [ 18%] torch_geometric.datasets.motif_generator.base
+highlighting module code... [ 18%] torch_geometric.datasets.motif_generator.custom
+highlighting module code... [ 18%] torch_geometric.datasets.motif_generator.cycle
+highlighting module code... [ 19%] torch_geometric.datasets.motif_generator.grid
+highlighting module code... [ 19%] torch_geometric.datasets.motif_generator.house
+highlighting module code... [ 19%] torch_geometric.datasets.movie_lens
+highlighting module code... [ 19%] torch_geometric.datasets.movie_lens_100k
+highlighting module code... [ 19%] torch_geometric.datasets.movie_lens_1m
+highlighting module code... [ 20%] torch_geometric.datasets.myket
+highlighting module code... [ 20%] torch_geometric.datasets.nell
+highlighting module code... [ 20%] torch_geometric.datasets.neurograph
+highlighting module code... [ 20%] torch_geometric.datasets.ogb_mag
+highlighting module code... [ 20%] torch_geometric.datasets.omdb
+highlighting module code... [ 21%] torch_geometric.datasets.opf
+highlighting module code... [ 21%] torch_geometric.datasets.ose_gvcs
+highlighting module code... [ 21%] torch_geometric.datasets.pascal
+highlighting module code... [ 21%] torch_geometric.datasets.pascal_pf
+highlighting module code... [ 21%] torch_geometric.datasets.pcpnet_dataset
+highlighting module code... [ 22%] torch_geometric.datasets.pcqm4m
+highlighting module code... [ 22%] torch_geometric.datasets.planetoid
+highlighting module code... [ 22%] torch_geometric.datasets.polblogs
+highlighting module code... [ 22%] torch_geometric.datasets.ppi
+highlighting module code... [ 22%] torch_geometric.datasets.protein_mpnn_dataset
+highlighting module code... [ 23%] torch_geometric.datasets.qm7
+highlighting module code... [ 23%] torch_geometric.datasets.qm9
+highlighting module code... [ 23%] torch_geometric.datasets.rcdd
+highlighting module code... [ 23%] torch_geometric.datasets.reddit
+highlighting module code... [ 23%] torch_geometric.datasets.reddit2
+highlighting module code... [ 24%] torch_geometric.datasets.rel_link_pred_dataset
+highlighting module code... [ 24%] torch_geometric.datasets.s3dis
+highlighting module code... [ 24%] torch_geometric.datasets.sbm_dataset
+highlighting module code... [ 24%] torch_geometric.datasets.shapenet
+highlighting module code... [ 24%] torch_geometric.datasets.shrec2016
+highlighting module code... [ 25%] torch_geometric.datasets.snap_dataset
+highlighting module code... [ 25%] torch_geometric.datasets.suite_sparse
+highlighting module code... [ 25%] torch_geometric.datasets.tag_dataset
+highlighting module code... [ 25%] torch_geometric.datasets.taobao
+highlighting module code... [ 25%] torch_geometric.datasets.teeth3ds
+highlighting module code... [ 26%] torch_geometric.datasets.tosca
+highlighting module code... [ 26%] torch_geometric.datasets.tu_dataset
+highlighting module code... [ 26%] torch_geometric.datasets.twitch
+highlighting module code... [ 26%] torch_geometric.datasets.upfd
+highlighting module code... [ 26%] torch_geometric.datasets.web_qsp_dataset
+highlighting module code... [ 27%] torch_geometric.datasets.webkb
+highlighting module code... [ 27%] torch_geometric.datasets.wikics
+highlighting module code... [ 27%] torch_geometric.datasets.wikidata
+highlighting module code... [ 27%] torch_geometric.datasets.wikipedia_network
+highlighting module code... [ 27%] torch_geometric.datasets.willow_object_class
+highlighting module code... [ 28%] torch_geometric.datasets.word_net
+highlighting module code... [ 28%] torch_geometric.datasets.yelp
+highlighting module code... [ 28%] torch_geometric.datasets.zinc
+highlighting module code... [ 28%] torch_geometric.debug
+highlighting module code... [ 28%] torch_geometric.distributed.dist_context
+highlighting module code... [ 29%] torch_geometric.distributed.dist_link_neighbor_loader
+highlighting module code... [ 29%] torch_geometric.distributed.dist_loader
+highlighting module code... [ 29%] torch_geometric.distributed.dist_neighbor_loader
+highlighting module code... [ 29%] torch_geometric.distributed.dist_neighbor_sampler
+highlighting module code... [ 29%] torch_geometric.distributed.local_feature_store
+highlighting module code... [ 30%] torch_geometric.distributed.local_graph_store
+highlighting module code... [ 30%] torch_geometric.distributed.partition
+highlighting module code... [ 30%] torch_geometric.edge_index
+highlighting module code... [ 30%] torch_geometric.experimental
+highlighting module code... [ 30%] torch_geometric.explain.algorithm.attention_explainer
+highlighting module code... [ 30%] torch_geometric.explain.algorithm.base
+highlighting module code... [ 31%] torch_geometric.explain.algorithm.captum
+highlighting module code... [ 31%] torch_geometric.explain.algorithm.captum_explainer
+highlighting module code... [ 31%] torch_geometric.explain.algorithm.dummy_explainer
+highlighting module code... [ 31%] torch_geometric.explain.algorithm.gnn_explainer
+highlighting module code... [ 31%] torch_geometric.explain.algorithm.graphmask_explainer
+highlighting module code... [ 32%] torch_geometric.explain.algorithm.pg_explainer
+highlighting module code... [ 32%] torch_geometric.explain.config
+highlighting module code... [ 32%] torch_geometric.explain.explainer
+highlighting module code... [ 32%] torch_geometric.explain.explanation
+highlighting module code... [ 32%] torch_geometric.explain.metric.basic
+highlighting module code... [ 33%] torch_geometric.explain.metric.faithfulness
+highlighting module code... [ 33%] torch_geometric.explain.metric.fidelity
+highlighting module code... [ 33%] torch_geometric.graphgym.checkpoint
+highlighting module code... [ 33%] torch_geometric.graphgym.cmd_args
+highlighting module code... [ 33%] torch_geometric.graphgym.config
+highlighting module code... [ 34%] torch_geometric.graphgym.init
+highlighting module code... [ 34%] torch_geometric.graphgym.loader
+highlighting module code... [ 34%] torch_geometric.graphgym.logger
+highlighting module code... [ 34%] torch_geometric.graphgym.loss
+highlighting module code... [ 34%] torch_geometric.graphgym.model_builder
+highlighting module code... [ 35%] torch_geometric.graphgym.models.encoder
+highlighting module code... [ 35%] torch_geometric.graphgym.models.gnn
+highlighting module code... [ 35%] torch_geometric.graphgym.models.head
+highlighting module code... [ 35%] torch_geometric.graphgym.models.layer
+highlighting module code... [ 35%] torch_geometric.graphgym.optim
+highlighting module code... [ 36%] torch_geometric.graphgym.register
+highlighting module code... [ 36%] torch_geometric.graphgym.train
+highlighting module code... [ 36%] torch_geometric.graphgym.utils.agg_runs
+highlighting module code... [ 36%] torch_geometric.graphgym.utils.comp_budget
+highlighting module code... [ 36%] torch_geometric.graphgym.utils.device
+highlighting module code... [ 37%] torch_geometric.graphgym.utils.epoch
+highlighting module code... [ 37%] torch_geometric.graphgym.utils.io
+highlighting module code... [ 37%] torch_geometric.graphgym.utils.tools
+highlighting module code... [ 37%] torch_geometric.hash_tensor
+highlighting module code... [ 37%] torch_geometric.home
+highlighting module code... [ 38%] torch_geometric.index
+highlighting module code... [ 38%] torch_geometric.llm.large_graph_indexer
+highlighting module code... [ 38%] torch_geometric.llm.models.g_retriever
+highlighting module code... [ 38%] torch_geometric.llm.models.git_mol
+highlighting module code... [ 38%] torch_geometric.llm.models.glem
+highlighting module code... [ 39%] torch_geometric.llm.models.llm
+highlighting module code... [ 39%] torch_geometric.llm.models.llm_judge
+highlighting module code... [ 39%] torch_geometric.llm.models.molecule_gpt
+highlighting module code... [ 39%] torch_geometric.llm.models.protein_mpnn
+highlighting module code... [ 39%] torch_geometric.llm.models.sentence_transformer
+highlighting module code... [ 40%] torch_geometric.llm.models.txt2kg
+highlighting module code... [ 40%] torch_geometric.llm.models.vision_transformer
+highlighting module code... [ 40%] torch_geometric.llm.rag_loader
+highlighting module code... [ 40%] torch_geometric.llm.utils.feature_store
+highlighting module code... [ 40%] torch_geometric.llm.utils.graph_store
+highlighting module code... [ 41%] torch_geometric.llm.utils.vectorrag
+highlighting module code... [ 41%] torch_geometric.loader.cache
+highlighting module code... [ 41%] torch_geometric.loader.cluster
+highlighting module code... [ 41%] torch_geometric.loader.data_list_loader
+highlighting module code... [ 41%] torch_geometric.loader.dataloader
+highlighting module code... [ 42%] torch_geometric.loader.dense_data_loader
+highlighting module code... [ 42%] torch_geometric.loader.dynamic_batch_sampler
+highlighting module code... [ 42%] torch_geometric.loader.graph_saint
+highlighting module code... [ 42%] torch_geometric.loader.hgt_loader
+highlighting module code... [ 42%] torch_geometric.loader.imbalanced_sampler
+highlighting module code... [ 43%] torch_geometric.loader.link_loader
+highlighting module code... [ 43%] torch_geometric.loader.link_neighbor_loader
+highlighting module code... [ 43%] torch_geometric.loader.mixin
+highlighting module code... [ 43%] torch_geometric.loader.neighbor_loader
+highlighting module code... [ 43%] torch_geometric.loader.neighbor_sampler
+highlighting module code... [ 44%] torch_geometric.loader.node_loader
+highlighting module code... [ 44%] torch_geometric.loader.prefetch
+highlighting module code... [ 44%] torch_geometric.loader.random_node_loader
+highlighting module code... [ 44%] torch_geometric.loader.shadow
+highlighting module code... [ 44%] torch_geometric.loader.temporal_dataloader
+highlighting module code... [ 45%] torch_geometric.loader.zip_loader
+highlighting module code... [ 45%] torch_geometric.metrics.link_pred
+highlighting module code... [ 45%] torch_geometric.nn.aggr.attention
+highlighting module code... [ 45%] torch_geometric.nn.aggr.base
+highlighting module code... [ 45%] torch_geometric.nn.aggr.basic
+highlighting module code... [ 46%] torch_geometric.nn.aggr.deep_sets
+highlighting module code... [ 46%] torch_geometric.nn.aggr.equilibrium
+highlighting module code... [ 46%] torch_geometric.nn.aggr.gmt
+highlighting module code... [ 46%] torch_geometric.nn.aggr.gru
+highlighting module code... [ 46%] torch_geometric.nn.aggr.lcm
+highlighting module code... [ 47%] torch_geometric.nn.aggr.lstm
+highlighting module code... [ 47%] torch_geometric.nn.aggr.mlp
+highlighting module code... [ 47%] torch_geometric.nn.aggr.multi
+highlighting module code... [ 47%] torch_geometric.nn.aggr.patch_transformer
+highlighting module code... [ 47%] torch_geometric.nn.aggr.quantile
+highlighting module code... [ 48%] torch_geometric.nn.aggr.scaler
+highlighting module code... [ 48%] torch_geometric.nn.aggr.set2set
+highlighting module code... [ 48%] torch_geometric.nn.aggr.set_transformer
+highlighting module code... [ 48%] torch_geometric.nn.aggr.sort
+highlighting module code... [ 48%] torch_geometric.nn.aggr.variance_preserving
+highlighting module code... [ 49%] torch_geometric.nn.attention.performer
+highlighting module code... [ 49%] torch_geometric.nn.attention.polynormer
+highlighting module code... [ 49%] torch_geometric.nn.attention.qformer
+highlighting module code... [ 49%] torch_geometric.nn.attention.sgformer
+highlighting module code... [ 49%] torch_geometric.nn.conv.agnn_conv
+highlighting module code... [ 50%] torch_geometric.nn.conv.antisymmetric_conv
+highlighting module code... [ 50%] torch_geometric.nn.conv.appnp
+highlighting module code... [ 50%] torch_geometric.nn.conv.arma_conv
+highlighting module code... [ 50%] torch_geometric.nn.conv.cg_conv
+highlighting module code... [ 50%] torch_geometric.nn.conv.cheb_conv
+highlighting module code... [ 50%] torch_geometric.nn.conv.cluster_gcn_conv
+highlighting module code... [ 51%] torch_geometric.nn.conv.cugraph.gat_conv
+highlighting module code... [ 51%] torch_geometric.nn.conv.cugraph.rgcn_conv
+highlighting module code... [ 51%] torch_geometric.nn.conv.cugraph.sage_conv
+highlighting module code... [ 51%] torch_geometric.nn.conv.dir_gnn_conv
+highlighting module code... [ 51%] torch_geometric.nn.conv.dna_conv
+highlighting module code... [ 52%] torch_geometric.nn.conv.edge_conv
+highlighting module code... [ 52%] torch_geometric.nn.conv.eg_conv
+highlighting module code... [ 52%] torch_geometric.nn.conv.fa_conv
+highlighting module code... [ 52%] torch_geometric.nn.conv.feast_conv
+highlighting module code... [ 52%] torch_geometric.nn.conv.film_conv
+highlighting module code... [ 53%] torch_geometric.nn.conv.fused_gat_conv
+highlighting module code... [ 53%] torch_geometric.nn.conv.gat_conv
+highlighting module code... [ 53%] torch_geometric.nn.conv.gated_graph_conv
+highlighting module code... [ 53%] torch_geometric.nn.conv.gatv2_conv
+highlighting module code... [ 53%] torch_geometric.nn.conv.gcn2_conv
+highlighting module code... [ 54%] torch_geometric.nn.conv.gcn_conv
+highlighting module code... [ 54%] torch_geometric.nn.conv.gen_conv
+highlighting module code... [ 54%] torch_geometric.nn.conv.general_conv
+highlighting module code... [ 54%] torch_geometric.nn.conv.gin_conv
+highlighting module code... [ 54%] torch_geometric.nn.conv.gmm_conv
+highlighting module code... [ 55%] torch_geometric.nn.conv.gps_conv
+highlighting module code... [ 55%] torch_geometric.nn.conv.graph_conv
+highlighting module code... [ 55%] torch_geometric.nn.conv.gravnet_conv
+highlighting module code... [ 55%] torch_geometric.nn.conv.han_conv
+highlighting module code... [ 55%] torch_geometric.nn.conv.heat_conv
+highlighting module code... [ 56%] torch_geometric.nn.conv.hetero_conv
+highlighting module code... [ 56%] torch_geometric.nn.conv.hgt_conv
+highlighting module code... [ 56%] torch_geometric.nn.conv.hypergraph_conv
+highlighting module code... [ 56%] torch_geometric.nn.conv.le_conv
+highlighting module code... [ 56%] torch_geometric.nn.conv.lg_conv
+highlighting module code... [ 57%] torch_geometric.nn.conv.meshcnn_conv
+highlighting module code... [ 57%] torch_geometric.nn.conv.message_passing
+highlighting module code... [ 57%] torch_geometric.nn.conv.mf_conv
+highlighting module code... [ 57%] torch_geometric.nn.conv.mixhop_conv
+highlighting module code... [ 57%] torch_geometric.nn.conv.nn_conv
+highlighting module code... [ 58%] torch_geometric.nn.conv.pan_conv
+highlighting module code... [ 58%] torch_geometric.nn.conv.pdn_conv
+highlighting module code... [ 58%] torch_geometric.nn.conv.pna_conv
+highlighting module code... [ 58%] torch_geometric.nn.conv.point_conv
+highlighting module code... [ 58%] torch_geometric.nn.conv.point_gnn_conv
+highlighting module code... [ 59%] torch_geometric.nn.conv.point_transformer_conv
+highlighting module code... [ 59%] torch_geometric.nn.conv.ppf_conv
+highlighting module code... [ 59%] torch_geometric.nn.conv.res_gated_graph_conv
+highlighting module code... [ 59%] torch_geometric.nn.conv.rgat_conv
+highlighting module code... [ 59%] torch_geometric.nn.conv.rgcn_conv
+highlighting module code... [ 60%] torch_geometric.nn.conv.sage_conv
+highlighting module code... [ 60%] torch_geometric.nn.conv.sg_conv
+highlighting module code... [ 60%] torch_geometric.nn.conv.signed_conv
+highlighting module code... [ 60%] torch_geometric.nn.conv.simple_conv
+highlighting module code... [ 60%] torch_geometric.nn.conv.spline_conv
+highlighting module code... [ 61%] torch_geometric.nn.conv.ssg_conv
+highlighting module code... [ 61%] torch_geometric.nn.conv.supergat_conv
+highlighting module code... [ 61%] torch_geometric.nn.conv.tag_conv
+highlighting module code... [ 61%] torch_geometric.nn.conv.transformer_conv
+highlighting module code... [ 61%] torch_geometric.nn.conv.wl_conv
+highlighting module code... [ 62%] torch_geometric.nn.conv.wl_conv_continuous
+highlighting module code... [ 62%] torch_geometric.nn.conv.x_conv
+highlighting module code... [ 62%] torch_geometric.nn.data_parallel
+highlighting module code... [ 62%] torch_geometric.nn.dense.dense_gat_conv
+highlighting module code... [ 62%] torch_geometric.nn.dense.dense_gcn_conv
+highlighting module code... [ 63%] torch_geometric.nn.dense.dense_gin_conv
+highlighting module code... [ 63%] torch_geometric.nn.dense.dense_graph_conv
+highlighting module code... [ 63%] torch_geometric.nn.dense.dense_sage_conv
+highlighting module code... [ 63%] torch_geometric.nn.dense.diff_pool
+highlighting module code... [ 63%] torch_geometric.nn.dense.dmon_pool
+highlighting module code... [ 64%] torch_geometric.nn.dense.linear
+highlighting module code... [ 64%] torch_geometric.nn.dense.mincut_pool
+highlighting module code... [ 64%] torch_geometric.nn.encoding
+highlighting module code... [ 64%] torch_geometric.nn.functional.bro
+highlighting module code... [ 64%] torch_geometric.nn.functional.gini
+highlighting module code... [ 65%] torch_geometric.nn.fx
+highlighting module code... [ 65%] torch_geometric.nn.kge.base
+highlighting module code... [ 65%] torch_geometric.nn.kge.complex
+highlighting module code... [ 65%] torch_geometric.nn.kge.distmult
+highlighting module code... [ 65%] torch_geometric.nn.kge.rotate
+highlighting module code... [ 66%] torch_geometric.nn.kge.transe
+highlighting module code... [ 66%] torch_geometric.nn.model_hub
+highlighting module code... [ 66%] torch_geometric.nn.models.attentive_fp
+highlighting module code... [ 66%] torch_geometric.nn.models.attract_repel
+highlighting module code... [ 66%] torch_geometric.nn.models.autoencoder
+highlighting module code... [ 67%] torch_geometric.nn.models.basic_gnn
+highlighting module code... [ 67%] torch_geometric.nn.models.captum
+highlighting module code... [ 67%] torch_geometric.nn.models.correct_and_smooth
+highlighting module code... [ 67%] torch_geometric.nn.models.deep_graph_infomax
+highlighting module code... [ 67%] torch_geometric.nn.models.deepgcn
+highlighting module code... [ 68%] torch_geometric.nn.models.dimenet
+highlighting module code... [ 68%] torch_geometric.nn.models.gnnff
+highlighting module code... [ 68%] torch_geometric.nn.models.gpse
+highlighting module code... [ 68%] torch_geometric.nn.models.graph_unet
+highlighting module code... [ 68%] torch_geometric.nn.models.jumping_knowledge
+highlighting module code... [ 69%] torch_geometric.nn.models.label_prop
+highlighting module code... [ 69%] torch_geometric.nn.models.lightgcn
+highlighting module code... [ 69%] torch_geometric.nn.models.linkx
+highlighting module code... [ 69%] torch_geometric.nn.models.lpformer
+highlighting module code... [ 69%] torch_geometric.nn.models.mask_label
+highlighting module code... [ 70%] torch_geometric.nn.models.meta
+highlighting module code... [ 70%] torch_geometric.nn.models.metapath2vec
+highlighting module code... [ 70%] torch_geometric.nn.models.mlp
+highlighting module code... [ 70%] torch_geometric.nn.models.neural_fingerprint
+highlighting module code... [ 70%] torch_geometric.nn.models.node2vec
+highlighting module code... [ 70%] torch_geometric.nn.models.pmlp
+highlighting module code... [ 71%] torch_geometric.nn.models.polynormer
+highlighting module code... [ 71%] torch_geometric.nn.models.re_net
+highlighting module code... [ 71%] torch_geometric.nn.models.rect
+highlighting module code... [ 71%] torch_geometric.nn.models.rev_gnn
+highlighting module code... [ 71%] torch_geometric.nn.models.schnet
+highlighting module code... [ 72%] torch_geometric.nn.models.sgformer
+highlighting module code... [ 72%] torch_geometric.nn.models.signed_gcn
+highlighting module code... [ 72%] torch_geometric.nn.models.tgn
+highlighting module code... [ 72%] torch_geometric.nn.models.visnet
+highlighting module code... [ 72%] torch_geometric.nn.norm.batch_norm
+highlighting module code... [ 73%] torch_geometric.nn.norm.diff_group_norm
+highlighting module code... [ 73%] torch_geometric.nn.norm.graph_norm
+highlighting module code... [ 73%] torch_geometric.nn.norm.graph_size_norm
+highlighting module code... [ 73%] torch_geometric.nn.norm.instance_norm
+highlighting module code... [ 73%] torch_geometric.nn.norm.layer_norm
+highlighting module code... [ 74%] torch_geometric.nn.norm.mean_subtraction_norm
+highlighting module code... [ 74%] torch_geometric.nn.norm.msg_norm
+highlighting module code... [ 74%] torch_geometric.nn.norm.pair_norm
+highlighting module code... [ 74%] torch_geometric.nn.pool
+highlighting module code... [ 74%] torch_geometric.nn.pool.approx_knn
+highlighting module code... [ 75%] torch_geometric.nn.pool.asap
+highlighting module code... [ 75%] torch_geometric.nn.pool.avg_pool
+highlighting module code... [ 75%] torch_geometric.nn.pool.cluster_pool
+highlighting module code... [ 75%] torch_geometric.nn.pool.edge_pool
+highlighting module code... [ 75%] torch_geometric.nn.pool.glob
+highlighting module code... [ 76%] torch_geometric.nn.pool.graclus
+highlighting module code... [ 76%] torch_geometric.nn.pool.knn
+highlighting module code... [ 76%] torch_geometric.nn.pool.max_pool
+highlighting module code... [ 76%] torch_geometric.nn.pool.mem_pool
+highlighting module code... [ 76%] torch_geometric.nn.pool.pan_pool
+highlighting module code... [ 77%] torch_geometric.nn.pool.sag_pool
+highlighting module code... [ 77%] torch_geometric.nn.pool.topk_pool
+highlighting module code... [ 77%] torch_geometric.nn.pool.voxel_grid
+highlighting module code... [ 77%] torch_geometric.nn.sequential
+highlighting module code... [ 77%] torch_geometric.nn.summary
+highlighting module code... [ 78%] torch_geometric.nn.to_hetero_transformer
+highlighting module code... [ 78%] torch_geometric.nn.to_hetero_with_bases_transformer
+highlighting module code... [ 78%] torch_geometric.nn.unpool.knn_interpolate
+highlighting module code... [ 78%] torch_geometric.profile.benchmark
+highlighting module code... [ 78%] torch_geometric.profile.nvtx
+highlighting module code... [ 79%] torch_geometric.profile.profile
+highlighting module code... [ 79%] torch_geometric.profile.utils
+highlighting module code... [ 79%] torch_geometric.sampler.base
+highlighting module code... [ 79%] torch_geometric.sampler.hgt_sampler
+highlighting module code... [ 79%] torch_geometric.sampler.neighbor_sampler
+highlighting module code... [ 80%] torch_geometric.seed
+highlighting module code... [ 80%] torch_geometric.transforms.add_gpse
+highlighting module code... [ 80%] torch_geometric.transforms.add_metapaths
+highlighting module code... [ 80%] torch_geometric.transforms.add_positional_encoding
+highlighting module code... [ 80%] torch_geometric.transforms.add_remaining_self_loops
+highlighting module code... [ 81%] torch_geometric.transforms.add_self_loops
+highlighting module code... [ 81%] torch_geometric.transforms.base_transform
+highlighting module code... [ 81%] torch_geometric.transforms.cartesian
+highlighting module code... [ 81%] torch_geometric.transforms.center
+highlighting module code... [ 81%] torch_geometric.transforms.compose
+highlighting module code... [ 82%] torch_geometric.transforms.constant
+highlighting module code... [ 82%] torch_geometric.transforms.delaunay
+highlighting module code... [ 82%] torch_geometric.transforms.distance
+highlighting module code... [ 82%] torch_geometric.transforms.face_to_edge
+highlighting module code... [ 82%] torch_geometric.transforms.feature_propagation
+highlighting module code... [ 83%] torch_geometric.transforms.fixed_points
+highlighting module code... [ 83%] torch_geometric.transforms.gcn_norm
+highlighting module code... [ 83%] torch_geometric.transforms.gdc
+highlighting module code... [ 83%] torch_geometric.transforms.generate_mesh_normals
+highlighting module code... [ 83%] torch_geometric.transforms.grid_sampling
+highlighting module code... [ 84%] torch_geometric.transforms.half_hop
+highlighting module code... [ 84%] torch_geometric.transforms.knn_graph
+highlighting module code... [ 84%] torch_geometric.transforms.laplacian_lambda_max
+highlighting module code... [ 84%] torch_geometric.transforms.largest_connected_components
+highlighting module code... [ 84%] torch_geometric.transforms.line_graph
+highlighting module code... [ 85%] torch_geometric.transforms.linear_transformation
+highlighting module code... [ 85%] torch_geometric.transforms.local_cartesian
+highlighting module code... [ 85%] torch_geometric.transforms.local_degree_profile
+highlighting module code... [ 85%] torch_geometric.transforms.mask
+highlighting module code... [ 85%] torch_geometric.transforms.node_property_split
+highlighting module code... [ 86%] torch_geometric.transforms.normalize_features
+highlighting module code... [ 86%] torch_geometric.transforms.normalize_rotation
+highlighting module code... [ 86%] torch_geometric.transforms.normalize_scale
+highlighting module code... [ 86%] torch_geometric.transforms.one_hot_degree
+highlighting module code... [ 86%] torch_geometric.transforms.pad
+highlighting module code... [ 87%] torch_geometric.transforms.point_pair_features
+highlighting module code... [ 87%] torch_geometric.transforms.polar
+highlighting module code... [ 87%] torch_geometric.transforms.radius_graph
+highlighting module code... [ 87%] torch_geometric.transforms.random_flip
+highlighting module code... [ 87%] torch_geometric.transforms.random_jitter
+highlighting module code... [ 88%] torch_geometric.transforms.random_link_split
+highlighting module code... [ 88%] torch_geometric.transforms.random_node_split
+highlighting module code... [ 88%] torch_geometric.transforms.random_rotate
+highlighting module code... [ 88%] torch_geometric.transforms.random_scale
+highlighting module code... [ 88%] torch_geometric.transforms.random_shear
+highlighting module code... [ 89%] torch_geometric.transforms.remove_duplicated_edges
+highlighting module code... [ 89%] torch_geometric.transforms.remove_isolated_nodes
+highlighting module code... [ 89%] torch_geometric.transforms.remove_self_loops
+highlighting module code... [ 89%] torch_geometric.transforms.remove_training_classes
+highlighting module code... [ 89%] torch_geometric.transforms.rooted_subgraph
+highlighting module code... [ 90%] torch_geometric.transforms.sample_points
+highlighting module code... [ 90%] torch_geometric.transforms.sign
+highlighting module code... [ 90%] torch_geometric.transforms.spherical
+highlighting module code... [ 90%] torch_geometric.transforms.svd_feature_reduction
+highlighting module code... [ 90%] torch_geometric.transforms.target_indegree
+highlighting module code... [ 90%] torch_geometric.transforms.to_dense
+highlighting module code... [ 91%] torch_geometric.transforms.to_device
+highlighting module code... [ 91%] torch_geometric.transforms.to_sparse_tensor
+highlighting module code... [ 91%] torch_geometric.transforms.to_superpixels
+highlighting module code... [ 91%] torch_geometric.transforms.to_undirected
+highlighting module code... [ 91%] torch_geometric.transforms.two_hop
+highlighting module code... [ 92%] torch_geometric.transforms.virtual_node
+highlighting module code... [ 92%] torch_geometric.utils._assortativity
+highlighting module code... [ 92%] torch_geometric.utils._coalesce
+highlighting module code... [ 92%] torch_geometric.utils._degree
+highlighting module code... [ 92%] torch_geometric.utils._grid
+highlighting module code... [ 93%] torch_geometric.utils._homophily
+highlighting module code... [ 93%] torch_geometric.utils._index_sort
+highlighting module code... [ 93%] torch_geometric.utils._lexsort
+highlighting module code... [ 93%] torch_geometric.utils._negative_sampling
+highlighting module code... [ 93%] torch_geometric.utils._normalize_edge_index
+highlighting module code... [ 94%] torch_geometric.utils._normalized_cut
+highlighting module code... [ 94%] torch_geometric.utils._one_hot
+highlighting module code... [ 94%] torch_geometric.utils._scatter
+highlighting module code... [ 94%] torch_geometric.utils._segment
+highlighting module code... [ 94%] torch_geometric.utils._select
+highlighting module code... [ 95%] torch_geometric.utils._softmax
+highlighting module code... [ 95%] torch_geometric.utils._sort_edge_index
+highlighting module code... [ 95%] torch_geometric.utils._spmm
+highlighting module code... [ 95%] torch_geometric.utils._subgraph
+highlighting module code... [ 95%] torch_geometric.utils._to_dense_adj
+highlighting module code... [ 96%] torch_geometric.utils._to_dense_batch
+highlighting module code... [ 96%] torch_geometric.utils._train_test_split_edges
+highlighting module code... [ 96%] torch_geometric.utils._tree_decomposition
+highlighting module code... [ 96%] torch_geometric.utils._trim_to_layer
+highlighting module code... [ 96%] torch_geometric.utils._unbatch
+highlighting module code... [ 97%] torch_geometric.utils.augmentation
+highlighting module code... [ 97%] torch_geometric.utils.convert
+highlighting module code... [ 97%] torch_geometric.utils.dropout
+highlighting module code... [ 97%] torch_geometric.utils.embedding
+highlighting module code... [ 97%] torch_geometric.utils.functions
+highlighting module code... [ 98%] torch_geometric.utils.geodesic
+highlighting module code... [ 98%] torch_geometric.utils.influence
+highlighting module code... [ 98%] torch_geometric.utils.isolated
+highlighting module code... [ 98%] torch_geometric.utils.laplacian
+highlighting module code... [ 98%] torch_geometric.utils.loop
+highlighting module code... [ 99%] torch_geometric.utils.mask
+highlighting module code... [ 99%] torch_geometric.utils.mesh_laplacian
+highlighting module code... [ 99%] torch_geometric.utils.nested
+highlighting module code... [ 99%] torch_geometric.utils.ppr
+highlighting module code... [ 99%] torch_geometric.utils.random
+highlighting module code... [100%] torch_geometric.utils.smiles
+highlighting module code... [100%] torch_geometric.utils.sparse
+highlighting module code... [100%] torch_geometric.utils.undirected
+
+writing additional pages... search done
+copying images... [  4%] _figures/training_affinity.png
+copying images... [  9%] _figures/graphgym_design_space.png
+copying images... [ 13%] _figures/graphgym_results.png
+copying images... [ 17%] _figures/graphgym_evaluation.png
+copying images... [ 22%] _figures/remote_1.png
+copying images... [ 26%] _figures/remote_2.png
+copying images... [ 30%] _figures/remote_3.png
+copying images... [ 35%] _figures/meshcnn_edge_adjacency.svg
+copying images... [ 39%] _figures/graph.svg
+copying images... [ 43%] _figures/to_hetero.svg
+copying images... [ 48%] _figures/to_hetero_with_bases.svg
+copying images... [ 52%] _figures/hg_example.svg
+copying images... [ 57%] _figures/intel_kumo.png
+copying images... [ 61%] _figures/dist_proc.png
+copying images... [ 65%] _figures/dist_part.png
+copying images... [ 70%] _figures/dist_sampling.png
+copying images... [ 74%] _figures/graphgps_layer.png
+copying images... [ 78%] _static/thumbnails/neighbor_loader.png
+copying images... [ 83%] _figures/point_cloud1.png
+copying images... [ 87%] _figures/point_cloud2.png
+copying images... [ 91%] _figures/point_cloud3.png
+copying images... [ 96%] _figures/point_cloud4.png
+copying images... [100%] _figures/shallow_node_embeddings.png
+
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build finished with problems, 14 warnings (with warnings treated as errors).
