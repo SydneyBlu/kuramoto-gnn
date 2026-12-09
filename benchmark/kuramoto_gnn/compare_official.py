@@ -18,7 +18,11 @@ implement (cosine similarity on `Pubmed`, Pearson correlation and batch
 normalization on `Photo`). For those, `--attention_type scaled_dot
 --no-batch_norm` compares both implementations under a setting that both
 support, and `--official_only` trains the official model alone with its
-stored settings.
+stored settings. The same holds for the adjoint method stored for `Pubmed`
+and `Computers` (`--no-adjoint`): the official `AttODEblock` calls
+`odeint_adjoint` without `adjoint_params`, so its attention weights, which it
+computes before the solve, pass no gradient back to the attention layer or
+the encoder, while `KuramotoConv` backpropagates through them.
 """
 import argparse
 import json
@@ -31,7 +35,6 @@ import official_compat
 import torch
 import torch.nn.functional as F
 
-from torch_geometric.contrib.nn.conv.kuramoto_conv import FIXED_GRID_METHODS
 from torch_geometric.contrib.nn.models import KuramotoGNN
 
 parser = argparse.ArgumentParser()
@@ -62,6 +65,10 @@ parser.add_argument(
     '--batch_norm', action=argparse.BooleanOptionalAction, default=None,
     help='Override the stored batch normalization after the encoder '
     "('KuramotoGNN' has none)")
+parser.add_argument(
+    '--adjoint', action=argparse.BooleanOptionalAction, default=None,
+    help='Override the stored use of the adjoint method (see the module '
+    'docstring)')
 parser.add_argument(
     '--official_only', action='store_true',
     help='Train only the official model, e.g., with stored settings that '
@@ -94,24 +101,15 @@ def make_opt():
         opt['attention_type'] = args.attention_type
     if args.batch_norm is not None:
         opt['batch_norm'] = args.batch_norm
+    if args.adjoint is not None:
+        opt['adjoint'] = args.adjoint
     assert opt['block'] == 'attention' and opt['function'] == 'laplacian'
     assert not opt['use_mlp'] and not opt['fc_out']
     if not args.official_only:  # Settings that `KuramotoGNN` can express:
         assert opt['attention_type'] == 'scaled_dot', opt['attention_type']
         assert not opt['batch_norm']
+        assert not opt['adjoint'], 'see the module docstring'
     return opt
-
-
-def make_solver_kwargs(opt):
-    kwargs = dict(rtol=opt['tol_scale'] * 1e-9, atol=opt['tol_scale'] * 1e-7)
-    if opt['adjoint']:  # As in `forward()` of the official `AttODEblock`:
-        kwargs.update(adjoint_method=opt['adjoint_method'],
-                      adjoint_rtol=opt['tol_scale_adjoint'] * 1e-9,
-                      adjoint_atol=opt['tol_scale_adjoint'] * 1e-7)
-        if opt['adjoint_method'] in FIXED_GRID_METHODS:
-            kwargs['adjoint_options'] = dict(
-                step_size=opt['adjoint_step_size'])
-    return kwargs
 
 
 def make_pyg_model(opt, dataset, paper_equation=False):
@@ -138,7 +136,8 @@ def make_pyg_model(opt, dataset, paper_equation=False):
         attention_channels=opt['attention_dim'],
         add_self_loops=opt['self_loop_weight'] > 0,
         adjoint=opt['adjoint'],
-        solver_kwargs=make_solver_kwargs(opt),
+        solver_kwargs=dict(rtol=opt['tol_scale'] * 1e-9,
+                           atol=opt['tol_scale'] * 1e-7),
         **kwargs,
     )
 

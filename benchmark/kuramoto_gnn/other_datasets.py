@@ -255,6 +255,12 @@ def unsupported_official_settings(dataset_name, opt):
         notes['batch_norm'] = (
             'Official GNN applies BatchNorm1d after the linear encoder and '
             'before clamping; omitted (KuramotoGNN has no batch_norm option).')
+    if opt['adjoint']:
+        notes['adjoint_params'] = (
+            'Official AttODEblock calls odeint_adjoint without '
+            'adjoint_params, so its attention weights (computed before the '
+            'solve) pass no gradient to Q/K or the encoder; KuramotoConv '
+            'backpropagates through them.')
     if opt['early_stop_ode']:
         notes['early_stop_ode'] = (
             'Official run_ogb.sh omits --no_early and evaluates intermediate '
