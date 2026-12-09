@@ -1,0 +1,34 @@
+{
+ "settings": {
+  "dataset": "Photo",
+  "time": 1.5,
+  "coupling_strength": 2.0,
+  "hidden_dim": 16,
+  "attention_type": "pearson",
+  "batch_norm": true,
+  "adjoint": false,
+  "adjoint_method": "rk4",
+  "square_plus": false,
+  "attention_norm_idx": 0,
+  "optimizer": "adam",
+  "lr": 0.005560726683883279,
+  "decay": 0.004707800883497945,
+  "epochs": 6,
+  "num_development": 1500,
+  "num_nodes": 7487,
+  "num_edges": 238086,
+  "official_only": true
+ },
+ "runs": [
+  {
+   "run": 0,
+   "split_seed": 684,
+   "test_acc": {
+    "official": 0.575079338566895
+   },
+   "seconds": {
+    "official": 7.6051440592855215
+   }
+  }
+ ]
+}

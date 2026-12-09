@@ -1,0 +1,11 @@
+Processing...
+Done!
+Citeseer: 2120 nodes, 7358 edges, self-loops in the graph: 0
+stored                 logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 482
+float64                logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 482
+self_loop_weight=1     logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 482
+tol_scale=1            logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 488
+heads=1                logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 476
+attention_dim=16       logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 482
+attention_norm_idx=0   logits max abs diff 0.00e+00 (max 4.85e-01), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 86
+square_plus=False      logits max abs diff 0.00e+00 (max 2.18e+00), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 482

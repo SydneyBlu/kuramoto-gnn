@@ -1,0 +1,39 @@
+{
+ "settings": {
+  "dataset": "Pubmed",
+  "time": 8.0,
+  "coupling_strength": 0.9,
+  "hidden_dim": 16,
+  "attention_type": "scaled_dot",
+  "batch_norm": false,
+  "adjoint": false,
+  "adjoint_method": "euler",
+  "square_plus": true,
+  "attention_norm_idx": 0,
+  "optimizer": "adamax",
+  "lr": 0.014669345840305131,
+  "decay": 0.0018236722171703636,
+  "epochs": 600,
+  "num_development": 1500,
+  "num_nodes": 19717,
+  "num_edges": 88648,
+  "official_only": false
+ },
+ "runs": [
+  {
+   "run": 8,
+   "split_seed": 451,
+   "test_acc": {
+    "official": 0.808859856178295,
+    "PyG (official options)": 0.808859856178295,
+    "PyG (paper equation)": 0.7966185431190647
+   },
+   "seconds": {
+    "official": 231.16730594076216,
+    "PyG (official options)": 245.65599768795073,
+    "PyG (paper equation)": 315.54847347922623
+   },
+   "max_train_loss_diff": 7.218122482299805e-05
+  }
+ ]
+}

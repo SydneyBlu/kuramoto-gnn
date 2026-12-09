@@ -1,0 +1,12 @@
+commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+Processing...
+Done!
+CoauthorCS: 18333 nodes, 163788 edges, self-loops in the graph: 0
+stored                 logits max abs diff 3.17e-04 (max 1.34e+00), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 62
+float64                logits max abs diff 4.58e-07 (max 1.34e+00), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 50
+self_loop_weight=1     logits max abs diff 2.08e-05 (max 9.77e-01), attention max abs diff 0.00e+00 (max 5.00e-01), NFE official 38
+tol_scale=1            logits max abs diff 4.47e-07 (max 1.55e+00), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 104
+heads=1                logits max abs diff 3.63e-03 (max 1.34e+00), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 50
+attention_dim=16       logits max abs diff 8.38e-04 (max 1.34e+00), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 50
+attention_norm_idx=0   logits max abs diff 2.24e-07 (max 3.32e-01), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 14
+square_plus=False      logits max abs diff 9.77e-03 (max 1.34e+00), attention max abs diff 0.00e+00 (max 1.00e+00), NFE official 50

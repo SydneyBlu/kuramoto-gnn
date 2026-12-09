@@ -1,0 +1,39 @@
+{
+ "settings": {
+  "dataset": "Citeseer",
+  "time": 16.0,
+  "coupling_strength": 0.9,
+  "hidden_dim": 16,
+  "attention_type": "scaled_dot",
+  "batch_norm": false,
+  "adjoint": false,
+  "adjoint_method": "euler",
+  "square_plus": true,
+  "attention_norm_idx": 1,
+  "optimizer": "adam",
+  "lr": 0.00263585231323069,
+  "decay": 0.1,
+  "epochs": 250,
+  "num_development": 1500,
+  "num_nodes": 2120,
+  "num_edges": 7358,
+  "official_only": false
+ },
+ "runs": [
+  {
+   "run": 8,
+   "split_seed": 451,
+   "test_acc": {
+    "official": 0.7435483870967742,
+    "PyG (official options)": 0.7435483870967742,
+    "PyG (paper equation)": 0.7435483870967742
+   },
+   "seconds": {
+    "official": 641.8593102898449,
+    "PyG (official options)": 441.23507032589987,
+    "PyG (paper equation)": 93.48183083627373
+   },
+   "max_train_loss_diff": 2.384185791015625e-07
+  }
+ ]
+}

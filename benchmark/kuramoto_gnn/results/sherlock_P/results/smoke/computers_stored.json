@@ -1,0 +1,34 @@
+{
+ "settings": {
+  "dataset": "Computers",
+  "time": 1.0,
+  "coupling_strength": 4.0,
+  "hidden_dim": 16,
+  "attention_type": "scaled_dot",
+  "batch_norm": false,
+  "adjoint": true,
+  "adjoint_method": "dopri5",
+  "square_plus": false,
+  "attention_norm_idx": 0,
+  "optimizer": "adam",
+  "lr": 0.0035304663972281548,
+  "decay": 0.007674669913252157,
+  "epochs": 6,
+  "num_development": 1500,
+  "num_nodes": 13381,
+  "num_edges": 491556,
+  "official_only": true
+ },
+ "runs": [
+  {
+   "run": 0,
+   "split_seed": 684,
+   "test_acc": {
+    "official": 0.48219846814241224
+   },
+   "seconds": {
+    "official": 29.24684701487422
+   }
+  }
+ ]
+}

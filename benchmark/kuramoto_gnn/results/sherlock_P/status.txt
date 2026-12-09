@@ -1,0 +1,261 @@
+== 2026-12-08 19:05:33 host sh04-18n31.int job 55221531 task smoke  commit d53482eda7a4c3ce6279e71254e364168558a326
+== 2026-12-08 19:05:33 host sh03-17n15.int job 55221529 task smoke_gpu  commit d53482eda7a4c3ce6279e71254e364168558a326
+19:06:07 [55221529 smoke_gpu] smoke_hetero_roman_T1 exit 0
+19:06:24 [55221531 smoke] smoke_computers exit 1
+19:06:32 [55221529 smoke_gpu] smoke_hetero_roman_T16 exit 0
+19:06:40 [55221529 smoke_gpu] smoke_hetero_ratings_T1 exit 0
+19:06:45 [55221529 smoke_gpu] smoke_hetero_ratings_T16 exit 0
+19:06:45 [55221529 smoke_gpu] done exit 0
+19:07:23 [55221531 smoke] smoke_coauthorcs exit 0
+19:07:48 [55221531 smoke] smoke_citeseer_T5 exit 0
+19:08:18 [55221531 smoke] smoke_citeseer_T16 exit 0
+19:08:43 [55221531 smoke] smoke_photo_sd exit 0
+19:08:58 [55221531 smoke] smoke_photo_stored exit 0
+19:09:07 [55221531 smoke] smoke_pubmed_sd exit 1
+19:09:17 [55221531 smoke] smoke_pubmed_stored exit 0
+19:09:18 [55221531 smoke] done exit 0
+== 2026-12-08 19:13:08 host sh04-18n31.int job 55222613 task smoke  commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+19:14:36 [55222613 smoke] smoke_computers exit 0
+19:15:17 [55222613 smoke] smoke_computers_stored exit 0
+19:15:38 [55222613 smoke] smoke_pubmed_sd exit 0
+19:16:20 [55222613 smoke] smoke_coauthorcs_1thread exit 0
+19:16:20 [55222613 smoke] done exit 0
+== 2026-12-08 19:20:33 host sh03-12n12.int job 55222648 task hetero_ratings base T1 T4 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+19:22:08 [55222648 hetero_ratings] hetero_ratings_base exit 0
+== 2026-12-08 19:23:25 host sh03-12n04.int job 55222644 task hetero_roman base T1 T4 T8 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:23:25 host sh03-12n04.int job 55222646 task hetero_roman T16 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+19:24:45 [55222644 hetero_roman] hetero_roman_base exit 0
+19:26:07 [55222648 hetero_ratings] hetero_ratings_T1 exit 0
+19:27:27 [55222644 hetero_roman] hetero_roman_T1 exit 0
+19:35:12 [55222644 hetero_roman] hetero_roman_T4 exit 0
+19:39:34 [55222648 hetero_ratings] hetero_ratings_T4 exit 0
+19:39:34 [55222648 hetero_ratings] done exit 0
+== 2026-12-08 19:41:33 host sh03-08n46.int job 55222868_0 task t1_photo_sd 5 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-08n44.int job 55222870_9 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-08n40.int job 55222870_8 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n25.int job 55222980_6 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n27.int job 55222980_9 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n49.int job 55222868_1 task t1_photo_sd 5 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n49.int job 55222869_0 task t1_photo_stored 10 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n65.int job 55222980_3 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n65.int job 55222980_5 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n65.int job 55222980_4 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n26.int job 55222980_8 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh03-01n26.int job 55222980_7 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n55.int job 55222866_5 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n51.int job 55222866_3 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n60.int job 55222865_3 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n70.int job 55222870_4 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-08n45.int job 55222864_8 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n57.int job 55222866_6 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-08n52.int job 55222866_1 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-08n50.int job 55222866_0 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n59.int job 55222866_8 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n58.int job 55222866_9 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-08n54.int job 55222866_2 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n58.int job 55222871_2 task t1_pubmed_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n63.int job 55222865_7 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n63.int job 55222865_6 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n58.int job 55222871_0 task t1_pubmed_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-08n48.int job 55222864_9 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n69.int job 55222870_3 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n58.int job 55222871_1 task t1_pubmed_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n68.int job 55222870_2 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n61.int job 55222865_4 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n61.int job 55222865_5 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n58.int job 55222866_7 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n66.int job 55222870_1 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n66.int job 55222870_0 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n48.int job 55222864_5 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n48.int job 55222864_6 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n47.int job 55222864_1 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n48.int job 55222864_7 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n59.int job 55222865_2 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n47.int job 55222864_0 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n47.int job 55222864_2 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n47.int job 55222864_3 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-10n47.int job 55222864_4 task t1_citeseer_T5 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n65.int job 55222867_3 task t1_computers_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n59.int job 55222865_1 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n65.int job 55222867_1 task t1_computers_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n65.int job 55222867_2 task t1_computers_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n59.int job 55222871_4 task t1_pubmed_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n65.int job 55222867_0 task t1_computers_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n59.int job 55222871_3 task t1_pubmed_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n59.int job 55222865_0 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n65.int job 55222865_9 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:33 host sh02-06n65.int job 55222867_4 task t1_computers_stored 2 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:34 host sh02-06n64.int job 55222865_8 task t1_citeseer_T16 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh03-01n59.int job 55222980_2 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh03-01n59.int job 55222980_0 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh03-01n59.int job 55222980_1 task t1_coauthorcs 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh02-10n53.int job 55222866_4 task t1_computers 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh02-06n72.int job 55222870_7 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh02-06n71.int job 55222870_5 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:41:46 host sh02-06n71.int job 55222870_6 task t1_pubmed_sd 1 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 19:46:02 host sh03-12n14.int job 55222649 task hetero_ratings T8 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+19:49:41 [55222871_0 t1_pubmed_stored] t1_pubmed_stored_run0 exit 0
+19:49:41 [55222871_0 t1_pubmed_stored] done exit 0
+19:50:18 [55222644 hetero_roman] hetero_roman_T8 exit 0
+19:50:18 [55222644 hetero_roman] done exit 0
+19:50:37 [55222871_1 t1_pubmed_stored] t1_pubmed_stored_run2 exit 0
+19:50:37 [55222871_1 t1_pubmed_stored] done exit 0
+19:50:51 [55222870_9 t1_pubmed_sd] t1_pubmed_sd_run9 exit 0
+19:50:51 [55222870_9 t1_pubmed_sd] done exit 0
+19:53:03 [55222871_4 t1_pubmed_stored] t1_pubmed_stored_run8 exit 0
+19:53:03 [55222871_4 t1_pubmed_stored] done exit 0
+19:53:16 [55222646 hetero_roman] hetero_roman_T16 exit 0
+19:53:16 [55222646 hetero_roman] done exit 0
+19:53:21 [55222870_1 t1_pubmed_sd] t1_pubmed_sd_run1 exit 0
+19:53:21 [55222870_1 t1_pubmed_sd] done exit 0
+19:53:50 [55222871_2 t1_pubmed_stored] t1_pubmed_stored_run4 exit 0
+19:53:50 [55222871_2 t1_pubmed_stored] done exit 0
+19:54:42 [55222870_4 t1_pubmed_sd] t1_pubmed_sd_run4 exit 0
+19:54:42 [55222870_4 t1_pubmed_sd] done exit 0
+19:55:26 [55222871_3 t1_pubmed_stored] t1_pubmed_stored_run6 exit 0
+19:55:26 [55222871_3 t1_pubmed_stored] done exit 0
+19:55:27 [55222870_8 t1_pubmed_sd] t1_pubmed_sd_run8 exit 0
+19:55:27 [55222870_8 t1_pubmed_sd] done exit 0
+19:55:32 [55222870_0 t1_pubmed_sd] t1_pubmed_sd_run0 exit 0
+19:55:32 [55222870_0 t1_pubmed_sd] done exit 0
+19:55:54 [55222870_5 t1_pubmed_sd] t1_pubmed_sd_run5 exit 0
+19:55:54 [55222870_5 t1_pubmed_sd] done exit 0
+19:56:31 [55222870_2 t1_pubmed_sd] t1_pubmed_sd_run2 exit 0
+19:56:31 [55222870_2 t1_pubmed_sd] done exit 0
+19:57:56 [55222870_3 t1_pubmed_sd] t1_pubmed_sd_run3 exit 0
+19:57:56 [55222870_3 t1_pubmed_sd] done exit 0
+19:58:09 [55222864_8 t1_citeseer_T5] t1_citeseer_T5_run8 exit 0
+19:58:09 [55222864_8 t1_citeseer_T5] done exit 0
+20:01:20 [55222864_9 t1_citeseer_T5] t1_citeseer_T5_run9 exit 0
+20:01:20 [55222864_9 t1_citeseer_T5] done exit 0
+20:01:31 [55222870_7 t1_pubmed_sd] t1_pubmed_sd_run7 exit 0
+20:01:31 [55222870_7 t1_pubmed_sd] done exit 0
+20:01:59 [55222865_8 t1_citeseer_T16] t1_citeseer_T16_run8 exit 0
+20:01:59 [55222865_8 t1_citeseer_T16] done exit 0
+20:03:37 [55222864_6 t1_citeseer_T5] t1_citeseer_T5_run6 exit 0
+20:03:37 [55222864_6 t1_citeseer_T5] done exit 0
+20:03:50 [55222870_6 t1_pubmed_sd] t1_pubmed_sd_run6 exit 0
+20:03:50 [55222870_6 t1_pubmed_sd] done exit 0
+20:04:21 [55222866_3 t1_computers] t1_computers_run3 exit 0
+20:04:21 [55222866_3 t1_computers] done exit 0
+20:04:41 [55222866_1 t1_computers] t1_computers_run1 exit 0
+20:04:41 [55222866_1 t1_computers] done exit 0
+20:05:00 [55222866_9 t1_computers] t1_computers_run9 exit 0
+20:05:00 [55222866_9 t1_computers] done exit 0
+20:05:09 [55222866_4 t1_computers] t1_computers_run4 exit 0
+20:05:09 [55222866_4 t1_computers] done exit 0
+20:05:37 [55222864_7 t1_citeseer_T5] t1_citeseer_T5_run7 exit 0
+20:05:37 [55222864_7 t1_citeseer_T5] done exit 0
+20:05:50 [55222866_7 t1_computers] t1_computers_run7 exit 0
+20:05:50 [55222866_7 t1_computers] done exit 0
+20:05:59 [55222866_8 t1_computers] t1_computers_run8 exit 0
+20:05:59 [55222866_8 t1_computers] done exit 0
+20:05:59 [55222866_0 t1_computers] t1_computers_run0 exit 0
+20:05:59 [55222866_0 t1_computers] done exit 0
+20:06:02 [55222864_0 t1_citeseer_T5] t1_citeseer_T5_run0 exit 1
+20:06:02 [55222864_0 t1_citeseer_T5] done exit 0
+20:06:17 [55222866_5 t1_computers] t1_computers_run5 exit 0
+20:06:17 [55222866_5 t1_computers] done exit 0
+20:06:50 [55222868_0 t1_photo_sd] t1_photo_sd_run0 exit 0
+20:06:50 [55222868_0 t1_photo_sd] done exit 0
+20:06:50 [55222864_1 t1_citeseer_T5] t1_citeseer_T5_run1 exit 1
+20:06:50 [55222864_1 t1_citeseer_T5] done exit 0
+20:07:01 [55222866_6 t1_computers] t1_computers_run6 exit 0
+20:07:01 [55222866_6 t1_computers] done exit 0
+20:08:31 [55222866_2 t1_computers] t1_computers_run2 exit 0
+20:08:31 [55222866_2 t1_computers] done exit 0
+20:09:21 [55222864_3 t1_citeseer_T5] t1_citeseer_T5_run3 exit 0
+20:09:21 [55222864_3 t1_citeseer_T5] done exit 0
+20:09:29 [55222865_1 t1_citeseer_T16] t1_citeseer_T16_run1 exit 0
+20:09:29 [55222865_1 t1_citeseer_T16] done exit 0
+20:10:20 [55222864_2 t1_citeseer_T5] t1_citeseer_T5_run2 exit 0
+20:10:20 [55222864_2 t1_citeseer_T5] done exit 0
+20:12:20 [55222865_9 t1_citeseer_T16] t1_citeseer_T16_run9 exit 0
+20:12:20 [55222865_9 t1_citeseer_T16] done exit 0
+20:12:36 [55222865_2 t1_citeseer_T16] t1_citeseer_T16_run2 exit 0
+20:12:36 [55222865_2 t1_citeseer_T16] done exit 0
+20:12:51 [55222864_5 t1_citeseer_T5] t1_citeseer_T5_run5 exit 0
+20:12:51 [55222864_5 t1_citeseer_T5] done exit 0
+20:13:28 [55222864_4 t1_citeseer_T5] t1_citeseer_T5_run4 exit 0
+20:13:29 [55222864_4 t1_citeseer_T5] done exit 0
+20:14:13 [55222649 hetero_ratings] hetero_ratings_T8 exit 0
+20:14:13 [55222649 hetero_ratings] done exit 0
+20:15:18 [55222980_7 t1_coauthorcs] t1_coauthorcs_run7 exit 1
+20:15:18 [55222980_7 t1_coauthorcs] done exit 0
+20:16:49 [55222869_0 t1_photo_stored] t1_photo_stored_run0 exit 0
+20:16:49 [55222869_0 t1_photo_stored] done exit 0
+20:17:45 [55222980_5 t1_coauthorcs] t1_coauthorcs_run5 exit 0
+20:17:45 [55222980_5 t1_coauthorcs] done exit 0
+20:17:47 [55222865_3 t1_citeseer_T16] t1_citeseer_T16_run3 exit 0
+20:17:47 [55222865_3 t1_citeseer_T16] done exit 0
+20:19:16 [55222980_9 t1_coauthorcs] t1_coauthorcs_run9 exit 1
+20:19:16 [55222980_9 t1_coauthorcs] done exit 0
+20:19:56 [55222867_1 t1_computers_stored] t1_computers_stored_run2 exit 0
+20:19:56 [55222867_1 t1_computers_stored] done exit 0
+20:19:57 [55222867_4 t1_computers_stored] t1_computers_stored_run8 exit 0
+20:19:57 [55222867_4 t1_computers_stored] done exit 0
+20:20:31 [55222867_3 t1_computers_stored] t1_computers_stored_run6 exit 0
+20:20:31 [55222867_3 t1_computers_stored] done exit 0
+20:20:40 [55222867_0 t1_computers_stored] t1_computers_stored_run0 exit 0
+20:20:40 [55222867_0 t1_computers_stored] done exit 0
+20:20:43 [55222867_2 t1_computers_stored] t1_computers_stored_run4 exit 0
+20:20:43 [55222867_2 t1_computers_stored] done exit 0
+20:20:55 [55222865_7 t1_citeseer_T16] t1_citeseer_T16_run7 exit 0
+20:20:55 [55222865_7 t1_citeseer_T16] done exit 0
+20:22:02 [55222868_1 t1_photo_sd] t1_photo_sd_run5 exit 0
+20:22:02 [55222868_1 t1_photo_sd] done exit 0
+20:22:51 [55222865_0 t1_citeseer_T16] t1_citeseer_T16_run0 exit 0
+20:22:51 [55222865_0 t1_citeseer_T16] done exit 0
+20:23:52 [55222865_6 t1_citeseer_T16] t1_citeseer_T16_run6 exit 0
+20:23:52 [55222865_6 t1_citeseer_T16] done exit 0
+20:24:07 [55222980_0 t1_coauthorcs] t1_coauthorcs_run0 exit 1
+20:24:07 [55222980_0 t1_coauthorcs] done exit 0
+20:24:27 [55222980_6 t1_coauthorcs] t1_coauthorcs_run6 exit 1
+20:24:27 [55222980_6 t1_coauthorcs] done exit 0
+20:24:31 [55222980_1 t1_coauthorcs] t1_coauthorcs_run1 exit 1
+20:24:31 [55222980_1 t1_coauthorcs] done exit 0
+20:25:45 [55222865_5 t1_citeseer_T16] t1_citeseer_T16_run5 exit 1
+20:25:45 [55222865_5 t1_citeseer_T16] done exit 0
+20:25:45 [55222865_4 t1_citeseer_T16] t1_citeseer_T16_run4 exit 0
+20:25:45 [55222865_4 t1_citeseer_T16] done exit 0
+20:26:30 [55222980_2 t1_coauthorcs] t1_coauthorcs_run2 exit 0
+20:26:30 [55222980_2 t1_coauthorcs] done exit 0
+20:27:36 [55222980_8 t1_coauthorcs] t1_coauthorcs_run8 exit 0
+20:27:36 [55222980_8 t1_coauthorcs] done exit 0
+20:29:09 [55222980_4 t1_coauthorcs] t1_coauthorcs_run4 exit 1
+20:29:09 [55222980_4 t1_coauthorcs] done exit 0
+20:29:26 [55222980_3 t1_coauthorcs] t1_coauthorcs_run3 exit 1
+20:29:26 [55222980_3 t1_coauthorcs] done exit 0
+== 2026-12-08 23:39:53 host sh03-12n06.int job 55222668 task hetero_ratings T16 commit 8c2efe5eca36f7cd160e672565b5c1ccdad09ce2
+== 2026-12-08 23:39:55 host sh02-01n30.int job 55240922_0 task t1_citeseer_T5 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+== 2026-12-08 23:42:09 host sh02-01n26.int job 55240922_1 task t1_citeseer_T5 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+00:01:29 [55240922_0 t1_citeseer_T5] t1_citeseer_T5_run0 exit 0
+00:01:29 [55240922_0 t1_citeseer_T5] done exit 0
+== 2026-12-09 00:04:05 host sh02-01n32.int job 55240926_5 task t1_citeseer_T16 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+== 2026-12-09 00:10:27 host sh02-01n30.int job 55240928_0 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+00:10:54 [55240922_1 t1_citeseer_T5] t1_citeseer_T5_run1 exit 0
+00:10:54 [55240922_1 t1_citeseer_T5] done exit 0
+== 2026-12-09 00:22:35 host sh02-01n02.int job 55240928_1 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+== 2026-12-09 00:22:35 host sh02-01n26.int job 55240928_3 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+00:28:13 [55222668 hetero_ratings] hetero_ratings_T16 exit 0
+00:28:13 [55222668 hetero_ratings] done exit 0
+== 2026-12-09 00:34:43 host sh03-08n43.int job 55240928_6 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+== 2026-12-09 00:34:43 host sh03-08n40.int job 55240928_4 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+== 2026-12-09 00:34:43 host sh03-08n47.int job 55240928_9 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+== 2026-12-09 00:34:43 host sh03-08n46.int job 55240928_7 task t1_coauthorcs 1 commit a14bb68559d56aa44cf4897a52c4d86dbeeccd03
+00:56:09 [55240928_0 t1_coauthorcs] t1_coauthorcs_run0 exit 0
+00:56:09 [55240928_0 t1_coauthorcs] done exit 0
+00:56:39 [55240926_5 t1_citeseer_T16] t1_citeseer_T16_run5 exit 0
+00:56:39 [55240926_5 t1_citeseer_T16] done exit 0
+01:02:31 [55240928_9 t1_coauthorcs] t1_coauthorcs_run9 exit 0
+01:02:31 [55240928_9 t1_coauthorcs] done exit 0
+01:05:21 [55240928_7 t1_coauthorcs] t1_coauthorcs_run7 exit 0
+01:05:21 [55240928_7 t1_coauthorcs] done exit 0
+01:05:58 [55240928_4 t1_coauthorcs] t1_coauthorcs_run4 exit 0
+01:05:58 [55240928_4 t1_coauthorcs] done exit 0
+01:06:15 [55240928_6 t1_coauthorcs] t1_coauthorcs_run6 exit 0
+01:06:15 [55240928_6 t1_coauthorcs] done exit 0
+01:12:03 [55240928_1 t1_coauthorcs] t1_coauthorcs_run1 exit 0
+01:12:03 [55240928_1 t1_coauthorcs] done exit 0
+01:26:12 [55240928_3 t1_coauthorcs] t1_coauthorcs_run3 exit 0
+01:26:12 [55240928_3 t1_coauthorcs] done exit 0

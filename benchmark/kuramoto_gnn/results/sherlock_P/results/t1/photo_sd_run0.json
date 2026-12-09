@@ -1,0 +1,99 @@
+{
+ "settings": {
+  "dataset": "Photo",
+  "time": 1.5,
+  "coupling_strength": 2.0,
+  "hidden_dim": 16,
+  "attention_type": "scaled_dot",
+  "batch_norm": false,
+  "adjoint": false,
+  "adjoint_method": "rk4",
+  "square_plus": false,
+  "attention_norm_idx": 0,
+  "optimizer": "adam",
+  "lr": 0.005560726683883279,
+  "decay": 0.004707800883497945,
+  "epochs": 100,
+  "num_development": 1500,
+  "num_nodes": 7487,
+  "num_edges": 238086,
+  "official_only": false
+ },
+ "runs": [
+  {
+   "run": 0,
+   "split_seed": 684,
+   "test_acc": {
+    "official": 0.4461332887923835,
+    "PyG (official options)": 0.41389677634875566,
+    "PyG (paper equation)": 0.38115917821947554
+   },
+   "seconds": {
+    "official": 95.40122747999885,
+    "PyG (official options)": 76.1000509100013,
+    "PyG (paper equation)": 114.64469611499953
+   },
+   "max_train_loss_diff": 0.013674497604370117
+  },
+  {
+   "run": 1,
+   "split_seed": 37,
+   "test_acc": {
+    "official": 0.8606981793886754,
+    "PyG (official options)": 0.8391514949056289,
+    "PyG (paper equation)": 0.902455319859696
+   },
+   "seconds": {
+    "official": 107.45271633299853,
+    "PyG (official options)": 86.23923396999999,
+    "PyG (paper equation)": 92.94013098200048
+   },
+   "max_train_loss_diff": 0.033907532691955566
+  },
+  {
+   "run": 2,
+   "split_seed": 168,
+   "test_acc": {
+    "official": 0.8543510940370803,
+    "PyG (official options)": 0.859863036579255,
+    "PyG (paper equation)": 0.8834140638049106
+   },
+   "seconds": {
+    "official": 108.71301405700069,
+    "PyG (official options)": 86.74148805199911,
+    "PyG (paper equation)": 92.98263928500091
+   },
+   "max_train_loss_diff": 0.0063173770904541016
+  },
+  {
+   "run": 3,
+   "split_seed": 874,
+   "test_acc": {
+    "official": 0.902288291297812,
+    "PyG (official options)": 0.9031234341072323,
+    "PyG (paper equation)": 0.8246200100217137
+   },
+   "seconds": {
+    "official": 104.79821279700082,
+    "PyG (official options)": 84.42721837299905,
+    "PyG (paper equation)": 100.58525778400144
+   },
+   "max_train_loss_diff": 0.007164478302001953
+  },
+  {
+   "run": 4,
+   "split_seed": 122,
+   "test_acc": {
+    "official": 0.7768498413228662,
+    "PyG (official options)": 0.7370970435944546,
+    "PyG (paper equation)": 0.6069817938867547
+   },
+   "seconds": {
+    "official": 98.36685868099994,
+    "PyG (official options)": 75.91429154400066,
+    "PyG (paper equation)": 107.9148366749996
+   },
+   "max_train_loss_diff": 0.0278778076171875
+  }
+ ]
+}

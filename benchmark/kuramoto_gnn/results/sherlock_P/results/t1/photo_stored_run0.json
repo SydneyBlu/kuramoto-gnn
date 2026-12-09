@@ -1,0 +1,124 @@
+{
+ "settings": {
+  "dataset": "Photo",
+  "time": 1.5,
+  "coupling_strength": 2.0,
+  "hidden_dim": 16,
+  "attention_type": "pearson",
+  "batch_norm": true,
+  "adjoint": false,
+  "adjoint_method": "rk4",
+  "square_plus": false,
+  "attention_norm_idx": 0,
+  "optimizer": "adam",
+  "lr": 0.005560726683883279,
+  "decay": 0.004707800883497945,
+  "epochs": 100,
+  "num_development": 1500,
+  "num_nodes": 7487,
+  "num_edges": 238086,
+  "official_only": true
+ },
+ "runs": [
+  {
+   "run": 0,
+   "split_seed": 684,
+   "test_acc": {
+    "official": 0.916652747619843
+   },
+   "seconds": {
+    "official": 207.67850008420646
+   }
+  },
+  {
+   "run": 1,
+   "split_seed": 37,
+   "test_acc": {
+    "official": 0.9250041757140471
+   },
+   "seconds": {
+    "official": 209.48906922433525
+   }
+  },
+  {
+   "run": 2,
+   "split_seed": 168,
+   "test_acc": {
+    "official": 0.9365291464840487
+   },
+   "seconds": {
+    "official": 206.43858967907727
+   }
+  },
+  {
+   "run": 3,
+   "split_seed": 874,
+   "test_acc": {
+    "official": 0.931017203941874
+   },
+   "seconds": {
+    "official": 206.10005295509472
+   }
+  },
+  {
+   "run": 4,
+   "split_seed": 122,
+   "test_acc": {
+    "official": 0.900450977117087
+   },
+   "seconds": {
+    "official": 205.27450709510595
+   }
+  },
+  {
+   "run": 5,
+   "split_seed": 867,
+   "test_acc": {
+    "official": 0.9153165191247703
+   },
+   "seconds": {
+    "official": 212.95536935701966
+   }
+  },
+  {
+   "run": 6,
+   "split_seed": 906,
+   "test_acc": {
+    "official": 0.9161516619341907
+   },
+   "seconds": {
+    "official": 206.3659805529751
+   }
+  },
+  {
+   "run": 7,
+   "split_seed": 175,
+   "test_acc": {
+    "official": 0.9331885752463671
+   },
+   "seconds": {
+    "official": 200.87660031905398
+   }
+  },
+  {
+   "run": 8,
+   "split_seed": 451,
+   "test_acc": {
+    "official": 0.9335226323701353
+   },
+   "seconds": {
+    "official": 205.53230371978134
+   }
+  },
+  {
+   "run": 9,
+   "split_seed": 382,
+   "test_acc": {
+    "official": 0.9311842325037581
+   },
+   "seconds": {
+    "official": 203.63944417610765
+   }
+  }
+ ]
+}

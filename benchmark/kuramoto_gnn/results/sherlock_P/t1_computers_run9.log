@@ -1,0 +1,42 @@
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/compare_official.py:38: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+Processing...
+Done!
+$L_SCRATCH_JOB/pyg/official/src/data.py:112: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  remaining_nodes = set(range(dataset.data.x.shape[0]))
+$L_SCRATCH_JOB/pyg/official/src/data.py:101: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  row, col = dataset.data.edge_index.numpy()
+$L_SCRATCH_JOB/pyg/official/src/data.py:51: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  x_new = dataset.data.x[lcc]
+$L_SCRATCH_JOB/pyg/official/src/data.py:52: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  y_new = dataset.data.y[lcc]
+$L_SCRATCH_JOB/pyg/official/src/data.py:54: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  row, col = dataset.data.edge_index.numpy()
+$L_SCRATCH_JOB/pyg/official/src/data.py:71: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  dataset.data.train_mask
+$L_SCRATCH_JOB/pyg/official/src/data.py:91: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  dataset.data,
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/compare_official.py:243: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  data = dataset.data
+Computers: 13381 nodes (LCC), 491556 edges, T=1.0, K=4.0, hidden=16, epochs=100
+attention_type=scaled_dot, batch_norm=False, adjoint=False
+
+== Training (shared init, splits and dropout masks) ==
+$L_SCRATCH_JOB/pyg/official/src/base_classes.py:107: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  self.num_features = dataset.data.num_features
+$L_SCRATCH_JOB/pyg/official/src/base_classes.py:108: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  self.num_nodes = dataset.data.num_nodes
+$L_SCRATCH_JOB/pyg/official/src/GNN.py:16: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  self.odeblock = block(self.f, self.regularization_fns, opt, dataset.data, device, t=time_tensor).to(device)
+$HOME/kura-sh-venv/lib/python3.14/site-packages/torchdiffeq/_impl/misc.py:15: UserWarning: Dopri5Solver: Unexpected arguments {'step_size': 1.0}
+  warnings.warn('{}: Unexpected arguments {}'.format(solver.__class__.__name__, unused_kwargs))
+$L_SCRATCH_JOB/pyg/benchmark/kuramoto_gnn/compare_official.py:220: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+Run 09 (split seed 382): official 0.8036 (622s), PyG (official options) 0.8052 (398s), PyG (paper equation) 0.7805 (327s), max train-loss diff official/PyG 3.9e-02
+
+== Test accuracy over 1 runs ==
+official                 80.36 ± 0.00
+PyG (official options)   80.52 ± 0.00
+PyG (paper equation)     78.05 ± 0.00
+Per-run |official - PyG (official options)|: max 0.16 points

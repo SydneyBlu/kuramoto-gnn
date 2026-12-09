@@ -1,0 +1,39 @@
+{
+ "settings": {
+  "dataset": "Computers",
+  "time": 1.0,
+  "coupling_strength": 4.0,
+  "hidden_dim": 16,
+  "attention_type": "scaled_dot",
+  "batch_norm": false,
+  "adjoint": false,
+  "adjoint_method": "dopri5",
+  "square_plus": false,
+  "attention_norm_idx": 0,
+  "optimizer": "adam",
+  "lr": 0.0035304663972281548,
+  "decay": 0.007674669913252157,
+  "epochs": 100,
+  "num_development": 1500,
+  "num_nodes": 13381,
+  "num_edges": 491556,
+  "official_only": false
+ },
+ "runs": [
+  {
+   "run": 3,
+   "split_seed": 874,
+   "test_acc": {
+    "official": 0.5752041073983671,
+    "PyG (official options)": 0.6118171871054625,
+    "PyG (paper equation)": 0.7012036023903712
+   },
+   "seconds": {
+    "official": 541.6045133080333,
+    "PyG (official options)": 382.44817587081343,
+    "PyG (paper equation)": 342.70214271731675
+   },
+   "max_train_loss_diff": 0.07162868976593018
+  }
+ ]
+}
