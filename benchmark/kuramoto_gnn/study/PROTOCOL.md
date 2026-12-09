@@ -97,6 +97,9 @@ Notes that the write-up must carry:
   nondeterministic, and the write-up says so.
 - Every run is appended to a JSON-lines file, **including failed runs** (NaN
   loss, divergence, out of memory), with a `status` field and the error.
+  A resumed job retries runs without a successful record; the report keeps
+  one record per run (the last successful attempt, otherwise the last
+  failure) and counts the attempts.
 
 ## 6. Measurements
 
@@ -153,7 +156,9 @@ Limitations, stated in the write-up:
 
 Measured in one dedicated job, on one GPU model, with nothing else running on
 the job's GPU. Each configuration uses its final hyperparameters, seed 0, run
-0's split, and the whole graph.
+0's split, and the whole graph. Timings use PyTorch's default kernels, not
+the deterministic ones of the training runs, which are slower by different
+amounts for different operations.
 
 - **Training time per epoch:** the median over 50 epochs (after 5 warm-up
   epochs) of forward + backward + optimizer step, with
@@ -162,8 +167,8 @@ the job's GPU. Each configuration uses its final hyperparameters, seed 0, run
   under `torch.no_grad()`, after 5 warm-ups.
 - **Peak memory:** `torch.cuda.max_memory_allocated()` after
   `reset_peak_memory_stats()`, separately for one training step and one
-  inference pass, in MiB (2²⁰ bytes), minus the memory allocated before the
-  step.
+  inference pass, in MiB (2²⁰ bytes): both the increase over the memory
+  allocated before the step (activations and gradients) and the total.
 - **Propagation operations:** sparse aggregations per forward pass (L for
   GCN; counted vector-field evaluations for KuramotoGNN), checked against
   4·⌈T/step⌉ for RK4.
@@ -178,9 +183,10 @@ the job's GPU. Each configuration uses its final hyperparameters, seed 0, run
   is tuned independently on 3 tuning runs: seeds 100–102, with the public
   split on Cora and splits 0–2 on Actor. That is 8 × 3 = 24 runs per
   configuration.
-- Selection: the highest mean validation accuracy over the 3 tuning runs; ties
-  go to the earlier combination in grid order. Test accuracy of tuning runs is
-  not recorded.
+- Selection: the highest mean validation accuracy over the 3 tuning runs, a
+  failed run counting as 0; ties go to the earlier combination in grid
+  order. Tuning runs record no test-set quantity (neither test accuracy nor
+  `J`).
 - The step-0.5 variants reuse the hyperparameters of their step-1.0
   configuration, since they test integration error, not tuning.
 - Final runs: r = 0..9 with the selected hyperparameters, so 15

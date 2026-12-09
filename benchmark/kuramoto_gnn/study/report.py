@@ -115,6 +115,32 @@ def load_jsonl(paths):
     return records
 
 
+RUN_KEY_FIELDS = (
+    "phase", "dataset", "model", "depth", "time", "step_size", "coupling",
+    "lr", "wd", "dropout", "run",
+)
+
+
+def dedupe_runs(records):
+    """Keep one record per run, since `study.py run` retries failed runs.
+
+    The last successful attempt of a run wins; a run without any successful
+    attempt keeps its last failed record. Each kept record gets the number
+    of attempts in ``attempts``.
+    """
+    groups = {}
+    for rec in records:
+        key = tuple(json.dumps(rec.get(f)) for f in RUN_KEY_FIELDS)
+        groups.setdefault(key, []).append(rec)
+    kept = []
+    for recs in groups.values():
+        ok = [r for r in recs if r.get("status") == "ok"]
+        rec = dict(ok[-1] if ok else recs[-1])
+        rec["attempts"] = len(recs)
+        kept.append(rec)
+    return kept
+
+
 def _hp_match(rec, lr, wd, dropout):
     return (
         math.isclose(float(rec["lr"]), lr, rel_tol=1e-9, abs_tol=1e-12)
@@ -133,7 +159,7 @@ def _config_sort_key(name):
 
 def cmd_select(args):
     """Select best tuning hyperparameters per (dataset, configuration)."""
-    records = load_jsonl(args.tune)
+    records = dedupe_runs(load_jsonl(args.tune))
     by_ds = {}
     for rec in records:
         by_ds.setdefault(rec["dataset"], []).append(rec)
@@ -177,18 +203,22 @@ def cmd_select(args):
                 matches = [
                     r for r in cfg_recs if _hp_match(r, lr, wd, dropout)
                 ]
-                ok_vals = [
+                # A failed run (NaN loss, out of memory) counts as validation
+                # accuracy 0, so that unstable settings are not selected on
+                # the runs that happened to succeed (PROTOCOL Section 7):
+                vals = [
                     float(r["val_acc"])
-                    for r in matches
                     if r.get("status") == "ok" and r.get("val_acc") is not None
+                    else 0.0 for r in matches
                 ]
-                if not ok_vals:
+                if not vals:
                     continue
-                mean_val = float(np.mean(ok_vals))
+                mean_val = float(np.mean(vals))
+                n_ok = sum(1 for r in matches if r.get("status") == "ok")
                 if best_hp is None or mean_val > best_mean:
                     best_mean = mean_val
                     best_hp = (lr, wd, dropout)
-                    best_counts = (len(ok_vals), len(matches))
+                    best_counts = (n_ok, len(matches))
 
             if best_hp is None:
                 print(f"{cfg:16s} {'(no successful runs)'}")
@@ -400,10 +430,10 @@ def _summarize_ksweep(ksweep_recs, outdir):
 def cmd_summarize(args):
     """Write summary CSV/Markdown, paired bootstrap CIs, and K-sweep check."""
     os.makedirs(args.outdir, exist_ok=True)
-    raw_final = load_jsonl(args.final)
+    raw_final = dedupe_runs(load_jsonl(args.final))
     final_recs = [r for r in raw_final if r.get("phase") != "ksweep"]
     ksweep_recs = (
-        load_jsonl(args.ksweep)
+        dedupe_runs(load_jsonl(args.ksweep))
         if args.ksweep
         else [r for r in raw_final if r.get("phase") == "ksweep"]
     )
@@ -925,7 +955,7 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
 def cmd_figures(args):
     """Generate Figures A, B, and C in PNG and PDF formats."""
     os.makedirs(args.outdir, exist_ok=True)
-    final_recs = load_jsonl(args.final)
+    final_recs = dedupe_runs(load_jsonl(args.final))
     agg = _aggregate_for_figures(final_recs)
     datasets = sorted(agg)
     if not datasets:

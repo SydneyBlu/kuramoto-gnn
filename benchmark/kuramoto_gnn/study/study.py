@@ -632,16 +632,19 @@ def run_single_task(
             (pred[train_mask] == data.y[train_mask]).float().mean()
         )
         val_acc = float((pred[val_mask] == data.y[val_mask]).float().mean())
+        # Tuning runs never look at test labels (PROTOCOL Section 7):
+        tuning = task["phase"] in ("tune", "ksweep")
         test_acc = (
             None
-            if task["phase"] in ("tune", "ksweep")
+            if tuning
             else float((pred[test_mask] == data.y[test_mask]).float().mean())
         )
 
         h_np = h.detach().cpu().numpy().astype(np.float64)
         r_val = dirichlet_ratio(h_np, edges_np)
         s_val = relative_spread(h_np)
-        j_val = fisher_ratio(h_np[test_mask_np], y_np[test_mask_np])
+        j_val = (None if tuning else fisher_ratio(h_np[test_mask_np],
+                                                   y_np[test_mask_np]))
         legacy = smoothness(h, data.edge_index)
         prop_count = count_propagations(model, data)
 
@@ -839,9 +842,21 @@ def _expected_propagations(cfg):
 
 
 def cmd_cost(args):
-    """Handle the ``cost`` subcommand (PROTOCOL Section 6.3)."""
-    with open(args.selected) as f:
-        selected = json.load(f)
+    """Handle the ``cost`` subcommand (PROTOCOL Section 6.3).
+
+    Without ``--selected`` (in the pilot), every configuration uses the
+    pilot hyperparameters. Timings use PyTorch's default kernels: the
+    deterministic ones of the training runs are slower by different
+    amounts for different models, which would distort the comparison.
+    """
+    if args.selected is None:
+        lr, wd, dropout = PILOT_HP
+        hp = dict(lr=lr, wd=wd, dropout=dropout)
+        names = [config_name(cfg) for cfg in final_configs()]
+        selected = {args.dataset: {name: dict(hp) for name in names}}
+    else:
+        with open(args.selected) as f:
+            selected = json.load(f)
     if args.dataset not in selected:
         raise KeyError(
             f"Dataset '{args.dataset}' not found in {args.selected}"
@@ -877,6 +892,8 @@ def cmd_cost(args):
                 infer_time=None,
                 train_peak_mem_mib=None,
                 infer_peak_mem_mib=None,
+                train_peak_abs_mib=None,
+                infer_peak_abs_mib=None,
                 params_total=None,
                 params_with_grad=None,
                 propagations_per_forward=None,
@@ -886,7 +903,8 @@ def cmd_cost(args):
             model = None
             optimizer = None
             try:
-                set_determinism(0)
+                seed_everything(0)
+                torch.use_deterministic_algorithms(False)
                 model = build_model(task, nf, nc).to(device)
                 optimizer = torch.optim.Adam(
                     model.parameters(), lr=task["lr"], weight_decay=task["wd"]
@@ -903,8 +921,10 @@ def cmd_cost(args):
                     optimizer.step()
                 _sync_if_cuda(device)
 
-                # Peak training memory for one step.
-                train_peak_mib = None
+                # Peak training memory for one step, above the memory held
+                # before it (parameters, optimizer state and data), and in
+                # total:
+                train_peak_mib = train_peak_abs = None
                 if device.type == "cuda":
                     base_mem = torch.cuda.memory_allocated(device)
                     torch.cuda.reset_peak_memory_stats(device)
@@ -913,6 +933,7 @@ def cmd_cost(args):
                     _sync_if_cuda(device)
                     peak = torch.cuda.max_memory_allocated(device)
                     train_peak_mib = (peak - base_mem) / (2 ** 20)
+                    train_peak_abs = peak / (2 ** 20)
 
                 # Median training time over `repeats` epochs.
                 train_times = []
@@ -933,7 +954,7 @@ def cmd_cost(args):
                         model(data.x, data.edge_index)
                     _sync_if_cuda(device)
 
-                    infer_peak_mib = None
+                    infer_peak_mib = infer_peak_abs = None
                     if device.type == "cuda":
                         base_mem = torch.cuda.memory_allocated(device)
                         torch.cuda.reset_peak_memory_stats(device)
@@ -941,6 +962,7 @@ def cmd_cost(args):
                         _sync_if_cuda(device)
                         peak = torch.cuda.max_memory_allocated(device)
                         infer_peak_mib = (peak - base_mem) / (2 ** 20)
+                        infer_peak_abs = peak / (2 ** 20)
 
                     infer_times = []
                     for _ in range(args.repeats):
@@ -958,6 +980,8 @@ def cmd_cost(args):
                     infer_time=float(statistics.median(infer_times)),
                     train_peak_mem_mib=train_peak_mib,
                     infer_peak_mem_mib=infer_peak_mib,
+                    train_peak_abs_mib=train_peak_abs,
+                    infer_peak_abs_mib=infer_peak_abs,
                     params_total=params_total,
                     params_with_grad=params_with_grad,
                     propagations_per_forward=prop_count,
@@ -1002,7 +1026,11 @@ def build_parser():
 
     p_cost = sub.add_parser("cost", help="Measure runtime and memory costs.")
     p_cost.add_argument("--dataset", required=True, choices=DATASETS)
-    p_cost.add_argument("--selected", required=True)
+    p_cost.add_argument(
+        "--selected",
+        default=None,
+        help="Selected hyperparameters (default: the pilot ones).",
+    )
     p_cost.add_argument("--out", required=True)
     p_cost.add_argument("--warmup", type=int, default=5)
     p_cost.add_argument("--repeats", type=int, default=50)
