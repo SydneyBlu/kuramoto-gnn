@@ -79,7 +79,7 @@ The layer defaults follow the paper's equation. Each official setting is availab
   * They cover directed graphs, the uncoupled case (`dx/dt = ω`), frequency synchronization, shortening of the last step, invalid arguments and sparse size mismatches.
   * They also cover `torchdiffeq` fixed-step and adaptive solvers, the adjoint (also on edgeless graphs), and `torch.compile`.
 * **Against the official code** (shared weights, eval mode, `dopri5`, the official Cora configuration):
-  * logits agree to 1.6e-5 (maximum absolute value 6.3);
+  * logits agree to 1.5e-5 (maximum absolute value 6.3);
   * gradients of the training loss agree to 1e-8;
   * both take exactly 578 ODE function evaluations.
 * **Training against the official code** (same 10 random splits, initializations and dropout masks, official training loop):
