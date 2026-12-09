@@ -75,7 +75,8 @@ def max_coefficient_sum(model):
         H, C = conv.heads, conv.attention_channels // conv.heads
         alpha = conv.edge_updater(edge_index,
                                   query=conv.lin_query(h).view(-1, H, C),
-                                  key=conv.lin_key(h).view(-1, H, C))
+                                  key=conv.lin_key(h).view(-1, H, C),
+                                  batch=None)
     else:
         _, alpha = add_remaining_self_loops(data.edge_index, weight.double(),
                                             fill_value=1.0,

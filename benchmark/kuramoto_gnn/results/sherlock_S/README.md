@@ -59,6 +59,6 @@ The non-zero exits in `validate/status.txt` do not come from the layer:
   repository's isort settings skip.
 * `sparse_conditioning_check.py` calls the internal `edge_updater`, which
   takes `batch` as a required argument after the fix to the squareplus
-  shift; the script needs `batch=None` added to that call.
+  shift. The script now passes `batch=None`; it has not been re-run since.
 
 pytest (60 tests) and both runs of the example pass.
