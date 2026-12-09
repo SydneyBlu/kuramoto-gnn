@@ -15,6 +15,7 @@ Raw records and logs of the study defined in
 | `records/cost_final_*.jsonl` | One dedicated timing and memory pass per configuration (30 passes) |
 | `status.txt`, `logs/` | Per-job status lines and harness logs |
 | `validate/` | Validation job 55243430 of the layer at `8145167d1` |
+| `validate3/` | Job 55284731: the `torch_sparse` checks re-run on `8145167d1` |
 | `report/` | Tables and Figures A–C written by `study/report.py` |
 | `blog_figures/` | Figures 11–13 of the blog, written by `study/blog_figures.py` |
 
@@ -47,9 +48,10 @@ python benchmark/kuramoto_gnn/study/blog_figures.py \
 `select` reproduces `records/selected.json` up to key order, and the tables
 and blog figures come out byte-identical.
 
-## Validation job
+## Validation jobs
 
-The non-zero exits in `validate/status.txt` do not come from the layer:
+The non-zero exits in `validate/status.txt` (job 55243430) do not come from
+the layer:
 
 * `mypy_pyg`, `mypy_base`, `sphinx_pyg` and `sphinx_base` fail on the base
   commit as well; the comparisons (`mypy_compare`, `sphinx_compare`) pass.
@@ -59,6 +61,25 @@ The non-zero exits in `validate/status.txt` do not come from the layer:
   repository's isort settings skip.
 * `sparse_conditioning_check.py` calls the internal `edge_updater`, which
   takes `batch` as a required argument after the fix to the squareplus
-  shift. The script now passes `batch=None`; it has not been re-run since.
+  shift. The script now passes `batch=None` (see job 55284731 below).
 
 pytest (60 tests) and both runs of the example pass.
+
+Job 55284731 (`validate3/`) re-ran the `torch_sparse` path on `8145167d1`,
+with the same modules and build as job 55243430 and the check scripts of
+this branch:
+
+* The tests pass with `torch_sparse` installed (60 tests).
+* `sparse_tensor_check` fails the same five cases as before, with the
+  same differences.
+* `sparse_conditioning_check` runs and explains these cases. They are the
+  configurations in which a node's coupling coefficients sum to far more
+  than one: 34.8 with attention normalized over source nodes, 87.6 with
+  random edge weights. With RK4 at step size 1, outputs for sparse inputs
+  differ from those for `edge_index` inputs by up to 2 × 10⁻⁹ (source
+  normalization) and 2 × 10⁻⁶ (edge weights). These differences are of the
+  same order as the change of the `edge_index` output itself when the input
+  features are perturbed by a relative 10⁻¹⁵ (1 × 10⁻⁹ and 2 × 10⁻⁶). With a single Euler step, or RK4 at step size 0.02,
+  all differences are below 3 × 10⁻¹⁵. The five cases therefore reflect
+  the conditioning of the integration at step size 1, not an error in the
+  sparse path.
