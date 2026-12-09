@@ -20,18 +20,23 @@ h2{font:700 1.5rem/1.3 -apple-system,"Helvetica Neue",Arial,sans-serif;margin:2.
 p{margin:1rem 0}
 .run{font-weight:bold}
 a{color:var(--accent)}
-pre{background:var(--code);padding:12px 14px;border-radius:2px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,monospace;text-align:left}
+pre{background:var(--code);padding:12px 14px;border-radius:2px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,monospace;text-align:left;margin-top:.3rem}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.86em}
+.codelabel{font:600 .74rem/1.3 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:1.3rem 0 0}
 .eq{display:flex;align-items:center;margin:1rem 0;font-style:italic;font-size:1.06rem;overflow-x:auto}
 .eq .m{flex:1;text-align:center}
-.eq .tag{font-style:normal}
+.eq .tag{font-style:normal;padding-left:.6rem}
 ul{padding-left:1.4rem}li{margin:.35rem 0}
-table{border-collapse:collapse;margin:1rem auto;font-size:.93rem;text-align:left}
-th,td{padding:4px 12px}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;margin:0 auto;font-size:.86rem;line-height:1.45;text-align:left}
+th,td{padding:5px 10px;vertical-align:top}
 thead tr{border-top:1.5px solid var(--fg);border-bottom:1px solid var(--fg)}
 tbody tr:last-child{border-bottom:1.5px solid var(--fg)}
-.cap{text-align:center;font-size:.92rem;margin:.3rem 0 1.2rem}
-figure{margin:1.4rem 0}
+tbody tr.grp td{border-top:1px solid var(--rule)}
+td.num{white-space:nowrap}
+table code{font-size:.9em}
+.cap{text-align:left;font-size:.9rem;line-height:1.5;margin:.3rem 0 1.4rem}
+figure{margin:1.4rem 0 .4rem}
 svg{width:100%;height:auto}
 figure img{display:block;max-width:100%;height:auto;margin:0 auto}
 .refs p{padding-left:1.4em;text-indent:-1.4em;font-size:.94rem;text-align:left}
@@ -40,25 +45,47 @@ figure img{display:block;max-width:100%;height:auto;margin:0 auto}
 <body>
 <main>
 <h1>Implementing KuramotoGNN in PyTorch Geometric</h1>
-<p class="sub">Reducing over-smoothing in graph neural networks by treating nodes as coupled oscillators.</p>
+<p class="sub">Node features as coupled oscillators: a reusable PyG implementation, checked against the original code, and a test of where it helps.</p>
 <div class="byline">By <b>Michael Liu</b> and <b>SydneyBlu Garcia-Yao</b> as part of the Stanford CS224W course project.</div>
 
-<p class="tldr"><b>TL;DR.</b> Deep graph neural networks tend to blur all node representations together, a problem called over-smoothing. KuramotoGNN [1] aims to counter it by treating nodes as coupled oscillators, each with its own natural frequency. We implemented it in PyTorch Geometric as <code>KuramotoConv</code> and <code>KuramotoGNN</code>. On Cora, our untuned model trails a 2-layer GCN by about a point at a short integration time (81.4% versus 82.4%). At long integration times, learned natural frequencies preserve its accuracy: it stays within a point of its best up to T = 64, while versions with zero frequencies or plain graph diffusion (GRAND) lose 6–7 points and a deep GCN collapses. However, our measurements do not isolate over-smoothing as the cause of the controls' decline, and the trained dynamics do not reach frequency synchronization within the measured interval. The advantage does not carry over to CiteSeer but returns on PubMed, and a deep GCNII matches or beats KuramotoGNN on all three datasets. Our implementation reproduces the official code's outputs, but neither reaches the Cora accuracy the paper reports (81.3% versus 85.2% at the paper's setting).</p>
+<p class="tldr"><b>In short.</b> When a graph neural network propagates information for many steps, its node representations tend to become alike, a problem called over-smoothing. KuramotoGNN [1] borrows a remedy from physics. It treats each node's features as the phases of oscillators with their own natural frequencies, so that nodes can move together without becoming identical. We implemented it as two reusable PyTorch Geometric modules, <code>KuramotoConv</code> and <code>KuramotoGNN</code>, and validated them against the authors' code. We then tested where the method helps. On Cora and PubMed, it keeps its accuracy at long integration times, where controls without distinct frequencies lose it. On CiteSeer, it has no such advantage. The mechanism the paper proposes did not appear in our measurements.</p>
 
-<h2>Over-smoothing as synchronization</h2>
-<p>Most graph neural networks (GNNs) update each node by mixing in its neighbors' information, one layer at a time. More layers let information travel farther, but after many rounds all nodes look alike, and a classifier can no longer tell the classes apart. The paper <em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> [1] tackles this <em>over-smoothing</em> with an idea from physics.</p>
-<p>Deep GNNs can also be viewed as differential equations: node representations evolve over a continuous time t, and running longer plays the role of adding layers. The simplest example is Graph Neural Diffusion (GRAND) [2]:</p>
+<h2>Motivation and contribution</h2>
+<p>Most graph neural networks (GNNs) update each node by mixing in its neighbors' representations, once per layer. More layers let information travel farther across the graph, but each round of mixing also pulls connected nodes toward a common value. After many rounds, nodes from different classes look alike, and a classifier can no longer tell them apart. This is <em>over-smoothing</em>, and it is a main obstacle to deep GNNs [2].</p>
+<p>The question behind this post is whether a different propagation rule lets a GNN keep propagating without this collapse. The paper <em>From Coupled Oscillators to Graph Neural Networks: Reducing Over-smoothing via a Kuramoto Model-based Approach</em> [1] proposes the Kuramoto model of coupled oscillators. In that model, oscillators with different natural frequencies can fall into a common rhythm while keeping distinct phases. The paper argues that this kind of agreement can replace the collapse of over-smoothing.</p>
+<p>We make three contributions:</p>
+<ul>
+<li><b>Reusable modules.</b> <code>KuramotoConv</code> is a PyG <code>MessagePassing</code> layer that integrates the Kuramoto dynamics on any graph. <code>KuramotoGNN</code> is the full model: encoder, dynamics, and decoder. Both live in <code>torch_geometric.contrib</code>. The layer also serves as a differentiable simulator of the classical Kuramoto model.</li>
+<li><b>Implementation validation.</b> We test the layer against a dense reference implementation and compare it with the official code [3]. On the Cora configuration we tested, the two compute matching logits from the same weights.</li>
+<li><b>An investigation of where the method helps.</b> We use controls that remove one ingredient at a time, on three citation networks. We also check whether the trained dynamics behave as the paper describes.</li>
+</ul>
+
+<h2>The method: node features as coupled oscillators</h2>
+<p><span class="run">GNNs as differential equations.</span> A deep GNN can be written as an ordinary differential equation (ODE). Node representations evolve over a continuous time t, and a numerical solver integrates them from t = 0 to an integration time T. The simplest example is graph neural diffusion (GRAND) [4]:</p>
 <div class="eq"><span class="m">dx<sub>i</sub>(t)/dt = Σ<sub>j</sub> a<sub>ij</sub> (x<sub>j</sub>(t) − x<sub>i</sub>(t)).</span><span class="tag">(1)</span></div>
-<p>Here x<sub>i</sub>(t) is node i's representation at time t, and a<sub>ij</sub> is an attention weight between neighbors i and j. Each node keeps moving toward a weighted average of its neighbors, so the longer diffusion runs, the more connected nodes agree: exactly over-smoothing.</p>
-<p>The Kuramoto model describes oscillators that pull each other into step, like fireflies that end up flashing in unison. The authors note that over-smoothing resembles <em>phase synchronization</em>, where all oscillators reach the same phase, and show that GRAND is a linear approximation of the Kuramoto model near synchronization when all natural frequencies are equal. KuramotoGNN instead gives every node its own natural frequency:</p>
+<p>Here x<sub>i</sub>(t) is the representation of node i, the sum runs over i's neighbors j, and a<sub>ij</sub> is a learned attention weight. The weights of each node sum to one. Each node moves toward the weighted average of its neighbors, so the longer the integration runs, the more connected nodes agree. This is over-smoothing in continuous time.</p>
+<p><span class="run">The Kuramoto model.</span> The Kuramoto model describes oscillators that pull each other into step, like fireflies that end up flashing in unison. KuramotoGNN [1] replaces the difference x<sub>j</sub> − x<sub>i</sub> with its sine and adds a natural frequency ω<sub>i</sub>, the rate at which node i would rotate on its own:</p>
 <div class="eq"><span class="m">dx<sub>i</sub>(t)/dt = ω<sub>i</sub> + K Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub>(t) − x<sub>i</sub>(t)).</span><span class="tag">(2)</span></div>
-<p>Here ω<sub>i</sub> is node i's natural frequency (the rate at which it would rotate on its own), K is the coupling strength, and a<sub>ij</sub> is again a learned attention weight. The frequencies come from the same linear encoder as the initial representations: ω<sub>i</sub> = x<sub>i</sub>(0). Nodes with different frequencies can then settle into a common rhythm while keeping different phases, which the paper calls <em>frequency synchronization</em> (Figure 1).</p>
+<p>K is the coupling strength. For small phase differences, sin(x<sub>j</sub> − x<sub>i</sub>) ≈ x<sub>j</sub> − x<sub>i</sub>. The authors use this to show that, with equal frequencies, Equation (2) reduces to diffusion, Equation (1), near synchronization. What is new in Equation (2) is the natural frequencies.</p>
+
+<p><span class="run">From oscillators to features.</span> The model maps the physical quantities onto learned features in four ways:</p>
+<ul>
+<li><b>Each hidden channel is a phase.</b> The sine acts elementwise, so a node with C hidden channels is C oscillators. Channel c of node i couples only to channel c of its neighbors, and all channels share the same weights a<sub>ij</sub>. Channels mix only in the encoder, the attention, and the decoder.</li>
+<li><b>The encoder output is both the starting point and the natural frequency.</b> A linear encoder maps the input features to the initial phases X(0), a matrix with one row per node and one column per channel. The natural frequencies are the same matrix: Ω = X(0).</li>
+<li><b>Attention is computed once, from the initial state.</b> a<sub>ij</sub> is scaled dot-product attention between rows i and j of X(0), averaged over heads, and it stays fixed during the integration.</li>
+<li><b>The decoder reads the final phases as plain numbers.</b> A ReLU and a linear layer map X(T) to class scores. The phases are not wrapped to [0, 2π), so the decoder also sees how far each oscillator has travelled.</li>
+</ul>
+<p>A short calculation shows what the frequencies add. Without coupling (K = 0), each node rotates at its own encoded features, and X(T) = (1 + T) X(0), a scaled copy of the encoder output. With coupling, the attention weights of a node sum to one, so the coupling term of each channel lies between −K and K. Both contributions grow at most linearly with T. A node's own term therefore stays comparable to the largest possible influence of its neighbors, however long the integration runs. Diffusion has no such term: a node's own features enter only through x<sub>i</sub>(0), and differences between connected nodes decay over time.</p>
+
+<p><span class="run">Integration time is not depth.</span> The integration time T plays the role that the number of layers plays in a discrete GNN: integrating longer lets information travel farther. But T = 64 is not 64 GCN layers. KuramotoGNN has the same parameters for every T (the encoder, the attention projections, and the decoder), while a 64-layer GCN has 64 weight matrices. The computational cost depends on the solver. Each evaluation of the right-hand side of Equation (2) aggregates over all edges once. Our default solver, RK4 with step size 1, evaluates it four times per unit of time, so T = 64 costs 256 sparse aggregations. Adaptive solvers such as <code>dopri5</code> choose the number of evaluations themselves.</p>
+
+<p><span class="run">Phase versus frequency synchronization.</span> Figure 1 sketches two end states. Under <em>phase synchronization</em>, all oscillators reach the same phase. For node features, this is the extreme of over-smoothing. Under <em>frequency synchronization</em>, the oscillators rotate at a common speed while keeping fixed offsets between their phases, so nodes agree on how fast they move but not on where they are. Distinct natural frequencies rule out exact phase synchronization, because nodes that rotate at different speeds cannot keep identical phases. They also make frequency-synchronized states with distinct offsets possible. They do not guarantee such a state. In the classical Kuramoto model, oscillators lock to a common frequency only when the coupling is strong enough relative to the spread of their natural frequencies [5]. Below that threshold, some of them keep drifting apart.</p>
 
 <figure>
-<svg viewBox="0 0 640 200" role="img" aria-label="Phase synchronization collapses node states; frequency synchronization keeps distinct offsets">
+<svg viewBox="0 0 640 200" role="img" aria-label="Conceptual sketch. Left: with equal natural frequencies, all node phases sit at one point of the unit circle. Right: with distinct, locked frequencies, the nodes sit at different points and rotate together.">
 <g font-family="Times New Roman,serif" font-size="14" fill="currentColor">
-<text x="160" y="190" text-anchor="middle">(a) Equal ω: phase synchronization</text>
-<text x="480" y="190" text-anchor="middle">(b) Distinct ω: frequency synchronization</text>
+<text x="160" y="190" text-anchor="middle">(a) Phase synchronization</text>
+<text x="480" y="190" text-anchor="middle">(b) Frequency synchronization</text>
 </g>
 <g fill="none" stroke="currentColor" stroke-opacity=".4"><circle cx="160" cy="90" r="70"/><circle cx="480" cy="90" r="70"/></g>
 <g fill="#c0533a"><circle cx="226" cy="70" r="7"/><circle cx="229" cy="82" r="7"/><circle cx="230" cy="94" r="7"/><circle cx="227" cy="106" r="7"/></g>
@@ -67,222 +94,278 @@ figure img{display:block;max-width:100%;height:auto;margin:0 auto}
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7d6a"/></marker></defs>
 </svg>
 </figure>
-<p class="cap"><b>Figure 1:</b> Node phases on the unit circle. (a) Diffusion drives all nodes to one phase. (b) Distinct natural frequencies let nodes rotate together while keeping distinct phase offsets.</p>
+<p class="cap"><b>Figure 1:</b> Conceptual sketch, not data. Dots are node phases on the unit circle. (a) All nodes share one phase, the end state that diffusion approaches. (b) Nodes rotate at a common speed (arrow) while keeping distinct phase offsets. This is the state the paper argues for. Distinct natural frequencies permit it when the coupling is strong enough, but they do not guarantee it (Figure 9).</p>
 
-<p>We implemented the full model in PyTorch Geometric (PyG) [3], tested whether its advantage holds up on Cora, CiteSeer, and PubMed, and compared it with the official code and the paper's reported results.</p>
-
-<h2>Building KuramotoGNN in PyG</h2>
-<p><span class="run">High-level API.</span> We added two reusable modules to <code>torch_geometric.contrib</code>. They build on PyG's <code>MessagePassing</code> framework and sparse aggregation utilities, PyTorch's linear layers and automatic differentiation, and the ODE solvers of <code>torchdiffeq</code> [4].</p>
+<p><span class="run">The paper's claim and what we test.</span> The paper argues that frequency synchronization lets KuramotoGNN integrate for a long time without over-smoothing. This argument makes two predictions, which we keep apart in this post:</p>
 <ul>
-<li><code>KuramotoConv(MessagePassing)</code>, in <code>torch_geometric/contrib/nn/conv/kuramoto_conv.py</code>, integrates Equation (2) from t = 0 to T, with ω<sub>i</sub> = x<sub>i</sub>(0) unless you pass your own natural frequencies. <code>method</code> selects the built-in <code>euler</code> or <code>rk4</code> solver or any <code>torchdiffeq</code> method, such as the paper's <code>dopri5</code>, optionally with adjoint gradients.</li>
-<li><code>KuramotoGNN(torch.nn.Module)</code>, in <code>torch_geometric/contrib/nn/models/kuramoto_gnn.py</code>, wraps one <code>KuramotoConv</code> between a linear encoder (X(0) = Ω) and a linear decoder, with optional dropout and, by default, a ReLU before the decoder.</li>
+<li><b>An accuracy prediction.</b> With learned natural frequencies, accuracy should hold up at long integration times, where models with equal frequencies lose it.</li>
+<li><b>A mechanism.</b> The trained dynamics should approach frequency synchronization, and the controls should lose accuracy because their representations become smoother.</li>
 </ul>
-<p>Figure 2 shows the data flow and the PyG feature behind each step.</p>
+<p>Our results support the accuracy prediction on Cora and PubMed but not on CiteSeer. They do not establish the mechanism.</p>
+
+<h2>Implementing KuramotoGNN in PyG</h2>
+<p><span class="run">Two modules.</span> <code>KuramotoConv</code>, in <code>torch_geometric/contrib/nn/conv/kuramoto_conv.py</code>, subclasses PyG's <code>MessagePassing</code> [6] and integrates Equation (2) from X(0) to X(T). <code>KuramotoGNN</code>, in <code>torch_geometric/contrib/nn/models/kuramoto_gnn.py</code>, wraps one <code>KuramotoConv</code> between a linear encoder and a linear decoder, with dropout before each. Figure 2 shows the data flow, and Table 1 maps each term of Equation (2) to the code that computes it.</p>
 <figure><img src="implementation.png" alt="Flow chart. Node features pass through input dropout and a linear encoder to the initial phases X(0). Inside KuramotoConv, X(0) gives the natural frequencies Omega and, with the graph, the attention coefficients a_ij, computed once with edge_updater and torch_geometric.utils.softmax. An ODE solver from t = 0 to T (euler or rk4 built in; dopri5, other methods and the adjoint from torchdiffeq) evaluates dX/dt = Omega + K propagate(adj, X) at each stage, through message() for edge_index inputs or message_and_aggregate() with one sparse matrix product for sparse inputs. The final phases X(T) pass through ReLU, dropout, and a linear decoder to the logits."></figure>
-<p class="cap"><b>Figure 2:</b> Data flow through <code>KuramotoGNN</code> and <code>KuramotoConv</code>. N is the number of nodes, F the number of input features, and C the number of hidden channels.</p>
+<p class="cap"><b>Figure 2:</b> Data flow through <code>KuramotoGNN</code> and <code>KuramotoConv</code>. The attention is computed once per forward pass; the solver evaluates the right-hand side of Equation (2) at every stage, through one of two code paths depending on the graph's format. N is the number of nodes, F the number of input features, and C the number of hidden channels.</p>
 
-<p><span class="run">Attention.</span> As in the paper, a<sub>ij</sub> is scaled dot-product attention, computed once from X(0) and averaged over heads. Attention weights live on edges, so we compute them in PyG's <code>edge_updater</code> hook and normalize them with <code>torch_geometric.utils.softmax</code>:</p>
-<pre><code>def edge_update(self, query_i, key_j, index, edge_index_j, dim_size, size_j):
-    alpha = (query_i * key_j).sum(dim=-1) / math.sqrt(query_i.size(-1))
-    if self.normalize_over == 'source':
-        index, dim_size = edge_index_j, size_j
-    alpha = softmax(alpha, index, num_nodes=dim_size)   # or squareplus
-    return alpha.mean(dim=-1)                           # average heads</code></pre>
-<p>Passing <code>edge_weight</code> uses those weights as the coupling coefficients a<sub>ij</sub> instead of attention, and <code>attention=False</code> without weights gives every edge weight one. Either way, you get the classical Kuramoto model on a (weighted) graph.</p>
-
-<p><span class="run">Efficient coupling.</span> Evaluating sin(x<sub>j</sub> − x<sub>i</sub>) separately on every edge at every solver stage is wasteful. A trigonometric identity helps:</p>
-<div class="eq"><span class="m">sin(x<sub>j</sub> − x<sub>i</sub>) = sin x<sub>j</sub> cos x<sub>i</sub> − cos x<sub>j</sub> sin x<sub>i</sub>,</span><span class="tag">(3)</span></div>
-<p>so the coupling term becomes (A sin X) ⊙ cos X − (A cos X) ⊙ sin X. For sparse adjacency inputs, <code>message_and_aggregate</code> computes it with one sparse-dense matrix product instead of a message per edge:</p>
-<pre><code>def message_and_aggregate(self, adj_t, x, h):
-    if h is not None:  # Mean-field
-        return spmm(adj_t, h)
-    sin_x, cos_x = x.sin(), x.cos()
-    out = spmm(adj_t, torch.cat([sin_x, cos_x], dim=-1))
-    sin_aggr, cos_aggr = out.split(x.size(-1), dim=-1)
-    return sin_aggr * cos_x - cos_aggr * sin_x</code></pre>
-<p>For <code>edge_index</code> inputs, PyG falls back to the per-edge <code>message</code> path, and our tests check that both paths agree.</p>
-
-<p><span class="run">ODE integration.</span> Our built-in RK4 solver uses the 3/8 rule, matching <code>torchdiffeq</code>'s <code>rk4</code> exactly, which keeps the default path free of extra dependencies and compatible with <code>torch.compile</code>. With <code>adjoint=True</code>, gradients come from <code>odeint_adjoint</code>, whose memory does not grow with the number of solver steps. One subtlety: because Ω = X(0) also determines the attention, Ω enters the vector field as a separate node of the autograd graph, so that the gradient through the attention is not counted twice.</p>
-
-<p><span class="run">Reproducing the official code.</span> The official implementation [5] differs from Equation (2) in a few places, and we expose the main differences as opt-in flags (Table 1). Exact reproduction also needs the official query and key initialization (a constant 10<sup>−5</sup>) and a flipped <code>edge_index</code>, since the official code aggregates into <code>edge_index[0]</code>. <code>KuramotoConv</code> does not implement the cosine or Pearson attention of some official dataset settings.</p>
-<table>
-<thead><tr><th>Option</th><th>Effect</th></tr></thead>
+<div class="tbl"><table>
+<thead><tr><th>Term</th><th>Where it is computed</th><th>Shape</th></tr></thead>
 <tbody>
-<tr><td><code>mean_field=True</code></td><td>Mean-field coupling r<sub>i</sub> ⊙ sin(φ<sub>i</sub> − x<sub>i</sub>)</td></tr>
-<tr><td><code>normalization="squareplus"</code></td><td>Squareplus instead of softmax attention (dataset-specific; official setting on Cora)</td></tr>
-<tr><td><code>normalize_over="source"</code></td><td>Normalize attention over each source node's outgoing edges (dataset-specific; official setting on Cora)</td></tr>
-<tr><td><code>detach_omega=True</code></td><td>No gradient through Ω</td></tr>
-<tr><td><code>clamp=True</code> (model)</td><td>Clamp X(0) to [0, π]</td></tr>
+<tr><td>X(0)</td><td><code>KuramotoGNN.encoder</code>, a <code>Linear</code> layer, after input dropout</td><td class="num">[N, C]</td></tr>
+<tr><td>Ω</td><td><code>omega = x if omega is None else omega</code> in <code>KuramotoConv.forward</code></td><td class="num">[N, C]</td></tr>
+<tr><td>a<sub>ij</sub></td><td><code>lin_query</code> and <code>lin_key</code>, then <code>edge_updater</code> → <code>edge_update</code>, once per forward pass</td><td class="num">[N, H, d] → [E, H] → [E]</td></tr>
+<tr><td>Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>)</td><td><code>propagate</code> → <code>message</code> for <code>edge_index</code>; <code>message_and_aggregate</code> for sparse matrices</td><td class="num">[E, C] → [N, C]</td></tr>
+<tr><td>ω<sub>i</sub> + K · coupling</td><td>the <code>vector_field</code> closure in <code>forward</code></td><td class="num">[N, C]</td></tr>
+<tr><td>X(T)</td><td><code>_integrate</code>: a built-in Euler or RK4 loop, or <code>torchdiffeq</code>'s <code>odeint</code> or <code>odeint_adjoint</code></td><td class="num">[N, C]</td></tr>
+<tr><td>Class scores</td><td>ReLU, dropout, and <code>KuramotoGNN.decoder</code></td><td class="num">[N, classes]</td></tr>
 </tbody>
-</table>
-<p class="cap"><b>Table 1:</b> Options for reproducing the official implementation.</p>
-<p>In the mean-field formulation, r<sub>i</sub> = |Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup>| and φ<sub>i</sub> = Σ<sub>j</sub> a<sub>ij</sub> x<sub>j</sub>, so the coupling is not differentiable where Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup> vanishes. A flaky gradient test led us to find and document this. The default coupling of Equation (2) is smooth everywhere.</p>
+</table></div>
+<p class="cap"><b>Table 1:</b> Where each term of Equation (2) is computed. H is the number of attention heads, d = <code>attention_channels</code> / H the number of channels per head, and E the number of edges, including the self-loops that the layer adds.</p>
 
-<p><span class="run">Installation.</span> Our modules are not in a PyG release yet, so install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then PyG from our branch:</p>
+<p><span class="run">Which end of an edge is which.</span> Equation (2) sums over the neighbors j of each node i, so the code must fix which end of an edge plays which role. With PyG's default <code>flow="source_to_target"</code>, column k of <code>edge_index</code> is an edge from the source j = <code>edge_index[0, k]</code> to the target i = <code>edge_index[1, k]</code>, and messages are summed at the target. An argument whose name ends in <code>_i</code> or <code>_j</code>, such as <code>query_i</code> or <code>x_j</code>, is gathered from the node tensor of the same name at each edge's target or source, giving one row per edge. The attention follows the same convention. The argument <code>index</code> holds each edge's target, so the softmax groups edges by target node, and the coefficients of node i sum to one over its incoming edges.</p>
+<p><span class="run">Sparse layout and self-loops.</span> For sparse adjacency matrices, PyG uses a transposed layout: entry (i, j) of <code>adj_t</code> holds a<sub>ij</sub>, so row i lists node i's sources. The product of <code>adj_t</code> with the node features then computes Σ<sub>j</sub> a<sub>ij</sub> x<sub>j</sub> for every node at once. <code>ToSparseTensor</code> produces this layout. The layer also adds a self-loop to every node. A self-loop contributes sin(x<sub>i</sub> − x<sub>i</sub>) = 0 to the coupling, but it takes a share of the softmax, so attention can use it to weaken a node's coupling to its neighbors.</p>
+
+<p><span class="run">Attention.</span> Attention weights live on edges, so the layer computes them in PyG's <code>edge_updater</code> hook. Like <code>propagate</code>, it gathers node tensors onto edges, but it returns one value per edge instead of aggregating. The excerpt shows the default path: dot-product scores, a softmax over each target's incoming edges, and an average over heads.</p>
+<p class="codelabel">Excerpt of kuramoto_conv.py · annotations and compatibility branches omitted</p>
+<pre><code># KuramotoConv.forward(): x holds X(0), shape [N, C].
+H, C = self.heads, self.attention_channels // self.heads  # this C is d
+query = self.lin_query(x).view(-1, H, C)  # [N, H, d]
+key = self.lin_key(x).view(-1, H, C)      # [N, H, d]
+alpha = self.edge_updater(edge_index, query=query, key=key)  # [E]
+
+# KuramotoConv.edge_update(), called by edge_updater():
+def edge_update(self, query_i, key_j, index, edge_index_j, dim_size, size_j):
+    # query_i, key_j: [E, H, d], gathered at each edge's target and source.
+    alpha = (query_i * key_j).sum(dim=-1) / math.sqrt(query_i.size(-1))
+    alpha = softmax(alpha, index, num_nodes=dim_size)  # Per target: sum 1.
+    return alpha.mean(dim=-1)  # Average over heads: [E].</code></pre>
+<p>The coefficients are computed once per forward pass and reused at every solver stage, so attention costs the same at T = 64 as at T = 1. <code>edge_index_j</code> and <code>size_j</code> serve a compatibility option described below. With <code>normalize_over="source"</code>, they replace <code>index</code> and <code>dim_size</code>, so the coefficients sum to one over each node's <em>outgoing</em> edges instead. With <code>normalization="squareplus"</code>, the exponential of the softmax is replaced by squareplus, (s + √(s² + 4))/2. Passing <code>edge_weight</code>, or setting <code>attention=False</code>, skips attention altogether and uses the given weights (or ones) as a<sub>ij</sub>.</p>
+
+<p><span class="run">Coupling with one sparse product.</span> For <code>edge_index</code> inputs, <code>message</code> follows Equation (2) literally. It computes a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>) for every edge and channel, and PyG sums the messages at each target. This materializes an E × C tensor at every evaluation. For sparse inputs, the layer avoids it with the identity</p>
+<div class="eq"><span class="m">sin(x<sub>j</sub> − x<sub>i</sub>) = sin x<sub>j</sub> cos x<sub>i</sub> − cos x<sub>j</sub> sin x<sub>i</sub>.</span><span class="tag">(3)</span></div>
+<p>The factors cos x<sub>i</sub> and sin x<sub>i</sub> do not depend on j, so they move out of the sum over neighbors:</p>
+<div class="eq"><span class="m">Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>) = cos x<sub>i</sub> ⊙ Σ<sub>j</sub> a<sub>ij</sub> sin x<sub>j</sub> − sin x<sub>i</sub> ⊙ Σ<sub>j</sub> a<sub>ij</sub> cos x<sub>j</sub>,</span><span class="tag">(4)</span></div>
+<p>where ⊙ is the elementwise product. In matrix form, with A the matrix of coefficients a<sub>ij</sub>, the coupling of all nodes is cos X ⊙ (A sin X) − sin X ⊙ (A cos X). Both neighbor sums multiply the same sparse matrix A by a dense N × C matrix. Concatenating sin X and cos X along the channels turns them into a single sparse-dense product with 2C columns, and everything after it is elementwise:</p>
+<p class="codelabel">Excerpt of kuramoto_conv.py · annotations and mean-field branches omitted</p>
+<pre><code># KuramotoConv.message(), the per-edge path for edge_index inputs:
+def message(self, x_i, x_j, h_j, edge_weight):
+    out = torch.sin(x_j - x_i)  # [E, C]
+    return out if edge_weight is None else edge_weight.view(-1, 1) * out
+
+# KuramotoConv.message_and_aggregate(), the path for sparse inputs:
+def message_and_aggregate(self, adj_t, x, h):
+    sin_x, cos_x = x.sin(), x.cos()                       # [N, C] each
+    out = spmm(adj_t, torch.cat([sin_x, cos_x], dim=-1))  # [N, 2C]
+    sin_aggr, cos_aggr = out.split(x.size(-1), dim=-1)    # A sin X, A cos X
+    return sin_aggr * cos_x - cos_aggr * sin_x            # [N, C]</code></pre>
+<p>The arguments <code>h</code> and <code>h_j</code> carry the mean-field option described below and are <code>None</code> by default. PyG calls <code>message_and_aggregate</code> automatically when the graph is a sparse matrix, so the identity needs no change to the solver. Our tests check that both paths compute the same vector field. For <code>torch.sparse</code> inputs, the layer sorts the edges into CSR order once per forward pass and builds a fresh CSR tensor at every evaluation. Reusing one tensor across all solver stages would make PyTorch sum sparse gradients, which it does not support on CPUs without MKL. Whether the sparse path is cheaper depends on the backend. On Cora it saved memory but took longer (see Practical limits).</p>
+
+<p><span class="run">Integration.</span> For <code>method="euler"</code> or <code>"rk4"</code>, the layer integrates with a built-in loop of fixed steps and shortens the last step to end exactly at T. Our RK4 is the 3/8-rule variant that <code>torchdiffeq</code> calls <code>rk4</code>, so the two give the same results. The built-in loop keeps the default path free of extra dependencies and compatible with <code>torch.compile</code>, which our tests check. Any other method, such as the paper's adaptive <code>dopri5</code>, goes to <code>torchdiffeq</code> [7], with tolerances passed through <code>solver_kwargs</code>.</p>
+
+<p><span class="run">Why both gradient paths matter.</span> Because Ω = X(0), the encoder output affects X(T) in three ways: as the initial state, as the natural frequencies, and through the attention computed from it. To train the model that Equation (2) defines, the encoder must receive the gradient along all three. Ordinary backpropagation through the solver handles this automatically, because autograd records every solver operation.</p>
+<p><span class="run">Avoiding a double count in the adjoint method.</span> The adjoint method (<code>adjoint=True</code>) saves memory by not storing the solver's intermediate states. Instead, it solves a second ODE backward in time and returns separate gradients for the initial state and for each tensor that the vector field uses, here a<sub>ij</sub> and Ω. Autograd then carries those gradients back to the encoder. If Ω were the very tensor X(0), the gradient returned for Ω would already include the path through a<sub>ij</sub>, since a<sub>ij</sub> was computed from X(0), and autograd would add that path a second time. The layer therefore hands the vector field a view of Ω, <code>omega.view_as(omega)</code>. The view is a new node in the autograd graph through which only the direct path runs, so each path is counted once. A unit test checks that adjoint and ordinary gradients agree.</p>
+
+<p><span class="run">Defaults and compatibility options.</span> The defaults implement Equation (2) as the paper states it, and the explanations above describe them. The official implementation [3] differs in five settings. We expose each as an opt-in flag (Table 2), so that users can reproduce the released code or study one difference at a time.</p>
+<div class="tbl"><table>
+<thead><tr><th>Setting</th><th>Default: Equation (2)</th><th>Option matching the released code</th><th>Δ accuracy</th></tr></thead>
+<tbody>
+<tr><td>Coupling</td><td>Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>)</td><td><code>mean_field=True</code>: r<sub>i</sub> ⊙ sin(φ<sub>i</sub> − x<sub>i</sub>)</td><td class="num">−0.15</td></tr>
+<tr><td>Attention normalization</td><td>softmax</td><td><code>normalization="squareplus"</code></td><td class="num">−0.05</td></tr>
+<tr><td>Normalization group</td><td>each target's incoming edges</td><td><code>normalize_over="source"</code>: each source's outgoing edges</td><td class="num">−4.54</td></tr>
+<tr><td>Gradient through Ω</td><td>yes</td><td><code>detach_omega=True</code>: none</td><td class="num">+0.38</td></tr>
+<tr><td>Initial phases</td><td>unconstrained</td><td><code>clamp=True</code> (in <code>KuramotoGNN</code>): X(0) clamped to [0, π]</td><td class="num">−0.14</td></tr>
+</tbody>
+</table></div>
+<p class="cap"><b>Table 2:</b> Of the five settings, only normalization over source nodes changes Cora accuracy by more than half a point when switched alone. Δ accuracy is the mean change in test accuracy (percentage points) over the 10 splits of the official Cora setup when only that setting is switched from the default (Figure 4b). The settings interact: switching all five together costs 1.08 points, less than source normalization alone. In the mean-field coupling, r<sub>i</sub> = |Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup>| and φ<sub>i</sub> = Σ<sub>j</sub> a<sub>ij</sub> x<sub>j</sub>.</p>
+<p>The mean-field coupling equals Equation (2) only when φ<sub>i</sub> is the angle of Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup>. The released code uses the weighted mean of the neighbors' phases instead, which agrees with that angle only when the phases are close. The mean-field form is also not differentiable where the sum vanishes, which a flaky gradient test led us to find. The default coupling is smooth everywhere.</p>
+<p><span class="run">What is not supported.</span> Exact agreement with the official code needs two more steps, which users perform outside the layer. First, the query and key weights must be initialized to the constant 10<sup>−5</sup>. Second, on directed graphs, users must pass <code>edge_index.flip(0)</code>, since the official code aggregates into <code>edge_index[0]</code>; on undirected graphs, flipping only reorders the edges. Some official dataset settings also use features that our modules do not implement:</p>
+<ul>
+<li>cosine-similarity attention (the official PubMed setting) and Pearson-correlation attention (Amazon Photo);</li>
+<li>on ogbn-arxiv, batch normalization after the encoder and early stopping of the integration at test time (which evaluates intermediate times up to 3T);</li>
+<li>in every official setting, a guard that aborts the integration after 10,000 evaluations of the vector field.</li>
+</ul>
+<p>We verified agreement with the official code only for the Cora configuration of Table 3.</p>
+
+<h2>Using the modules</h2>
+<p><span class="run">Installation.</span> The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then PyG from our branch:</p>
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn
-pip install -e .          # PyG including KuramotoConv and KuramotoGNN
-pip install scipy         # reads the Planetoid files of Cora
-pip install torchdiffeq   # optional: adaptive solvers (e.g., dopri5), adjoint
+pip install -e .          # PyG, including KuramotoConv and KuramotoGNN
+pip install scipy         # needed to read the Planetoid files of Cora
+pip install torchdiffeq   # optional: dopri5 and other solvers, adjoint
 
-# Train KuramotoGNN on Cora with the setup of Figure 3:
+# Train KuramotoGNN on Cora with the setup of Figure 5:
 python examples/contrib/kuramoto_gnn.py --dataset Cora</code></pre>
-<p>The script prints the loss and accuracies every epoch and reports the test accuracy at the epoch with the best validation accuracy. It fixes no random seed, so results vary by about a point between runs. <code>--sparse</code> uses a sparse CSR adjacency matrix instead of <code>edge_index</code>, which saves memory on small graphs like Cora but not on large ones (see Practical notes). The comparison with the official code (Figure 4) is in <code>benchmark/kuramoto_gnn</code> on the <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn"><code>kuramoto-gnn-comparison</code></a> branch.</p>
+<p>The example script trains for 200 epochs, prints the loss and accuracies every epoch, and reports the test accuracy at the epoch with the best validation accuracy. It fixes no random seed, so results vary by about a point between runs.</p>
 
-<p><span class="run">Usage.</span> Both modules work directly on PyG graphs:</p>
-<pre><code>import torch
-import torch_geometric.transforms as T
-from torch_geometric.contrib.nn.conv import KuramotoConv
+<p><span class="run">Node classification.</span> <code>KuramotoGNN</code> takes a PyG graph's node features and <code>edge_index</code> and returns one row of class scores (logits) per node:</p>
+<p class="codelabel">Runnable example</p>
+<pre><code>import torch_geometric.transforms as T
 from torch_geometric.contrib.nn.models import KuramotoGNN
 from torch_geometric.datasets import Planetoid
 
 dataset = Planetoid("data/Planetoid", "Cora",
                     transform=T.NormalizeFeatures())
-data = dataset[0]
+data = dataset[0]  # x: [2708, 1433], edge_index: [2, 10556]
 
-# Full model: encoder, Kuramoto dynamics, and decoder.
-model = KuramotoGNN(dataset.num_features, hidden_channels=64,
-                    out_channels=dataset.num_classes,
-                    coupling=1.0, time=8.0, heads=8)
-out = model(data.x, data.edge_index)  # Logits of shape [2708, 7].
+model = KuramotoGNN(
+    in_channels=dataset.num_features,  # F = 1433 word features
+    hidden_channels=64,                # C oscillators per node
+    out_channels=dataset.num_classes,  # 7 topics
+    coupling=1.0,                      # K in Equation (2)
+    time=8.0,                          # integration time T
+    heads=8,                           # passed on to KuramotoConv
+    input_dropout=0.5,                 # dropout before the encoder
+    dropout=0.5,                       # dropout before the decoder
+)
+logits = model(data.x, data.edge_index)  # [2708, 7]</code></pre>
+<p><code>KuramotoGNN</code> passes every argument it does not use itself, such as <code>heads</code>, <code>method</code>, or <code>adjoint</code>, on to <code>KuramotoConv</code>. For example, adding <code>method="dopri5", adjoint=True</code> switches to the paper's adaptive solver, with memory that does not grow with the number of solver steps (this requires <code>torchdiffeq</code>). The model trains like any PyTorch module, and the example script contains the full training loop.</p>
 
-# A single layer that integrates phases X(0) to X(T).
-conv = KuramotoConv(in_channels=64, coupling=1.0, time=8.0,
-                    method="rk4", heads=8)
-x0 = torch.rand(data.num_nodes, 64)
-x_T = conv(x0, data.edge_index)  # Shape [2708, 64].</code></pre>
-<p><span class="run">Customizing the dynamics.</span> The arguments of <code>KuramotoConv</code> set the solver, the natural frequencies, and the coupling weights:</p>
+<p><span class="run">Oscillator simulation.</span> Without attention, <code>KuramotoConv</code> integrates the classical Kuramoto model on any graph, with natural frequencies and coupling weights that you supply. Gradients flow through the solver to both, so the layer doubles as a differentiable simulator:</p>
+<p class="codelabel">Runnable example</p>
 <pre><code>import torch
-import torch_geometric.transforms as T
 from torch_geometric.contrib.nn.conv import KuramotoConv
-from torch_geometric.datasets import Planetoid
+from torch_geometric.datasets import KarateClub
 
-data = Planetoid("data/Planetoid", "Cora")[0]
-x0 = torch.rand(data.num_nodes, 64)
+edge_index = KarateClub()[0].edge_index  # [2, 156]: 78 edges, both ways
+num_nodes = 34
 
-# Adaptive dopri5 steps (as in the paper) with adjoint gradients, whose
-# memory does not grow with the number of steps (requires torchdiffeq):
-conv = KuramotoConv(64, time=16.0, method="dopri5", adjoint=True,
-                    solver_kwargs=dict(rtol=1e-4, atol=1e-6))
-x_T = conv(x0, data.edge_index)
+# The classical Kuramoto model: one phase per node, no attention weights.
+conv = KuramotoConv(in_channels=1, coupling=0.5, time=20.0,
+                    step_size=0.1, attention=False)
 
-# Natural frequencies from another source instead of Ω = X(0):
-omega = torch.nn.Linear(64, 64)(x0)
-x_T = conv(x0, data.edge_index, omega=omega)
+torch.manual_seed(0)
+x0 = 2 * torch.pi * torch.rand(num_nodes, 1)  # Initial phases X(0): [34, 1]
+omega = torch.randn(num_nodes, 1)             # Natural frequencies: [34, 1]
+weight = torch.ones(edge_index.size(1), requires_grad=True)  # a_ij: [156]
 
-# The classical Kuramoto model: unit coupling weights instead of
-# attention, here on a sparse CSR adjacency matrix (PyG's transposed layout):
-adj_t = T.ToSparseTensor(layout=torch.sparse_csr)(data.clone()).adj_t
-conv = KuramotoConv(64, coupling=0.5, time=4.0, attention=False)
-x_T = conv(x0, adj_t)  # Shape [2708, 64].</code></pre>
+x_T = conv(x0, edge_index, edge_weight=weight, omega=omega)  # [34, 1]
 
-<h2>How well does it work?</h2>
-<p><span class="run">Node classification on Cora.</span> Cora is a citation network of 2,708 papers in 7 topics, and the task is to predict each paper's topic from its words and citations. On the standard Planetoid split [6] (140 training, 500 validation, and 1,000 test nodes), we ran KuramotoGNN with 64 hidden channels, 8 heads, K = 1, T = 8, and RK4 with step size 1. We report test accuracy at the epoch with the best validation accuracy. The GCN [7] and GAT [8] baselines share the training setup and model selection (Figure 3), and <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/public_split.py"><code>public_split.py</code></a> reproduces all these runs.</p>
-<figure><img src="baselines.png" alt="Dot chart of test accuracy on the Cora public split, three seeds per model. GCN with 16 hidden channels: 82.4 plus or minus 0.8. GCN with 64 hidden channels: 82.5 plus or minus 0.8. GAT: 83.0 plus or minus 0.6. KuramotoGNN at T = 8: 81.4 plus or minus 0.6."></figure>
-<p class="cap"><b>Figure 3:</b> Test accuracy on the Cora public split for seeds 0–2 (open circles), with mean ± sample std. All models train for 200 epochs on row-normalized features with Adam and weight decay 5 × 10<sup>−4</sup> on all parameters (Kipf and Welling [7] regularize only the first layer). KuramotoGNN and GCN use learning rate 0.01 and dropout 0.5; GAT uses those of PyG's <code>examples/gat.py</code> (0.005 and 0.6).</p>
-<p>Our untuned KuramotoGNN trails GCN by about a point, even with GCN's hidden size matched to 64, and GAT by 1.6 points. That is unsurprising. On Cora, a node's own neighborhood carries most of the signal, which favors shallow models, and T = 8 is too short to test the paper's claim about long integration times (we test it below). Training takes 0.4–0.8 s per epoch on a laptop CPU and 0.04 s on a slice of an NVIDIA A30 GPU.</p>
-
-<p><span class="run">Matching the official implementation.</span> We also ran the official code [5] alongside ours under its own Cora setup: the largest connected component, 10 random splits with 20 labeled nodes per class (drawn as in its <code>run_GNN.py</code>), 16 hidden channels, the other hyperparameters stored in its <code>best_params.py</code>, and <code>dopri5</code>. That file does not store KuramotoGNN's integration time and coupling strength, so we picked T = 8 and K = 0.9 from the official sweep. Given the same weights, the two produce the same logits up to 1.5 × 10<sup>−5</sup>, and <code>dopri5</code> takes identical steps. With the official options, our accuracy is within 0.31 points of the official code on every split (80.54 ± 1.49% versus 80.56 ± 1.50%; Figure 4a). Our default, the paper's equation, is more accurate on all 10 splits (81.61 ± 1.58%).</p>
-<p>To see which of the five differing settings matters, we switched them from the paper's choice to the official one, one at a time (Figure 4b). Normalizing attention over source nodes produced by far the largest drop (4.5 points on average, lower on every split) and made <code>dopri5</code> about ten times slower. In separate solver experiments, it also made training much more sensitive to the step size (see Practical notes). Each other setting changed accuracy by less than 0.4 points on average. Neither experiment varies T, so both test faithfulness, not resistance to over-smoothing.</p>
-<figure><img src="official.png" alt="Two panels. Left: scatter of per-split test accuracy of PyG against the official code for 10 splits; PyG with the official options lies on the diagonal, and PyG with the paper equation lies above it on every split. Right: per-split and mean change in test accuracy from the paper equation when changing official settings; mean-field coupling, squareplus, clamping and detaching Omega change it by less than 0.4 points on average, normalization over sources lowers it by 4.54 points on all 10 splits, and the official options lower it by 2.69 points with exact coupling and 1.08 points with mean-field coupling."></figure>
-<p class="cap"><b>Figure 4:</b> Comparison with the official code under the official Cora setup. (a) Test accuracy per split. (b) Change in test accuracy from the paper equation, per split (dots) and on average (bars and numbers), when switching to official settings one at a time (top five) or all at once (bottom two). All configurations share splits, initializations, and dropout masks. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/README.md#results">per-split results</a> and the <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md">ablation</a> are on the <code>kuramoto-gnn-comparison</code> branch.</p>
-
-<h2>Does it resist over-smoothing?</h2>
-<p><span class="run">Long integration times.</span> To test the paper's claim, we trained the model of Figure 3 for T = 1 to 64 and compared it with two controls that each change one thing. The first sets all natural frequencies to zero. This removes heterogeneous natural frequencies, which lets us test their contribution to accuracy at long integration times. The second replaces the Kuramoto coupling with attention-based diffusion (Equation (1), GRAND-l [2]) but keeps the attention, solver, and settings. We also stacked 2 to 64 GCN layers with 64 hidden channels, and ran two deep GNNs from PyG that are designed against over-smoothing with the same depths: GCNII [9], which feeds the input into every layer and keeps each layer close to the identity, and the Anti-Symmetric DGN [10].</p>
-<p>We measure over-smoothing at the decoder input in two ways. The Dirichlet energy [11] measures how much neighboring nodes differ, and we divide it by the squared norm to remove scale. The mean average distance (MAD) [12] averages the cosine distance over all node pairs. Both approach zero as node representations become indistinguishable (Figure 5).</p>
-<figure><img src="oversmoothing.png" alt="Three panels versus integration time T or number of layers L, from 1 to 64 on a log scale: test accuracy, Dirichlet energy, and MAD. KuramotoGNN with learned frequencies stays near 81% from T = 4 to 64; with zero frequencies and with diffusion, accuracy falls to about 75%; GCN falls to about 24% beyond 8 layers, with MAD near zero; GCNII rises to about 84% at 64 layers, and the Anti-Symmetric DGN stays between 77% and 80%."></figure>
-<p class="cap"><b>Figure 5:</b> Test accuracy, Dirichlet energy, and MAD of the decoder input versus integration time T (KuramotoGNN, diffusion) or number of layers L (GCN, GCNII with α = 0.1 and θ = 0.5, and the Anti-Symmetric DGN, which takes L steps with one shared layer) on the Cora public split (mean over 3 seeds; bands span the range over seeds).</p>
-<p>With learned natural frequencies, accuracy stays within a point of its best from T = 4 to 64 (80.9 ± 0.2% at T = 64). Both equal-frequency models lose 6–7 points over that range, ending at 74.1 ± 0.8% with zero frequencies and 75.5 ± 2.0% with diffusion. The two track each other closely at every T, as the paper's analysis predicts: diffusion is the linearization of the equal-frequency Kuramoto model near synchronization. GCN collapses beyond 4 layers (24.4 ± 7.7% at 64 layers), and from 16 layers on, its representations are almost parallel (MAD ≤ 0.04). The two deep baselines do not collapse: the Anti-Symmetric DGN stays between 77% and 80%, and GCNII even improves with depth, to 84.3 ± 0.4% at 64 layers, ahead of KuramotoGNN.</p>
-<p>Two caveats keep this from being a clean measurement of over-smoothing. First, deep GCNs also fail to fit the training nodes (training loss about 1.8, close to that of uniform predictions), so their collapse mixes over-smoothing with a training problem. Second, our measures do not show the equal-frequency models getting smoother: their MAD grows with T, while their training loss rises from 0.23–0.25 at T ≤ 4 to 0.40–0.43 at T = 64. On Cora, then, distinct frequencies improve accuracy and the fit to the training nodes without measurably changing how smooth the representations are.</p>
-<p><span class="run">Other datasets.</span> We repeated the study with the same protocol on two more citation networks with Planetoid splits [6] (Figure 6): CiteSeer, with 3,327 papers in 6 topics, and PubMed, with 19,717 papers on diabetes in 3 classes. On CiteSeer, the Cora result does not carry over: all three ODE models stay within about two points of their best accuracy up to T = 64 (69.4% with learned frequencies, 69.6% with zero frequencies, and 68.9% with diffusion at T = 64), so distinct natural frequencies bring no advantage there. GCN again collapses (21.1% at 64 layers), and GCNII again improves with depth (71.1%). On PubMed, the Cora result returns. Up to T = 4, the three ODE models are within a point of each other. From T = 8 on, KuramotoGNN stays at about 79%, while the two equal-frequency controls fall further behind as T grows: by 4–5 points at T = 32 and about 7 points at T = 64 (71.8% and 71.7%, versus 78.9%). As on Cora, they do not get smoother by our measures while they lose accuracy. GCNII is again at its best at 64 layers (79.7%).</p>
-<figure><img src="oversmoothing_citeseer.png" alt="Three panels for CiteSeer versus T or L from 1 to 64: test accuracy, Dirichlet energy, and MAD. KuramotoGNN with learned and with zero frequencies and diffusion all stay between about 68% and 71%; GCN falls to about 21% from 16 layers on, with MAD near zero; GCNII rises from 65% to 71%; the Anti-Symmetric DGN falls slowly from 68% to 63%."><img src="oversmoothing_pubmed.png" alt="The same three panels for PubMed. KuramotoGNN with learned frequencies stays at about 79% up to T = 64, while zero frequencies and diffusion fall to about 77% at T = 8 and 16, 74–75% at T = 32 and 72% at T = 64; GCN falls to about 39% from 16 layers on, with MAD near zero; GCNII stays between 77% and 80%; the Anti-Symmetric DGN stays near 77%."></figure>
-<p class="cap"><b>Figure 6:</b> The study of Figure 5 on CiteSeer (top) and PubMed (bottom), with the same models, protocol, and seeds.</p>
-
-<p><span class="run">Visualizing the representations.</span> Figure 7 projects the decoder inputs of a shallow and a deep version of each model to two dimensions with t-SNE. The shallow models form separate class clusters. The 64-layer GCN smears the classes together along thin filaments, as its representations are nearly parallel (MAD 0.08). At T = 64, both KuramotoGNN variants still group nodes by class, with or without distinct natural frequencies. This fits the second caveat: the zero-frequency model loses accuracy without its representations collapsing.</p>
-<figure><img src="embedding.png" alt="Six scatter plots in two rows, nodes colored by their seven classes. Top row, shallow models: GCN with 2 layers, and KuramotoGNN with zero and with learned frequencies at T = 4; in each, the classes form separate clusters. Bottom row, deep models: the 64-layer GCN places nodes along thin curved filaments with all classes mixed, while both KuramotoGNNs at T = 64 still form clusters of mostly one class each."></figure>
-<p class="cap"><b>Figure 7:</b> t-SNE embeddings of the decoder input of all 2,708 Cora nodes, colored by class, for a shallow (top) and a deep (bottom) version of each model. Each is trained with seed 0 and the setup of Figure 3 and keeps the weights of its best-validation epoch; the titles give that epoch's test accuracy and MAD. Like MAD, t-SNE uses the cosine distance; it preserves neighborhoods, not distances between clusters. These single CPU runs differ from the seed-0 runs of Figure 5 by up to 1.4 points (7 points for the 64-layer GCN, which fails to train in both).</p>
-
-<p><span class="run">What do the trained dynamics look like?</span> We trained KuramotoGNN with learned and with zero natural frequencies at T = 16 (seed 0; 81.1% and 78.7% test accuracy) and recorded the phases at every solver step (Figures 8 and 9).</p>
-<ul>
-<li><b>Zero frequencies.</b> The dynamics come to rest: by T = 16, the spread of phase velocities across nodes falls to 9% of its initial value. Yet the phases do not collapse to one value. Neighbors align (the Dirichlet energy falls by 43%), while the spread of phases across all nodes roughly doubles.</li>
-<li><b>Learned frequencies.</b> The phases never settle. They drift apart almost linearly, reaching 11.5 times their initial spread at T = 16, and the phase velocities keep 70% of their initial spread. With K = 1, the coupling is too weak to lock the natural frequencies together. Neighbors still align relative to the overall spread (the Dirichlet energy falls by 56%).</li>
-</ul>
-<p>So within T = 16, the trained model does not reach the frequency synchronization of Figure 1(b). Its distinct frequencies instead keep the representations moving apart, consistent with its accuracy holding up at long integration times.</p>
-<figure><img src="synchronization.png" alt="Three line charts over time t from 0 to 16. Spread of phases: grows linearly to about 11.5 with learned frequencies, and to about 1.9 with zero frequencies. Spread of phase velocities: falls slowly to 0.70 with learned frequencies, and quickly to 0.09 with zero frequencies. Dirichlet energy of phases: falls from about 0.17 to 0.08 with learned and to 0.10 with zero frequencies."></figure>
-<p class="cap"><b>Figure 8:</b> Phase dynamics of trained KuramotoGNNs on Cora (T = 16, RK4 with step size 1, as in training), averaged over the 64 channels. Left: spread (standard deviation) of the phases across nodes relative to t = 0, which would vanish under phase synchronization. Middle: spread of the phase velocities relative to the first step, which would vanish under frequency synchronization. Right: Dirichlet energy of the phases.</p>
-<figure><img src="synchronization.gif" alt="Animation of one channel's phases over time, minus their mean, one row of dots per class. With learned frequencies, the dots spread apart steadily; with zero frequencies, they move at first and then nearly stop."></figure>
-<p class="cap"><b>Figure 9:</b> Phases of one channel over time, minus their mean, one row per class (dots jittered vertically), for learned (left) and zero (right) natural frequencies. Each panel shows the channel with the largest initial spread on one horizontal scale for all t; the two panels' scales differ. For smoother motion, the animation uses step size 0.25, which gives the same test accuracy as the trained step size of 1.</p>
-
-<h2>Did we reproduce the paper?</h2>
-<p>Table 2 collects what we compared against the official code and against the numbers the paper reports. On Cora, we ran the official code ourselves, on the same splits as our implementation. The table also covers two more of the paper's benchmarks. Texas, Wisconsin, and Cornell are small graphs of university web pages from WebKB (183–251 pages in 5 classes; we use the 10 splits of Pei et al. [13]). Unlike in citation networks, linked pages there usually belong to different classes, a property called heterophily. ogbn-arxiv, from the Open Graph Benchmark [14], is a citation network of 169,343 arXiv computer science papers in 40 subject areas, split by publication year: papers up to 2017 for training, from 2018 for validation, and from 2019 onward for testing.</p>
-<table>
-<thead><tr><th>Comparison</th><th>Paper</th><th>Official code</th><th>Ours</th></tr></thead>
-<tbody>
-<tr><td>Cora logits with shared weights</td><td></td><td colspan="2">agree to 1.5 × 10<sup>−5</sup>; identical <code>dopri5</code> steps</td></tr>
-<tr><td>Cora, T = 8, K = 0.9 (paper's Table 5)</td><td>82.77 ± 1.29</td><td>80.56 ± 1.50</td><td>80.54 ± 1.49</td></tr>
-<tr><td>Cora, T = 12, K = 1 (paper's Tables 1 and 5)</td><td>85.18 ± 1.35</td><td>81.26 ± 1.37</td><td>81.39 ± 1.38</td></tr>
-<tr><td>Texas / Wisconsin / Cornell (paper's Table 8)</td><td>85.4 / 87.6 / 77.5</td><td></td><td>81.1 / 85.3 / 73.2</td></tr>
-<tr><td>ogbn-arxiv, T = 8 (paper's Table 9)</td><td>69.87 ± 0.2</td><td></td><td>65.93 ± 0.97</td></tr>
-<tr><td>Accuracy kept at long integration times</td><td>Cora, CiteSeer</td><td></td><td>Cora: yes; CiteSeer: yes, but also without distinct frequencies; PubMed: yes, about 7 points ahead of the controls at T = 64</td></tr>
-<tr><td>Frequency synchronization of the trained model</td><td>argued</td><td></td><td>not reached by T = 16</td></tr>
-</tbody>
-</table>
-<p class="cap"><b>Table 2:</b> Test accuracy (%) as mean ± std over 10 splits. On Cora, "ours" uses the official options at T = 8 and the paper equation at T = 12; on WebKB, it uses the official options with the largest integration time and coupling of the official sweep (T = 0.01, K = 0.5), since the paper does not report the ones it chose. On ogbn-arxiv, it uses the official options, over 3 seeds on the official split; we did not run the official code there.</p>
-<p>Our implementation reproduces the official code: given the same weights, the two compute the same thing, and trained from the same initialization, they reach the same accuracy within a third of a point on every split. Neither reaches the Cora accuracy the paper reports. At the paper's setting, T = 12 and K = 1, the official code reaches 81.3% in our runs, 3.9 points below the reported 85.2%, about nine times the standard error of our 10-split mean. On the WebKB graphs, we land 2–4 points below the paper, within one standard deviation. At the integration time we used there (T = 0.01), though, the phases barely move, so every variant of our model that we ran performs about like a 2-layer MLP that ignores the graph (82.4%, 85.1%, and 73.5%). On ogbn-arxiv, we land 3.9 points below the paper with the official options (65.9% versus 69.9%; 66.9% with the paper equation), and below a 2-layer GCN of the same width trained for 500 epochs (68.6%; a 2-layer MLP reaches 52.9%). Our model was still improving at the last of the official 100 epochs, and it lacks three of the official settings (batch normalization after the encoder, the initialization of the attention weights, and early stopping of the integration).</p>
-<p>Four differences between the paper, the released code, and our setup may explain part of this gap:</p>
-<ul>
-<li><b>The released code integrates a variant of Equation (2).</b> It differs in the five settings of Table 1. The paper's appendix derives the mean-field coupling K r<sub>i</sub> sin(φ<sub>i</sub> − x<sub>i</sub>) from Equation (2) and defines φ<sub>i</sub> as the weighted mean of the neighbors' phases. The two are equal exactly when φ<sub>i</sub> is the angle of Σ<sub>j</sub> a<sub>ij</sub> e<sup>ιx<sub>j</sub></sup>, so with the weighted mean, they agree only when neighboring phases are close. The code also uses squareplus rather than softmax attention, normalizes it over source rather than target nodes, clamps X(0), and detaches Ω. Together, these settings cost about a point on Cora (Figure 4b).</li>
-<li><b>The stored hyperparameters differ from the reported ones.</b> For Cora, <code>best_params.py</code> stores T = 18.29, the tuned time of GRAND-l in the paper's Table 3 (KuramotoGNN's is 12), and no coupling strength, so reproducing a reported number means setting both by hand.</li>
-<li><b>Some protocol details are not stated.</b> The paper averages over "100 splits for each dataset with 20 random seeds for each split" on the largest connected component, but does not say how the splits are drawn or which hidden size it uses. We followed <code>run_GNN.py</code>: random splits with 20 labeled nodes per class and 16 hidden channels, over 10 splits.</li>
-<li><b>The environment differs.</b> The official code targets PyTorch 1.8.1 and PyG 1.7. We ran it on PyTorch 2.10, replacing the four <code>torch_sparse</code> and <code>torch_scatter</code> functions it calls with PyG equivalents. Since our independent implementation computes the same outputs, the replacement does not change what the code computes, but we cannot rule out effects of the older library versions on training.</li>
-</ul>
-<p>We cannot tell which of these, if any, accounts for the gap. With the released code and its stored settings alone, we could not reach the reported Cora accuracy.</p>
-
-<h2>Practical notes</h2>
-<p><span class="run">Solvers.</span> With the default normalization over target nodes, the solver barely matters: at T = 8, Euler with step size 1, RK4, and <code>dopri5</code> all reach 81.5–81.7%, and Euler is three times faster than the default RK4. With normalization over source nodes, fixed-step solvers need small steps: at T = 8, Euler trains only with step size 0.1.</p>
-<p><span class="run">Cost.</span> Time and memory per epoch grow linearly with T, because ordinary backpropagation stores every solver stage (240 MiB at T = 8 and 1.3 GiB at T = 64 on Cora). With <code>adjoint=True</code>, memory stays at 126 MiB, for about 35% more time. A sparse CSR input saves 15–25% of GPU memory over <code>edge_index</code> on Cora but is 2–3.5× slower. The reason only showed on larger graphs: PyTorch backpropagates to the values of a <code>torch.sparse</code> matrix, here the attention coefficients, through a dense N × N matrix. That is 29 MB on Cora but 107 GiB on ogbn-arxiv, so large graphs need <code>edge_index</code> or <code>torch_sparse</code>'s <code>SparseTensor</code> inputs, which avoid it. With <code>edge_index</code>, an epoch on ogbn-arxiv takes 2.6–3.0 s and 5.4–9.5 GiB of memory on a V100 GPU.</p>
-<p><span class="run">Testing.</span> Our unit tests check:</p>
-<ul>
-<li>agreement with a small dense reference implementation across solvers, mean-field coupling, and normalization options;</li>
-<li>that sparse and <code>edge_index</code> inputs give the same results;</li>
-<li>that uncoupled oscillators rotate at their natural frequencies and strongly coupled ones frequency-synchronize while keeping distinct phases;</li>
-<li>gradients, including through the adjoint, and <code>torch.compile</code> with the built-in RK4 solver.</li>
-</ul>
-<p>All 45 tests pass on Python 3.14 with PyTorch 2.10, with and without <code>torch_sparse</code>, and our code passes PyG's <code>pre-commit</code> hooks and a strict <code>mypy</code> check of the two new modules. We also ran PyG's other CI checks, though not in CI's exact environment. The documentation build and the package-wide <code>mypy</code> check do not pass cleanly there, but they report the same warnings and errors with and without our code, and none in our files. PyG's own CI has not run on our code yet.</p>
-<p>The commands, per-seed results, and raw logs of all experiments and checks are in <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md"><code>EXPERIMENTS.md</code></a> on the <code>kuramoto-gnn-comparison</code> branch.</p>
-
-<h2>Beyond node classification: a differentiable Kuramoto simulator</h2>
-<p>With <code>attention=False</code> and given edge weights, <code>KuramotoConv</code> integrates the classical Kuramoto model on a weighted graph, dx<sub>i</sub>/dt = ω<sub>i</sub> + Σ<sub>j</sub> a<sub>ij</sub> sin(x<sub>j</sub> − x<sub>i</sub>), and gradients flow through the solver to the weights, the natural frequencies, and the initial phases. That makes it useful outside GNNs, for example to fit a network of oscillators to observed phases. Our script <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/system_identification.py"><code>system_identification.py</code></a> does three things with it, in float64 on a CPU in under a minute (Figure 10):</p>
-<ul>
-<li><b>Synchronization transition.</b> Sweeping a global coupling K reproduces the classical transition. On an Erdős–Rényi graph with 200 nodes and natural frequencies drawn from a standard normal distribution, the order parameter r rises from 0.06 without coupling to 0.998 at K = 2, crossing 0.5 near K = 0.2. On Zachary's karate club graph, it crosses 0.5 at K = 0.5.</li>
-<li><b>Recovering the coupling strength.</b> From 10 observations of three trajectories on the karate club graph with K* = 0.5, Adam steps through the solver recover K to within 2.2%. Gaussian noise on the observed phases biases the estimate downward, to 13% below K* at a standard deviation of 0.2.</li>
-<li><b>Recovering edge weights.</b> From 16 trajectories with known natural frequencies, it recovers all 78 edge weights of the karate club graph to a relative error of 0.14%.</li>
-</ul>
+# Order parameter r: 1 under phase synchronization, near 0 if incoherent.
+r = torch.stack([x_T.cos().mean(), x_T.sin().mean()]).norm()
+r.backward()  # weight.grad holds dr/da_ij, through all 200 RK4 steps.</code></pre>
+<p>Here <code>omega</code> replaces the default Ω = X(0), and <code>edge_weight</code> replaces attention. With <code>attention=False</code>, the layer has no parameters at all. With <code>in_channels</code> greater than one, each channel is an independent copy of the system with the same coupling weights. This makes it easy to simulate several initial conditions at once.</p>
+<p><span class="run">A synthetic demonstration.</span> Our script <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/system_identification.py"><code>system_identification.py</code></a> builds on this pattern (Figure 3). The data are synthetic: <code>KuramotoConv</code> generates phase trajectories from known parameters, and the same model, with the same dynamics, is fitted to them. Sweeping the coupling reproduces the classical synchronization transition. Fitting by gradient descent recovers a global coupling strength to within 2.2% from noise-free observations, and noise biases the estimate downward. With known natural frequencies, it also recovers all 78 edge weights of the karate club graph to 0.14%. The demonstration therefore shows that gradients through the solver can identify parameters when the model is correctly specified. It does not test prediction on held-out trajectories or on real oscillator data.</p>
 <figure><img src="system_identification.png" alt="Three panels. (a) Order parameter r versus coupling strength K from 0 to 2: on the Erdős–Rényi graph, r rises steeply from 0.06 to about 0.95 by K = 0.5 and approaches 1; on the karate club graph, r rises more gradually from about 0.22, crossing 0.5 at K = 0.5, to 0.96 at K = 2. (b) Estimated K over 80 Adam iterations from an initial 0.1, for noise levels 0, 0.05, 0.1, and 0.2: each overshoots to about 0.6 and settles slightly below the true K = 0.5, lower for more noise. (c) Fitted versus true edge weights for 78 edges, all on the diagonal, with an inset showing the loss falling from about 10^-2 to below 10^-6 over 200 iterations."></figure>
-<p class="cap"><b>Figure 10:</b> <code>KuramotoConv</code> as a differentiable Kuramoto simulator (RK4, float64). (a) Order parameter averaged over the second half of a run to t = 40; the band spans ± its standard deviation over that interval. (b) Fit of a global coupling strength from noisy phase observations, by standard deviation σ of the noise. (c) Fit of all edge weights, with softplus weights tied across the two directions of each edge.</p>
+<p class="cap"><b>Figure 3:</b> On synthetic trajectories generated by the same model, gradients through <code>KuramotoConv</code> recover the coupling strength and the edge weights. (a) The order parameter versus a global coupling K on an Erdős–Rényi graph (200 nodes) and the karate club graph, averaged over the second half of a run to t = 40 (band: ± its standard deviation over that interval). (b) Fit of K = 0.5 from 10 observations of three trajectories, by noise standard deviation σ. (c) Fitted versus true weights of all 78 edges, from 16 trajectories. RK4, float64, CPU; under a minute in total.</p>
 
-<h2>Conclusion</h2>
-<p>On Cora, learned natural frequencies preserve classification accuracy at long integration times: KuramotoGNN stays within a point of its best accuracy up to T = 64, while both equal-frequency controls lose 6–7 points. Our measurements do not isolate over-smoothing as the cause of the controls' accuracy decline, since their representations do not get smoother by our measures while their fit to the training nodes gets worse. The trained dynamics also do not reach frequency synchronization within the measured interval (T = 16). On PubMed, the controls fall about as far behind (about 7 points at T = 64), again without getting smoother by our measures. So the accuracy benefit holds up on Cora and PubMed, but whether it comes from the mechanism the paper proposes remains open. It is also not general: on CiteSeer, the equal-frequency controls keep their accuracy just as well. GCNII, a deep GNN that PyG already has, reaches its best accuracy at 64 layers on all three datasets. Finally, our implementation matches the official code, but neither reaches the Cora accuracy the paper reports at its setting, and on ogbn-arxiv our model lands 3.9 points below the paper.</p>
+<h2>Validation and findings</h2>
+<p><span class="run">Implementation checks.</span> Table 3 lists the checks of numerical agreement. Each compares two computations of the same quantity, so differences in training or evaluation protocol do not enter.</p>
+<div class="tbl"><table>
+<thead><tr><th>Check</th><th>Setting</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Dense reference implementation (unit tests)</td><td>6-node graph; Euler and RK4; softmax and squareplus; normalization over targets and sources; exact and mean-field coupling</td><td>outputs agree within 10<sup>−5</sup></td></tr>
+<tr><td>Physical limits (unit tests)</td><td>uncoupled oscillators; strongly coupled oscillators (K = 5) on a path of 4 nodes</td><td>X(T) = X(0) + TΩ to 10<sup>−6</sup>; frequencies lock to their mean while phases stay distinct</td></tr>
+<tr><td>Sparse vs. <code>edge_index</code> inputs</td><td>Cora, float64, default attention, RK4 with step size 1</td><td>logits and gradients agree to 6 × 10<sup>−17</sup></td></tr>
+<tr><td>Adjoint vs. ordinary gradients (unit test)</td><td><code>dopri5</code> with ordinary and with adjoint gradients, each against RK4 with step size 0.01; float64</td><td>agree within 10<sup>−5</sup></td></tr>
+<tr class="grp"><td>Official code, same weights</td><td>Cora; official options; T = 8, K = 0.9; <code>dopri5</code>; evaluation mode</td><td>logits agree to 1.5 × 10<sup>−5</sup> (largest logit 6.3), gradients to 10<sup>−8</sup>; both take the same 578 solver evaluations</td></tr>
+<tr><td>Official code, trained from the same initialization</td><td>the same configuration, on 10 random splits</td><td>test accuracy within 0.31 points on every split (Figure 4a)</td></tr>
+</tbody>
+</table></div>
+<p class="cap"><b>Table 3:</b> Our implementation agrees with a dense reference and, in the tested configuration, with the official code. The official code targets PyTorch 1.8.1 and PyG 1.7. We ran it on PyTorch 2.10, with the four <code>torch_sparse</code> and <code>torch_scatter</code> functions that it calls replaced by PyG equivalents. The last two rows hold for this Cora configuration in this adapted environment only.</p>
+<p>In stress tests where a node's coefficients sum to far more than one (source normalization or random weights), sparse and <code>edge_index</code> inputs differ by up to 2 × 10<sup>−6</sup> at step size 1. This reflects the conditioning of a coarse integration, not an error in the sparse path. <code>edge_index</code> inputs change as much when perturbed by one part in 10<sup>15</sup>, and at step size 0.02 the difference falls to rounding.</p>
+<figure><img src="official.png" alt="Two panels. Left: scatter of per-split test accuracy of PyG against the official code for 10 splits; PyG with the official options lies on the diagonal, and PyG with the paper equation lies above it on every split. Right: per-split and mean change in test accuracy from the paper equation when changing official settings; mean-field coupling, squareplus, clamping and detaching Omega change it by less than 0.4 points on average, normalization over sources lowers it by 4.54 points on all 10 splits, and the official options lower it by 2.69 points with exact coupling and 1.08 points with mean-field coupling."></figure>
+<p class="cap"><b>Figure 4:</b> With the official options, PyG matches the official code split by split; the paper equation is more accurate on all 10 splits. Official Cora setup: the largest connected component, 10 random splits with 20 labeled nodes per class, the hyperparameters stored in <code>best_params.py</code> (16 hidden channels), <code>dopri5</code>, T = 8, and K = 0.9. (a) Test accuracy per split. (b) Change in test accuracy from the paper equation, per split (dots) and on average (bars), when switching official settings one at a time (top five) or together (bottom two). All configurations share splits, initializations, and dropout masks. Neither panel varies T, so both test faithfulness, not resistance to over-smoothing. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/README.md#results">per-split results</a> and the <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md">ablation</a> are on the <code>kuramoto-gnn-comparison</code> branch.</p>
 
-<h2>What this adds to PyG</h2>
-<p>The closest existing PyG layer, <code>AntiSymmetricConv</code> [10], runs a fixed number of forward-Euler steps with anti-symmetric weight matrices, rather than coupled phase oscillators or general ODE solvers. As far as we know, PyG had no Kuramoto-based layer before. With our modules, KuramotoGNN is one import away, and the integration time becomes a tunable hyperparameter for continuous-depth propagation designed to reduce over-smoothing. The code is on the <code>kuramoto-gnn</code> branch of <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a>.</p>
+<p><span class="run">A short integration time on Cora.</span> Cora is a citation network of 2,708 papers in 7 topics, and the task is to predict each paper's topic from its words and citations. On the standard Planetoid split [8] (140 training, 500 validation, and 1,000 test nodes), we trained KuramotoGNN with the layer defaults, that is, the paper equation, and the settings of the usage example above (64 hidden channels, 8 heads, K = 1, T = 8, and RK4 with step size 1). All later experiments in this section use the paper equation unless they say otherwise. The GCN [9] and GAT [10] baselines share the training setup and model selection (Figure 5). At this setting, the untuned KuramotoGNN trails GCN by about a point and GAT by 1.6 points. T = 8 is short, though, and the paper's claim concerns long integration times. The next experiment therefore varies T.</p>
+<figure><img src="baselines.png" alt="Dot chart of test accuracy on the Cora public split, three seeds per model. GCN with 16 hidden channels: 82.4 plus or minus 0.8. GCN with 64 hidden channels: 82.5 plus or minus 0.8. GAT: 83.0 plus or minus 0.6. KuramotoGNN at T = 8: 81.4 plus or minus 0.6."></figure>
+<p class="cap"><b>Figure 5:</b> At T = 8, the untuned KuramotoGNN (paper equation) trails a 2-layer GCN on the Cora public split by about one point. The plot shows seeds 0–2 (open circles) and the mean ± sample standard deviation. All models train for 200 epochs on row-normalized features with Adam and weight decay 5 × 10<sup>−4</sup> on all parameters (Kipf and Welling [9] regularize only the first layer). KuramotoGNN and GCN use learning rate 0.01 and dropout 0.5; GAT uses the settings of PyG's <code>examples/gat.py</code> (0.005 and 0.6). Test accuracy is taken at the epoch with the best validation accuracy; <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/public_split.py"><code>public_split.py</code></a> reproduces these runs.</p>
+
+<p><span class="run">Long integration times.</span> We trained the model of Figure 5 for T = 1 to 64 and compared it with two controls that each change one thing. The first sets all natural frequencies to zero, which isolates the contribution of distinct frequencies. The second replaces the sine coupling with attention-based diffusion (Equation (1), GRAND-l [4]) and keeps the attention, the solver, and all other settings. For reference, we also stacked 2 to 64 GCN layers with 64 hidden channels. We also ran two deep GNNs from PyG that are designed against over-smoothing: GCNII [11], which feeds the input into every layer and keeps each layer close to the identity, and the Anti-Symmetric DGN [12]. To measure smoothness, we use two quantities, computed on the decoder input. The Dirichlet energy [2], divided by the squared norm to remove scale, measures how much neighboring nodes differ. The mean average distance (MAD) [13] averages the cosine distance over all pairs of nodes. Both approach zero as node representations become indistinguishable.</p>
+<figure><img src="oversmoothing.png" alt="Three panels versus integration time T or number of layers L, from 1 to 64 on a log scale: test accuracy, Dirichlet energy, and MAD. KuramotoGNN with learned frequencies stays near 81% from T = 4 to 64; with zero frequencies and with diffusion, accuracy falls to about 75%; GCN falls to about 24% beyond 8 layers, with MAD near zero; GCNII rises to about 84% at 64 layers, and the Anti-Symmetric DGN stays between 77% and 80%."></figure>
+<p class="cap"><b>Figure 6:</b> On Cora, learned natural frequencies keep accuracy within a point of its best up to T = 64. Both equal-frequency controls lose 6–7 points without becoming smoother by either measure. The panels show test accuracy, normalized Dirichlet energy, and MAD of the decoder input versus integration time T (ODE models) or number of layers L. The baselines are GCN, GCNII with α = 0.1 and θ = 0.5, and the Anti-Symmetric DGN, which applies one shared layer L times. Public split; mean over 3 seeds, with bands spanning the range over seeds.</p>
+<p>With learned natural frequencies, accuracy stays within a point of its best from T = 4 to 64. Both equal-frequency models lose 6–7 points over that range, and they track each other closely at every T. This is consistent with the paper's analysis: diffusion is the linearization of the equal-frequency Kuramoto model near synchronization.</p>
+<p>The deep baselines put this in context. GCN collapses beyond 4 layers, and from 16 layers on, its representations are almost parallel (MAD ≤ 0.04). Its training loss also stays near that of uniform predictions, so its collapse mixes over-smoothing with a failure to train. The Anti-Symmetric DGN stays between 77% and 80%. GCNII improves with depth, reaching 84.3% at 64 layers, ahead of KuramotoGNN at every T.</p>
+<p>The smoothness measures do not show the controls over-smoothing. As T grows, their MAD rises rather than falls. What does get worse is their fit to the training nodes: their training loss rises from 0.23–0.25 at T ≤ 4 to 0.40–0.43 at T = 64. On Cora, distinct frequencies therefore improve accuracy and the training fit at long T, without measurably changing how smooth the representations are.</p>
+
+<p><span class="run">Other datasets.</span> We repeated the study with the same protocol on two more citation networks with Planetoid splits [8] (Figure 7). CiteSeer has 3,327 papers in 6 topics, and PubMed has 19,717 papers on diabetes in 3 classes. On CiteSeer, the Cora result does not carry over. All three ODE models stay within 2.5 points of their best accuracy up to T = 64, so distinct frequencies bring no advantage there.</p>
+<p>On PubMed, the Cora result returns. Up to T = 4, the three ODE models are within a point of each other. From T = 8 on, KuramotoGNN stays near 79%, while the equal-frequency controls fall further behind as T grows, by about 7 points at T = 64. As on Cora, they do not become smoother by our measures while they lose accuracy. On all three datasets, GCN collapses with depth, and GCNII is at its best at 64 layers.</p>
+<figure><img src="oversmoothing_citeseer.png" alt="Three panels for CiteSeer versus T or L from 1 to 64: test accuracy, Dirichlet energy, and MAD. KuramotoGNN with learned and with zero frequencies and diffusion all stay between about 68% and 71%; GCN falls to about 21% from 16 layers on, with MAD near zero; GCNII rises from 65% to 71%; the Anti-Symmetric DGN falls slowly from 68% to 63%."><img src="oversmoothing_pubmed.png" alt="The same three panels for PubMed. KuramotoGNN with learned frequencies stays at about 79% up to T = 64, while zero frequencies and diffusion fall to about 77% at T = 8 and 16, 74–75% at T = 32 and 72% at T = 64; GCN falls to about 39% from 16 layers on, with MAD near zero; GCNII stays between 77% and 80%; the Anti-Symmetric DGN stays near 77%."></figure>
+<p class="cap"><b>Figure 7:</b> The advantage of learned frequencies at long T returns on PubMed (bottom) but not on CiteSeer (top), where the equal-frequency controls hold their accuracy as well. The models, protocol, and seeds are those of Figure 6.</p>
+
+<p><span class="run">The representations.</span> Figure 8 projects the decoder inputs of a shallow and a deep version of each model to two dimensions with t-SNE. The shallow models form separate class clusters, and the 64-layer GCN smears the classes together along thin filaments. At T = 64, both KuramotoGNN variants still group nodes by class, with or without distinct frequencies. This agrees with the smoothness measures: the zero-frequency model loses accuracy without its representations collapsing.</p>
+<figure><img src="embedding.png" alt="Six scatter plots in two rows, nodes colored by their seven classes. Top row, shallow models: GCN with 2 layers, and KuramotoGNN with zero and with learned frequencies at T = 4; in each, the classes form separate clusters. Bottom row, deep models: the 64-layer GCN places nodes along thin curved filaments with all classes mixed, while both KuramotoGNNs at T = 64 still form clusters of mostly one class each."></figure>
+<p class="cap"><b>Figure 8:</b> At T = 64, both KuramotoGNN variants still cluster Cora nodes by class, while the 64-layer GCN mixes them. t-SNE embeddings (cosine distance, as in MAD) of the decoder input of all 2,708 nodes, colored by class, for a shallow (top) and a deep (bottom) version of each model. Seed 0, the setup of Figure 5, weights of the best-validation epoch; titles give that epoch's test accuracy and MAD. t-SNE preserves neighborhoods, not distances between clusters. These CPU runs differ from the seed-0 runs of Figure 6 by up to 1.4 points (7 points for the 64-layer GCN, which fails to train in both).</p>
+
+<p><span class="run">The trained dynamics.</span> To look for the paper's mechanism, we trained KuramotoGNN with learned and with zero natural frequencies at T = 16 on Cora and recorded the phases at every solver step (Figures 9 and 10).</p>
+<ul>
+<li><b>Zero frequencies.</b> The dynamics come to rest: by T = 16, the spread of phase velocities across nodes falls to 9% of its initial value. The phases do not collapse to one value, though. Neighbors align (the Dirichlet energy falls by 43%), while the spread of phases across all nodes roughly doubles.</li>
+<li><b>Learned frequencies.</b> The phases do not settle within the measured interval. They drift apart almost linearly, reaching 11.5 times their initial spread at T = 16, and the phase velocities keep 70% of their initial spread. Uncoupled oscillators with Ω = X(0) would reach 1 + T = 17 times their initial spread, so the coupling slows the drift without stopping it. Neighbors still align relative to the overall spread (the Dirichlet energy falls by 56%).</li>
+</ul>
+<p>At K = 1, we therefore see no frequency locking within T = 16. The trained model does not reach the state of Figure 1(b): its frequencies keep the representations moving apart. That fits its accuracy at long T, but it is not the mechanism the paper describes. These observations also fit a simpler reading, which we have not tested. Because Ω = X(0), the frequency term keeps adding each node's own encoded features, much as GCNII feeds its input into every layer. The <code>omega</code> argument makes this testable, for example by training with frequencies from a separate encoder.</p>
+<figure><img src="synchronization.png" alt="Three line charts over time t from 0 to 16. Spread of phases: grows linearly to about 11.5 with learned frequencies, and to about 1.9 with zero frequencies. Spread of phase velocities: falls slowly to 0.70 with learned frequencies, and quickly to 0.09 with zero frequencies. Dirichlet energy of phases: falls from about 0.17 to 0.08 with learned and to 0.10 with zero frequencies."></figure>
+<p class="cap"><b>Figure 9:</b> Within T = 16, neither trained model frequency-synchronizes. With learned frequencies, the phases keep spreading apart; with zero frequencies, their velocities nearly stop, but the phases do not collapse. Trained KuramotoGNNs on Cora (seed 0; 81.1% and 78.7% test accuracy; RK4 with step size 1, as in training), averaged over the 64 channels. Left: spread (standard deviation over nodes) of the phases relative to t = 0, which vanishes under phase synchronization. Middle: spread of the phase velocities relative to the first step, which vanishes under frequency synchronization. Right: Dirichlet energy of the phases.</p>
+<figure><img src="synchronization.gif" alt="Animation of one channel's phases over time, minus their mean, one row of dots per class. With learned frequencies, the dots spread apart steadily; with zero frequencies, they move at first and then nearly stop."></figure>
+<p class="cap"><b>Figure 10:</b> Phases of one channel over time, minus their mean, with one row per class (dots jittered vertically), for learned (left) and zero (right) natural frequencies. Each panel shows the channel with the largest initial spread, on one horizontal scale for all t; the two panels' scales differ. For smoother motion, the animation uses step size 0.25, which gives the same test accuracy as the trained step size of 1.</p>
+
+<p><span class="run">The paper's reported accuracies.</span> Table 4 compares our runs with the numbers that the paper reports, on Cora and on two more of its benchmarks. Texas, Wisconsin, and Cornell are small graphs of university web pages from WebKB (183–251 pages in 5 classes), on which we use the 10 splits of Pei et al. [14]. Unlike in citation networks, linked pages there usually belong to different classes. ogbn-arxiv, from the Open Graph Benchmark [15], is a citation network of 169,343 arXiv computer science papers in 40 subject areas, split by publication year.</p>
+<div class="tbl"><table>
+<thead><tr><th>Benchmark</th><th>Paper</th><th>Official code</th><th>PyG, official options</th><th>PyG, paper equation</th></tr></thead>
+<tbody>
+<tr><td>Cora, T = 8, K = 0.9</td><td class="num">82.77 ± 1.29</td><td class="num">80.56 ± 1.50</td><td class="num">80.54 ± 1.49</td><td class="num">81.61 ± 1.58</td></tr>
+<tr><td>Cora, T = 12, K = 1</td><td class="num">85.18 ± 1.35</td><td class="num">81.26 ± 1.37</td><td>Not run</td><td class="num">81.39 ± 1.38</td></tr>
+<tr class="grp"><td>Texas</td><td class="num">85.4 ± 6.2</td><td>Not run</td><td class="num">81.08 ± 5.27</td><td class="num">82.70 ± 5.95</td></tr>
+<tr><td>Wisconsin</td><td class="num">87.6 ± 3.3</td><td>Not run</td><td class="num">85.29 ± 4.41</td><td class="num">83.53 ± 4.31</td></tr>
+<tr><td>Cornell</td><td class="num">77.49 ± 3.3</td><td>Not run</td><td class="num">73.24 ± 4.90</td><td class="num">75.41 ± 3.91</td></tr>
+<tr class="grp"><td>ogbn-arxiv, T = 8</td><td class="num">69.87 ± 0.2</td><td>Not run</td><td class="num">65.93 ± 0.97</td><td class="num">66.91 ± 0.49</td></tr>
+</tbody>
+</table></div>
+<p class="cap"><b>Table 4:</b> None of our runs reaches the accuracy the paper reports, including the official code on Cora. Test accuracy in %. "Official options" sets the five options of Table 2 to the released code's values; "paper equation" uses the defaults. The protocol and aggregation differ by group. Cora: the setup of Figure 4, mean ± population standard deviation over 10 random splits, one run each. WebKB: the 10 splits of Pei et al., with T = 0.01 and K = 0.5, aggregated the same way. ogbn-arxiv: the official split, mean ± population standard deviation over 3 seeds. The paper averages over 100 splits with 20 seeds each. The paper's numbers come from its Tables 1 and 5 (Cora), 8 (WebKB), and 9 (ogbn-arxiv).</p>
+<p>Several differences between the paper, the released code, and our setup may contribute to these gaps:</p>
+<ul>
+<li><b>The released code integrates a variant of Equation (2).</b> Together, its five settings in Table 2 cost about a point on Cora (Figure 4b).</li>
+<li><b>The stored hyperparameters differ from the reported ones.</b> For Cora, <code>best_params.py</code> stores T = 18.29 (GRAND-l's tuned time in the paper's Table 3; KuramotoGNN's is 12) and no coupling strength, so we set T and K by hand from the paper's tables.</li>
+<li><b>Some protocol details are not stated.</b> The paper averages over "100 splits for each dataset with 20 random seeds for each split" but does not say how the splits are drawn or which hidden size it uses. We followed <code>run_GNN.py</code>.</li>
+<li><b>The environment differs</b> (Table 3). The replaced library functions compute the same outputs, but we cannot rule out effects of the older library versions on training.</li>
+<li><b>WebKB: the integration time is not reported.</b> We used the largest values of the official sweep, T = 0.01 and K = 0.5. At T = 0.01, the phases barely move, and every variant we ran performs about like a 2-layer MLP that ignores the graph (82.4%, 85.1%, and 73.5%). These rows therefore do not exercise the oscillator dynamics.</li>
+<li><b>ogbn-arxiv: the solver and integration time differ.</b> We used T = 8, as in the paper's Table 9, while <code>best_params.py</code> stores T = 3.68. We followed the stored solver settings: <code>dopri5</code> forward and adjoint gradients computed with fixed-step RK4 (step size 1), so the backward pass uses a different solver than the forward pass. On Cora, by contrast, the official setting backpropagates through <code>dopri5</code> directly. Our model also lacks the ogbn-arxiv settings listed under "What is not supported", and it was still improving at the last of the official 100 epochs. A 2-layer GCN of the same width reaches 68.6% after 500 epochs.</li>
+</ul>
+<p>We cannot tell which of these differences, if any, accounts for the gaps. The protocols also differ (10 splits with one run each, against 100 splits with 20 seeds and an unstated split procedure), so the gaps are not tests of statistical significance. With the released code and its stored settings alone, we did not reach the reported Cora accuracy.</p>
+
+<p><span class="run">What the evidence supports.</span> Table 5 separates what we verified, what we observed, and what remains a hypothesis.</p>
+<div class="tbl"><table>
+<thead><tr><th>Claim</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><code>KuramotoConv</code> integrates Equation (2)</td><td>Verified</td><td>Table 3, unit tests</td></tr>
+<tr><td>With the official options, it computes what the released code computes</td><td>Verified for the tested Cora configuration and environment</td><td>Table 3, Figure 4a</td></tr>
+<tr class="grp"><td>Learned frequencies preserve accuracy at long T</td><td>Observed on Cora and PubMed; not on CiteSeer (3 seeds, public splits)</td><td>Figures 6 and 7</td></tr>
+<tr><td>GCNII matches or beats KuramotoGNN</td><td>Observed on all three datasets</td><td>Figures 6 and 7</td></tr>
+<tr class="grp"><td>The controls lose accuracy because they over-smooth</td><td>Not supported by our measures</td><td>Figures 6–8</td></tr>
+<tr><td>The trained model frequency-synchronizes</td><td>Not observed within T = 16 at K = 1</td><td>Figure 9</td></tr>
+<tr><td>Frequency synchronization causes the benefit</td><td>Hypothesis (the paper's)</td><td>Untested</td></tr>
+<tr><td>Ω = X(0) helps by re-injecting each node's features</td><td>Hypothesis (ours)</td><td>Untested</td></tr>
+<tr class="grp"><td>The reported accuracies</td><td>Not reached in our runs</td><td>Table 4</td></tr>
+</tbody>
+</table></div>
+<p class="cap"><b>Table 5:</b> Status of the claims in this post.</p>
+
+<h2>Practical limits and conclusion</h2>
+<p><span class="run">Choosing a solver.</span> With the default attention, the solver barely matters on Cora. At T = 8, Euler, RK4, and <code>dopri5</code> all reach 81.5–81.7% (3 seeds, public split, <code>edge_index</code> input), and Euler with step size 1 takes about a third of RK4's time per epoch on an NVIDIA A30 MIG slice. With <code>normalize_over="source"</code>, fixed-step solvers need small steps: at T = 8, Euler trains only with step size 0.1, and a step size that works at one T need not work at another.</p>
+<p><span class="run">Memory and time.</span> Ordinary backpropagation stores every solver stage, so memory grows linearly with T. One training step on Cora (RK4 with step size 1, CSR input, the same GPU slice) peaks at 240 MiB at T = 8 and 1.3 GiB at T = 64. With <code>adjoint=True</code>, the peak stays at 126 MiB for every T, at about 35% more time per step. For scale, a training epoch of the model of Figure 5 (T = 8, <code>edge_index</code> input) takes 0.04 s on that GPU slice and 0.4–0.8 s on a laptop CPU.</p>
+<p><span class="run">Input format.</span> We recommend <code>edge_index</code> unless memory on a small graph is the constraint. On Cora (one training step at T = 8 and 32, RK4 with step size 1), a <code>torch.sparse</code> CSR input used 15–25% less peak GPU memory than <code>edge_index</code>. It took about twice as long on the GPU slice, and 3.5 times as long on one CPU thread. On large graphs, CSR input with attention is impractical. As of PyTorch 2.10, PyTorch backpropagates to the values of a <code>torch.sparse</code> matrix, here the attention coefficients, through a dense N × N gradient. That needs 29 MB on Cora but 107 GiB on ogbn-arxiv. <code>edge_index</code> and <code>torch_sparse</code>'s <code>SparseTensor</code> inputs avoid it. With <code>edge_index</code>, a training epoch on ogbn-arxiv (<code>dopri5</code> forward, RK4 adjoint backward) took 2.6–3.0 s and 5.4–9.5 GiB on a V100 GPU.</p>
+<p><span class="run">Status of the pull request.</span> All 45 unit tests pass on Python 3.14 with PyTorch 2.10, with and without <code>torch_sparse</code>, and the code passes PyG's <code>pre-commit</code> hooks and a strict <code>mypy</code> check of the two modules. PyG's own CI has not run on it yet, and we checked the documentation build outside CI's environment.</p>
+
+<p><span class="run">Conclusion.</span> We added KuramotoGNN to PyG as two modules. <code>KuramotoConv</code> integrates coupled-oscillator dynamics on any graph, with a fused sparse coupling, correct gradients through the adjoint method, and opt-in options that match the released code. <code>KuramotoGNN</code> is the full model. With the official options, the layer computes what the official code computes on the Cora configuration we tested. The closest existing PyG layer, <code>AntiSymmetricConv</code> [12], runs a fixed number of forward-Euler steps with anti-symmetric weight matrices; as far as we know, PyG had no Kuramoto-based layer before.</p>
+<p>Learned natural frequencies preserved accuracy at long integration times on Cora and PubMed but not on CiteSeer, and GCNII, already in PyG, did as well or better on all three datasets. We did not find the mechanism the paper proposes, and we did not reach its reported accuracies with the released code and its stored settings. Because the integration time, the frequencies, and the coupling are all arguments of the layer, these questions are now straightforward to test further.</p>
+<p>The code is on the <code>kuramoto-gnn</code> branch of <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a>. The commands, per-seed results, and raw logs behind every number in this post are in <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md"><code>EXPERIMENTS.md</code></a> on the <code>kuramoto-gnn-comparison</code> branch.</p>
 
 <div class="refs">
 <h2>References</h2>
 <p id="ref1">[1] Tuan Nguyen, Hirotada Honda, Takashi Sano, Vinh Nguyen, Shugo Nakamura, and Tan M. Nguyen. From coupled oscillators to graph neural networks: Reducing over-smoothing via a Kuramoto model-based approach. In <em>Proceedings of the 27th International Conference on Artificial Intelligence and Statistics (AISTATS)</em>, volume 238 of <em>Proceedings of Machine Learning Research</em>, pages 2710–2718. PMLR, 2024.</p>
-<p id="ref2">[2] Ben Chamberlain, James Rowbottom, Maria I. Gorinova, Stefan Webb, Emanuele Rossi, and Michael M. Bronstein. GRAND: Graph neural diffusion. In <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, volume 139 of <em>Proceedings of Machine Learning Research</em>, pages 1407–1418. PMLR, 2021.</p>
-<p id="ref3">[3] Matthias Fey and Jan E. Lenssen. Fast graph representation learning with PyTorch Geometric. In <em>ICLR Workshop on Representation Learning on Graphs and Manifolds</em>, 2019.</p>
-<p id="ref4">[4] Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud. Neural ordinary differential equations. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 31, 2018.</p>
-<p id="ref5">[5] FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
-<p id="ref6">[6] Zhilin Yang, William W. Cohen, and Ruslan Salakhutdinov. Revisiting semi-supervised learning with graph embeddings. In <em>Proceedings of the 33rd International Conference on Machine Learning (ICML)</em>, volume 48 of <em>Proceedings of Machine Learning Research</em>, pages 40–48. PMLR, 2016.</p>
-<p id="ref7">[7] Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
-<p id="ref8">[8] Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. Graph attention networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2018.</p>
-<p id="ref9">[9] Ming Chen, Zhewei Wei, Zengfeng Huang, Bolin Ding, and Yaliang Li. Simple and deep graph convolutional networks. In <em>Proceedings of the 37th International Conference on Machine Learning (ICML)</em>, volume 119 of <em>Proceedings of Machine Learning Research</em>, pages 1725–1735. PMLR, 2020.</p>
-<p id="ref10">[10] Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
-<p id="ref11">[11] T. Konstantin Rusch, Michael M. Bronstein, and Siddhartha Mishra. A survey on oversmoothing in graph neural networks. <em>arXiv preprint arXiv:2303.10993</em>, 2023.</p>
-<p id="ref12">[12] Deli Chen, Yankai Lin, Wei Li, Peng Li, Jie Zhou, and Xu Sun. Measuring and relieving the over-smoothing problem for graph neural networks from the topological view. In <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, volume 34, pages 3438–3445, 2020.</p>
-<p id="ref13">[13] Hongbin Pei, Bingzhe Wei, Kevin Chen-Chuan Chang, Yu Lei, and Bo Yang. Geom-GCN: Geometric graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2020.</p>
-<p id="ref14">[14] Weihua Hu, Matthias Fey, Marinka Zitnik, Yuxiao Dong, Hongyu Ren, Bowen Liu, Michele Catasta, and Jure Leskovec. Open Graph Benchmark: Datasets for machine learning on graphs. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 33, 2020.</p>
+<p id="ref2">[2] T. Konstantin Rusch, Michael M. Bronstein, and Siddhartha Mishra. A survey on oversmoothing in graph neural networks. <em>arXiv preprint arXiv:2303.10993</em>, 2023.</p>
+<p id="ref3">[3] FPT Software AI Center. Reducing over-smoothing via a Kuramoto model-based approach (official code). <a href="https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach">https://github.com/Fsoft-AIC/Reducing-Over-smoothing-via-a-Kuramoto-Model-based-Approach</a>, 2024. Accessed: 2026-10-14.</p>
+<p id="ref4">[4] Ben Chamberlain, James Rowbottom, Maria I. Gorinova, Stefan Webb, Emanuele Rossi, and Michael M. Bronstein. GRAND: Graph neural diffusion. In <em>Proceedings of the 38th International Conference on Machine Learning (ICML)</em>, volume 139 of <em>Proceedings of Machine Learning Research</em>, pages 1407–1418. PMLR, 2021.</p>
+<p id="ref5">[5] Steven H. Strogatz. From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators. <em>Physica D: Nonlinear Phenomena</em>, 143(1–4):1–20, 2000.</p>
+<p id="ref6">[6] Matthias Fey and Jan E. Lenssen. Fast graph representation learning with PyTorch Geometric. In <em>ICLR Workshop on Representation Learning on Graphs and Manifolds</em>, 2019.</p>
+<p id="ref7">[7] Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud. Neural ordinary differential equations. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 31, 2018.</p>
+<p id="ref8">[8] Zhilin Yang, William W. Cohen, and Ruslan Salakhutdinov. Revisiting semi-supervised learning with graph embeddings. In <em>Proceedings of the 33rd International Conference on Machine Learning (ICML)</em>, volume 48 of <em>Proceedings of Machine Learning Research</em>, pages 40–48. PMLR, 2016.</p>
+<p id="ref9">[9] Thomas N. Kipf and Max Welling. Semi-supervised classification with graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2017.</p>
+<p id="ref10">[10] Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. Graph attention networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2018.</p>
+<p id="ref11">[11] Ming Chen, Zhewei Wei, Zengfeng Huang, Bolin Ding, and Yaliang Li. Simple and deep graph convolutional networks. In <em>Proceedings of the 37th International Conference on Machine Learning (ICML)</em>, volume 119 of <em>Proceedings of Machine Learning Research</em>, pages 1725–1735. PMLR, 2020.</p>
+<p id="ref12">[12] Alessio Gravina, Davide Bacciu, and Claudio Gallicchio. Anti-symmetric DGN: a stable architecture for deep graph networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2023.</p>
+<p id="ref13">[13] Deli Chen, Yankai Lin, Wei Li, Peng Li, Jie Zhou, and Xu Sun. Measuring and relieving the over-smoothing problem for graph neural networks from the topological view. In <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, volume 34, pages 3438–3445, 2020.</p>
+<p id="ref14">[14] Hongbin Pei, Bingzhe Wei, Kevin Chen-Chuan Chang, Yu Lei, and Bo Yang. Geom-GCN: Geometric graph convolutional networks. In <em>International Conference on Learning Representations (ICLR)</em>, 2020.</p>
+<p id="ref15">[15] Weihua Hu, Matthias Fey, Marinka Zitnik, Yuxiao Dong, Hongyu Ren, Bowen Liu, Michele Catasta, and Jure Leskovec. Open Graph Benchmark: Datasets for machine learning on graphs. In <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, volume 33, 2020.</p>
 </div>
 </main>
 </body>
