@@ -340,6 +340,107 @@ r.backward()  # weight.grad holds dr/da_ij, through all 200 RK4 steps.</code></p
 </table></div>
 <p class="cap"><b>Table 4:</b> Status of the claims in this post.</p>
 
+<h2>A controlled test: does preserving variation help, and at what cost?</h2>
+<p>The experiments above vary the integration time with untuned settings and three seeds, mostly on graphs whose neighbors share labels. They leave the question behind the paper's title open: does keeping node representations apart actually improve prediction, and what does it cost? We tested three hypotheses in a separate study. Its <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/study/PROTOCOL.md">protocol</a> fixed the models, the tuning budget, the measurements and the comparisons in advance and was frozen after a 30-run pilot and before any tuning. The hypotheses were:</p>
+<ul>
+<li><b>H1:</b> Kuramoto propagation keeps representations distinguishable over horizons where GCN's smoothing does not.</li>
+<li><b>H2:</b> this helps classification.</li>
+<li><b>H3:</b> the benefit is worth the extra computation.</li>
+</ul>
+
+<p><span class="run">Design.</span> We used two datasets:</p>
+<ul>
+<li><b>Cora</b>, with the public split. 81% of its edges join nodes of the same class.</li>
+<li><b>Actor</b> [14], a graph of 7,600 actors linked when they appear on the same Wikipedia page, with five classes. We used the 10 standard splits, which hold 48% of the nodes for training, 32% for validation and 20% for testing. Only 22% of its edges join nodes of the same class, so smoothing along edges should hurt.</li>
+</ul>
+<p>All models have 64 hidden channels and the same linear classifier on the same representation <i>h</i>, the classifier's input:</p>
+<ul>
+<li>an MLP;</li>
+<li>GCN with L = 2, 4, 8 or 16 layers;</li>
+<li>KuramotoGNN with T = 4, 8, 16 or 32 (K = 1, RK4 with step 1);</li>
+<li>the same model with K = 0;</li>
+<li>as a solver check, KuramotoGNN with step 0.5 at T = 8 and 32.</li>
+</ul>
+<p>This GCN differs from the textbook GCN of Figure 5, whose second convolution outputs the class scores: here L counts the convolutions before the shared classifier.</p>
+<p>With K = 0 and Ω = X(0), the phases evolve as X(T) = (1 + T)X(0). Since ReLU is positively homogeneous, this control computes the same function class as the MLP, so any accuracy difference between them comes from how they train. Its unused attention weights get no gradient. Comparing KuramotoGNN with it therefore isolates the coupling.</p>
+<p>Each configuration got the same tuning budget: 8 combinations of learning rate, weight decay and dropout, 3 runs each, selected on validation accuracy alone. The step-0.5 check reuses the settings tuned for step 1. The final runs are 10 per configuration: 10 seeds on Cora, and on Actor the 10 splits with one seed each. Each final run trains for up to 1,000 epochs, stops after 200 epochs without a gain in validation accuracy, and reports test accuracy at the best validation epoch. Differences are paired by run, with 95% bootstrap confidence intervals. In total, 960 training runs (624 for tuning, 300 final, 36 for a coupling sweep) and 30 cost measurements completed, none with an error.</p>
+<p>To describe <i>h</i>, we use three scale-invariant measures, taken at the selected epoch:</p>
+<ul>
+<li>the relative spread <i>S</i>, the total squared distance of the nodes from their mean divided by their total squared norm, which is 0 when all nodes share one vector;</li>
+<li>the ratio <i>R</i> of the mean squared distance across edges to that between random node pairs, which is below 1 when neighbors are more alike than random pairs and about 1 when the representation ignores the edges;</li>
+<li>the Fisher ratio <i>J</i> of between-class to within-class scatter on the test nodes.</li>
+</ul>
+
+<p><span class="run">Prediction.</span> On Cora, KuramotoGNN reaches about 81–82% at every T, while our GCN falls from 80.2% at two layers to 75.8%, 69.3% and 31.0% at 4, 8 and 16 (Figure 11).</p>
+<ul>
+<li><b>Against GCN.</b> KuramotoGNN beats the 2-layer GCN by 0.6–1.8 points. The confidence interval excludes zero for T ≥ 8 but not for T = 4 (−0.2 to +1.3). This GCN, however, is about two points below the textbook GCN of Figure 5 (82.4%, untuned, three seeds). The textbook GCN is about as accurate as KuramotoGNN here (82.0% at T = 8), so the advantage holds against our matched variant, not against GCN as usually built.</li>
+<li><b>Against K = 0 and the MLP.</b> KuramotoGNN beats the K = 0 control by 23–25 points at every T, and the control is 1.9–3.2 points below the MLP (59.7%).</li>
+</ul>
+<p>On Actor, the order reverses:</p>
+<ul>
+<li>The MLP is best (36.2%), and the K = 0 control is within a point of it (35.2–35.9%).</li>
+<li>KuramotoGNN is 1.5–2.5 points below the control at the same T and 1.8–3.5 points below the MLP. All of these intervals exclude zero.</li>
+<li>KuramotoGNN still beats every GCN, but only because GCN degrades more. With 8 and 16 layers, GCN scores 25.2–25.4%, the 25.2% that always predicting the most frequent training class would score. Its training accuracy, 26%, equals that class's share of the training nodes. These deep GCNs fail to train, rather than over-smoothing a trained representation.</li>
+</ul>
+<p>So coupling helps on Cora and hurts on Actor.</p>
+<figure><img src="study_accuracy.png" alt="Two panels of test accuracy against propagation operations per forward pass, on a log scale from 2 to 256. Cora: GCN falls from 80% at 2 layers to 31% at 16; KuramotoGNN stays at 81 to 82% from T = 4 to 32; the K = 0 control stays near 57%, just below the MLP line at 60%. Actor: the MLP line is highest at 36%; the K = 0 control is just below it at 35 to 36%; KuramotoGNN is at 33 to 34%; GCN falls from 31% at 2 layers to 25% at 8 and 16."></figure>
+<p class="cap"><b>Figure 11:</b> Coupling helps on Cora and hurts on Actor. Test accuracy against the number of propagation operations per forward pass: L for GCN, and 4T/step solver evaluations for KuramotoGNN with RK4. This is a cost axis; it does not equate T with depth. Mean ± sample standard deviation over 10 runs (Cora: 10 seeds; Actor: 10 splits). Each configuration was tuned separately on validation accuracy, except the step-0.5 check, which reuses the settings of step 1. The band shows the MLP.</p>
+
+<p><span class="run">Representations.</span> As stated, H1 fails (Figure 12). It predicted that <i>S</i> would fall with GCN's depth and fall less with KuramotoGNN's horizon.</p>
+<ul>
+<li><b>GCN on Cora:</b> <i>S</i> does not fall with depth (0.44, 0.57 and 0.85 at 2, 4 and 8 layers, then 0.52 ± 0.22 at 16). Its class separation <i>J</i> falls from 1.54 to 0.47, together with the accuracy. The nodes stay different, but not by class.</li>
+<li><b>GCN on Actor:</b> it does collapse at 8 and 16 layers (<i>S</i> ≈ 0.11, <i>J</i> ≈ 0.002). There, <i>R</i> ≈ 33: connected nodes differ far more than random pairs, and the little variation left carries no class information.</li>
+<li><b>KuramotoGNN:</b> its <i>S</i> falls on Cora, from 0.42 at T = 4 to 0.22–0.27. Its <i>R</i> falls from 0.14 to 0.03, so connected nodes become far more alike than in any GCN (0.28 at the lowest) or in the K = 0 control (0.63–0.65). What it keeps at every horizon is class separation: <i>J</i> = 1.4–1.7 on Cora and 0.12–0.17 on Actor.</li>
+</ul>
+<p>This does not contradict Figure 9, where the phases keep spreading out: <i>S</i> divides out that overall growth, and <i>R</i> compares neighbors with random pairs at the same scale.</p>
+<p>The coupling therefore aligns neighbors strongly while keeping classes apart. That suits Cora, where neighbors share labels. On Actor, the same alignment (<i>R</i> = 0.34–0.49, against about 1.0 for the K = 0 control and the MLP) comes with lower accuracy. There, <i>J</i> follows accuracy across the families: 0.25 for the MLP, 0.13–0.18 for the K = 0 control, 0.12–0.17 for KuramotoGNN, and 0.10 down to 0.002 for GCN. H2 holds on Cora, where KuramotoGNN beats the control and every depth of our GCN for T ≥ 8 and <i>J</i> moves with accuracy. It fails on Actor.</p>
+<figure><img src="study_representation.png" alt="Six panels in two rows, Cora and Actor, with columns relative spread S, edge to random-pair ratio R on a log scale, and class separation J, against propagation operations. On Cora, GCN's S rises from 0.44 to 0.85 at 8 layers while its J falls from 1.5 to 0.5; KuramotoGNN's R falls from 0.14 to 0.03 while its J stays at 1.4 to 1.7; the K = 0 control stays near the MLP in all three. On Actor, GCN with 8 and 16 layers has S near 0.1, R near 33 and J near zero; KuramotoGNN has R of 0.34 to 0.49 and J of 0.12 to 0.17, below the MLP's 0.25."></figure>
+<p class="cap"><b>Figure 12:</b> KuramotoGNN keeps its class separation <i>J</i> at every horizon, but it makes neighbors more alike (low <i>R</i>), not more distinct. <i>S</i>, <i>R</i> (log scale; the dotted line marks R = 1) and <i>J</i> of the classifier input at the selected epoch, at the positions of Figure 11. <i>S</i> and <i>R</i> use all nodes; <i>J</i> uses the test nodes. Points are means over 10 runs. Error bars show ± sample standard deviation for <i>S</i> and <i>J</i>, and the range over runs for <i>R</i>.</p>
+
+<p><span class="run">Cost.</span> We measured each configuration once more on one NVIDIA RTX 2080 Ti: the median over 50 training steps and 50 inference passes, after warm-up. Each forward pass runs 4T/step solver evaluations, and backpropagation stores every RK4 stage. KuramotoGNN's training time therefore grows linearly with T beyond a fixed overhead, and so does its memory (Table 5).</p>
+<ul>
+<li><b>Cora:</b> T = 4 and T = 8 lie on the accuracy-versus-cost Pareto front (Figure 13), although T = 4's margin over the 2-layer GCN is within noise. T = 8 costs about 4× the training time per epoch of our 2-layer GCN, 3× its memory and 6× its inference time, for 1.8 points. T = 16 and 32 cost more for no gain.</li>
+<li><b>Actor:</b> the MLP is both the most accurate and the cheapest model, so it dominates the others.</li>
+</ul>
+<p>H3 thus holds only for short horizons on Cora, and only against our matched GCN.</p>
+<figure><img src="study_cost.png" alt="Four scatter panels of test accuracy against training time per epoch (top) and total peak training memory (bottom), log scale, for Cora (left) and Actor (right). On Cora, the Pareto front runs through the MLP, the 2-layer GCN and KuramotoGNN at T = 4 and 8; longer horizons cost more for no gain. On Actor, the MLP at the top left is both the most accurate and the cheapest, and dominates all other models."></figure>
+<p class="cap"><b>Figure 13:</b> On Cora, short horizons of KuramotoGNN are on the Pareto front; on Actor, the MLP dominates. Test accuracy against training time per epoch (top) and total peak memory of a training step (bottom), log scale; ringed points form the Pareto front. The K = 0 control is left out, since its cost includes the coupling term, computed and multiplied by zero.</p>
+
+<div class="tbl"><table>
+<thead><tr><th rowspan="2">Model</th><th colspan="3">Cora</th><th colspan="3">Actor</th></tr>
+<tr><th>Accuracy (%)</th><th>Train step (ms)</th><th>Peak memory (MiB)</th><th>Accuracy (%)</th><th>Train step (ms)</th><th>Peak memory (MiB)</th></tr></thead>
+<tbody>
+<tr><td>MLP</td><td class="num">59.7 ± 0.7</td><td class="num">2.7</td><td class="num">100</td><td class="num">36.2 ± 1.0</td><td class="num">2.8</td><td class="num">130</td></tr>
+<tr><td>GCN, L = 2</td><td class="num">80.2 ± 1.0</td><td class="num">5.6</td><td class="num">106</td><td class="num">30.6 ± 0.8</td><td class="num">5.8</td><td class="num">163</td></tr>
+<tr><td>GCN, L = 8</td><td class="num">69.3 ± 3.9</td><td class="num">14.1</td><td class="num">117</td><td class="num">25.2 ± 1.1</td><td class="num">14.1</td><td class="num">195</td></tr>
+<tr><td>KuramotoGNN, T = 4</td><td class="num">80.9 ± 1.0</td><td class="num">20.0</td><td class="num">227</td><td class="num">34.4 ± 1.2</td><td class="num">20.5</td><td class="num">695</td></tr>
+<tr><td>KuramotoGNN, T = 8</td><td class="num">82.0 ± 0.4</td><td class="num">23.3</td><td class="num">333</td><td class="num">33.5 ± 1.0</td><td class="num">36.6</td><td class="num">1,171</td></tr>
+<tr><td>KuramotoGNN, T = 32</td><td class="num">81.0 ± 0.7</td><td class="num">68.6</td><td class="num">973</td><td class="num">32.6 ± 1.1</td><td class="num">137.8</td><td class="num">4,026</td></tr>
+<tr><td>K = 0 control, T = 8</td><td class="num">57.7 ± 1.0</td><td class="num">23.4</td><td class="num">333</td><td class="num">35.9 ± 1.3</td><td class="num">36.6</td><td class="num">1,171</td></tr>
+</tbody>
+</table></div>
+<p class="cap"><b>Table 5:</b> Accuracy and cost of selected configurations. Accuracy: mean ± sample standard deviation over 10 runs. Train step: median time of one training step (forward, backward and optimizer step) on the full graph. Peak memory: the largest allocated GPU memory during one training step. Each configuration uses its tuned hyperparameters.</p>
+
+<p><span class="run">Checks and limits.</span> Several checks qualify these results.</p>
+<ul>
+<li><b>Step size.</b> At T = 8 and 32, halving the RK4 step changed mean test accuracy by at most 0.11 points (all intervals include zero). It doubled the solver evaluations, at 1.5–2× the training time and memory. On Cora at T = 32, the two steps gave identical accuracies in all 10 runs.</li>
+<li><b>Coupling strength.</b> A validation-only sweep at T = 8 with K = 0, 0.25, 0.5, 1, 2 and 4 (3 runs each) found K = 1 best on Cora, 0.7 points above K = 0.5 and 0.3 above K = 2. On Actor, accuracy fell from K = 0 (37.4%) to K = 1 (35.4%) and stayed there at K = 2.
+<ul>
+<li>At K = 4, accuracy collapsed on both datasets (32.2% and 26.9%). The likely cause is that RK4 with step 1 becomes unstable for strong coupling. The coupling's Jacobian can have eigenvalues as large as 2K in magnitude, and RK4 is stable along the negative real axis only up to about 2.8 per unit step. So K = 2 can stay stable where K = 4 cannot.</li>
+<li>The protocol called for a learnable coupling if accuracy varied by more than 2 points across K. It did, but only through K = 0 and the unstable K = 4, and a learned scalar could at best match the tuned values. We did not pursue it and recorded the decision in the protocol.</li>
+</ul></li>
+<li><b>Training budget.</b> GCN with 4 to 16 layers reached the 1,000-epoch limit in 9 of 30 final runs on Cora, so its accuracy there may be slightly understated. This GCN has no residual connections or normalization; GCNII above shows what such designs achieve.</li>
+<li><b>Scope.</b> The study covers two datasets and one GPU type. The representation measures describe one checkpoint, and only <i>J</i> uses labels. Runs use PyTorch's deterministic algorithms where they exist, but CUDA's scatter reductions remain nondeterministic.</li>
+<li><b>What K = 0 does not separate.</b> The control removes the coupling entirely. It does not separate the sine coupling from a linear coupling with the same driving term X(0), so the study measures the value of coupling, not of the Kuramoto form in particular. The frequency controls in "The trained dynamics" above suggest that, on Cora, a linear coupling would do as well.</li>
+</ul>
+
+<p><span class="run">Answer.</span> In this study, keeping class separation over long horizons helped where edges carry label information and hurt where they do not.</p>
+<ul>
+<li><b>Cora:</b> KuramotoGNN held its accuracy at every horizon. At T = 8, it beat our matched 2-layer GCN by 1.8 points at about four times the training time per epoch, but it was no more accurate than the textbook GCN of Figure 5.</li>
+<li><b>Actor:</b> the coupling itself cost accuracy, and a plain MLP was both the most accurate and the cheapest model.</li>
+</ul>
+<p>The deep-GCN collapse that the method avoids was, in our runs, partly a failure to train. The protocol and the harness are in the <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/study">study directory</a>, and every per-run record and job log is in <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_S">results/sherlock_S</a>.</p>
+
 <h2>Practical limits and conclusion</h2>
 <p><span class="run">Solvers and memory.</span> With the default attention, the solver barely matters on Cora: at T = 8, Euler, RK4, and <code>dopri5</code> all reach 81.5–81.7%, and Euler with step size 1 is about three times faster than RK4 (3 seeds, <code>edge_index</code> input, an NVIDIA A30 MIG slice). With <code>normalize_over="source"</code>, fixed-step solvers need much smaller steps. Ordinary backpropagation stores every solver stage, so memory grows linearly with T. On Cora (RK4, CSR input, the same GPU), one training step peaks at 240 MiB at T = 8 and 1.3 GiB at T = 64. With <code>adjoint=True</code>, it stays at 126 MiB for every T, at about 35% more time per step.</p>
 <p><span class="run">Large graphs.</span> We recommend <code>edge_index</code> input. On Cora, a <code>torch.sparse</code> CSR input used 15–25% less peak GPU memory than <code>edge_index</code> but took about twice as long (one training step at T = 8 and 32, the same GPU). On large graphs, CSR input with attention is impractical. As of PyTorch 2.10, PyTorch backpropagates to the values of a <code>torch.sparse</code> matrix, here the attention coefficients, through a dense N × N gradient. That needs 28 MiB on Cora but 107 GiB on ogbn-arxiv. <code>edge_index</code> and <code>torch_sparse</code>'s <code>SparseTensor</code> inputs avoid it. With <code>edge_index</code>, a training epoch on ogbn-arxiv took 2.6–3.0 s and 5.4–9.5 GiB on a V100 GPU.</p>
