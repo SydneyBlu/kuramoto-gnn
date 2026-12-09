@@ -1,0 +1,8 @@
+== 2026-12-09 11:31:22 host sh03-12n03.int [55284487 kcheck cora]
+== 2026-12-09 11:31:22 host sh03-12n09.int [55284488 kcheck actor]
+11:31:46 [55284488 kcheck actor] select actor (15 tasks) exit 0
+11:31:46 [55284487 kcheck cora] select cora (15 tasks) exit 0
+11:47:20 [55284487 kcheck cora] run kcheck cora exit 0
+11:47:20 [55284487 kcheck cora] done exit 0
+12:43:52 [55284488 kcheck actor] run kcheck actor exit 0
+12:43:52 [55284488 kcheck actor] done exit 0
