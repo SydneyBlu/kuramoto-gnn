@@ -299,16 +299,22 @@ change a result.
 
 - **2026-12-09: learnable coupling (Section 10) not pursued although the
   trigger fired.** The validation span across K was 49.5 points on Cora and
-  10.5 on Actor, but both spans come from the ends of the sweep: K = 0 is the
+  10.5 on Actor. Most of it comes from the ends of the sweep: K = 0 is the
   zero-coupling control, and K = 4 most likely exceeds the stability limit of
-  RK4 with step 1 (the coupling Jacobian has eigenvalues down to about −2K
-  with normalized attention, and RK4 is stable on the negative real axis only
-  to about −2.79). Among the stable values, Cora is flat for K ∈ [0.5, 2]
-  (81.0 to 81.7) with K = 1 best, and Actor falls monotonically from K = 0
-  (37.4) to K = 2 (35.4). A learned scalar could at best match these tuned
-  values, and it would need a solver step tied to K. The trigger was too
-  coarse, since it included the control and an unstable endpoint. Decided by
-  the authors after seeing the K-sweep; no learnable-coupling run was made.
+  RK4 with step 1 (with normalized attention, the coupling Jacobian can have
+  eigenvalues of magnitude up to 2K, and RK4 is stable on the negative real
+  axis only to about −2.79). Without the ends, the span is still 3.0 points
+  on Cora, from K = 0.25 (78.7) to K = 1 (81.7), and 1.2 on Actor, so the
+  trigger fires on Cora even without them. On Cora, accuracy is flat for
+  K ∈ [0.5, 2] (81.0 to 81.7) and peaks at K = 1, the value of every main
+  run. On Actor, it falls from K = 0 (37.4) to K = 1 and K = 2 (both 35.4), so
+  a learned coupling could at best move toward the K = 0 control, which does
+  not beat the MLP. A learned scalar would most likely settle near these grid
+  values rather than improve on them, and it would need a solver step tied
+  to K. Decided by the authors after seeing the K-sweep; no
+  learnable-coupling run was made. (Corrected the same day: the first version
+  of this entry said both spans came only from the ends of the sweep, which
+  is false for Cora.)
 - **2026-12-09: correction of a description (Section 3).** The 10 Actor
   splits of Pei et al. (PyG's `Actor` masks, files
   `film_split_0.6_0.2_<r>.npz`) hold 3,648 / 2,432 / 1,520 nodes, that is
