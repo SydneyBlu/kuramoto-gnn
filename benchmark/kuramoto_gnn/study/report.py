@@ -88,6 +88,17 @@ FAMILY_STYLE = {
 }
 
 
+DATASET_ORDER = ("cora", "actor")
+
+
+def _dataset_sort_key(name):
+    """Order Cora first, then Actor, then unknown datasets alphabetically."""
+    low = name.lower()
+    if low in DATASET_ORDER:
+        return (0, DATASET_ORDER.index(low), name)
+    return (1, 0, name)
+
+
 def config_name(rec):
     """Return canonical configuration name for a run or cost record."""
     if rec.get("config"):
@@ -185,7 +196,7 @@ def cmd_select(args):
     if not by_ds:
         missing_issues.append("No tuning records (phase == 'tune') found.")
 
-    for dataset in sorted(by_ds):
+    for dataset in sorted(by_ds, key=_dataset_sort_key):
         ds_recs = by_ds[dataset]
         configs = sorted(
             {config_name(r) for r in ds_recs}, key=_config_sort_key
@@ -399,7 +410,7 @@ def _summarize_ksweep(ksweep_recs, outdir):
     md_lines = ["## K-sweep summary (PROTOCOL Section 10)", ""]
     any_triggered = False
 
-    for dataset in sorted(by_ds):
+    for dataset in sorted(by_ds, key=_dataset_sort_key):
         ds_recs = by_ds[dataset]
         ks = sorted({float(r["coupling"]) for r in ds_recs})
         means = []
@@ -572,7 +583,7 @@ def cmd_summarize(args):
     comp_rows = []
     comp_md = ["## Paired Comparisons (95% percentile bootstrap CI)", ""]
 
-    for dataset in sorted(by_ds):
+    for dataset in sorted(by_ds, key=_dataset_sort_key):
         ds_recs = by_ds[dataset]
         configs = sorted(
             {config_name(r) for r in ds_recs}, key=_config_sort_key
@@ -1029,6 +1040,122 @@ def _format_log_xaxis(ax):
     ax.xaxis.set_minor_formatter(NullFormatter())
 
 
+def _merge_cost_points(entries):
+    """Merge points with nearly identical cost and accuracy for labeling."""
+    groups = []
+    for entry in entries:
+        x_val, y_val = entry[1], entry[2]
+        placed = False
+        for grp in groups:
+            gx, gy = grp[0][1], grp[0][2]
+            same_x = (
+                x_val > 0
+                and gx > 0
+                and abs(math.log10(x_val) - math.log10(gx)) < 0.03
+            )
+            if same_x and abs(y_val - gy) < 3.0:
+                grp.append(entry)
+                placed = True
+                break
+        if not placed:
+            groups.append([entry])
+    merged = []
+    for grp in groups:
+        grp.sort(key=lambda e: (e[4].endswith("*"), _config_sort_key(e[0])))
+        tags = []
+        for entry in grp:
+            if entry[4] not in tags:
+                tags.append(entry[4])
+        mx = math.exp(sum(math.log(e[1]) for e in grp) / len(grp))
+        my = sum(e[2] for e in grp) / len(grp)
+        merr = max(e[3] for e in grp)
+        cfgs = tuple(e[0] for e in grp)
+        merged.append((cfgs, mx, my, merr, ", ".join(tags)))
+    return merged
+
+
+def _annotate_cost_panel(ax, ds, entries):
+    """Place non-overlapping labels on a cost panel, merging ties."""
+    merged = _merge_cost_points(entries)
+    kura_idx = 0
+    for cfgs, x_val, y_val, err_val, label_txt in merged:
+        is_kura = any(c.startswith("kuramoto-") for c in cfgs)
+        if is_kura:
+            above = (kura_idx % 2) == 1
+            kura_idx += 1
+            anchor_y = y_val + err_val if above else y_val - err_val
+            dy = 3 if above else -3
+            va = "bottom" if above else "top"
+            is_last = "kuramoto-32-s0.5" in cfgs
+            ha = "right" if is_last else "center"
+            dx = -2 if is_last else 0
+            ax.annotate(
+                label_txt,
+                (x_val, anchor_y),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                ha=ha,
+                va=va,
+                fontsize=7,
+                color=TEXT_SECONDARY,
+            )
+        elif cfgs == ("gcn-8",) and ds == "actor":
+            ax.annotate(
+                label_txt,
+                (x_val, y_val - err_val),
+                xytext=(0, -3),
+                textcoords="offset points",
+                ha="center",
+                va="top",
+                fontsize=7,
+                color=TEXT_SECONDARY,
+            )
+        elif cfgs == ("gcn-4",) and ds == "cora":
+            ax.annotate(
+                label_txt,
+                (x_val, y_val),
+                xytext=(5, -2),
+                textcoords="offset points",
+                ha="left",
+                va="top",
+                fontsize=7,
+                color=TEXT_SECONDARY,
+            )
+        elif cfgs == ("gcn-8",) and ds == "cora":
+            ax.annotate(
+                label_txt,
+                (x_val, y_val),
+                xytext=(5, 0),
+                textcoords="offset points",
+                ha="left",
+                va="center",
+                fontsize=7,
+                color=TEXT_SECONDARY,
+            )
+        elif cfgs == ("mlp",) and ds == "cora":
+            ax.annotate(
+                label_txt,
+                (x_val, y_val),
+                xytext=(6, -2),
+                textcoords="offset points",
+                ha="left",
+                va="top",
+                fontsize=7,
+                color=TEXT_SECONDARY,
+            )
+        else:
+            ax.annotate(
+                label_txt,
+                (x_val, y_val),
+                xytext=(4, 2),
+                textcoords="offset points",
+                ha="left",
+                va="bottom",
+                fontsize=7,
+                color=TEXT_SECONDARY,
+            )
+
+
 def _figure_c(plt, agg, cost_recs, datasets, outdir):
     cost_map = {
         (r["dataset"], config_name(r)): r
@@ -1049,9 +1176,11 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
         for c_idx, (c_key, x_label, x_scale) in enumerate(cost_specs):
             ax = axes[r_idx, c_idx]
             pts = []
-            for cfg, metrics_dict in ds_agg.items():
+            entries = []
+            for cfg in sorted(ds_agg, key=_config_sort_key):
                 if cfg.startswith("k0-"):
                     continue
+                metrics_dict = ds_agg[cfg]
                 crec = cost_map.get((ds, cfg))
                 if crec is None or crec.get(c_key) is None:
                     continue
@@ -1063,6 +1192,8 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
                 y_std_pp = y_std * 100.0
                 fam, tag = _family_and_tag(cfg)
                 color, marker, label = FAMILY_STYLE[fam]
+                if fam == "kuramoto_s05":
+                    label = "KuramotoGNN (* = step 0.5)"
                 ax.errorbar(
                     [x_val],
                     [y_mean_pp],
@@ -1073,14 +1204,7 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
                     capsize=2.5,
                     label=label,
                 )
-                ax.annotate(
-                    tag,
-                    (x_val, y_mean_pp),
-                    xytext=(4, 2),
-                    textcoords="offset points",
-                    fontsize=7,
-                    color=TEXT_SECONDARY,
-                )
+                entries.append((cfg, x_val, y_mean_pp, y_std_pp, tag))
                 pts.append((x_val, y_mean_pp))
 
             if not pts:
@@ -1095,6 +1219,7 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
                 )
                 ax.set_xticks([])
             else:
+                _annotate_cost_panel(ax, ds, entries)
                 front = _pareto_front(pts)
                 if front:
                     fx = [p[0] for p in front]
@@ -1112,6 +1237,7 @@ def _figure_c(plt, agg, cost_recs, datasets, outdir):
                         markeredgewidth=1.0,
                         label="Pareto front",
                     )
+                ax.margins(x=0.08, y=0.14)
                 if all(p[0] > 0 for p in pts):
                     _format_log_xaxis(ax)
             ax.set_xlabel(x_label)
@@ -1155,7 +1281,7 @@ def cmd_figures(args):
     final_recs = [r for r in raw_final if r.get("phase") == "final"]
     _validate_final_groups(final_recs)
     agg = _aggregate_for_figures(final_recs)
-    datasets = sorted(agg)
+    datasets = sorted(agg, key=_dataset_sort_key)
     if not datasets:
         raise ValueError("No successful final records found for plotting.")
 
