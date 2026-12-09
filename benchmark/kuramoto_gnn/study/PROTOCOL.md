@@ -292,4 +292,20 @@ outside the main comparison, which keeps K = 1 as in the earlier experiments.
 
 ## 11. Deviations log
 
-(empty)
+Every result was produced under v1 (SHA-256
+`70900902da525857c318dd4070f84259bb57fe763e3423045b105879fd367782`). Entries
+below change this file, and therefore its hash, after the fact; they never
+change a result.
+
+- **2026-12-09: learnable coupling (Section 10) not pursued although the
+  trigger fired.** The validation span across K was 49.5 points on Cora and
+  10.5 on Actor, but both spans come from the ends of the sweep: K = 0 is the
+  zero-coupling control, and K = 4 most likely exceeds the stability limit of
+  RK4 with step 1 (the coupling Jacobian has eigenvalues down to about −2K
+  with normalized attention, and RK4 is stable on the negative real axis only
+  to about −2.79). Among the stable values, Cora is flat for K ∈ [0.5, 2]
+  (81.0 to 81.7) with K = 1 best, and Actor falls monotonically from K = 0
+  (37.4) to K = 2 (35.4). A learned scalar could at best match these tuned
+  values, and it would need a solver step tied to K. The trigger was too
+  coarse, since it included the control and an unstable endpoint. Decided by
+  the authors after seeing the K-sweep; no learnable-coupling run was made.
