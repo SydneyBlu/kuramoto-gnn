@@ -58,7 +58,7 @@ figure img{display:block;max-width:100%;height:auto;margin:0 auto}
 <li>On Actor, where only 22% of the edges join nodes of the same class, a plain MLP beat it and was cheaper.</li>
 <li>In the runs we inspected, we did not see the synchronization that the paper describes. On Cora, our controls point to a simpler explanation: the model keeps feeding each node's own features back in.</li>
 </ul>
-<p>The code is on the <code>kuramoto-gnn</code> branch of <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a>. To try it right away, skip to <a href="#using">Using the modules</a>.</p>
+<p>The code is on the <code>kuramoto-gnn</code> branch of <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a>, and we submitted it to PyG as <a href="https://github.com/pyg-team/pytorch_geometric/pull/10957">pull request #10957</a>. To try it right away, skip to <a href="#using">Using the modules</a>.</p>
 
 <h2>Background: over-smoothing as an ODE</h2>
 <p><em>If you know message passing and neural ODEs, feel free to skip ahead.</em></p>
@@ -239,7 +239,7 @@ r.backward()  # weight.grad holds dr/da_ij, through all 200 RK4 steps.</code></p
 <li>Compare against GCNII, which matched or beat it on three citation networks, and an MLP.</li>
 </ul>
 <p>On the science, our results are mixed and specific to our protocol: the paper's accuracy prediction held on Cora and PubMed but not on CiteSeer, and on Cora our controls support a simpler explanation than the proposed mechanism, which we did not observe. Because T, the frequencies, and the coupling are all arguments of the layer, these questions are now easy to probe further. Next, we would like to implement the remaining official options and get the modules reviewed by PyG's maintainers.</p>
-<p>The code is on the <code>kuramoto-gnn</code> branch of <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a>. The commands, per-seed results, and logs behind every number are in <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md"><code>EXPERIMENTS.md</code></a> and the <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results"><code>results</code></a> directory on the <code>kuramoto-gnn-comparison</code> branch.</p>
+<p>The code is on the <code>kuramoto-gnn</code> branch of <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn">github.com/SydneyBlu/kuramoto-gnn</a> and in <a href="https://github.com/pyg-team/pytorch_geometric/pull/10957">pull request #10957</a> to PyG. The commands, per-seed results, and logs behind every number are in <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md"><code>EXPERIMENTS.md</code></a> and the <a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results"><code>results</code></a> directory on the <code>kuramoto-gnn-comparison</code> branch.</p>
 
 <div class="refs">
 <h2>References</h2>
