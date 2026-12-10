@@ -124,7 +124,7 @@ Values come from each run's own `versions.log`. The torch_sparse and torch_scatt
 
 ### Of the checks
 
-- **PyG's own CI has not run on the PR.** As of 2026-12-10, no GitHub Actions workflow has reported on `#10957`, including the new `testing_kuramoto.yml`. Workflows from a first-time contributor need a maintainer's approval. Its file passes `check-yaml` and `yamllint` (jobs Z to Z6, `yaml_*.log`), and job Z6 ran its steps in the Python 3.10 / PyTorch 2.12.0 environment of PyG's setup action, outside GitHub Actions (all 228 tests passed). The two external checks on the PR, pre-commit.ci and the Read the Docs build, pass on `892293071`.
+- **PyG's own CI has not run on the PR.** As of 2026-12-10, no GitHub Actions workflow has reported on `#10957`, including the new `testing_kuramoto.yml`. Workflows from a first-time contributor need a maintainer's approval. Its file passes `check-yaml` and `yamllint` (jobs Z to Z6, `yaml_*.log`), and job Z6 ran its steps in the Python 3.10 / PyTorch 2.12.0 environment of PyG's setup action, outside GitHub Actions (all 228 tests passed). The two external checks on the PR, pre-commit.ci and the Read the Docs build, pass on `529962bbc`.
 
 - **Full test suite.** Job Z ran PyG's suite (`pytest test/ -m "not rag and not dataset"`, the PR CI's selection) on `25e47d72c` and on its base `ea2c5f62d`.
 
