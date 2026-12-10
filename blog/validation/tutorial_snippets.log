@@ -1,3 +1,4 @@
+installation from branch kuramoto-gnn (commit under test cc5a7d466)
 11 code blocks
 Processing...
 Done!
@@ -14,7 +15,7 @@ Done!
 [5] simplified excerpt (not executed): omega = omega.view_as(omega)  # Before defining vector_field
       def ode_func: local function
 [6] shell block (not executed here): git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.gi
-      pinned commit cc5a7d466: OK
+      git clone of branch kuramoto-gnn: OK
 Test accuracy after 20 epochs: 0.816
 [7] executed OK (standalone)
       data.x: (2708, 1433) OK

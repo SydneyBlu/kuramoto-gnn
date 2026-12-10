@@ -1,6 +1,6 @@
 # Final blog validation
 
-The blog and the notebook install the code of PR #10957, the `kuramoto-gnn` branch of SydneyBlu/kuramoto-gnn. The checks below ran on code revision `cc5a7d466093dccb30a590130955798beb830fe5`, the head of that branch when they ran; `SOURCE_REVISION.json` records hashes of its two modules, and `results.json` and the saved notebook outputs come from this revision.
+The blog and the notebook install the code of PR #10957, the `kuramoto-gnn` branch of SydneyBlu/kuramoto-gnn. The checks below ran on code revision `cc5a7d466093dccb30a590130955798beb830fe5`, the head of that branch when they ran; `SOURCE_REVISION.json` records hashes of its two modules, `branch_head.log` shows that the public branch pointed at it when the checks ran, and `results.json` and the saved notebook outputs come from this revision.
 
 ## Executed checks
 
@@ -8,7 +8,7 @@ A Slurm job on a Stanford Sherlock CPU node (job Z2; Python 3.14.2, PyTorch 2.10
 
 * All seven notebook code cells ran in order in one Python process, not a Jupyter kernel, with the exported revision on `PYTHONPATH`. The install cell and the installed-revision check in the next cell were not run, so the install cell has no saved output. `tutorial_executed.ipynb` and the public tutorial retain the outputs of this run. This is not a hosted Colab execution claim.
 * `validate.py` ran against the same export; `results.json` and `tutorial_numerics_torch210.json` record the results, and Table 1 uses them. The small float64 CPU checks are not a replacement for the full test suite or historical classification benchmarks. `results_0ce779764.json` preserves an earlier revision's results; `HISTORICAL_CHECKS.md` preserves earlier validation notes.
-* The blog's code snippets ran (`tutorial_snippets.log`). The blog's 200-epoch CLI command, which sets no seed, reached its restored-checkpoint evaluation: validation 0.8120, test 0.8240 (`tutorial_cli.log`).
+* The blog's code snippets ran (`tutorial_snippets.log`). The blog's 200-epoch CLI command, which sets no seed, reached its restored-checkpoint evaluation: validation 0.8080, test 0.8210 (`tutorial_cli.log`).
 
 Run `python validate.py` in an environment with the PR installed to overwrite the adjacent results file. `compatibility_recipe.py` documents the released-code configuration, separate from benchmark reproduction.
 
