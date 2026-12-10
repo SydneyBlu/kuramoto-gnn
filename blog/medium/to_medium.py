@@ -20,8 +20,9 @@ s = open(src, encoding='utf-8').read()
 title = re.search(r'<h1>(.*?)</h1>', s, flags=re.S).group(1)
 s = re.search(r'<main>(.*)</main>', s, flags=re.S).group(1)
 
-SUB = {'i': 'ᵢ', 'j': 'ⱼ', 'ij': 'ᵢⱼ', 'h': 'ₕ'}
-SUP = dict(zip('0123456789+−-()in', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁽⁾ⁱⁿ'))
+SUB = {'i': 'ᵢ', 'j': 'ⱼ', 'ij': 'ᵢⱼ', 'h': 'ₕ',
+       'j ∈ N(i)': '_{j ∈ N(i)}', 'j ∈ N(i) ∪ {i}': '_{j ∈ N(i) ∪ {i}}'}
+SUP = dict(zip('0123456789+−-()inh', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁽⁾ⁱⁿʰ'))
 s = re.sub(r'<sub>(.*?)</sub>',
            lambda m: SUB.get(m.group(1), '_' + m.group(1)), s)
 
@@ -79,6 +80,8 @@ s = re.sub(r'<p class="(?:cap|codelabel)">(.*?)</p>', r'<p><em>\1</em></p>',
            s, flags=re.S)
 s = re.sub(r'<p class="sub">(.*?)</p>', r'<h2>\1</h2>', s, flags=re.S)
 s = re.sub(r'<div class="byline">(.*?)</div>', r'<p>\1</p>', s, flags=re.S)
+# In-page links do not work on Medium: drop the contents bar, keep other link text.
+s = re.sub(r'<p[^>]*>\s*<b>In this article:</b>.*?</p>\s*', '', s, flags=re.S)
 s = re.sub(r'<a href="#[^"]*">(.*?)</a>', r'\1', s, flags=re.S)
 s = re.sub(r'\s(?:class|id|style)="[^"]*"', '', s)
 s = re.sub(r'</?div>', '', s)
