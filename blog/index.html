@@ -255,7 +255,11 @@ print("Max logit difference:",
 sparse_data = ToSparseTensor(layout=torch.sparse_csr)(data.clone())
 model.eval()
 with torch.no_grad():
-    sparse_logits = model(sparse_data.x, sparse_data.adj_t)</code></pre>
+    edge_list_logits = model(data.x, data.edge_index)
+    sparse_logits = model(sparse_data.x, sparse_data.adj_t)
+print("Maximum logit difference:",
+      (edge_list_logits - sparse_logits).abs().max().item())</code></pre>
+<p>The pinned local CPU run differed by 7.15 × 10<sup>−7</sup>; this checks inference agreement on Cora, not a performance guarantee.</p>
 <p>Sparse does not necessarily mean faster. Historical Cora runs with native CSR used 15–25% less GPU training memory but took about twice as long as edge lists (3.5× on a single CPU thread; T = 8 and 32 on GPU, T = 8 on CPU; <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#solvers-and-cost">settings and timings</a>). These are configuration-specific measurements, not timings for <code>SparseTensor</code>.</p>
 <h3>Advanced: simulating oscillators</h3>
 <p>With <code>attention=False</code>, <code>KuramotoConv</code> integrates the classical Kuramoto model with frequencies and coupling weights that you supply, and gradients flow to both:</p>
@@ -292,7 +296,7 @@ assert torch.isfinite(weight.grad).all()</code></pre>
 <h2 id="experiments">What the experiments show</h2>
 <h3>The compatibility options closely match the released Cora implementation</h3>
 <p>On Cora (T = 8, K = 0.9, <code>dopri5</code>), test accuracies differ from the authors’ code by at most 0.30 points across 10 matched splits. With shared weights, logits differ by at most 1.48 × 10<sup>−5</sup> and gradients by less than 10<sup>−8</sup>, with 578 field evaluations each (revision <code>114e95ed1</code>, <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/run0.log">log</a>).</p>
-<p>At the paper’s Cora setting (T = 12, K = 1), it reports 85.18% accuracy [3]; our reruns reach 81.26% with the released code and 81.39% with our paper-equation implementation. Our split protocol differs from the paper’s, so this is a reproduction limitation, not a controlled contradiction of its result. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md">experiment report</a> records configurations, revisions, and extended runs, including ogbn-arxiv [17].</p>
+<p>At the paper’s Cora setting (T = 12, K = 1), it reports 85.18% accuracy [3]; our reruns reach 81.26% with the released code and 81.39% with our paper-equation implementation. Our reruns use 10 splits, versus the paper’s 100, with different split protocols; this is a reproduction limitation, not a controlled contradiction of its result. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md">experiment report</a> records configurations, revisions, and extended runs, including ogbn-arxiv [17].</p>
 <h3>Coupling helps on Cora, but hurts on Actor</h3><p class="cap"><b>Datasets:</b> The main comparison uses these PyG datasets, with row-normalized features and undirected edges. Input self-loops are removed before each model applies its own loop convention.</p><div class="tbl"><table><thead><tr><th>Dataset</th><th>Graph and prediction task</th><th>Features and evaluation</th></tr></thead><tbody>
 <tr><td>Cora</td><td>2,708 papers; citation edges; predict one of seven topics.</td><td>1,433 word indicators. Public Planetoid split; 10 initialization seeds.</td></tr>
 <tr><td>Actor</td><td>7,600 actors; co-occurrence on a Wikipedia page; predict one of five categories.</td><td>932 keyword indicators from Wikipedia pages. Ten predefined train/validation/test splits; one seed per split.</td></tr>
@@ -327,7 +331,7 @@ assert torch.isfinite(weight.grad).all()</code></pre>
 <tr><td>CiteSeer</td><td>69.77 ± 0.50</td><td>70.10 ± 0.70</td><td>+0.33</td><td>3</td></tr>
 <tr><td>PubMed</td><td>78.57 ± 0.46</td><td>78.63 ± 0.49</td><td>+0.07</td><td>3</td></tr>
 </tbody></table></div>
-<p>Linear coupling with the same drive also preserves accuracy. Permuting frequency vectors among nodes preserves their distribution within each forward pass but breaks their association with each node’s input. Across separately trained configurations on the tested citation datasets and horizons, this lowers mean accuracy by approximately 3.7–34 percentage points. This supports input identity as an important ingredient, but three paired seeds cannot establish equivalence (<a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_R/results/controls">raw runs</a> for all horizons).</p>
+<p>Linear coupling with the same drive also preserves accuracy. Permuting frequency vectors among nodes preserves their distribution within each forward pass but breaks their association with each node’s input. Across separately trained configurations on the tested citation datasets and horizons, this lowers mean accuracy by approximately 3.7–34 percentage points. This supports input identity as an important ingredient, but our three-seed comparison does not establish statistical equivalence between the two coupling rules (<a href="https://github.com/SydneyBlu/kuramoto-gnn/tree/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_R/results/controls">raw runs</a> for all horizons).</p>
 <h2 id="takeaways">What we learned</h2>
 <p>Can coupled oscillators stop over-smoothing? These experiments show useful long-horizon predictions, but do not establish that frequency locking prevents representation collapse. Class separation, overall variation, and synchronization tell different stories. The strongest control points to persistent input drive, which also works with linear coupling.</p>
 <p>The reusable PyG layer makes these distinctions testable. Start with short horizons, compare against an MLP and competitive GNNs, and check solver sensitivity.</p>

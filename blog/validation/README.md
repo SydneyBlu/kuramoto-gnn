@@ -4,7 +4,7 @@ The tutorial, installation pin, and `results.json` use code revision `25e47d72c0
 
 ## Executed checks
 
-All six notebook code cells, including installation from GitHub, passed locally with Python 3.12.14, PyTorch 2.10.0+cpu, and torchdiffeq 0.2.5. The install cell explicitly replaces same-version PyG builds; the next cell asserts the installed VCS commit. `tutorial_executed.ipynb` and the public tutorial retain these outputs. This is not a hosted Colab execution claim.
+All seven notebook code cells, including installation from GitHub, passed locally with Python 3.12.14, PyTorch 2.10.0+cpu, and torchdiffeq 0.2.5. The install cell explicitly replaces same-version PyG builds; the next cell asserts the installed VCS commit. `tutorial_executed.ipynb` and the public tutorial retain these outputs. This is not a hosted Colab execution claim.
 
 `validate.py` was independently rerun against the installed revision; `results.json` and `tutorial_numerics_torch210.json` record the results. The small float64 CPU checks are not a replacement for the full test suite or historical classification benchmarks. Table 1 uses these current measurements. `results_0ce779764.json` preserves the previous revision's results; `HISTORICAL_CHECKS.md` preserves earlier validation notes.
 
@@ -25,3 +25,5 @@ The Medium-ready HTML is a local export; no Medium draft has been created. The p
 ## Sparse usage example
 
 The added CSR inference snippet was run after the exact 20-epoch blog tutorial in the pinned local CPU environment. It returned `[2708, 7]` logits and agreed with edge-list inference to a maximum absolute difference of `7.152557373046875e-07`; `torch.testing.assert_close` passed with rtol and atol of `1e-4`. See `tutorial_sparse.log`. This check uses explicit native CSR and does not claim a new SparseTensor benchmark or hosted notebook execution.
+
+The complete seven-cell companion notebook was rerun after adding the native CSR comparison. Its saved output reports a maximum logit difference of `7.152557373046875e-07` from edge-list inference. The run reinstalled and asserted revision `25e47d72c00a2ae650a08845df6cf91d7690fd43`; all cells completed without errors. This was a local CPU run, not hosted Colab.
