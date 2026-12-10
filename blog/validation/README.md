@@ -48,3 +48,9 @@ The exact command `python examples/contrib/kuramoto_gnn.py --dataset Cora` also 
 The public tutorial now retains the previously executed local notebook outputs and explicitly identifies their runtime. The early API example and revised simulation output/assertions were also executed successfully with the training and convergence snippets; `tutorial_snippets.log` records the rerun. No hosted Colab execution is claimed.
 
 The paired Cora interval (Kuramoto-8 minus GCN-2: 1.78 points, 95% interval 1.11–2.45) comes from `results/sherlock_S/report/comparisons.csv` on the comparison branch. Relative spread and Fisher ratios come from the adjacent `summary.csv`; these are historical study results at layer revision `8145167d1`, not a rerun on the tutorial pin.
+
+## Final precision checks
+
+`compatibility_recipe.py` constructs the released-code Cora configuration and passed its small directed-graph forward/backward smoke test on the pinned revision with PyTorch 2.10 CPU. This is not another official-code equivalence or accuracy experiment. The Actor comparison in the article uses `actor,kuramoto-8,k0-8` from the same saved comparisons CSV: −2.388158 points, 95% interval [−3.006579, −1.671053].
+
+The exact hosted Colab link was attempted in the in-app browser on 2026-12-09; Colab displayed a notebook-loading error, “Failed to fetch,” before execution. The cause was not established. Local notebook success remains the only execution evidence. No Medium-site rendering check was performed because the Medium draft has not yet been created.
