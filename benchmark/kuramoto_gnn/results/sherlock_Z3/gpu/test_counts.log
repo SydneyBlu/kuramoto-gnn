@@ -1,0 +1,39 @@
+test cases on cuda: 23 passed, 0 failed
+== reduced precision and autocast on cuda:
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-softmax-dtype0-0.05-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-softmax-dtype1-0.005-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-squareplus-dtype0-0.05-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-squareplus-dtype1-0.005-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[False-softmax-dtype0-0.05-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[False-softmax-dtype1-0.005-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_autocast[True-softmax-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_autocast[True-squareplus-cuda:0] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_autocast[False-softmax-cuda:0] PASSED
+== SparseTensor gradient cases with torch_sparse:
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-softmax-False] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-softmax-True] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-squareplus-False] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-squareplus-True] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-False-softmax-False] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-False-softmax-True] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-softmax-False] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-softmax-True] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-squareplus-False] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-squareplus-True] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-False-softmax-False] PASSED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-False-softmax-True] PASSED
+SparseTensor gradient cases: 12 passed, 0 failed or skipped
+== skipped in either run:
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-softmax-False] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-softmax-True] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-squareplus-False] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-squareplus-True] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-False-softmax-False] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-False-softmax-True] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-softmax-False] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-softmax-True] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-squareplus-False] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-squareplus-True] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-False-softmax-False] SKIPPED
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-False-softmax-True] SKIPPED
+SKIPPED [12] test/contrib/nn/conv/test_kuramoto_conv.py:1326: Package torch_sparse not found

@@ -1,0 +1,6 @@
+$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_oscillators.py:17: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+Initial order parameter r: 0.1661
+Weak coupling (K=0.05) order parameter r: 0.2541
+Strong coupling (K=1.00) order parameter r: 0.9364
+Inverse problem (120 steps in 2.22s): true=1.5000, recovered=1.5038, loss=5.92e-06

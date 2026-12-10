@@ -1,0 +1,12 @@
+$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_gnn.py:36: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+Processing...
+Done!
+Adjacency input: edge_index (Tensor)
+Epoch: 001, Loss: 1.9544, Train: 0.2643, Val: 0.1300, Test: 0.1240
+Epoch: 002, Loss: 1.9221, Train: 0.6143, Val: 0.3640, Test: 0.3680
+Epoch: 003, Loss: 1.8896, Train: 0.7214, Val: 0.4340, Test: 0.4330
+Epoch: 004, Loss: 1.8356, Train: 0.8500, Val: 0.5880, Test: 0.5830
+Epoch: 005, Loss: 1.7871, Train: 0.8714, Val: 0.6440, Test: 0.6470
+Restored model: Val: 0.6440, Test: 0.6470
+Median time per epoch: 0.4285s

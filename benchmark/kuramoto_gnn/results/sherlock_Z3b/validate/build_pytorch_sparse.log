@@ -1,0 +1,298 @@
+Processing $L_SCRATCH_JOB/src/pytorch_sparse
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  W1210 09:53:11.801000 32712 torch/utils/cpp_extension.py:118] No CUDA runtime is found, using CUDA_HOME='/share/software/user/open/cuda/12.8.0'
+  /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: MIT License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+  running dist_info
+  creating $L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info
+  writing $L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/PKG-INFO
+  writing dependency_links to $L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/dependency_links.txt
+  writing requirements to $L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/requires.txt
+  writing top-level names to $L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/top_level.txt
+  writing manifest file '$L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/SOURCES.txt'
+  reading manifest file '$L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no previously-included files matching '*' found under directory 'benchmark'
+  adding license file 'LICENSE'
+  writing manifest file '$L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse.egg-info/SOURCES.txt'
+  creating '$L_SCRATCH_JOB/tmp/pip-modern-metadata-l5p06iv3/torch_sparse-0.6.18.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: torch_sparse
+  Building wheel for torch_sparse (pyproject.toml): started
+  Running command Building wheel for torch_sparse (pyproject.toml)
+  W1210 09:53:13.948000 32717 torch/utils/cpp_extension.py:118] No CUDA runtime is found, using CUDA_HOME='/share/software/user/open/cuda/12.8.0'
+  /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: MIT License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+  running bdist_wheel
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/utils.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/typing.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/transpose.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/testing.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/tensor.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/storage.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/spspmm.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/spmm.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/spadd.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/select.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/sample.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/saint.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/rw.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/reduce.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/permute.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/narrow.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/mul.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/metis.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/matmul.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/masked_select.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/index_select.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/eye.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/diag.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/convert.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/coalesce.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/cat.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/bandwidth.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/add.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  copying torch_sparse/__init__.py -> build/lib.linux-x86_64-cpython-314/torch_sparse
+  running egg_info
+  creating torch_sparse.egg-info
+  writing torch_sparse.egg-info/PKG-INFO
+  writing dependency_links to torch_sparse.egg-info/dependency_links.txt
+  writing requirements to torch_sparse.egg-info/requires.txt
+  writing top-level names to torch_sparse.egg-info/top_level.txt
+  writing manifest file 'torch_sparse.egg-info/SOURCES.txt'
+  reading manifest file 'torch_sparse.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no previously-included files matching '*' found under directory 'benchmark'
+  adding license file 'LICENSE'
+  writing manifest file 'torch_sparse.egg-info/SOURCES.txt'
+  running build_ext
+  building 'torch_sparse._version_cpu' extension
+  creating $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc
+  [1/1] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/version.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/version.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/version.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_version_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/version.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_version_cpu.so -s
+  building 'torch_sparse._spmm_cpu' extension
+  creating $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/spmm.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/spmm.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/spmm.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_spmm_cpu -std=c++17
+  In file included from /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/specfun.h:45,
+                   from /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/cmath:1935,
+                   from /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/math.h:36,
+                   from /share/software/user/open/python/3.14.2/include/python3.14/Python.h:23,
+                   from $L_SCRATCH_JOB/src/pytorch_sparse/csrc/spmm.cpp:2:
+  In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = long unsigned int; _Up = long unsigned int; bool _IsMove = false]’,
+      inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:501:30,
+      inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:528:42,
+      inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:535:31,
+      inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:626:7,
+      inlined from ‘std::vector<bool, _Alloc>::iterator std::vector<bool, _Alloc>::_M_copy_aligned(const_iterator, const_iterator, iterator) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1293:28,
+      inlined from ‘void std::vector<bool, _Alloc>::_M_reallocate(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/vector.tcc:845:40,
+      inlined from ‘void std::vector<bool, _Alloc>::reserve(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1081:17,
+      inlined from ‘static std::enable_if_t<is_same_v<X, T>, decltype (X::forward(nullptr, (declval<Args>)()...))> torch::autograd::Function<T>::apply(Args&& ...) [with X = SPMMMean; Args = {std::optional<at::Tensor>&, at::Tensor&, at::Tensor&, at::Tensor&, std::optional<at::Tensor>&, std::optional<at::Tensor>&, std::optional<at::Tensor>&, at::Tensor&, bool}; T = SPMMMean]’ at /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/autograd/custom_function.h:484:35:
+  /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:434:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 8 is out of the bounds [0, 8] [-Warray-bounds]
+    434 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+        |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = long unsigned int; _Up = long unsigned int; bool _IsMove = false]’,
+      inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:501:30,
+      inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:528:42,
+      inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:535:31,
+      inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:626:7,
+      inlined from ‘std::vector<bool, _Alloc>::iterator std::vector<bool, _Alloc>::_M_copy_aligned(const_iterator, const_iterator, iterator) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1293:28,
+      inlined from ‘void std::vector<bool, _Alloc>::_M_reallocate(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/vector.tcc:845:40,
+      inlined from ‘void std::vector<bool, _Alloc>::reserve(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1081:17,
+      inlined from ‘static std::enable_if_t<is_same_v<X, T>, decltype (X::forward(nullptr, (declval<Args>)()...))> torch::autograd::Function<T>::apply(Args&& ...) [with X = SPMMMax; Args = {at::Tensor&, at::Tensor&, at::Tensor&, at::Tensor&, bool}; T = SPMMMax]’ at /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/autograd/custom_function.h:484:35:
+  /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:434:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 8 is out of the bounds [0, 8] [-Warray-bounds]
+    434 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+        |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = long unsigned int; _Up = long unsigned int; bool _IsMove = false]’,
+      inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:501:30,
+      inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:528:42,
+      inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:535:31,
+      inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:626:7,
+      inlined from ‘std::vector<bool, _Alloc>::iterator std::vector<bool, _Alloc>::_M_copy_aligned(const_iterator, const_iterator, iterator) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1293:28,
+      inlined from ‘void std::vector<bool, _Alloc>::_M_reallocate(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/vector.tcc:845:40,
+      inlined from ‘void std::vector<bool, _Alloc>::reserve(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1081:17,
+      inlined from ‘static std::enable_if_t<is_same_v<X, T>, decltype (X::forward(nullptr, (declval<Args>)()...))> torch::autograd::Function<T>::apply(Args&& ...) [with X = SPMMMin; Args = {at::Tensor&, at::Tensor&, at::Tensor&, at::Tensor&, bool}; T = SPMMMin]’ at /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/autograd/custom_function.h:484:35:
+  /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:434:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 8 is out of the bounds [0, 8] [-Warray-bounds]
+    434 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+        |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = long unsigned int; _Up = long unsigned int; bool _IsMove = false]’,
+      inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:501:30,
+      inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:528:42,
+      inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:535:31,
+      inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = long unsigned int*; _OI = long unsigned int*]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:626:7,
+      inlined from ‘std::vector<bool, _Alloc>::iterator std::vector<bool, _Alloc>::_M_copy_aligned(const_iterator, const_iterator, iterator) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1293:28,
+      inlined from ‘void std::vector<bool, _Alloc>::_M_reallocate(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/vector.tcc:845:40,
+      inlined from ‘void std::vector<bool, _Alloc>::reserve(size_type) [with _Alloc = std::allocator<bool>]’ at /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_bvector.h:1081:17,
+      inlined from ‘static std::enable_if_t<is_same_v<X, T>, decltype (X::forward(nullptr, (declval<Args>)()...))> torch::autograd::Function<T>::apply(Args&& ...) [with X = SPMMSum; Args = {std::optional<at::Tensor>&, at::Tensor&, at::Tensor&, at::Tensor&, std::optional<at::Tensor>&, std::optional<at::Tensor>&, at::Tensor&, bool}; T = SPMMSum]’ at /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/autograd/custom_function.h:484:35:
+  /share/software/user/open/gcc/12.4.0/include/c++/12.4.0/bits/stl_algobase.h:434:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 8 is out of the bounds [0, 8] [-Warray-bounds]
+    434 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+        |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/spmm_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/spmm_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/spmm_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_spmm_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/spmm_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/spmm.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_spmm_cpu.so -s
+  building 'torch_sparse._sample_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/sample.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/sample.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/sample.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_sample_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/sample_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/sample_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/sample_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_sample_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/sample_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/sample.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_sample_cpu.so -s
+  building 'torch_sparse._saint_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/saint.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/saint.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/saint.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_saint_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/saint_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/saint_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/saint_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_saint_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/saint_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/saint.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_saint_cpu.so -s
+  building 'torch_sparse._rw_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/rw.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/rw.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/rw.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_rw_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/rw_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/rw_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/rw_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_rw_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/rw_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/rw.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_rw_cpu.so -s
+  building 'torch_sparse._relabel_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/relabel.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/relabel.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/relabel.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_relabel_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/relabel_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/relabel_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/relabel_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_relabel_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/relabel_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/relabel.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_relabel_cpu.so -s
+  building 'torch_sparse._neighbor_sample_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/neighbor_sample.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/neighbor_sample.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/neighbor_sample.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_neighbor_sample_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/neighbor_sample_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/neighbor_sample_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/neighbor_sample_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_neighbor_sample_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/neighbor_sample_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/neighbor_sample.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_neighbor_sample_cpu.so -s
+  building 'torch_sparse._metis_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/metis.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/metis.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/metis.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_metis_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/metis_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/metis_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/metis_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_metis_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/metis_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/metis.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_metis_cpu.so -s
+  building 'torch_sparse._hgt_sample_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/hgt_sample.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/hgt_sample.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/hgt_sample.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_hgt_sample_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/hgt_sample_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/hgt_sample_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/hgt_sample_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_hgt_sample_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/hgt_sample_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/hgt_sample.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_hgt_sample_cpu.so -s
+  building 'torch_sparse._ego_sample_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/ego_sample.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/ego_sample.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/ego_sample.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_ego_sample_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/ego_sample_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/ego_sample_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/ego_sample_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_ego_sample_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/ego_sample_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/ego_sample.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_ego_sample_cpu.so -s
+  building 'torch_sparse._diag_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/diag.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/diag.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/diag.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_diag_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/diag_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/diag_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/diag_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_diag_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/diag_cpu.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/diag.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_diag_cpu.so -s
+  building 'torch_sparse._convert_cpu' extension
+  [1/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/convert_cpu.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/cpu/convert_cpu.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/convert_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_convert_cpu -std=c++17
+  [2/2] c++ -MMD -MF $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/convert.o.d -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I$L_SCRATCH_JOB/src/pytorch_sparse/third_party/parallel-hashmap -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c -c $L_SCRATCH_JOB/src/pytorch_sparse/csrc/convert.cpp -o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/convert.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_convert_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/convert.o $L_SCRATCH_JOB/src/pytorch_sparse/build/temp.linux-x86_64-cpython-314/csrc/cpu/convert_cpu.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_sparse/_convert_cpu.so -s
+  installing to build/bdist.linux-x86_64/wheel
+  running install
+  running install_lib
+  creating build/bdist.linux-x86_64/wheel
+  creating build/bdist.linux-x86_64/wheel/torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/utils.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/typing.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/transpose.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/testing.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/tensor.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/storage.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/spspmm.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/spmm.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/spadd.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/select.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/sample.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/saint.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/rw.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/reduce.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/permute.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/narrow.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/mul.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/metis.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/matmul.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/masked_select.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/index_select.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/eye.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/diag.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/convert.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/coalesce.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/cat.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/bandwidth.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/add.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/__init__.py -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_version_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_spmm_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_sample_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_saint_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_rw_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_relabel_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_neighbor_sample_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_metis_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_hgt_sample_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_ego_sample_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_diag_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  copying build/lib.linux-x86_64-cpython-314/torch_sparse/_convert_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_sparse
+  running install_egg_info
+  Copying torch_sparse.egg-info to build/bdist.linux-x86_64/wheel/./torch_sparse-0.6.18-py3.14.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/torch_sparse-0.6.18.dist-info/WHEEL
+  creating '$L_SCRATCH_JOB/tmp/pip-ephem-wheel-cache-59ml0iop/wheels/a4/12/df/b382f9d9a2cc33b6b0a6a3e20d7c492c0943bfc524848b4a39/tmp3fayi78q/.tmp-pu14bbqc/torch_sparse-0.6.18-cp314-cp314-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'torch_sparse/__init__.py'
+  adding 'torch_sparse/_convert_cpu.so'
+  adding 'torch_sparse/_diag_cpu.so'
+  adding 'torch_sparse/_ego_sample_cpu.so'
+  adding 'torch_sparse/_hgt_sample_cpu.so'
+  adding 'torch_sparse/_metis_cpu.so'
+  adding 'torch_sparse/_neighbor_sample_cpu.so'
+  adding 'torch_sparse/_relabel_cpu.so'
+  adding 'torch_sparse/_rw_cpu.so'
+  adding 'torch_sparse/_saint_cpu.so'
+  adding 'torch_sparse/_sample_cpu.so'
+  adding 'torch_sparse/_spmm_cpu.so'
+  adding 'torch_sparse/_version_cpu.so'
+  adding 'torch_sparse/add.py'
+  adding 'torch_sparse/bandwidth.py'
+  adding 'torch_sparse/cat.py'
+  adding 'torch_sparse/coalesce.py'
+  adding 'torch_sparse/convert.py'
+  adding 'torch_sparse/diag.py'
+  adding 'torch_sparse/eye.py'
+  adding 'torch_sparse/index_select.py'
+  adding 'torch_sparse/masked_select.py'
+  adding 'torch_sparse/matmul.py'
+  adding 'torch_sparse/metis.py'
+  adding 'torch_sparse/mul.py'
+  adding 'torch_sparse/narrow.py'
+  adding 'torch_sparse/permute.py'
+  adding 'torch_sparse/reduce.py'
+  adding 'torch_sparse/rw.py'
+  adding 'torch_sparse/saint.py'
+  adding 'torch_sparse/sample.py'
+  adding 'torch_sparse/select.py'
+  adding 'torch_sparse/spadd.py'
+  adding 'torch_sparse/spmm.py'
+  adding 'torch_sparse/spspmm.py'
+  adding 'torch_sparse/storage.py'
+  adding 'torch_sparse/tensor.py'
+  adding 'torch_sparse/testing.py'
+  adding 'torch_sparse/transpose.py'
+  adding 'torch_sparse/typing.py'
+  adding 'torch_sparse/utils.py'
+  adding 'torch_sparse-0.6.18.dist-info/licenses/LICENSE'
+  adding 'torch_sparse-0.6.18.dist-info/METADATA'
+  adding 'torch_sparse-0.6.18.dist-info/WHEEL'
+  adding 'torch_sparse-0.6.18.dist-info/top_level.txt'
+  adding 'torch_sparse-0.6.18.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for torch_sparse (pyproject.toml): finished with status 'done'
+  Created wheel for torch_sparse: filename=torch_sparse-0.6.18-cp314-cp314-linux_x86_64.whl size=1302198 sha256=1c3c25bb982d1c549af63c8e1244c585227b59790387b2d21fb3ffc7b273f896
+  Stored in directory: $L_SCRATCH_JOB/tmp/pip-ephem-wheel-cache-59ml0iop/wheels/a4/12/df/b382f9d9a2cc33b6b0a6a3e20d7c492c0943bfc524848b4a39
+Successfully built torch_sparse

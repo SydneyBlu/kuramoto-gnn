@@ -1,0 +1,40 @@
+installation from branch kuramoto-gnn (commit under test 328874e26)
+11 code blocks
+Processing...
+Done!
+[0] executed OK (with Cora loaded as `data`)
+      logits: (2708, 7) OK
+[1] simplified excerpt (not executed): # Simplified edge_update: PyG gathers queries at targets and
+      def edge_update('self', 'query_i', 'key_j', 'index', 'dim_size'): parameters of KuramotoConv.edge_update
+[2] simplified excerpt (not executed): # Simplified message: one weighted interaction per edge.
+      def message('self', 'x_i', 'x_j', 'edge_weight'): parameters of KuramotoConv.message
+[3] simplified excerpt (not executed): # x0 is the encoder output; alpha was computed once by edge_
+      def vector_field: local function
+[4] simplified excerpt (not executed): # Equivalent sparse path: aggregate sines and cosines togeth
+      def message_and_aggregate('self', 'adj_t', 'x'): parameters of KuramotoConv.message_and_aggregate
+[5] simplified excerpt (not executed): omega = omega.view_as(omega)  # Before defining vector_field
+      def ode_func: local function
+[6] shell block (not executed here): git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.gi
+      git clone of branch kuramoto-gnn: OK
+Test accuracy after 20 epochs: 0.816
+[7] executed OK (standalone)
+      data.x: (2708, 1433) OK
+      data.edge_index: (2, 10556) OK
+      logits: (2708, 7) OK
+Max logit difference: 3.1948089599609375e-05
+[8] executed OK (continues block 7)
+      coarse_logits: (2708, 7) OK
+      fine_logits: (2708, 7) OK
+Maximum logit difference: 7.152557373046875e-07
+[9] executed OK (continues block 8)
+Order parameter: 0.4888
+[10] executed OK (standalone)
+      edge_index: (2, 156) OK
+      x0: (34, 1) OK
+      omega: (34, 1) OK
+      weight: (156,) OK
+      x_T: (34, 1) OK
+      weight.grad: (156,) OK
+      omega.grad: (34, 1) OK
+      r = 0.4888, |dr/da| max 1.077e+00, finite: True
+SNIPPETS PASSED

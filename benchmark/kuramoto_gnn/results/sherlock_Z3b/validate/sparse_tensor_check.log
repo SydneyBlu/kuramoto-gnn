@@ -1,0 +1,12 @@
+torch 2.10.0 | torch_sparse 0.6.18
+mean_field=False normalize_over=target attention=True  SparseTensor: max |logit diff| 5.6e-17, max rel. grad diff 4.7e-16 OK
+mean_field=False normalize_over=target attention=True  csr         : max |logit diff| 5.6e-17, max rel. grad diff 4.7e-16 OK
+mean_field=False normalize_over=source attention=True  SparseTensor: max |logit diff| 2.5e-09, max rel. grad diff 1.4e-09 FAILED
+mean_field=False normalize_over=source attention=True  csr         : max |logit diff| 2.5e-09, max rel. grad diff 1.4e-09 FAILED
+mean_field=True  normalize_over=target attention=True  SparseTensor: max |logit diff| 2.8e-17, max rel. grad diff 3.1e-16 OK
+mean_field=True  normalize_over=target attention=True  csr         : max |logit diff| 2.8e-17, max rel. grad diff 3.1e-16 OK
+mean_field=True  normalize_over=source attention=True  SparseTensor: max |logit diff| 2.4e-09, max rel. grad diff 5.7e-10 FAILED
+mean_field=True  normalize_over=source attention=True  csr         : max |logit diff| 2.4e-09, max rel. grad diff 5.7e-10 FAILED
+mean_field=False normalize_over=target attention=False SparseTensor: max |logit diff| 2.0e-06, max rel. grad diff 4.2e-08 FAILED
+50 epochs: test accuracy 81.5% (SparseTensor), 81.5% (edge_index)
+SPARSETENSOR CHECK FAILED (5)
