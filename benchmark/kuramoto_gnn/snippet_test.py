@@ -11,7 +11,8 @@ Usage (from the root of the PR tree, with Planetoid data in data/Planetoid):
   before any other block (the API teaser) runs with Cora loaded as in the
   usage block. The shapes that the comments state are compared with the
   actual ones. The usage block (KuramotoGNN on Cora) and the simulator block
-  (KarateClub) are recognized by their content and must each occur once.
+  (KarateClub) are recognized by their content; the usage block must occur
+  once, the simulator block at most once.
 * Literal excerpts consist of segments headed by a comment
   ``# KuramotoConv.<name>()``. Every code line of a segment, without its
   comment, must appear in the source of that method (whitespace-normalized),
@@ -256,10 +257,14 @@ for i, code in enumerate(blocks):
             fails += not ok
             print(f'      def {node.name}{tuple(part)}: '
                   f'{"parameters of KuramotoConv." + node.name if ok else f"not a subsequence of {params}"}')
+# Since blog 59019f01e, the post links the simulator example instead of
+# including it, so that block is optional (at most once):
 for kind, count in found.items():
-    if count != 1:
+    if count != 1 and not (kind == 'simulator' and count == 0):
         fails += 1
         print(f'{kind} block: found and executed {count} times, expected once')
+    elif count == 0:
+        print(f'{kind} block: not in the post (optional)')
 if branch is not None and branch_clones == 0:
     fails += 1
     print(f'no shell block clones branch {branch}')

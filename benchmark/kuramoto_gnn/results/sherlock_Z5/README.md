@@ -21,9 +21,9 @@ every step runs the same test cases as job Z4. Job Z5 reran job Z4's
 as the new docstring does. Three steps check the PR body
 ([`../../pr_body_snippets.py`](../../pr_body_snippets.py)), one more GPU step
 checks a checkpoint saved on the GPU, and one more step keeps the built
-documentation pages of the two classes. Job Z5 did not rerun the blog check:
-the blog post is unchanged, and the code differs from job Z4's only in
-docstrings. Jobs ran on Sherlock on 2026-12-10 with the same modules,
+documentation pages of the two classes. After `892293071` was pushed, job Z5
+also ran job Z4's blog check on two revisions of the blog post (see `blog/`
+below). Jobs ran on Sherlock on 2026-12-10 with the same modules,
 packages and virtual environment as jobs Z2 to Z4 (Python 3.14.2, PyTorch
 2.10.0, torchdiffeq 0.2.5; as before, the `versions.log` of `validate/` does
 not list torchdiffeq). Job paths in the logs read `$L_SCRATCH_JOB`, `$SCRATCH`
@@ -103,3 +103,37 @@ and `$HOME`.
     100%.
   * `yaml_check.log`, `yaml_lint.log`: the CI workflow passes `check-yaml`
     and `yamllint` (both logs are empty).
+* `blog/` (interactive job 55447475, `dev` partition, `sh04-18n31`, CPU, 4
+  threads): job Z4's blog check (`--branch kuramoto-gnn`) on the blog post at
+  `59019f01e` against `892293071`, the head of the public `kuramoto-gnn`
+  branch. `59019f01e` applies a revised draft of the post: it drops three code
+  blocks (the API teaser, the adjoint excerpt and the KarateClub simulator,
+  which the post now links instead), rewrites the installation block (without
+  the training command, and with `torchdiffeq==0.2.5`), and leaves the other
+  code blocks unchanged.
+  [`../../snippet_test.py`](../../snippet_test.py) therefore now treats the
+  simulator block as optional (at most once); the usage block must still
+  occur exactly once.
+  * `snippet_test.log`: `SNIPPETS PASSED`. All 8 code blocks are checked, and
+    the installation block clones `-b kuramoto-gnn` and checks out no
+    revision. The 20-epoch tutorial reaches 0.816 test accuracy, as in job
+    Z4.
+  * `branch_head.log`: at the time of the job, the public `kuramoto-gnn`
+    branch pointed to `892293071`, the commit under test.
+  * `medium_blocks.log`: the 8 code blocks of the Medium version equal those
+    of `index.html`.
+  * `validate_py.log`, `validate_results.json`, `SOURCE_REVISION.json`: the
+    blog's `validation/validate.py`. Its results equal job Z4's apart from the
+    recorded revision.
+  * `compat_recipe.log`: finite logits and gradients.
+  * `notebook.log`, `tutorial_executed.ipynb`, `tutorial_numerics.json`:
+    `NOTEBOOK PASSED`, with job Z4's outputs apart from job paths and the
+    recorded revision (0.816 test accuracy after 20 epochs; logits change by
+    at most 3.19e-5 when the step is halved; `edge_index` and CSR logits
+    within 7.15e-7; order parameter 0.4887640178203583).
+  * `blog_example.log`: the example command (200 epochs, no seed): the
+    restored model reaches Val 0.816, Test 0.815.
+
+  Before it, interactive job 55441993 (`dev`, `sh04-18n31`) ran the same check
+  on the previous revision `386c2da65` against `892293071` with the original
+  `snippet_test.py`; every step passed. Those logs are not kept here.
