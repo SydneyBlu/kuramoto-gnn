@@ -21,3 +21,7 @@ Other figure and benchmark sources remain documented in HISTORICAL_CHECKS.md and
 ## Publication checks
 
 The Medium-ready HTML is a local export; no Medium draft has been created. The previous hosted Colab attempt returned “Failed to fetch” before execution, so no hosted execution is claimed. The notebook is an optional reader resource; Project 3 submits the PR as its code deliverable.
+
+## Sparse usage example
+
+The added CSR inference snippet was run after the exact 20-epoch blog tutorial in the pinned local CPU environment. It returned `[2708, 7]` logits and agreed with edge-list inference to a maximum absolute difference of `7.152557373046875e-07`; `torch.testing.assert_close` passed with rtol and atol of `1e-4`. See `tutorial_sparse.log`. This check uses explicit native CSR and does not claim a new SparseTensor benchmark or hosted notebook execution.

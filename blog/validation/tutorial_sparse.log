@@ -1,0 +1,7 @@
+/tmp/kuramoto-final-fixes/review9_sparse.py:6: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+/tmp/kuramoto-final-fixes/env/lib/python3.12/site-packages/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+Test accuracy after 20 epochs: 0.816
+CSR inference shape: (2708, 7)
+Maximum sparse/edge logit difference: 7.152557373046875e-07
