@@ -160,7 +160,7 @@ x_T = out[-1]</code></pre>
 <p>On historical Cora runs, adjoint memory stayed at 126 MiB as T increased from 8 to 64, while direct backpropagation rose from 240 to 1,281 MiB; adjoint cost ~35% extra time. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#solvers-and-cost">report</a> records the revision, hardware and solver settings.</p>
 <h3>Checking the implementation numerically</h3>
 <p>The paper analyzes gradient stability for scalar states and small steps (Propositions 4.3–4.4 of [3]). Our tests check differentiation correctness, not those depth-dependent bounds.</p>
-<p>Table 1 checks the pinned revision <code>25e47d72c</code> on a five-node, float64 CPU example. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/README.md">validation record</a> gives its environment and settings; historical benchmarks use separately identified revisions.</p>
+<p>Table 1 checks the pinned revision <code>cc5a7d466</code> on a five-node, float64 CPU example. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/README.md">validation record</a> gives its environment and settings; historical benchmarks use separately identified revisions.</p>
 <p class="cap"><b>Table 1:</b> Maximum absolute differences. Gradients include the input and all attention parameters. The dense reference computes attention and the pairwise sine sum independently.</p>
 <div class="tbl"><table>
 <thead><tr><th>Check</th><th>Measured difference</th><th>Criterion / reference</th></tr></thead>
@@ -176,7 +176,7 @@ x_T = out[-1]</code></pre>
 <p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the exact revision checked here:</p>
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn
-git checkout 25e47d72c00a2ae650a08845df6cf91d7690fd43
+git checkout cc5a7d466093dccb30a590130955798beb830fe5
 pip install -e .          # PyG, including KuramotoConv and KuramotoGNN
 pip install scipy         # needed to read the Planetoid files of Cora
 pip install torchdiffeq   # optional: dopri5 and other solvers, adjoint
@@ -281,7 +281,7 @@ r.backward()
 print(f"Order parameter: {float(r.detach()):.4f}")
 assert torch.isfinite(omega.grad).all()
 assert torch.isfinite(weight.grad).all()</code></pre>
-<p>The CPU run prints <code>Order parameter: 0.4888</code> and passes both gradient checks. To compare weak and strong coupling and fit an unknown coupling scale, run the PR’s <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/25e47d72c00a2ae650a08845df6cf91d7690fd43/examples/contrib/kuramoto_oscillators.py">standalone example</a>: <code>python examples/contrib/kuramoto_oscillators.py</code>.</p>
+<p>The CPU run prints <code>Order parameter: 0.4888</code> and passes both gradient checks. To compare weak and strong coupling and fit an unknown coupling scale, run the PR’s <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/cc5a7d466093dccb30a590130955798beb830fe5/examples/contrib/kuramoto_oscillators.py">standalone example</a>: <code>python examples/contrib/kuramoto_oscillators.py</code>.</p>
 <h2 id="experiments">What the experiments show</h2>
 <h3>Coupling helps on Cora, but hurts on Actor</h3><p class="cap"><b>Datasets:</b> The main comparison uses these PyG datasets, with row-normalized features and undirected edges. Input self-loops are removed before each model applies its own loop convention.</p><div class="tbl"><table><thead><tr><th>Dataset</th><th>Graph and prediction task</th><th>Features and evaluation</th></tr></thead><tbody>
 <tr><td>Cora</td><td>2,708 papers; citation edges; predict one of seven topics.</td><td>1,433 word indicators. Public Planetoid split; 10 initialization seeds.</td></tr>
