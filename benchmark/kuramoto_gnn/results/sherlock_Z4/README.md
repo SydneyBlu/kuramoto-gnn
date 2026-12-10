@@ -1,6 +1,6 @@
 # Job Z4: validation of `bf0110fdf`
 
-`bf0110fdf` is the final code (r9). It adds three commits and one merge to
+`bf0110fdf` is the r9 code. It adds three commits and one merge to
 `328874e26`, the code of job Z3b (see
 [`../sherlock_Z3b/README.md`](../sherlock_Z3b/README.md)):
 * `3ef3b1091` and `bf0110fdf`: docstrings only. They reorder and condense the
@@ -56,7 +56,8 @@ logs read `$L_SCRATCH_JOB`, `$SCRATCH` and `$HOME`.
     The restored model reaches Val 0.792, Test 0.779.
   * `example_checkpoint.log`, `reload_check.log`: the example with `--seed 0
     --epochs 20 --checkpoint`, then
-    [`../../reload_check.py`](../../reload_check.py), which loads the file
+    [`../../reload_check.py`](../../reload_check.py) as of `8f0fd04fc` (job
+    Z5 updated it for the r10 docstring), which loads the file
     with `torch.load`'s default arguments (`weights_only=True`), builds
     `KuramotoGNN(**checkpoint['model_kwargs'])` and loads the `state_dict`,
     as the example's docstring shows. All keys match, and the reloaded model

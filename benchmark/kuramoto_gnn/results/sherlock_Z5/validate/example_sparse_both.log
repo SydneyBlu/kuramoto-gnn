@@ -1,0 +1,11 @@
+$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_gnn.py:45: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+usage: kuramoto_gnn.py [-h] [--dataset {Cora,CiteSeer,PubMed}]
+                       [--hidden_channels HIDDEN_CHANNELS] [--heads HEADS]
+                       [--coupling COUPLING] [--time TIME] [--method METHOD]
+                       [--step_size STEP_SIZE] [--adjoint] [--lr LR]
+                       [--epochs EPOCHS] [--seed SEED] [--sparse]
+                       [--sparse-backend {torch,torch_sparse}]
+                       [--checkpoint CHECKPOINT] [--wandb]
+kuramoto_gnn.py: error: --sparse selects native PyTorch CSR; pass --sparse-backend torch_sparse without --sparse
+exit 2

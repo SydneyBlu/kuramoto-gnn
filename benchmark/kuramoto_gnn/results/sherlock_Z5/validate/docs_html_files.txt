@@ -1,0 +1,4 @@
+./genindex.html
+./modules/contrib.html
+./_modules/torch_geometric/contrib/nn/conv/kuramoto_conv.html
+./_modules/torch_geometric/contrib/nn/models/kuramoto_gnn.html
