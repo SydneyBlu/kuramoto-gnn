@@ -1,0 +1,8 @@
+total 1960
+-rw-r--r-- 1 user group  702049 Dec 10 12:12 torch_scatter-2.1.2-cp314-cp314-linux_x86_64.whl
+-rw-r--r-- 1 user group 1302184 Dec 10 12:18 torch_sparse-0.6.18-cp314-cp314-linux_x86_64.whl
+Processing $L_SCRATCH_JOB/built/torch_scatter-2.1.2-cp314-cp314-linux_x86_64.whl
+Processing $L_SCRATCH_JOB/built/torch_sparse-0.6.18-cp314-cp314-linux_x86_64.whl
+Installing collected packages: torch-sparse, torch-scatter
+
+Successfully installed torch-scatter-2.1.2 torch-sparse-0.6.18

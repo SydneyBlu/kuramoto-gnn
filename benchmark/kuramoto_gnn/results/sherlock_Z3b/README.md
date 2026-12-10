@@ -1,8 +1,10 @@
 # Job Z3b: validation of `328874e26`
 
-`328874e26` is the final code. It adds four commits to `d6a2db7da`, the code
-of job Z3 (see [`../sherlock_Z3/README.md`](../sherlock_Z3/README.md) for
-the six commits before them):
+`328874e26` is the code of r8 (job Z4 validated the final code, `bf0110fdf`;
+see [`../sherlock_Z4/README.md`](../sherlock_Z4/README.md)). It adds four
+commits to `d6a2db7da`, the code of job Z3 (see
+[`../sherlock_Z3/README.md`](../sherlock_Z3/README.md) for the six commits
+before them):
 * `13893ca31`: docstrings only (`solver_kwargs`, the self-loop term, the
   mean-field phase).
 * `4d855b111`: sparse COO values are cast to the dtype of `x` before

@@ -17,7 +17,7 @@ to `cc5a7d466`, the code of job Z2:
 * `d6a2db7da`: `forward` checks `decomposed_layers` and rejects negative
   `batch` entries in eager mode; docstrings.
 
-The final code, `328874e26`, adds four more commits. Job Z3b validated it
+The r8 code, `328874e26`, adds four more commits. Job Z3b validated it
 with the same steps; see [`../sherlock_Z3b/README.md`](../sherlock_Z3b/README.md).
 Job Z3 is kept as the record of this intermediate state.
 
