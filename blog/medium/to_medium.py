@@ -80,8 +80,7 @@ s = re.sub(r'<p class="(?:cap|codelabel)">(.*?)</p>', r'<p><em>\1</em></p>',
            s, flags=re.S)
 s = re.sub(r'<p class="sub">(.*?)</p>', r'<h2>\1</h2>', s, flags=re.S)
 s = re.sub(r'<div class="byline">(.*?)</div>', r'<p>\1</p>', s, flags=re.S)
-# In-page links do not work on Medium: drop the contents bar, keep other link text.
-s = re.sub(r'<p[^>]*>\s*<b>In this article:</b>.*?</p>\s*', '', s, flags=re.S)
+# In-page links do not work on Medium: retain the overview as plain text.
 s = re.sub(r'<a href="#[^"]*">(.*?)</a>', r'\1', s, flags=re.S)
 s = re.sub(r'\s(?:class|id|style)="[^"]*"', '', s)
 s = re.sub(r'</?div>', '', s)
