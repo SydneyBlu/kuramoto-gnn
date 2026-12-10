@@ -58,10 +58,11 @@ Values come from each run's own `versions.log`. The torch_sparse and torch_scatt
   - validation, job `55364086` (`normal`, CPU, 4 threads): Python 3.14.2, PyTorch 2.10.0, NumPy 2.3.5, SciPy 1.16.3, GCC 12.4.0, mypy 2.4.1, sphinx-build 9.2.0. torchdiffeq was installed (no torchdiffeq skips in `pytest.log`); its version is not in this run's `versions.log`. The SparseTensor steps used torch_sparse 0.6.18 and torch_scatter 2.1.2, built from `pytorch_sparse` `ef897d8a0` and `pytorch_scatter` `f514c10f9`.
   - GPU, job `55364377` (`dev`): NVIDIA A30 MIG 1g.6gb, Python 3.14.2, PyTorch 2.10.0 with CUDA, torchdiffeq 0.2.5. The GPU `pytest` ran without torch_sparse; a second `pytest` ran with torch_sparse 0.6.18 (CPU build, GPU hidden).
   - blog check, job `55364378` (`normal`, CPU): Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5, SciPy 1.16.3.
-- **Job Z2 on `cc5a7d466`** (blog `7a0a057ba`):
+- **Job Z2 on `cc5a7d466`**:
   - GPU, job `55393562` (`dev`): NVIDIA A30 MIG 1g.6gb, Python 3.14.2, PyTorch 2.10.0 with CUDA, torchdiffeq 0.2.5. The second `pytest` ran with torch_sparse 0.6.18 (CPU build, GPU hidden).
-  - blog check, job `55394523` (`normal`, CPU): Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5, SciPy 1.16.3.
-  - validation, job `55393561` (`normal`, CPU): pending when this was written; its versions are added when it finishes.
+  - blog check of blog `a70c86b86`, job `55396047` (`normal`, CPU, 4 threads): Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5, SciPy 1.16.3. The blog installs the PR branch (`-b kuramoto-gnn`), which was at `cc5a7d466` when the job ran ([`blog/`](results/sherlock_Z2/blog/)).
+  - the same check of blog `7a0a057ba`, which pins `cc5a7d466`, job `55394523` (`normal`, CPU): the same versions ([`blog_pinned/`](results/sherlock_Z2/blog_pinned/)).
+  - validation, job `55393561` (`normal`, CPU, 4 threads): the same versions as job Z's validation: Python 3.14.2, PyTorch 2.10.0, NumPy 2.3.5, SciPy 1.16.3, GCC 12.4.0, mypy 2.4.1, sphinx-build 9.2.0. torchdiffeq was installed (no torchdiffeq skips in `pytest.log`); its version is not in this run's `versions.log`. The SparseTensor steps used torch_sparse 0.6.18 and torch_scatter 2.1.2, built from the same `pytorch_sparse` and `pytorch_scatter` commits ([`validate/`](results/sherlock_Z2/validate/)).
 - **Not tested:** other Python or PyTorch versions, macOS, Windows, and other GPUs.
 
 ## Remaining limitations
@@ -88,7 +89,7 @@ Values come from each run's own `versions.log`. The torch_sparse and torch_scatt
 
 ### Of the checks
 
-- **PyG's own CI has not run on the PR.** As of 2026-12-10, no GitHub Actions workflow has reported on `#10957`, including the new `testing_kuramoto.yml`. Workflows from a first-time contributor need a maintainer's approval. The workflow file passed only `check-yaml` and `yamllint` (jobs Z and Z2, `yaml_*.log`).
+- **PyG's own CI has not run on the PR.** As of 2026-12-10, no GitHub Actions workflow has reported on `#10957`, including the new `testing_kuramoto.yml`. Workflows from a first-time contributor need a maintainer's approval. The workflow file passed only `check-yaml` and `yamllint` (jobs Z and Z2, `yaml_*.log`). The two external checks on the PR, pre-commit.ci and the Read the Docs build, pass on `cc5a7d466`.
 
 - **Full test suite.** Job Z ran PyG's suite (`pytest test/ -m "not rag and not dataset"`, the PR CI's selection) on `25e47d72c` and on its base `ea2c5f62d`.
 
@@ -98,7 +99,7 @@ Values come from each run's own `versions.log`. The torch_sparse and torch_scatt
 
   Source: [`results/sherlock_Z/`](results/sherlock_Z/README.md), full-suite section.
 
-- **sparse_tensor_check:** 5 of its 9 float64 comparisons miss the script's strict 1e-10 threshold, by 2e-9 to 2e-6 (job Z, `sparse_tensor_check.log`).
+- **sparse_tensor_check:** 5 of its 9 float64 comparisons miss the script's strict 1e-10 threshold, by 2e-9 to 2e-6 (jobs Z and Z2, `sparse_tensor_check.log`). Both runs miss on the same 5 comparisons, by the same order of magnitude; the second digit varies between runs on different nodes (*e.g.* 2.1e-6 in job Z and 2.0e-6 in job Z2).
 
   - They are the configurations whose coupling coefficients for a node sum to much more than one: up to 34.8 with source normalization, and 87.6 with random edge weights.
   - Job G shows that the gap comes from the conditioning of RK4 at step 1, not from an error of the sparse path. Perturbing the inputs by 1e-15 (relative) changes the `edge_index` outputs by the same order as the gap, and at step 0.02 the differences fall to at most 7e-16.
@@ -106,7 +107,7 @@ Values come from each run's own `versions.log`. The torch_sparse and torch_scatt
   Source: [EXPERIMENTS.md](EXPERIMENTS.md), "Validation of the submission" (the `sparse_tensor_check.py` row and the paragraph "The 5 comparisons that miss the threshold", with job G's table).
 
 - **isort:** run directly, outside pre-commit, isort flags the import order of `torch_geometric/contrib/nn/models/__init__.py`, a file that PyG's pre-commit isort hook skips. All pre-commit hooks pass, "Sort imports" included.
-  Source: job Z, `lint_isort.log` and `precommit.log`; as in [`results/sherlock_W/README.md`](results/sherlock_W/README.md), the `precommit.log` and `lint_*.log` bullets.
+  Source: jobs Z and Z2, `lint_isort.log` and `precommit.log`; as in [`results/sherlock_W/README.md`](results/sherlock_W/README.md), the `precommit.log` and `lint_*.log` bullets.
 
 - **Experiments ran on earlier revisions.** Every experiment records the code revision it ran on ([EXPERIMENTS.md](EXPERIMENTS.md), "Code version."). This file's applicability table decides, per later commit, whether that commit can change those results.
 
