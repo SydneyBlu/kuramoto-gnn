@@ -1,4 +1,4 @@
-"""Generate Figure 2 (sync_regimes.png) for the KuramotoGNN CS224W blog post.
+"""Generate Figure 1 (sync_regimes.png) for the KuramotoGNN CS224W blog post.
 
 Replaces both ``kuramoto_circle.png`` and ``diffusion_vs_kuramoto.png`` with a
 single three-panel figure (7.0 x 3.00 in at 200 dpi) on the 14-node
@@ -6,9 +6,9 @@ two-community toy graph:
 1. Left: the 14-node two-community toy graph (Community A in blue #257de0,
    Community B in aqua #00b894).
 2. Middle ("Equal frequencies: phases converge"): phase x_i(t) vs. time t
-   under Equation (2) with equal natural frequencies omega_i = omega_0 > 0,
-   showing phase synchronization.
-3. Right ("Distinct frequencies: phases lock in parallel"): phase x_i(t) vs.
+   under Equation (2) with equal natural frequencies omega_i = omega_0 > 0;
+   the phases approach one trajectory (finite-time spread about 0.001 rad).
+3. Right ("Distinct frequencies: speeds align; phase offsets remain"): phase x_i(t) vs.
    time t from the identical initial phases x_i(0), with community frequencies
    omega_i = omega_0 +/- delta + jitter_i and the same coupling K, showing
    frequency locking (common velocity, persistent phase gap).
@@ -42,7 +42,7 @@ GRAY_DARK = "#8a8a8a"
 GRAY_LIGHT = "#d0d0d0"
 
 # ---------------------------------------------------------------------------
-# Recorded simulation parameters (also documented in REPORT.md)
+# Recorded simulation parameters
 # ---------------------------------------------------------------------------
 SIM_PARAMS = {
     "seed": 16,
@@ -318,9 +318,9 @@ def make_sync_regimes():
     idx_ann_m = int(round(t_ann_m / SIM_PARAMS["rk4_dt"]))
     y_ann_m = float(traj_eq[idx_ann_m].mean())
     ax_m.annotate(
-        "all 14 phases\nmerge into one",
+        "all 14 phases approach\none trajectory",
         xy=(t_ann_m, y_ann_m),
-        xytext=(8.7, 1.62),
+        xytext=(6.2, 1.62),
         ha="left",
         va="top",
         fontsize=9.0,
@@ -330,7 +330,7 @@ def make_sync_regimes():
     )
 
     # -----------------------------------------------------------------------
-    # Panel 3 (Right): Distinct frequencies: phases lock in parallel
+    # Panel 3 (Right): Distinct frequencies: speeds align; phase offsets remain
     # -----------------------------------------------------------------------
     ax_r = fig.add_subplot(gs[0, 2])
     plot_trajectories(ax_r, traj_dist, blend_converged=False)
@@ -429,7 +429,7 @@ def make_sync_regimes():
     )
     fig.text(
         bb_r.x0, y_title_top,
-        "Distinct frequencies:\nphases lock in parallel",
+        "Distinct frequencies:\nspeeds align; phase offsets remain",
         ha="left", va="top", fontsize=10.2, fontweight="medium", color=TEXT, linespacing=1.18,
     )
 
