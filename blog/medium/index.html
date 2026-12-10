@@ -111,7 +111,7 @@ out = odeint_adjoint(
 x_T = out[-1]</code></pre>
 <p>Adjoint trades compute for memory: on Cora, direct peak memory grew from 240 to 1,281 MiB as T rose from 8 to 64; adjoint stayed at 126 MiB with ~35% extra step time. These <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#solvers-and-cost">historical measurements</a> used <code>ab160ff54</code>, RK4 step 1, native CSR, and A30 MIG.</p>
 <h3>Checking the implementation numerically</h3>
-<p>Table 1 checks public revision <code>0ce779764</code> on a five-node directed graph (four channels, float64 CPU, K = 1, T = 0.8, PyTorch 2.14.1, torchdiffeq 0.2.5); the benchmarks below used separately identified revisions.</p>
+<p>Table 1 checks revision <code>25e47d72c</code> on a five-node directed graph (four channels, float64 CPU, K = 1, T = 0.8, PyTorch 2.14.1, torchdiffeq 0.2.5); the benchmarks below used separately identified revisions.</p>
 <p><em><b>Table 1:</b> Maximum absolute differences. Gradients include the input and all attention parameters. The dense reference computes attention and the pairwise sine sum independently.</em></p>
 <figure><img src="https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog/medium/table1.png" alt="Check | Measured difference | Criterion / reference; Layer vs. dense reference | 5.55 × 10⁻¹⁷ | &lt; 10⁻¹²; RK4 step 0.1; Native CSR vs. edge list | 5.55 × 10⁻¹⁷ | &lt; 10⁻¹²; same weights; Adjoint vs. direct gradients | 3.88 × 10⁻¹¹ | &lt; 10⁻⁸; dopri5 rtol 10⁻¹⁰, atol 10⁻¹²; RK4 steps 0.2 / 0.1 / 0.05 | 4.47 × 10⁻⁶ / 2.52 × 10⁻⁷ / 1.49 × 10⁻⁸ | Dense RK4 reference at step 0.00625"></figure>
 <p>Halving the step cuts the error about 16-fold, as fourth-order convergence predicts. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/validate.py">script</a> and <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/results.json">results</a> cover this small example, not every graph or solver.</p>
@@ -121,17 +121,17 @@ x_T = out[-1]</code></pre>
 <p><em><b>Table 2:</b> Five opt-in choices for the released Cora configuration. In the mean-field rule, rᵢ = |Σⱼ aᵢⱼ e^(ιxⱼ)| (ι is the imaginary unit) and φᵢ = Σⱼ aᵢⱼ xⱼ.</em></p>
 <figure><img src="https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog/medium/table2.png" alt="Setting | Default: Equation (2) | Option matching the released code; Coupling | Σⱼ aᵢⱼ sin(xⱼ − xᵢ) | mean_field=True: rᵢ ⊙ sin(φᵢ − xᵢ); Attention normalization | softmax | normalization=&quot;squareplus&quot;; Normalization group | each target&#x27;s incoming edges | normalize_over=&quot;source&quot;: each source&#x27;s outgoing edges; Gradient through Ω | yes | detach_omega=True: none; Initial phases | unconstrained | clamp=True (in KuramotoGNN): X(0) clamped to [0, π]"></figure>
 <h2>Using the modules</h2><p>The <a href="https://colab.research.google.com/github/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook keeps saved outputs</a> from a fresh local CPU environment (Python 3.12, PyTorch 2.10); it has not been verified in a hosted Colab runtime.</p>
-<p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the exact public PR revision checked here:</p>
+<p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the exact revision checked here:</p>
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn
-git checkout 0ce779764376a1ec74a87cab966a3f2d761677f9
+git checkout 25e47d72c00a2ae650a08845df6cf91d7690fd43
 pip install -e .          # PyG, including KuramotoConv and KuramotoGNN
 pip install scipy         # needed to read the Planetoid files of Cora
 pip install torchdiffeq   # optional: dopri5 and other solvers, adjoint
 
 # Train KuramotoGNN on Cora (T = 8, 200 epochs):
 python examples/contrib/kuramoto_gnn.py --dataset Cora</code></pre>
-<p>This script logs test accuracy at the best validation epoch but does not restore its weights or accept <code>--seed</code>. The seeded 20-epoch tutorial below reports final-epoch accuracy. Its saved local CPU run reached 0.816; this is a smoke result, not an expected accuracy range or benchmark.</p>
+<p>This script restores the weights of its best validation epoch and reports their test accuracy; pass <code>--seed 0</code> to make a run reproducible. The seeded 20-epoch tutorial below reports final-epoch accuracy. Its saved local CPU run reached 0.816; this is a smoke result, not an expected accuracy range or benchmark.</p>
 <p><em>Runnable example</em></p>
 <pre><code>import torch
 import torch.nn.functional as F

@@ -154,7 +154,7 @@ out = odeint_adjoint(
 x_T = out[-1]</code></pre>
 <p>Adjoint trades compute for memory: on Cora, direct peak memory grew from 240 to 1,281 MiB as T rose from 8 to 64; adjoint stayed at 126 MiB with ~35% extra step time. These <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#solvers-and-cost">historical measurements</a> used <code>ab160ff54</code>, RK4 step 1, native CSR, and A30 MIG.</p>
 <h3>Checking the implementation numerically</h3>
-<p>Table 1 checks public revision <code>0ce779764</code> on a five-node directed graph (four channels, float64 CPU, K = 1, T = 0.8, PyTorch 2.14.1, torchdiffeq 0.2.5); the benchmarks below used separately identified revisions.</p>
+<p>Table 1 checks revision <code>25e47d72c</code> on a five-node directed graph (four channels, float64 CPU, K = 1, T = 0.8, PyTorch 2.14.1, torchdiffeq 0.2.5); the benchmarks below used separately identified revisions.</p>
 <p class="cap"><b>Table 1:</b> Maximum absolute differences. Gradients include the input and all attention parameters. The dense reference computes attention and the pairwise sine sum independently.</p>
 <div class="tbl"><table>
 <thead><tr><th>Check</th><th>Measured difference</th><th>Criterion / reference</th></tr></thead>
@@ -180,17 +180,17 @@ x_T = out[-1]</code></pre>
 </tbody>
 </table></div>
 <h2 id="using">Using the modules</h2><p>The <a href="https://colab.research.google.com/github/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook keeps saved outputs</a> from a fresh local CPU environment (Python 3.12, PyTorch 2.10); it has not been verified in a hosted Colab runtime.</p>
-<p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the exact public PR revision checked here:</p>
+<p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the exact revision checked here:</p>
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn
-git checkout 0ce779764376a1ec74a87cab966a3f2d761677f9
+git checkout 25e47d72c00a2ae650a08845df6cf91d7690fd43
 pip install -e .          # PyG, including KuramotoConv and KuramotoGNN
 pip install scipy         # needed to read the Planetoid files of Cora
 pip install torchdiffeq   # optional: dopri5 and other solvers, adjoint
 
 # Train KuramotoGNN on Cora (T = 8, 200 epochs):
 python examples/contrib/kuramoto_gnn.py --dataset Cora</code></pre>
-<p>This script logs test accuracy at the best validation epoch but does not restore its weights or accept <code>--seed</code>. The seeded 20-epoch tutorial below reports final-epoch accuracy. Its saved local CPU run reached 0.816; this is a smoke result, not an expected accuracy range or benchmark.</p>
+<p>This script restores the weights of its best validation epoch and reports their test accuracy; pass <code>--seed 0</code> to make a run reproducible. The seeded 20-epoch tutorial below reports final-epoch accuracy. Its saved local CPU run reached 0.816; this is a smoke result, not an expected accuracy range or benchmark.</p>
 <p class="codelabel">Runnable example</p>
 <pre><code>import torch
 import torch.nn.functional as F
