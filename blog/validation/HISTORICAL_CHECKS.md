@@ -1,6 +1,6 @@
 # Historical checks before the final revision
 
-The following notes describe earlier checks; see README.md for the current revision.
+The following notes describe earlier checks; see README.md for the current revision. File names below refer to the files as they were then: the 0ce779764 results are now in `results_0ce779764.json`, and `results.json`, `tutorial_cli.log`, `tutorial_executed.ipynb` and the tutorial logs now hold the run described in README.md.
 
 # Blog checks and figure sources
 

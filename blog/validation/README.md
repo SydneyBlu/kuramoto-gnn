@@ -6,8 +6,8 @@ The blog and the notebook install the code of PR #10957, the `kuramoto-gnn` bran
 
 A Slurm job on a Stanford Sherlock CPU node (job Z2; Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5) ran these checks against an export of that revision:
 
-* All seven notebook code cells ran in order in one Python process, not a Jupyter kernel, with the exported revision on `PYTHONPATH`. The install cell and the installed-revision check in the next cell were not run, so the install cell has no saved output. `tutorial_executed.ipynb` and the public tutorial retain the outputs of this run. This is not a hosted Colab execution claim.
-* `validate.py` ran against the same export; `results.json` and `tutorial_numerics_torch210.json` record the results, and Table 1 uses them. The small float64 CPU checks are not a replacement for the full test suite or historical classification benchmarks. `results_0ce779764.json` preserves an earlier revision's results; `HISTORICAL_CHECKS.md` preserves earlier validation notes.
+* The six notebook code cells after the install cell ran in order in one Python process, not a Jupyter kernel, with the exported revision on `PYTHONPATH`. The install cell and the installed-revision check in the next cell were not run, so the install cell has no saved output. `tutorial_executed.ipynb` and the public tutorial retain the outputs of this run. This is not a hosted Colab execution claim.
+* `validate.py` ran against the same export and wrote `results.json`, which Table 1 uses; the notebook's last code cell repeated the same checks with identical values (`tutorial_numerics_torch210.json`). The small float64 CPU checks are not a replacement for the full test suite or historical classification benchmarks. `results_0ce779764.json` preserves an earlier revision's results; `HISTORICAL_CHECKS.md` preserves earlier validation notes.
 * The blog's code snippets ran (`tutorial_snippets.log`). The blog's 200-epoch CLI command, which sets no seed, reached its restored-checkpoint evaluation: validation 0.8080, test 0.8210 (`tutorial_cli.log`).
 
 Run `python validate.py` in an environment with the PR installed to overwrite the adjacent results file. `compatibility_recipe.py` documents the released-code configuration, separate from benchmark reproduction.
@@ -26,4 +26,4 @@ The Medium-ready HTML is a local export; no Medium draft has been created. The p
 
 ## Sparse usage example
 
-The notebook's native CSR cell reuses the 20-epoch Cora model in evaluation mode. In the job Z2 run, its logits differed from edge-list inference by at most `7.152557373046875e-07`. This check uses explicit native CSR and does not claim a new SparseTensor benchmark or hosted notebook execution. `tutorial_sparse.log` keeps the same comparison from the earlier local run on `25e47d72c` (maximum difference `7.152557373046875e-07`, with `torch.testing.assert_close` passing at rtol and atol of `1e-4`).
+The notebook's native CSR cell reuses the 20-epoch Cora model in evaluation mode. In the job Z2 run, its logits differed from edge-list inference by at most `7.152557373046875e-07`. This check uses explicit native CSR and does not claim a new SparseTensor benchmark or hosted notebook execution. `tutorial_sparse.log` keeps the same comparison from the earlier local run on `25e47d72c` (maximum difference `7.152557373046875e-07`).

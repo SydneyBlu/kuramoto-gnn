@@ -1,6 +1,6 @@
 """Construct the checked released-code Cora model configuration.
 
-Install the blog's pinned PyG revision plus torchdiffeq first. Run this file
+Install the PR branch (kuramoto-gnn) of PyG plus torchdiffeq first. Run this file
 for a small directed-graph forward/backward smoke test; import make_model
 for Cora. The model settings follow compare_official.py and the authors'
 Cora best_params.py with the historical T=8, K=0.9, hidden_dim=16 overrides.

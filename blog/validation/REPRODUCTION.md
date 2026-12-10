@@ -10,7 +10,7 @@ The layer defaults implement Equation (2) in the blog. Five optional settings ta
 | Gradient through Ω | Enabled | `detach_omega=True` |
 | Initial phases | Unconstrained | `clamp=True` in `KuramotoGNN`: clamp X(0) to [0, π] |
 
-Here rᵢ = |Σⱼ aᵢⱼ exp(ιxⱼ)|, with imaginary unit ι, while φᵢ = Σⱼ aᵢⱼ xⱼ is an **arithmetic** phase average. This makes the released mean-field rule different from the paper’s pairwise sine sum.
+Here rᵢ = |Σⱼ aᵢⱼ exp(ιxⱼ)|, with imaginary unit ι, while φᵢ = Σⱼ aᵢⱼ xⱼ is a weighted sum of the phases themselves (an average only if a node's coefficients sum to one). This makes the released mean-field rule different from the paper’s pairwise sine sum.
 
 Unlike softmax, squareplus normalization is not invariant to a common score shift. Passing `batch` applies the maximum-score shift separately to each graph, keeping its attention coefficients independent of other graphs in the mini-batch. This does not guarantee independent adaptive solver step selection.
 
