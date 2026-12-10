@@ -129,7 +129,7 @@ Values come from each run's own `versions.log`. The torch_sparse and torch_scatt
       Per `01cc84794`'s commit message, ordinary float32/float64 scores agree with the previous formula to 1 ulp. The rewrites affect the official-option runs, all of which predate `b581d4d16`:
 
       - `compare_official.py`, `ablation.py` `OFFICIAL` and `other_datasets.py` `kuramoto_official`;
-      - these ran on `ab160ff54` (jobs A–H), `8b3c02a33` (jobs J–N, *e.g.* jobs K and M on ogbn-arxiv) and `e0cd40a4e` (job P).
+      - these ran on `ab160ff54` (jobs A–H), `8b3c02a33` (jobs J–N, *e.g.* jobs K and M on ogbn-arxiv) and `e0cd40a4e` (jobs P and Q, *e.g.* job Q on ogbn-arxiv).
   - The unit tests against the dense reference were rerun on later revisions: jobs Q2, S, W, Z and Z2.
 
   Sources: this file's applicability table, rows `f2f65d0f9`, `b581d4d16`, `01cc84794`, `8145167d1`, `543651906` and `5f1b57fe5`; [EXPERIMENTS.md](EXPERIMENTS.md), "Code version." and "ogbn-arxiv".
