@@ -162,7 +162,7 @@ x_T = out[-1]</code></pre>
 <p>On historical Cora runs, adjoint memory stayed at 126 MiB as T increased from 8 to 64, while direct backpropagation rose from 240 to 1,281 MiB; adjoint cost ~35% extra time. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#solvers-and-cost">report</a> records the revision, hardware and solver settings.</p>
 <h3>Checking the implementation numerically</h3>
 <p>The paper analyzes gradient stability for scalar states and small steps (Propositions 4.3–4.4 of [4]). Our tests check differentiation correctness, not those depth-dependent bounds.</p>
-<p>Table 1 checks revision <code>cc5a7d466</code> (the PR head when we ran it) on a five-node, float64 CPU example. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/README.md">validation record</a> gives its environment and settings; historical benchmarks use separately identified revisions.</p>
+<p>Table 1 checks revision <code>328874e26</code> (the PR head when we ran it) on a five-node, float64 CPU example. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/README.md">validation record</a> gives its environment and settings; historical benchmarks use separately identified revisions.</p>
 <p class="cap"><b>Table 1:</b> Maximum absolute differences, in X(T) for rows 1, 2 and 4 and in gradients for row 3; gradients include the input and all attention parameters. The dense reference computes attention and the pairwise sine sum independently.</p>
 <div class="tbl"><table>
 <thead><tr><th>Check</th><th>Measured difference</th><th>Criterion / reference</th></tr></thead>
@@ -174,7 +174,7 @@ x_T = out[-1]</code></pre>
 </tbody></table></div>
 <p>Halving the step cuts the error about 16-fold, as fourth-order convergence predicts. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/validate.py">script</a> and <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/results.json">results</a> cover this small example, not every graph or solver.</p>
 <p>Defaults follow the paper’s equation. Optional settings match differences in the authors’ released code [15]; we discuss those in <a href="#reproduction">Reproduction notes</a>.</p>
-<h2 id="using">Using the modules</h2><p>The <a href="https://colab.research.google.com/github/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook keeps saved outputs</a> from running its code cells against revision <code>cc5a7d466</code> on a Stanford cluster CPU node (Python 3.14.2, PyTorch 2.10.0; the install cell and the installed-revision check after it were not run); it has not been verified in a hosted Colab runtime.</p>
+<h2 id="using">Using the modules</h2><p>The <a href="https://colab.research.google.com/github/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook keeps saved outputs</a> from running its code cells against revision <code>328874e26</code> on a Stanford cluster CPU node (Python 3.14.2, PyTorch 2.10.0; the install cell and the installed-revision check after it were not run); it has not been verified in a hosted Colab runtime.</p>
 <p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the code of the PR (the <code>kuramoto-gnn</code> branch):</p>
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn

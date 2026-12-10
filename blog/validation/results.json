@@ -1,5 +1,5 @@
 {
-  "code_revision": "cc5a7d466093dccb30a590130955798beb830fe5",
+  "code_revision": "328874e262b13340dea119969359d9a5ded08734",
   "python": "3.14.2",
   "torch": "2.10.0",
   "torch_geometric": "2.9.0",

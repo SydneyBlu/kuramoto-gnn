@@ -20,13 +20,13 @@ This overwrites adjacent `results.json`. The checks are a small CPU/float64 exam
 
 ## Figures and forcing table
 
-`figures.py` renders the three-node illustration and measured velocity-dispersion plot and computes the T=8 forcing table directly from raw runs. It requires matplotlib:
+`figures.py` computes the T=8 forcing table directly from raw runs. It also draws early drafts of the three-node illustration and the velocity-dispersion plot; the blog's figures come from `benchmark/kuramoto_gnn/blog_figures/` on the comparison branch (see README.md, "Figure provenance"). It requires matplotlib:
 
 ```bash
 python figures.py --results-root /path/to/comparison-checkout/benchmark/kuramoto_gnn/results
 ```
 
-The script writes beside itself; copy the two generated PNGs into `blog/` to update the article. Source data are also retained here:
+The script writes beside itself; its PNGs are drafts, so do not copy them into `blog/`. Source data are also retained here:
 
 - `velocity_step1.json`: `results/sherlock_D/results/synchronization/metrics.json`.
 - `velocity_step025.json`: `results/sherlock_D/results/synchronization_grid025/metrics.json`.
