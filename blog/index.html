@@ -166,13 +166,13 @@ x_T = out[-1]</code></pre>
 <thead><tr><th>Check</th><th>Measured difference</th><th>Criterion / reference</th></tr></thead>
 <tbody>
 <tr><td>Layer vs. dense reference</td><td>5.55 × 10<sup>−17</sup></td><td>&lt; 10<sup>−12</sup>; RK4 step 0.1</td></tr>
-<tr><td>Native CSR vs. edge list</td><td>5.55 × 10<sup>−17</sup></td><td>&lt; 10<sup>−12</sup>; same weights</td></tr>
+<tr><td>Native CSR vs. edge list</td><td>1.11 × 10<sup>−16</sup></td><td>&lt; 10<sup>−12</sup>; same weights</td></tr>
 <tr><td>Adjoint vs. direct gradients</td><td>3.88 × 10<sup>−11</sup></td><td>&lt; 10<sup>−8</sup>; dopri5 rtol 10<sup>−10</sup>, atol 10<sup>−12</sup></td></tr>
 <tr><td>RK4 steps 0.2 / 0.1 / 0.05</td><td>4.47 × 10<sup>−6</sup> / 2.52 × 10<sup>−7</sup> / 1.49 × 10<sup>−8</sup></td><td>Dense RK4 reference at step 0.00625</td></tr>
 </tbody></table></div>
 <p>Halving the step cuts the error about 16-fold, as fourth-order convergence predicts. The <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/validate.py">script</a> and <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/validation/results.json">results</a> cover this small example, not every graph or solver.</p>
 <p>Defaults follow the paper’s equation. Optional settings match differences in the authors’ released code [14]; we discuss those in <a href="#reproduction">Reproduction notes</a>.</p>
-<h2 id="using">Using the modules</h2><p>The <a href="https://colab.research.google.com/github/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook keeps saved outputs</a> from a fresh local CPU environment (Python 3.12, PyTorch 2.10); it has not been verified in a hosted Colab runtime.</p>
+<h2 id="using">Using the modules</h2><p>The <a href="https://colab.research.google.com/github/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook keeps saved outputs</a> from running its code cells against the pinned revision on a Stanford cluster CPU node (Python 3.14.2, PyTorch 2.10.0; its install cell and revision assertion were compared with the pin, not run); it has not been verified in a hosted Colab runtime.</p>
 <p>The modules are not in a PyG release yet. Install PyTorch (see <a href="https://pytorch.org/get-started/locally/">pytorch.org</a>), then install the exact revision checked here:</p>
 <pre><code>git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
 cd kuramoto-gnn
@@ -248,7 +248,7 @@ with torch.no_grad():
     sparse_logits = model(sparse_data.x, sparse_data.adj_t)
 print("Maximum logit difference:",
       (edge_list_logits - sparse_logits).abs().max().item())</code></pre>
-<p>The pinned local CPU run differed by 7.15 × 10<sup>−7</sup>; this checks inference agreement on Cora, not a performance guarantee.</p>
+<p>The saved notebook run differed by 7.15 × 10<sup>−7</sup>; this checks inference agreement on Cora, not a performance guarantee.</p>
 <p>Sparse need not be faster: historical native-CSR Cora runs used 15–25% less GPU training memory but were ~2× slower on GPU and 3.5× on one CPU thread. These <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#solvers-and-cost">configuration-specific timings</a> do not apply to <code>SparseTensor</code>.</p>
 <h3>Advanced: simulating oscillators</h3>
 <p>With <code>attention=False</code>, <code>KuramotoConv</code> integrates the classical Kuramoto model with frequencies and coupling weights that you supply, and gradients flow to both:</p>

@@ -1,16 +1,18 @@
 # Final blog validation
 
-The tutorial, installation pin, and `results.json` use code revision `25e47d72c00a2ae650a08845df6cf91d7690fd43`. GitHub PR #10957 was verified at this head on 2026-12-09. `SOURCE_REVISION.json` records hashes of its two modules.
+The tutorial, installation pin, and `results.json` use code revision `cc5a7d466093dccb30a590130955798beb830fe5`. `SOURCE_REVISION.json` records hashes of its two modules.
 
 ## Executed checks
 
-All seven notebook code cells, including installation from GitHub, passed locally with Python 3.12.14, PyTorch 2.10.0+cpu, and torchdiffeq 0.2.5. The install cell explicitly replaces same-version PyG builds; the next cell asserts the installed VCS commit. `tutorial_executed.ipynb` and the public tutorial retain these outputs. This is not a hosted Colab execution claim.
+A Slurm job on a Stanford Sherlock CPU node (job Z2; Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5) ran these checks against an export of that revision:
 
-`validate.py` was independently rerun against the installed revision; `results.json` and `tutorial_numerics_torch210.json` record the results. The small float64 CPU checks are not a replacement for the full test suite or historical classification benchmarks. Table 1 uses these current measurements. `results_0ce779764.json` preserves the previous revision's results; `HISTORICAL_CHECKS.md` preserves earlier validation notes.
+* All seven notebook code cells ran in order in one Python process, not a Jupyter kernel, with the exported revision on `PYTHONPATH`. The install cell and the installed-revision assertion in the next cell were checked against the pin but not run, so the install cell has no saved output. `tutorial_executed.ipynb` and the public tutorial retain the outputs of this run. This is not a hosted Colab execution claim.
+* `validate.py` ran against the same export; `results.json` and `tutorial_numerics_torch210.json` record the results, and Table 1 uses them. The small float64 CPU checks are not a replacement for the full test suite or historical classification benchmarks. `results_0ce779764.json` preserves an earlier revision's results; `HISTORICAL_CHECKS.md` preserves earlier validation notes.
+* The blog's code snippets ran (`tutorial_snippets.log`). The blog's 200-epoch CLI command, which sets no seed, reached its restored-checkpoint evaluation: validation 0.8120, test 0.8240 (`tutorial_cli.log`).
 
 Run `python validate.py` in the pinned environment to overwrite the adjacent results file. `compatibility_recipe.py` documents the released-code configuration, separate from benchmark reproduction.
 
-The current blog snippets ran successfully (`tutorial_snippets.log`). The seeded 200-epoch CLI run reached its final restored-checkpoint evaluation: validation 0.8180, test 0.8150 (`tutorial_cli.log`). The corrected `propagate` call with `h=None` also passed a shape and finiteness check.
+Earlier, on revision `25e47d72c`, the full seven-cell notebook, including installation from GitHub, also passed locally with Python 3.12.14, PyTorch 2.10.0+cpu, and torchdiffeq 0.2.5. `cc5a7d466` differs from it in half-precision attention, docstrings, tests, the CI workflow, and one print in the oscillator example; the float32 and float64 CPU paths used here are unchanged.
 
 ## Figure provenance
 
@@ -24,6 +26,4 @@ The Medium-ready HTML is a local export; no Medium draft has been created. The p
 
 ## Sparse usage example
 
-The added CSR inference snippet was run after the exact 20-epoch blog tutorial in the pinned local CPU environment. It returned `[2708, 7]` logits and agreed with edge-list inference to a maximum absolute difference of `7.152557373046875e-07`; `torch.testing.assert_close` passed with rtol and atol of `1e-4`. See `tutorial_sparse.log`. This check uses explicit native CSR and does not claim a new SparseTensor benchmark or hosted notebook execution.
-
-The complete seven-cell companion notebook was rerun after adding the native CSR comparison. Its saved output reports a maximum logit difference of `7.152557373046875e-07` from edge-list inference. The run reinstalled and asserted revision `25e47d72c00a2ae650a08845df6cf91d7690fd43`; all cells completed without errors. This was a local CPU run, not hosted Colab.
+The notebook's native CSR cell reuses the 20-epoch Cora model in evaluation mode. In the job Z2 run, its logits differed from edge-list inference by at most `7.152557373046875e-07`. This check uses explicit native CSR and does not claim a new SparseTensor benchmark or hosted notebook execution. `tutorial_sparse.log` keeps the same comparison from the earlier local run on `25e47d72c` (maximum difference `7.152557373046875e-07`, with `torch.testing.assert_close` passing at rtol and atol of `1e-4`).
