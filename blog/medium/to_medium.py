@@ -75,6 +75,9 @@ s = re.sub(
     flags=re.S)
 assert '<svg' not in s
 
+# The web page links each figure to its original under the figure; on Medium
+# the image itself links to the full-size file, so the extra link is dropped:
+s = re.sub(r'<a class="figure-source"[^>]*>.*?</a>', '', s, flags=re.S)
 s = re.sub(r'(<img\b[^>]*?\bsrc=")(?!https?://)([^"]+)"',
            lambda m: m.group(1) + base + m.group(2) + '"', s)
 s = re.sub(r'(<figure>.*?)</figure>\s*<p class="cap">(.*?)</p>',
