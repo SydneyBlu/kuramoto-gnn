@@ -12,7 +12,7 @@ A Slurm job on a Stanford Sherlock CPU node (job Z3b; Python 3.14.2, PyTorch 2.1
 
 Run `python validate.py` in an environment with the PR installed to overwrite the adjacent results file. `compatibility_recipe.py` documents the released-code configuration, separate from benchmark reproduction.
 
-Earlier, on revision `25e47d72c`, the full seven-cell notebook, including installation from GitHub, also passed locally with Python 3.12.14, PyTorch 2.10.0+cpu, and torchdiffeq 0.2.5. `328874e26` differs from it in half-precision attention, the casting of edge weights before duplicate edges are merged, gradients on empty graphs, argument checks (including keyword-only `omega` and `return_attention_weights`), docstrings, tests, the CI workflow, and the oscillator example; the float32 and float64 CPU results used here are unchanged.
+Earlier, on revision `25e47d72c`, the full seven-cell notebook, including installation from GitHub, also passed locally with Python 3.12.14, PyTorch 2.10.0+cpu, and torchdiffeq 0.2.5. `328874e26` differs from it in half-precision attention, the casting of edge weights before duplicate edges are merged, gradients on empty graphs, argument checks (including keyword-only `omega` and `return_attention_weights`), the repr, a copy of `solver_kwargs`, docstrings and help texts, tests, the CI workflow, and the oscillator example; the float32 and float64 CPU results used here are unchanged.
 
 ## Figure provenance
 
