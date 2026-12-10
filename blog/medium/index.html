@@ -15,7 +15,7 @@ figcaption{font-size:.9rem;color:#555}</style>
 <p>Coupled oscillators offer one way to think about that problem. Imagine clock hands with different preferred speeds that influence one another. Under suitable conditions, they settle into the same speed without pointing in the same direction. Agreement on speed does not require equality of position.</p>
 <p>Nguyen et al.’s KuramotoGNN (AISTATS 2024) [4] adapts this idea to graph learning. We implemented it in PyTorch Geometric (PyG), then examined whether trained classifiers reach the synchronized regime that motivates the method.</p>
 <p>Our <a href="https://github.com/pyg-team/pytorch_geometric/pull/10957">PyG contribution</a> provides <code>KuramotoGNN</code> for node classification and <code>KuramotoConv</code> for reusable oscillator dynamics. We’ll connect the equations to message passing, train a citation classifier, and examine what its dynamics reveal. The tutorial also has an optional <a href="https://github.com/SydneyBlu/kuramoto-gnn/blob/blog-rewrite/blog/kuramoto_tutorial.ipynb">notebook</a>.</p>
-<p><b>In this article:</b> Oscillator intuition · Dynamics as a graph model · PyG implementation · Runnable tutorial · Experimental findings · Takeaways</p>
+<p><b>In this article:</b> “Why oscillators?” · “How oscillator dynamics become a graph model” · “Building KuramotoGNN in PyG” · “Using the modules” · “What the experiments show” · “What we learned”</p>
 <h2>Why oscillators?</h2>
 <p>The Kuramoto model [5, 6] describes synchronization in networks of interacting oscillators, from flashing fireflies to power-grid generators [7, 8]. Here, its useful property is that coordinated motion can preserve differences between nodes.</p>
 <p>With suitable nonnegative weights on a connected graph, diffusion approaches consensus. Coupled oscillators can instead approach <em>frequency locking</em>: xᵢ(t) ≈ νt + φᵢ. Subtract the shared rotation νt and each state settles at its own offset φᵢ (Figure 1, right). The goal is for node differences to settle, rather than grow indefinitely.</p>
@@ -135,7 +135,7 @@ pip install torchdiffeq   # optional: dopri5 and other solvers, adjoint
 
 # Train KuramotoGNN on Cora (T = 8, 200 epochs):
 python examples/contrib/kuramoto_gnn.py --dataset Cora</code></pre>
-<p>The script restores its best-validation checkpoint; <code>--seed 0</code> fixes the seed. Below, we train for just 20 epochs and evaluate the final model. Our CPU run reached 81.6%; this short run checks that the example works, rather than serving as a benchmark.</p>
+<p>The script restores its best-validation checkpoint; <code>--seed 0</code> fixes the seed. Below, we train for just 20 epochs and evaluate the final model. Our 20-epoch CPU run reached 81.6% test accuracy; this short run checks that the example works, rather than serving as a benchmark.</p>
 <p>Cora is transductive: the model sees every node’s features and edges, but only <code>train_mask</code> labels enter the loss. Validation labels select settings or checkpoints; test labels evaluate the result.</p>
 <p><em>Runnable example</em></p>
 <pre><code>import torch
