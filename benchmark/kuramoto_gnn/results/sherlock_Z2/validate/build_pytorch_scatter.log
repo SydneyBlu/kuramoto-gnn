@@ -1,0 +1,143 @@
+Processing $L_SCRATCH_JOB/src/pytorch_scatter
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  W1210 02:35:49.422000 24065 torch/utils/cpp_extension.py:118] No CUDA runtime is found, using CUDA_HOME='/share/software/user/open/cuda/12.8.0'
+  /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: MIT License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+  running dist_info
+  creating $L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info
+  writing $L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/PKG-INFO
+  writing dependency_links to $L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/dependency_links.txt
+  writing requirements to $L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/requires.txt
+  writing top-level names to $L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/top_level.txt
+  writing manifest file '$L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/SOURCES.txt'
+  reading manifest file '$L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  adding license file 'LICENSE'
+  writing manifest file '$L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter.egg-info/SOURCES.txt'
+  creating '$L_SCRATCH_JOB/tmp/pip-modern-metadata-xhu3qi4k/torch_scatter-2.1.2.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: torch_scatter
+  Building wheel for torch_scatter (pyproject.toml): started
+  Running command Building wheel for torch_scatter (pyproject.toml)
+  W1210 02:35:51.345000 24698 torch/utils/cpp_extension.py:118] No CUDA runtime is found, using CUDA_HOME='/share/software/user/open/cuda/12.8.0'
+  /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+  !!
+
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+
+          License :: OSI Approved :: MIT License
+
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+
+  !!
+    self._finalize_license_expression()
+  running bdist_wheel
+  running build
+  running build_py
+  creating build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/utils.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/testing.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/segment_csr.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/segment_coo.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/scatter.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/placeholder.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  copying torch_scatter/__init__.py -> build/lib.linux-x86_64-cpython-314/torch_scatter
+  creating build/lib.linux-x86_64-cpython-314/torch_scatter/composite
+  copying torch_scatter/composite/std.py -> build/lib.linux-x86_64-cpython-314/torch_scatter/composite
+  copying torch_scatter/composite/softmax.py -> build/lib.linux-x86_64-cpython-314/torch_scatter/composite
+  copying torch_scatter/composite/logsumexp.py -> build/lib.linux-x86_64-cpython-314/torch_scatter/composite
+  copying torch_scatter/composite/__init__.py -> build/lib.linux-x86_64-cpython-314/torch_scatter/composite
+  running egg_info
+  creating torch_scatter.egg-info
+  writing torch_scatter.egg-info/PKG-INFO
+  writing dependency_links to torch_scatter.egg-info/dependency_links.txt
+  writing requirements to torch_scatter.egg-info/requires.txt
+  writing top-level names to torch_scatter.egg-info/top_level.txt
+  writing manifest file 'torch_scatter.egg-info/SOURCES.txt'
+  reading manifest file 'torch_scatter.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  adding license file 'LICENSE'
+  writing manifest file 'torch_scatter.egg-info/SOURCES.txt'
+  running build_ext
+  building 'torch_scatter._version_cpu' extension
+  creating build/temp.linux-x86_64-cpython-314/csrc
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/version.cpp -o build/temp.linux-x86_64-cpython-314/csrc/version.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_version_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared build/temp.linux-x86_64-cpython-314/csrc/version.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_scatter/_version_cpu.so -s
+  building 'torch_scatter._segment_csr_cpu' extension
+  creating build/temp.linux-x86_64-cpython-314/csrc/cpu
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/cpu/segment_csr_cpu.cpp -o build/temp.linux-x86_64-cpython-314/csrc/cpu/segment_csr_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_segment_csr_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/segment_csr.cpp -o build/temp.linux-x86_64-cpython-314/csrc/segment_csr.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_segment_csr_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared build/temp.linux-x86_64-cpython-314/csrc/cpu/segment_csr_cpu.o build/temp.linux-x86_64-cpython-314/csrc/segment_csr.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_scatter/_segment_csr_cpu.so -s
+  building 'torch_scatter._segment_coo_cpu' extension
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/cpu/segment_coo_cpu.cpp -o build/temp.linux-x86_64-cpython-314/csrc/cpu/segment_coo_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_segment_coo_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/segment_coo.cpp -o build/temp.linux-x86_64-cpython-314/csrc/segment_coo.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_segment_coo_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared build/temp.linux-x86_64-cpython-314/csrc/cpu/segment_coo_cpu.o build/temp.linux-x86_64-cpython-314/csrc/segment_coo.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_scatter/_segment_coo_cpu.so -s
+  building 'torch_scatter._scatter_cpu' extension
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/cpu/scatter_cpu.cpp -o build/temp.linux-x86_64-cpython-314/csrc/cpu/scatter_cpu.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_scatter_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -fPIC -DWITH_PYTHON -Icsrc -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include -I/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/include/torch/csrc/api/include -I$HOME/kura-sh-venv/include -I/share/software/user/open/python/3.14.2/include/python3.14 -c csrc/scatter.cpp -o build/temp.linux-x86_64-cpython-314/csrc/scatter.o -O3 -Wno-sign-compare -DAT_PARALLEL_OPENMP -fopenmp -DTORCH_API_INCLUDE_EXTENSION_H -DTORCH_EXTENSION_NAME=_scatter_cpu -std=c++17
+  c++ -fno-strict-overflow -Wsign-compare -DNDEBUG -g -O3 -Wall -march=x86-64-v3 -pthread -shared build/temp.linux-x86_64-cpython-314/csrc/cpu/scatter_cpu.o build/temp.linux-x86_64-cpython-314/csrc/scatter.o -L/share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages/torch/lib -L/share/software/user/open/python/3.14.2/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-314/torch_scatter/_scatter_cpu.so -s
+  installing to build/bdist.linux-x86_64/wheel
+  running install
+  running install_lib
+  creating build/bdist.linux-x86_64/wheel
+  creating build/bdist.linux-x86_64/wheel/torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/utils.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/testing.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/segment_csr.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/segment_coo.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/scatter.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/placeholder.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/__init__.py -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  creating build/bdist.linux-x86_64/wheel/torch_scatter/composite
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/composite/std.py -> build/bdist.linux-x86_64/wheel/./torch_scatter/composite
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/composite/softmax.py -> build/bdist.linux-x86_64/wheel/./torch_scatter/composite
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/composite/logsumexp.py -> build/bdist.linux-x86_64/wheel/./torch_scatter/composite
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/composite/__init__.py -> build/bdist.linux-x86_64/wheel/./torch_scatter/composite
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/_version_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/_segment_csr_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/_segment_coo_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  copying build/lib.linux-x86_64-cpython-314/torch_scatter/_scatter_cpu.so -> build/bdist.linux-x86_64/wheel/./torch_scatter
+  running install_egg_info
+  Copying torch_scatter.egg-info to build/bdist.linux-x86_64/wheel/./torch_scatter-2.1.2-py3.14.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/torch_scatter-2.1.2.dist-info/WHEEL
+  creating '$L_SCRATCH_JOB/tmp/pip-ephem-wheel-cache-cw0whxp6/wheels/23/c0/7a/c05e6bd461c919901d839c66497be4e874c1e6017f85a7571c/tmpoabh0rxv/.tmp-q6b5h66h/torch_scatter-2.1.2-cp314-cp314-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'torch_scatter/__init__.py'
+  adding 'torch_scatter/_scatter_cpu.so'
+  adding 'torch_scatter/_segment_coo_cpu.so'
+  adding 'torch_scatter/_segment_csr_cpu.so'
+  adding 'torch_scatter/_version_cpu.so'
+  adding 'torch_scatter/placeholder.py'
+  adding 'torch_scatter/scatter.py'
+  adding 'torch_scatter/segment_coo.py'
+  adding 'torch_scatter/segment_csr.py'
+  adding 'torch_scatter/testing.py'
+  adding 'torch_scatter/utils.py'
+  adding 'torch_scatter/composite/__init__.py'
+  adding 'torch_scatter/composite/logsumexp.py'
+  adding 'torch_scatter/composite/softmax.py'
+  adding 'torch_scatter/composite/std.py'
+  adding 'torch_scatter-2.1.2.dist-info/licenses/LICENSE'
+  adding 'torch_scatter-2.1.2.dist-info/METADATA'
+  adding 'torch_scatter-2.1.2.dist-info/WHEEL'
+  adding 'torch_scatter-2.1.2.dist-info/top_level.txt'
+  adding 'torch_scatter-2.1.2.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for torch_scatter (pyproject.toml): finished with status 'done'
+  Created wheel for torch_scatter: filename=torch_scatter-2.1.2-cp314-cp314-linux_x86_64.whl size=702049 sha256=0569bf4a877470b7a2ad1862f29728552fe11adcffc00cf915112316bf6e51c7
+  Stored in directory: $L_SCRATCH_JOB/tmp/pip-ephem-wheel-cache-cw0whxp6/wheels/23/c0/7a/c05e6bd461c919901d839c66497be4e874c1e6017f85a7571c
+Successfully built torch_scatter

@@ -1,0 +1,523 @@
+Combined 2 files
+Name                                                         Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------------
+torch_geometric/__init__.py                                     33      2      4      2    89%   62-64, 71->exit
+torch_geometric/_compile.py                                     12      4      2      1    64%   15-16, 39-42
+torch_geometric/_onnx.py                                        73     62     22      2    14%   15, 17, 69-100, 118-228
+torch_geometric/backend.py                                      11      7      0      0    36%   28-55
+torch_geometric/config_mixin.py                                 81     81     52      0     0%   1-115
+torch_geometric/config_store.py                                233    233    112      0     0%   1-483
+torch_geometric/contrib/__init__.py                              8      0      0      0   100%
+torch_geometric/contrib/datasets/__init__.py                     1      0      0      0   100%
+torch_geometric/contrib/explain/__init__.py                      5      0      0      0   100%
+torch_geometric/contrib/explain/pgm_explainer.py               171    153     54      0     8%   58-66, 79-106, 130-169, 196-256, 285-373, 386-420, 426-436
+torch_geometric/contrib/nn/__init__.py                           3      0      0      0   100%
+torch_geometric/contrib/nn/conv/__init__.py                      2      0      0      0   100%
+torch_geometric/contrib/nn/conv/kuramoto_conv.py               340      2    172      2    99%   953, 969
+torch_geometric/contrib/nn/models/__init__.py                    4      0      0      0   100%
+torch_geometric/contrib/nn/models/kuramoto_gnn.py               52      0     14      0   100%
+torch_geometric/contrib/nn/models/mgnan.py                     133    111     48      0    12%   16-20, 44-64, 67, 93-113, 116, 130-148, 151, 199-247, 251-260, 265-278, 284-302, 308-322
+torch_geometric/contrib/nn/models/rbcd_attack.py               295    240     80      0    15%   105-132, 163-196, 200-212, 220-272, 281-290, 295, 301-318, 324-343, 346-350, 353-373, 378-419, 425-463, 471-473, 480-485, 491-507, 512-515, 524-529, 534-536, 561-575, 591-594, 612-614, 630-639, 642-643, 646, 698, 704-718, 724-759, 763
+torch_geometric/contrib/transforms/__init__.py                   1      0      0      0   100%
+torch_geometric/contrib/utils/__init__.py                        2      0      0      0   100%
+torch_geometric/contrib/utils/_relbench.py                      43     37     18      0    10%   53-120
+torch_geometric/data/__init__.py                                49      0      2      1    98%   76->89
+torch_geometric/data/batch.py                                   87     36     36      5    50%   24, 44, 47, 54, 119-133, 147-171, 177, 183, 193, 198-205, 210, 213, 216-217
+torch_geometric/data/collate.py                                178    100     86     17    40%   53, 58, 93, 100-102, 106, 115, 120-128, 135-137, 140->87, 165, 176, 179-184, 190-201, 207-208, 212-216, 220-276, 283-309, 330
+torch_geometric/data/data.py                                   630    392    236      8    30%   109-112, 147-150, 154, 160, 163, 166-167, 188-189, 203-204, 212, 216, 220, 224-229, 235-238, 248, 260-263, 269, 275-278, 282, 286-289, 300-303, 309-312, 316, 320, 324, 328, 334-336, 342-344, 350, 356, 363, 370, 378-379, 386, 392, 398, 405, 411, 419, 426-430, 436, 440, 454, 466, 544, 546, 548, 550, 553, 556-562, 572, 581, 584-585, 588-593, 596-600, 603-613, 621, 636, 639, 642, 645-647, 651, 659-661, 665, 675-707, 716, 722, 731-764, 775-782, 813-906, 934-960, 969, 974, 981, 986, 991, 996, 1002, 1009, 1029, 1033, 1037, 1041, 1045, 1049, 1053, 1057, 1065, 1069, 1073, 1077, 1081, 1089-1091, 1096-1102, 1105-1112, 1115-1118, 1121, 1125, 1134-1159, 1162-1174, 1177-1192, 1195-1206, 1221-1226, 1240-1249, 1256-1287, 1291-1294
+torch_geometric/data/database.py                               302    224    102      0    19%   25-33, 37-46, 108-109, 155-168, 178-181, 205-215, 218-220, 228-233, 236-240, 252-255, 262-265, 268-271, 293-317, 320-322, 325-329, 333-335, 339-341, 344-348, 355-365, 368-371, 379-420, 423-425, 431, 435, 439, 442-449, 458-507, 515-581, 606-614, 617-618, 624-626, 630-632, 636, 639, 642, 645-648, 654-658, 661
+torch_geometric/data/datapipes.py                               63     34     14      0    38%   12-16, 27, 43-46, 49-64, 69-71, 74, 77, 80-81, 84, 97-99, 102-103
+torch_geometric/data/dataset.py                                207    144     74      0    22%   99-116, 119, 123, 127, 132-139, 147, 152-159, 163-177, 186-195, 202-207, 214-219, 224, 230-231, 236, 239-274, 278, 291-300, 303-304, 312-350, 363-365, 368-369, 373-374, 384, 406-408, 412-421, 425-428, 434, 438-440, 444-452
+torch_geometric/data/download.py                                28     18      6      0    29%   30-57, 67-68
+torch_geometric/data/feature_store.py                          154     93     46      0    30%   70-71, 75, 81-84, 113-114, 133-152, 169, 187-192, 208, 226-230, 233-237, 244-246, 249, 295-300, 326-335, 342, 370-384, 402-407, 424-426, 438-441, 453-454, 463-467, 475-477, 492-496, 502-507, 513, 516
+torch_geometric/data/graph_store.py                            130     85     54      0    24%   86-98, 133-134, 152-156, 171-172, 194, 210, 226, 231, 234, 237, 240, 251-297, 306-350
+torch_geometric/data/hetero_data.py                            640    548    334      0     9%   120-133, 140-151, 158-162, 167-171, 174, 181-190, 193-197, 201-207, 210-223, 226-234, 237-242, 245-249, 254, 260, 265, 270, 275, 279, 283, 292-298, 301-306, 309-320, 342-344, 347-350, 355-359, 364-371, 376, 381, 391, 396, 403-404, 408-409, 413-488, 519-559, 573-601, 617, 645-653, 657-659, 679-684, 698-704, 708-722, 769-813, 828-840, 848-856, 864-875, 921-1077, 1082-1097, 1101-1108, 1112-1115, 1118, 1121-1126, 1132-1158, 1162-1179, 1182-1199, 1202-1220, 1236-1241, 1256-1265, 1273-1278, 1289-1292, 1300-1318
+torch_geometric/data/hypergraph_data.py                         87     58     36      0    24%   63, 75-77, 81-89, 93, 96-99, 102-105, 135-157, 172-174, 187-219, 223-226
+torch_geometric/data/in_memory_dataset.py                      159    119     54      0    19%   81-86, 90-92, 95-99, 103-121, 126-127, 131-142, 152-162, 171-180, 202-273, 277-302, 306-307, 310-318, 323-329, 333, 340-344, 348-354
+torch_geometric/data/lightning/__init__.py                       2      2      0      0     0%   1-3
+torch_geometric/data/lightning/datamodule.py                   248    248     74      0     0%   1-761
+torch_geometric/data/makedirs.py                                 5      1      0      0    80%   17
+torch_geometric/data/on_disk_dataset.py                         70     46     14      0    29%   61-72, 76, 81-93, 97-98, 105-106, 116-117, 124-126, 134-138, 142, 150-158, 161, 164-166, 169
+torch_geometric/data/remote_backend_utils.py                    46     36     26      0    14%   39-96, 112, 123
+torch_geometric/data/separate.py                                64     53     30      0    12%   29-56, 70-155
+torch_geometric/data/storage.py                                565    404    286      9    21%   74, 80, 84, 87, 91-92, 112-115, 123, 124->exit, 128-130, 133, 136-141, 144-148, 151-157, 160-165, 168, 183, 192-194, 200-202, 207, 211-217, 221-224, 228, 234, 245, 252, 270, 276, 282, 289, 295, 303, 308, 319-322, 325-346, 349-351, 354-367, 375-389, 392-394, 401-404, 415-418, 424, 429-466, 470, 474-488, 492, 495-524, 527, 530, 552-555, 559-565, 576-601, 605-612, 616, 630-637, 640, 643-672, 675, 678-681, 684-692, 695-707, 710-724, 727-733, 736-739, 742-750, 753, 756, 767, 780-781, 784-831, 834-881, 885-899, 904-918
+torch_geometric/data/summary.py                                 74     74     28      0     0%   1-171
+torch_geometric/data/temporal.py                               133     81     36      0    31%   97-106, 113, 116-121, 124-126, 130, 133-134, 137-143, 146, 149, 152-153, 156, 159, 162-167, 170-174, 177, 181, 185, 189, 192, 195, 203, 214, 219, 224-228, 235-236, 239, 242-247, 250-252, 268-275, 299-310
+torch_geometric/data/view.py                                    26      6      6      2    69%   13, 16, 19-20, 32-33, 38->exit
+torch_geometric/debug.py                                        20      8      0      0    60%   8, 12, 25, 28, 31, 44-45, 51
+torch_geometric/deprecation.py                                  21      5      4      0    72%   23-27
+torch_geometric/device.py                                       26     14      8      2    41%   9-13, 20, 23, 34-42
+torch_geometric/edge_index.py                                  914    719    354     13    17%   74-78, 87-92, 102-107, 113, 120, 123, 129, 134-136, 143-148, 263, 265, 269, 284-286, 289-299, 302-312, 322-326, 375-416, 441, 447, 452, 459, 464, 469, 474, 479, 509-523, 536-574, 580, 586, 593-602, 606-623, 630-643, 650-663, 666-675, 685-696, 702-715, 719, 741-776, 802-811, 822-836, 857-863, 884-890, 916-923, 937, 1026, 1047-1133, 1139-1144, 1149-1165, 1174-1186, 1210-1217, 1220-1242, 1247, 1251, 1256-1266, 1269-1278, 1293-1327, 1336-1338, 1352, 1366, 1371-1373, 1382-1427, 1436-1457, 1467-1473, 1485-1508, 1517-1539, 1544-1562, 1571-1578, 1589-1627, 1638-1675, 1686-1719, 1730-1762, 1777-1810, 1826-1843, 1854-1900, 1910-1922, 1933-1970, 1982-2032, 2040, 2051-2054, 2057->exit, 2065-2067
+torch_geometric/experimental.py                                 69     28     28      5    49%   20, 21->23, 32, 38-39, 56-57, 63, 66-67, 80-85, 91-92, 106, 119-135
+torch_geometric/explain/__init__.py                              6      0      0      0   100%
+torch_geometric/explain/algorithm/__init__.py                    8      0      0      0   100%
+torch_geometric/explain/algorithm/attention_explainer.py       129    105     60      0    13%   28-30, 43, 56, 69-80, 91, 101, 111-194, 202-225, 237-250, 261-287, 290-304
+torch_geometric/explain/algorithm/base.py                       83     51     32      0    28%   59-65, 70-76, 86-90, 105-116, 128-142, 149-153, 158-161, 164-171, 178-188, 191-192, 195
+torch_geometric/explain/algorithm/captum.py                    156    131     66      0    11%   28, 39-44, 51-75, 78-94, 107-111, 120-142, 146-171, 175-176, 204-242, 278-293, 305-318
+torch_geometric/explain/algorithm/captum_explainer.py           84     64     34      0    17%   58-82, 86-97, 101-102, 106-111, 116-120, 133-190, 193-209
+torch_geometric/explain/algorithm/dummy_explainer.py            48     37     26      0    15%   25-69, 72
+torch_geometric/explain/algorithm/gnn_explainer.py             272    218    118      0    14%   75-83, 96, 109, 121-125, 129-171, 174, 187, 200, 213-243, 247-268, 278, 288, 298-316, 323-354, 366-383, 387-396, 402-421, 424-427, 431-450, 454-468, 472-482, 486-493, 498-516, 521-538, 543-552, 555-557, 588-604, 609-619, 627-636, 645-654, 658-675
+torch_geometric/explain/algorithm/graphmask_explainer.py       265    238    104      0     7%   17-36, 96-110, 123-135, 138, 155-180, 190-244, 248-252, 256-267, 270-291, 297-298, 304-308, 320-329, 354-472, 488-538
+torch_geometric/explain/algorithm/pg_explainer.py              193    153     64      0    16%   78-90, 94, 108, 122, 152-224, 237, 250, 262-328, 331-352, 362-388, 398-424, 428-432, 437-453, 456-457, 461-463, 468-476, 480-487, 493-496, 501, 506-516
+torch_geometric/explain/algorithm/utils.py                      37     28     24      0    15%   18-37, 49-59, 69-76
+torch_geometric/explain/config.py                               67     31     24      0    40%   93-108, 155-170, 207-224
+torch_geometric/explain/explainer.py                            87     72     36      0    12%   79-94, 111-119, 132-145, 185-251, 262-273
+torch_geometric/explain/explanation.py                         187    157    104      0    10%   21, 25-70, 78-106, 120-136, 156-158, 164-170, 176-182, 189-201, 221-236, 259-264, 276-278, 284, 299, 315-324, 344-366, 402-437, 456-491
+torch_geometric/explain/metric/__init__.py                       4      0      0      0   100%
+torch_geometric/explain/metric/basic.py                         23     19     12      0    11%   28-56
+torch_geometric/explain/metric/faithfulness.py                  31     25     14      0    13%   39-73
+torch_geometric/explain/metric/fidelity.py                      45     36     16      0    15%   50-100, 127-132, 157-162, 166-168
+torch_geometric/graphgym/__init__.py                            15     15      0      0     0%   1-22
+torch_geometric/graphgym/benchmark.py                            8      8      0      0     0%   3-11
+torch_geometric/graphgym/checkpoint.py                          48     48     14      0     0%   1-88
+torch_geometric/graphgym/cmd_args.py                             8      8      0      0     0%   1-17
+torch_geometric/graphgym/config.py                             212    212     38      0     0%   1-582
+torch_geometric/graphgym/contrib/__init__.py                    13     13      0      0     0%   1-13
+torch_geometric/graphgym/contrib/act/__init__.py                 4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/config/__init__.py              4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/encoder/__init__.py             4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/head/__init__.py                4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/layer/__init__.py               4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/layer/generalconv.py          132    132     48      0     0%   1-222
+torch_geometric/graphgym/contrib/loader/__init__.py              4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/loss/__init__.py                4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/network/__init__.py             4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/optimizer/__init__.py           4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/pooling/__init__.py             4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/stage/__init__.py               4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/train/__init__.py               4      4      0      0     0%   1-5
+torch_geometric/graphgym/contrib/transform/__init__.py           4      4      0      0     0%   1-5
+torch_geometric/graphgym/imports.py                             18     18      2      0     0%   1-23
+torch_geometric/graphgym/init.py                                 9      9      6      0     0%   1-19
+torch_geometric/graphgym/loader.py                             163    163     72      0     0%   1-340
+torch_geometric/graphgym/logger.py                             198    198     46      0     0%   1-364
+torch_geometric/graphgym/loss.py                                23     23     10      0     0%   1-45
+torch_geometric/graphgym/model_builder.py                       56     56      4      0     0%   1-88
+torch_geometric/graphgym/models/__init__.py                      7      7      0      0     0%   1-41
+torch_geometric/graphgym/models/act.py                          25     25      2      0     0%   1-42
+torch_geometric/graphgym/models/encoder.py                      44     44      8      0     0%   1-102
+torch_geometric/graphgym/models/gnn.py                          72     72     28      0     0%   1-187
+torch_geometric/graphgym/models/head.py                         63     63     12      0     0%   1-131
+torch_geometric/graphgym/models/layer.py                       189    189     26      0     0%   1-402
+torch_geometric/graphgym/models/pooling.py                       5      5      0      0     0%   1-10
+torch_geometric/graphgym/models/transform.py                    12     12      0      0     0%   1-40
+torch_geometric/graphgym/optim.py                               46     46      4      0     0%   1-72
+torch_geometric/graphgym/register.py                            59     59      4      0     0%   1-123
+torch_geometric/graphgym/train.py                               32     32      4      0     0%   1-76
+torch_geometric/graphgym/utils/__init__.py                       8      8      0      0     0%   1-24
+torch_geometric/graphgym/utils/agg_runs.py                     170    170     80      0     0%   1-251
+torch_geometric/graphgym/utils/comp_budget.py                   61     61     22      0     0%   1-92
+torch_geometric/graphgym/utils/device.py                        15     15      0      0     0%   1-46
+torch_geometric/graphgym/utils/epoch.py                          7      7      0      0     0%   1-17
+torch_geometric/graphgym/utils/io.py                            42     42     12      0     0%   1-82
+torch_geometric/graphgym/utils/plot.py                          12     12      2      0     0%   1-23
+torch_geometric/graphgym/utils/tools.py                          5      5      0      0     0%   1-7
+torch_geometric/hash_tensor.py                                 308    232    128      0    17%   44-64, 68-83, 161-208, 231-260, 264-274, 277, 287-315, 323-325, 342-350, 353-359, 368, 378-380, 384, 388, 396, 404, 408-414, 418, 422-424, 427-451, 456, 466-470, 482-486, 508-534, 546-554, 566-571, 583-590, 606-623, 642-653, 675-695, 708-711, 732-746, 759-767, 783-791
+torch_geometric/home.py                                         12      4      2      0    57%   17-20, 30
+torch_geometric/index.py                                       361    268    136      1    19%   34, 57-58, 64-65, 70-71, 78-83, 162-209, 221-239, 246, 251, 256, 264-269, 273-289, 296-300, 304-309, 315-318, 322, 328, 333-343, 352-361, 384-391, 394-411, 416, 420, 425-430, 433-437, 447-467, 476-478, 492, 506, 511-513, 523-535, 547-560, 569-598, 607-612, 622-632, 644-661, 670-692, 703-738, 749-771, 782-806, 817-835
+torch_geometric/inspector.py                                   235     76    116     24    61%   42, 59, 78, 97, 101, 150, 226, 232-243, 250->223, 268, 311-319, 331, 363-375, 381->378, 385, 398-426, 442, 445, 448, 455-476, 479, 488, 492, 511, 524, 526, 530->532, 536-541
+torch_geometric/io/__init__.py                                   9      0      0      0   100%
+torch_geometric/io/fs.py                                       130     98     44      0    18%   45, 49-51, 55, 59, 63, 67, 71, 75, 92-102, 113-181, 190, 194-197, 201-207, 211-214, 218-243
+torch_geometric/io/npz.py                                       23     15      2      0    32%   12-13, 17-35
+torch_geometric/io/obj.py                                       28     23     14      0    12%   10-21, 25-42
+torch_geometric/io/off.py                                       52     41      4      0    20%   14-28, 32-44, 55-57, 68-93
+torch_geometric/io/planetoid.py                                 82     65     10      0    18%   26-96, 100-114, 121-143
+torch_geometric/io/ply.py                                       14      7      2      0    44%   12-19
+torch_geometric/io/sdf.py                                       23     16      0      0    30%   11-27, 31-32
+torch_geometric/io/tu.py                                        87     75     32      0    10%   21-89, 98-99, 103-106, 110-135
+torch_geometric/io/txt_array.py                                 12      6      0      0    50%   16-19, 31-33
+torch_geometric/isinstance.py                                    9      3      4      1    54%   7->11, 22-25
+torch_geometric/lazy_loader.py                                  19      8      0      0    58%   20-23, 26-27, 30-31
+torch_geometric/llm/__init__.py                                  5      0      0      0   100%
+torch_geometric/llm/large_graph_indexer.py                     315    264    118      1    12%   35, 61-66, 69->73, 99-153, 177-198, 215-216, 229-236, 256-273, 292-302, 313-340, 353-359, 379-396, 415-426, 437-464, 467, 470-491, 495-518, 534-543, 547-567, 608-708, 737-741
+torch_geometric/llm/models/__init__.py                          11      0      0      0   100%
+torch_geometric/llm/models/g_retriever.py                       80     67     18      0    13%   49-89, 98-114, 142-177, 207-244, 250, 260-264
+torch_geometric/llm/models/git_mol.py                          141    121     18      0    13%   24-48, 51-54, 63-80, 90-104, 118-156, 159-163, 175-218, 228-291, 301-336
+torch_geometric/llm/models/glem.py                             189    168     74      0     8%   12-15, 60-112, 120-133, 140-151, 175-183, 204-239, 259-294, 313-320, 334-348, 362-376, 402-410
+torch_geometric/llm/models/llm.py                              206    172     62      0    13%   26-48, 78-154, 166-175, 183-198, 207-209, 219-224, 234-241, 251-257, 266-284, 294-332, 341-421, 442-452, 476-489, 492
+torch_geometric/llm/models/llm_judge.py                         43     33     14      0    18%   76-78, 85-88, 105-110, 127-158
+torch_geometric/llm/models/molecule_gpt.py                      74     60     10      0    17%   13-23, 62-91, 105-130, 143-169, 183-212, 218
+torch_geometric/llm/models/protein_mpnn.py                     145    118     12      0    17%   14-15, 22, 28-30, 34-37, 48-70, 83-95, 99-101, 112-125, 139-145, 150-155, 200-223, 226-228, 236-262, 265-271, 283-333
+torch_geometric/llm/models/qa_gen.py                          1713   1713    598      0     0%   1-4565
+torch_geometric/llm/models/sentence_transformer.py              91     69     16      0    21%   30-52, 56-70, 78-101, 105, 128-169, 172, 176-177, 183-188
+torch_geometric/llm/models/txt2kg.py                           196    165     76      0    11%   65-83, 94, 98-111, 129-150, 159-218, 236-278, 283-315, 319-322, 327-336, 358-404, 412-422, 430-475, 498-504
+torch_geometric/llm/models/vision_transformer.py                18      8      0      0    56%   17-23, 31, 35, 38
+torch_geometric/llm/rag_loader.py                               73     35      8      0    47%   18, 24, 30, 38, 45, 54, 60, 66, 73, 103-111, 115-116, 121, 130-131, 137-154
+torch_geometric/llm/utils/__init__.py                            5      0      0      0   100%
+torch_geometric/llm/utils/backend_utils.py                     204    156     42      0    20%   49-50, 66-181, 186-191, 205, 215, 219, 234, 245, 249, 266-285, 288-289, 300-319, 346-363, 381-445
+torch_geometric/llm/utils/feature_store.py                      68     43      8      0    33%   21-24, 29, 41-44, 57-63, 68, 73, 88-104, 118-123, 140-159
+torch_geometric/llm/utils/graph_store.py                        70     46     10      0    30%   40-47, 52, 64-67, 80-85, 89-96, 103-104, 113-115, 123, 132-137, 147-168, 188-199
+torch_geometric/llm/utils/vectorrag.py                          45     28     10      0    31%   19, 40-56, 67-75, 83-93, 112-122
+torch_geometric/loader/__init__.py                              23      0      0      0   100%
+torch_geometric/loader/base.py                                  17      8      2      0    47%   26-27, 30, 33, 36, 39, 42-43
+torch_geometric/loader/cache.py                                 37     26     16      0    21%   9-18, 39-43, 47, 50-64, 67, 70
+torch_geometric/loader/cluster.py                              166    137     50      0    13%   68-96, 100-135, 142-164, 170-182, 185, 188-229, 232, 261-263, 266-334
+torch_geometric/loader/data_list_loader.py                      10      3      0      0    70%   10, 37-39
+torch_geometric/loader/dataloader.py                            40     17     18      1    41%   32-49
+torch_geometric/loader/dense_data_loader.py                     13      6      2      0    47%   10-13, 42-44
+torch_geometric/loader/dynamic_batch_sampler.py                 44     37     18      0    11%   51-64, 67-98, 101-107
+torch_geometric/loader/graph_saint.py                          102     78     16      0    20%   51-83, 89, 92, 98-100, 103-125, 128-163, 171-174, 182-196, 209-210, 215, 219-221
+torch_geometric/loader/hgt_loader.py                            10      2      0      0    80%   115-122
+torch_geometric/loader/ibmb_loader.py                          383    383    112      0     0%   1-917
+torch_geometric/loader/imbalanced_sampler.py                    26     20      8      0    18%   71-99
+torch_geometric/loader/link_loader.py                          121    105     52      0     9%   146-195, 202-205, 209-217, 227-340, 343-347, 350
+torch_geometric/loader/link_neighbor_loader.py                  13      5      4      0    47%   242-266
+torch_geometric/loader/mixin.py                                119     93     40      0    16%   28-63, 71, 74-75, 83-88, 92-97, 107-114, 143-171, 206-221, 238-290
+torch_geometric/loader/neighbor_loader.py                       13      5      4      0    47%   223-243
+torch_geometric/loader/neighbor_sampler.py                      71     59     22      0    13%   15-17, 26-28, 118-165, 169-193, 196
+torch_geometric/loader/node_loader.py                          101     85     42      0    11%   103-131, 138-141, 145-152, 162-263, 266-277, 280
+torch_geometric/loader/prefetch.py                              61     44     22      0    20%   15-37, 40-42, 48-49, 66-67, 70-78, 81-99, 102, 105
+torch_geometric/loader/random_node_loader.py                    25     16      8      0    27%   37-49, 57-68
+torch_geometric/loader/shadow.py                                49     40     20      0    13%   43-68, 72-106
+torch_geometric/loader/temporal_dataloader.py                   26     20      6      0    19%   31-48, 51-67
+torch_geometric/loader/utils.py                                205    184    112      0     7%   55-81, 88-98, 105-152, 162-165, 178-206, 222-241, 257-283, 294-353, 360-406, 410-415
+torch_geometric/loader/zip_loader.py                            41     27     14      0    25%   40-60, 67-70, 73-76, 82-83, 86-90, 93
+torch_geometric/logging.py                                      21     21      8      0     0%   1-38
+torch_geometric/metrics/__init__.py                              3      3      0      0     0%   3-35
+torch_geometric/metrics/link_pred.py                           372    372     90      0     0%   1-888
+torch_geometric/nn/__init__.py                                  20      0      0      0   100%
+torch_geometric/nn/aggr/__init__.py                             19      0      0      0   100%
+torch_geometric/nn/aggr/attention.py                            35     24     10      0    24%   42-56, 59-62, 68-79, 82
+torch_geometric/nn/aggr/base.py                                 60     30     30      6    40%   113, 117, 120-123, 128, 133-139, 149, 154-155, 163-168, 178-180, 183, 199-203, 216-218
+torch_geometric/nn/aggr/basic.py                               104     70     24      0    27%   36, 50, 64, 79-80, 99-100, 105-111, 129-130, 135-139, 173-190, 193-194, 200-215, 218, 256-269, 272-273, 279-293, 296
+torch_geometric/nn/aggr/deep_sets.py                            35     25     12      0    21%   32-46, 49-52, 58-70, 73
+torch_geometric/nn/aggr/equilibrium.py                          82     57     10      0    27%   15-24, 31-47, 63-72, 75-76, 80, 84, 96-104, 136-146, 149-151, 154, 158, 162, 168-176, 179
+torch_geometric/nn/aggr/fused.py                               159    146     72      0     6%   88-189, 197-336
+torch_geometric/nn/aggr/gmt.py                                  32     20      4      0    33%   55-69, 73-76, 89-99, 102
+torch_geometric/nn/aggr/gru.py                                  20      9      0      0    55%   34-38, 41, 54-57, 60
+torch_geometric/nn/aggr/lcm.py                                  50     37     14      0    20%   45-60, 63-65, 78-115, 118
+torch_geometric/nn/aggr/lstm.py                                 20      9      0      0    55%   34-38, 41, 54-57, 60
+torch_geometric/nn/aggr/mlp.py                                  19     11      0      0    42%   42-55, 58, 64-67, 70
+torch_geometric/nn/aggr/multi.py                               100     84     54      0    10%   52-133, 136-142, 145-150, 157-171, 174-195, 198-199
+torch_geometric/nn/aggr/patch_transformer.py                    54     39     12      0    23%   50-79, 86-91, 104-145, 148
+torch_geometric/nn/aggr/quantile.py                             64     51     18      0    16%   55-69, 75-131, 134, 158, 161
+torch_geometric/nn/aggr/scaler.py                               52     42     18      0    14%   42-69, 72-73, 80-109
+torch_geometric/nn/aggr/set2set.py                              30     20      2      0    31%   33-38, 41, 47-62, 65
+torch_geometric/nn/aggr/set_transformer.py                      36     24      8      0    27%   57-74, 80-84, 97-110, 113
+torch_geometric/nn/aggr/sort.py                                 29     19      2      0    32%   30-31, 44-67, 70
+torch_geometric/nn/aggr/utils.py                                78     54     12      0    27%   34-50, 54-59, 64-82, 85, 111-112, 116, 119, 122, 154-160, 163-165, 168-169, 172, 203-208, 211-213, 216-217, 220
+torch_geometric/nn/aggr/variance_preserving.py                  14      7      2      0    44%   23-33
+torch_geometric/nn/attention/__init__.py                         5      0      0      0   100%
+torch_geometric/nn/attention/performer.py                       90     72      8      0    18%   11-14, 21-34, 46-50, 59-63, 80-89, 92-95, 129-145, 159-173, 180-184, 187-191, 194
+torch_geometric/nn/attention/polynormer.py                      50     41      8      0    16%   37-52, 66-93, 96-102, 105
+torch_geometric/nn/attention/qformer.py                         18     12      0      0    33%   35-52, 63-66, 69
+torch_geometric/nn/attention/sgformer.py                        42     34      4      0    17%   29-40, 54-89, 92-94, 97
+torch_geometric/nn/conv/__init__.py                             68      0      0      0   100%
+torch_geometric/nn/conv/agnn_conv.py                            35     22     10      0    29%   46-57, 60-62, 65-76, 81-83
+torch_geometric/nn/conv/antisymmetric_conv.py                   42     28      8      0    28%   65-85, 89-91, 95-109, 112
+torch_geometric/nn/conv/appnp.py                                64     49     22      0    17%   64-74, 77-79, 88-133, 136, 139, 142
+torch_geometric/nn/conv/arma_conv.py                            77     58     18      0    20%   66-95, 98-103, 108-139, 142, 145, 149-158, 161
+torch_geometric/nn/conv/cg_conv.py                              41     28     10      0    25%   57-72, 75-79, 84-91, 94-98, 101
+torch_geometric/nn/conv/cheb_conv.py                            62     46     14      0    21%   82-101, 104-107, 119-140, 151-179, 182, 185
+torch_geometric/nn/conv/cluster_gcn_conv.py                     61     47     10      0    20%   53-66, 69-71, 74-124, 127, 130, 133
+torch_geometric/nn/conv/cugraph/__init__.py                      5      0      0      0   100%
+torch_geometric/nn/conv/cugraph/base.py                          7      0      0      0   100%
+torch_geometric/nn/conv/cugraph/gat_conv.py                     13      1      2      1    87%   14
+torch_geometric/nn/conv/cugraph/rgcn_conv.py                    13      1      2      1    87%   14
+torch_geometric/nn/conv/cugraph/sage_conv.py                    12      1      2      1    86%   13
+torch_geometric/nn/conv/dir_gnn_conv.py                         35     26     10      0    20%   32-52, 56-59, 63-71, 74
+torch_geometric/nn/conv/dna_conv.py                            136    107     20      0    19%   17-32, 35-36, 42-55, 63-66, 71-72, 75, 83-93, 102-118, 121-123, 131-161, 237-250, 253-256, 273-301, 304-306, 309
+torch_geometric/nn/conv/edge_conv.py                            56     36     12      0    29%   45-47, 50-51, 54-58, 61, 64, 101-109, 112, 120-142, 145, 148
+torch_geometric/nn/conv/eg_conv.py                             118    100     56      0    10%   92-122, 125-130, 133-203, 206, 212-230, 233-256, 259
+torch_geometric/nn/conv/fa_conv.py                              89     64     30      1    22%   22, 87-104, 107-111, 174-231, 235-239, 242
+torch_geometric/nn/conv/feast_conv.py                           50     34     10      0    27%   54-73, 76-80, 84-101, 104-107, 110
+torch_geometric/nn/conv/film_conv.py                            66     52     22      0    16%   81-108, 111-116, 125-155, 158-161, 164
+torch_geometric/nn/conv/fused_gat_conv.py                        6      0      0      0   100%
+torch_geometric/nn/conv/gat_conv.py                            144    117     58      1    14%   30, 145-202, 205-219, 284-385, 392-406, 409, 412
+torch_geometric/nn/conv/gated_graph_conv.py                     36     22      6      0    33%   50-58, 61-63, 68-82, 85, 88, 91
+torch_geometric/nn/conv/gatv2_conv.py                          132    105     50      1    15%   29, 149-207, 210-218, 277-356, 361-375, 378, 381
+torch_geometric/nn/conv/gcn2_conv.py                            66     49     18      0    20%   79-102, 105-109, 114-153, 156, 159, 162
+torch_geometric/nn/conv/gcn_conv.py                            110     86     34      0    17%   54-113, 189-218, 221-225, 230-268, 271, 274
+torch_geometric/nn/conv/gen_conv.py                             99     82     58      0    11%   24-41, 141-187, 190-201, 206-229, 232-239, 242
+torch_geometric/nn/conv/general_conv.py                         83     67     32      0    14%   84-131, 134-141, 151-160, 163-169, 173-187
+torch_geometric/nn/conv/gin_conv.py                             79     58     28      0    20%   58-66, 69-71, 80-90, 93, 96-98, 101, 146-167, 170-173, 183-193, 196-204, 207
+torch_geometric/nn/conv/gmm_conv.py                             93     77     28      0    13%   77-118, 121-128, 133-152, 155-176, 180-198, 201
+torch_geometric/nn/conv/gps_conv.py                             79     62     32      0    15%   75-117, 121-130, 140-180, 183
+torch_geometric/nn/conv/graph_conv.py                           38     23      8      0    33%   59-70, 73-75, 80-92, 95, 104-112
+torch_geometric/nn/conv/gravnet_conv.py                         60     44     12      0    22%   53-75, 78-82, 90-126, 129, 132
+torch_geometric/nn/conv/han_conv.py                             87     70     18      0    16%   21-31, 75-101, 104-109, 133-168, 174-179, 182
+torch_geometric/nn/conv/heat_conv.py                            55     40      6      0    25%   68-92, 95-100, 105-124, 130-139, 142
+torch_geometric/nn/conv/hetero_conv.py                          71     57     38      0    13%   14-26, 68-84, 88-89, 117-169, 172
+torch_geometric/nn/conv/hgt_conv.py                            114     94     20      0    15%   51-96, 99-105, 109-116, 123-154, 177-223, 228-232, 235
+torch_geometric/nn/conv/hypergraph_conv.py                      84     68     22      0    15%   90-121, 124-128, 153-205, 208-215
+torch_geometric/nn/conv/le_conv.py                              34     23      4      0    29%   49-62, 65-68, 73-82, 86-87, 90
+torch_geometric/nn/conv/lg_conv.py                              21     11      4      0    40%   33-35, 40-50, 53, 56
+torch_geometric/nn/conv/meshcnn_conv.py                         44     32      8      0    23%   274-286, 361, 388-399, 431, 445-482
+torch_geometric/nn/conv/message_passing.py                     421    247    190     18    33%   122, 128, 131-132, 155->159, 185->exit, 195-200, 211, 232, 235, 238, 244, 258-259, 265, 272-290, 298-330, 343-414, 459-563, 575, 646-665, 696->exit, 700-702, 718, 730->exit, 738->exit, 739->exit, 752-772, 796-798, 821-823, 833-835, 843-845, 855-857, 868-870, 881-883, 894-896, 907-909, 920-922, 935, 974, 1032-1035
+torch_geometric/nn/conv/mf_conv.py                              55     41     18      0    19%   48-68, 71-75, 84-113, 116, 119-121
+torch_geometric/nn/conv/mixhop_conv.py                          48     31     14      0    27%   59-81, 84-87, 92-114, 117, 120, 123
+torch_geometric/nn/conv/nn_conv.py                              45     31     12      0    25%   66-87, 90-94, 104-117, 120-122, 125
+torch_geometric/nn/conv/pan_conv.py                             63     47     14      0    21%   47-57, 60-62, 70-99, 102, 105, 110-130, 133
+torch_geometric/nn/conv/pdn_conv.py                             54     39     14      0    22%   51-75, 78-84, 89-117, 120, 123, 126
+torch_geometric/nn/conv/pna_conv.py                             87     67     24      0    18%   109-146, 149-156, 161-173, 178-188, 191, 200-213
+torch_geometric/nn/conv/point_conv.py                           43     30     16      0    22%   67-74, 77-79, 88-108, 112-117, 120
+torch_geometric/nn/conv/point_gnn_conv.py                       28     17      0      0    39%   57-64, 67-70, 74-76, 80-82, 85
+torch_geometric/nn/conv/point_transformer_conv.py               57     44     18      0    17%   81-100, 103-109, 118-138, 144-149, 152
+torch_geometric/nn/conv/ppf_conv.py                             50     35     18      0    22%   20, 26-27, 85-92, 95-97, 107-131, 135-140, 143
+torch_geometric/nn/conv/res_gated_graph_conv.py                 58     45     16      0    18%   68-95, 98-105, 114-136, 141-148
+torch_geometric/nn/conv/rgat_conv.py                           199    181     88      0     6%   193-296, 299-314, 353-371, 377-504, 508-529, 532
+torch_geometric/nn/conv/rgcn_conv.py                           159    135     70      0    10%   24-26, 105-155, 158-162, 183-282, 285-290, 293-295, 298, 307-338, 342-361, 367-374
+torch_geometric/nn/conv/sage_conv.py                            61     46     26      0    17%   77-110, 113-118, 127-144, 147, 150-152, 155
+torch_geometric/nn/conv/sg_conv.py                              42     28     10      0    27%   59-72, 75-77, 82-101, 104, 107, 110
+torch_geometric/nn/conv/signed_conv.py                          61     47      8      0    20%   69-87, 90-94, 103-138, 141, 144-146, 149
+torch_geometric/nn/conv/simple_conv.py                          36     24     18      0    22%   57-62, 67-93, 96, 99-100
+torch_geometric/nn/conv/spline_conv.py                          76     55     24      1    22%   16, 75-115, 118-124, 129-148, 151-153, 157-164, 167
+torch_geometric/nn/conv/ssg_conv.py                             45     31     10      0    25%   67-81, 84-86, 91-112, 115, 118, 121
+torch_geometric/nn/conv/supergat_conv.py                       105     84     28      0    16%   134-171, 174-178, 201-252, 256-258, 263-277, 280-283, 289-304, 308-311, 317
+torch_geometric/nn/conv/tag_conv.py                             44     29     12      0    27%   47-64, 67-70, 75-96, 99, 102, 105
+torch_geometric/nn/conv/transformer_conv.py                    100     76     28      1    20%   21, 113-153, 156-164, 223-261, 267-283, 286
+torch_geometric/nn/conv/utils/__init__.py                       11      0      0      0   100%
+torch_geometric/nn/conv/utils/cheatsheet.py                     50     35      2      0    29%   8-10, 14-16, 20-22, 26-28, 32-34, 38-40, 44-45, 49-52, 56-60, 64-66, 70-72
+torch_geometric/nn/conv/wl_conv.py                              43     32     12      0    20%   35-36, 40, 45-69, 76-91
+torch_geometric/nn/conv/wl_conv_continuous.py                   30     20      8      0    26%   46, 56-81, 84, 87
+torch_geometric/nn/conv/x_conv.py                               61     43      8      0    26%   69-120, 124-126, 130-157, 160
+torch_geometric/nn/dense/__init__.py                            13      0      0      0   100%
+torch_geometric/nn/dense/dense_gat_conv.py                      58     46     10      0    18%   25-48, 51-54, 76-114, 117
+torch_geometric/nn/dense/dense_gcn_conv.py                      38     27      6      0    25%   19-33, 37-38, 60-81, 84
+torch_geometric/nn/dense/dense_gin_conv.py                      30     20      6      0    28%   18-26, 30-31, 53-66, 69
+torch_geometric/nn/dense/dense_graph_conv.py                    39     30      6      0    20%   17-27, 31-32, 51-75, 78
+torch_geometric/nn/dense/dense_sage_conv.py                     31     21      4      0    29%   26-35, 39-40, 59-73, 76
+torch_geometric/nn/dense/diff_pool.py                           20     16      4      0    17%   62-84
+torch_geometric/nn/dense/dmon_pool.py                           57     46      4      0    18%   62-72, 76, 104-160, 163
+torch_geometric/nn/dense/linear.py                             219    130     82     13    35%   22, 31, 33-34, 36, 40, 50, 54, 131->135, 141, 144->exit, 146, 154-157, 161-165, 170, 215-239, 243-245, 249-252, 255, 265-285, 294-329, 333-339, 342, 377-412, 416-417, 429-455, 459-466, 469
+torch_geometric/nn/dense/mincut_pool.py                         37     31      2      0    15%   65-106, 110, 114-117
+torch_geometric/nn/encoding.py                                  36     21      2      0    39%   42-56, 63-65, 68, 93-101, 108, 111
+torch_geometric/nn/functional/__init__.py                        3      0      0      0   100%
+torch_geometric/nn/functional/bro.py                             8      5      0      0    38%   31-45
+torch_geometric/nn/functional/gini.py                            9      7      2      0    18%   21-28
+torch_geometric/nn/fx.py                                       185    149     66      0    14%   11-12, 74-77, 106, 112, 118-197, 200-212, 215, 218-228, 232, 235, 238, 241, 244, 247, 250-253, 256-259, 262-269, 277-377, 381-384, 395-398
+torch_geometric/nn/glob.py                                      14      3      0      0    79%   16, 24-25
+torch_geometric/nn/inits.py                                     56     34     36      3    29%   13-16, 24-27, 31-38, 42-45, 49-55, 59, 63, 67-73, 81
+torch_geometric/nn/kge/__init__.py                               6      0      0      0   100%
+torch_geometric/nn/kge/base.py                                  51     34      4      0    31%   28-35, 39-40, 90, 115-136, 154-163, 166
+torch_geometric/nn/kge/complex.py                               34     23      0      0    32%   42-48, 51-54, 63-70, 82-90, 94
+torch_geometric/nn/kge/distmult.py                              21     12      0      0    43%   44-48, 51-52, 61-65, 74-77
+torch_geometric/nn/kge/loader.py                                15      9      0      0    40%   10-14, 18-24
+torch_geometric/nn/kge/rotate.py                                36     25      0      0    31%   50-55, 58-60, 69-82, 91-99
+torch_geometric/nn/kge/transe.py                                27     17      0      0    37%   53-58, 61-64, 74-82, 91-94
+torch_geometric/nn/lr_scheduler.py                              62     38     16      0    31%   26-30, 37-39, 62-67, 75-77, 108-114, 123-127, 158-164, 173-179, 211-224, 235-244
+torch_geometric/nn/model_hub.py                                 53     53      6      0     0%   1-228
+torch_geometric/nn/models/__init__.py                           35      0      0      0   100%
+torch_geometric/nn/models/attentive_fp.py                       96     76      8      0    19%   22-34, 37-41, 45-50, 55-62, 65, 96-128, 132-140, 146-170, 173
+torch_geometric/nn/models/attract_repel.py                      54     45     10      0    14%   29-59, 63-66, 78-87, 104-114, 127-130, 142-148
+torch_geometric/nn/models/autoencoder.py                        94     57      4      0    38%   40-41, 53-54, 70-73, 77-78, 86, 90, 105-114, 130-142, 159, 162-165, 169-172, 187-190, 213-215, 218-219, 227-229, 237-241, 264-265, 269, 273, 276, 280, 287
+torch_geometric/nn/models/basic_gnn.py                         202    152     90      0    17%   85-160, 168-176, 220-274, 285-299, 335-382, 385, 431, 476, 518-525, 578-596, 640, 682-689
+torch_geometric/nn/models/captum.py                              8      3      2      0    50%   101-104
+torch_geometric/nn/models/correct_and_smooth.py                 42     32      6      0    21%   69-74, 96-124, 141-151, 154-156
+torch_geometric/nn/models/deep_graph_infomax.py                 45     30      2      0    32%   33-41, 45-47, 53-66, 80-82, 86-92, 107-112, 116
+torch_geometric/nn/models/deepgcn.py                            48     37     18      0    17%   64-72, 76-77, 81-117, 120
+torch_geometric/nn/models/dimenet.py                           328    266     56      0    16%   37-41, 44-48, 55-61, 64-66, 69-70, 81-111, 115, 118-126, 131-138, 141-143, 146-148, 153-158, 161-164, 167, 181-203, 206-218, 222-238, 253-281, 284-302, 307-334, 347-360, 363-370, 374-378, 392-408, 411-419, 423-428, 435-454, 518-546, 560-565, 689-725, 787-836
+torch_geometric/nn/models/dimenet_utils.py                      98     98     56      0     0%   3-149
+torch_geometric/nn/models/gnnff.py                              99     74      6      0    24%   15-18, 24-25, 30-37, 40-42, 45-54, 59-71, 74-79, 93-115, 146-169, 178-184, 189-212
+torch_geometric/nn/models/gpse.py                              367    299    114      0    14%   35-36, 39-43, 54-55, 63-64, 79-100, 103-112, 130-146, 149-151, 156-157, 160-161, 166-167, 170-171, 187-207, 210-214, 231-246, 249-260, 308-326, 331-333, 337-351, 354-358, 364, 521-570, 586-606, 609-612, 666-702, 706-715, 770-814, 868-919, 940-1004, 1023-1031, 1051-1057, 1072-1083
+torch_geometric/nn/models/graph_mixer.py                        96     96      2      0     0%   1-271
+torch_geometric/nn/models/graph_unet.py                         84     70     20      0    13%   45-71, 75-80, 90-136, 140-148, 151
+torch_geometric/nn/models/jumping_knowledge.py                  56     42     16      0    19%   50-68, 72-75, 84-94, 97-100, 123-127, 135-136, 145, 148-154
+torch_geometric/nn/models/label_prop.py                         38     24     12      0    28%   38-40, 67-91, 94, 97, 100
+torch_geometric/nn/models/lightgcn.py                           80     57     20      0    23%   72-90, 94-96, 104-111, 131-142, 165-166, 196-210, 223-224, 256-259, 262, 291-292, 311-318
+torch_geometric/nn/models/linkx.py                              77     57     14      0    22%   16-26, 29-31, 39-45, 48-51, 54, 101-127, 131-139, 148-162, 165
+torch_geometric/nn/models/lpformer.py                          315    276     78      0    10%   62-122, 125, 131-140, 161-188, 197-201, 215-242, 261-283, 299-358, 382-407, 430-441, 464-481, 496-504, 520-525, 545-594, 608-612, 639-672, 675, 679-683, 702-720, 724-741, 748-766, 769-772, 775-783
+torch_geometric/nn/models/mask_label.py                         28     19      4      0    28%   31-39, 43, 47-54, 65-68, 71
+torch_geometric/nn/models/meta.py                               26     18     10      0    22%   105-110, 114-116, 139-152, 155
+torch_geometric/nn/models/metapath2vec.py                      127    106     24      0    14%   63-127, 131, 137-138, 150, 154-177, 180-196, 199-201, 206-227, 234-239, 243, 251-262
+torch_geometric/nn/models/mlp.py                                99     78     48      0    14%   96-174, 179, 184, 189, 193-197, 228-250, 253
+torch_geometric/nn/models/neural_fingerprint.py                 33     23     10      0    23%   32-46, 50-53, 63-68, 71
+torch_geometric/nn/models/node2vec.py                           81     57     10      0    26%   59-85, 89, 93-94, 97, 102-112, 116-126, 130-132, 138-159, 174-179, 183
+torch_geometric/nn/models/pmlp.py                               48     37     20      0    16%   40-66, 70-73, 81-97, 100
+torch_geometric/nn/models/polynormer.py                        102     91     48      0     7%   62-135, 138-157, 174-206
+torch_geometric/nn/models/re_net.py                             98     83      6      0    14%   57-76, 79-85, 97-160, 176-208, 214-223
+torch_geometric/nn/models/rect.py                               36     20      0      0    44%   35-43, 47-49, 58-60, 69-70, 80-83, 86
+torch_geometric/nn/models/rev_gnn.py                           104     80     36      0    17%   73-144, 165, 168, 177-193, 264, 268-269, 272-282, 285-299, 302-311, 314
+torch_geometric/nn/models/schnet.py                            157    117     24      0    22%   108-156, 160-168, 283-317, 320, 341-343, 355-359, 365-376, 379-385, 389-392, 404-410, 413-415, 419-425, 428, 438-441, 444-445, 450-451, 454
+torch_geometric/nn/models/sgformer.py                          110     91     26      0    14%   20-33, 36-41, 44-56, 68-81, 84-89, 93-120, 161-190, 193-195, 212-219
+torch_geometric/nn/models/signed_gcn.py                         94     75      6      0    19%   38-55, 59-62, 76-82, 100-126, 142-145, 156-158, 175-188, 202-205, 215-218, 233-236, 252-266, 269
+torch_geometric/nn/models/tgn.py                               171    131     14      0    22%   41-63, 67, 71-79, 83-85, 89, 95-100, 107-116, 119-123, 126-128, 131-154, 158-161, 165-179, 183-188, 193-194, 198, 203-207, 212, 217-219, 222, 225, 230-238, 241-254, 261-294, 297-298
+torch_geometric/nn/models/visnet.py                            418    347     62      0    15%   29-30, 43-45, 69-83, 87-91, 95-97, 105-108, 125-126, 134, 157-182, 205-217, 221, 238-252, 260-272, 298-301, 321-337, 360-366, 370-374, 397-409, 412, 426-428, 432-433, 451-453, 484-525, 535-536, 540-563, 591-617, 623-633, 638-642, 651-654, 685-693, 697-703, 708-719, 768-813, 817-824, 844-871, 898-915, 919-924, 934-944, 956-971, 975-976, 988-991, 1008-1021, 1025, 1034, 1099-1124, 1128-1131, 1152-1179
+torch_geometric/nn/module_dict.py                               39     22     10      0    35%   20-25, 29-39, 43-51, 54, 57, 60, 63, 66, 69
+torch_geometric/nn/norm/__init__.py                             11      0      0      0   100%
+torch_geometric/nn/norm/batch_norm.py                           74     57     18      0    18%   55-64, 68, 72, 80-91, 94, 133-166, 170-173, 177-180, 189-217, 220
+torch_geometric/nn/norm/diff_group_norm.py                      40     29      4      0    25%   58-68, 72-73, 81-87, 107-123, 126
+torch_geometric/nn/norm/graph_norm.py                           32     21      4      0    31%   34-45, 49-51, 65-76, 79
+torch_geometric/nn/norm/graph_size_norm.py                      16      7      2      0    50%   20, 34-39, 42
+torch_geometric/nn/norm/instance_norm.py                        44     32     16      0    20%   52, 57, 71-119, 122
+torch_geometric/nn/norm/layer_norm.py                           74     56     20      0    19%   49-63, 67-68, 82-114, 117, 152-169, 173-175, 197-214, 217
+torch_geometric/nn/norm/mean_subtraction_norm.py                12      5      2      0    50%   30-34, 37
+torch_geometric/nn/norm/msg_norm.py                             18      8      0      0    56%   29-32, 36, 47-49, 52
+torch_geometric/nn/norm/pair_norm.py                            25     16      6      0    29%   35-39, 53-72, 75
+torch_geometric/nn/parameter_dict.py                            39     22     10      0    35%   21-26, 30-40, 44-52, 55, 58, 61, 64, 67, 70
+torch_geometric/nn/pool/__init__.py                             78     48     24      0    29%   34-38, 76-85, 135-140, 187-204, 260-265, 319-333, 370-375
+torch_geometric/nn/pool/approx_knn.py                            2      0      0      0   100%
+torch_geometric/nn/pool/asap.py                                 67     54     12      0    16%   53-73, 77-82, 111-164, 167
+torch_geometric/nn/pool/avg_pool.py                             34     24      6      0    25%   16, 46-55, 81-93, 104-113
+torch_geometric/nn/pool/cluster_pool.py                         51     39      6      0    21%   48-59, 63, 87-106, 116-141, 144
+torch_geometric/nn/pool/connect/__init__.py                      3      0      0      0   100%
+torch_geometric/nn/pool/connect/base.py                         31     14      8      0    44%   32-48, 101-105, 109
+torch_geometric/nn/pool/connect/filter_edges.py                 26     17      6      0    28%   19-36, 56-70
+torch_geometric/nn/pool/consecutive.py                           6      4      0      0    33%   5-8
+torch_geometric/nn/pool/decimation.py                           15     15      2      0     0%   1-47
+torch_geometric/nn/pool/edge_pool.py                            77     58     12      0    21%   64-74, 78, 87, 96, 105, 129-138, 148-199, 222-224, 227
+torch_geometric/nn/pool/glob.py                                 18     12      6      0    25%   30-34, 59-63, 88-92
+torch_geometric/nn/pool/graclus.py                              14      6      2      0    50%   32-39
+torch_geometric/nn/pool/knn.py                                 115     89     30      0    18%   45-54, 59-61, 64-65, 73-101, 122-204, 208-212, 224, 227-228, 240, 243-244, 271-274, 277-287, 314-317, 320-330
+torch_geometric/nn/pool/max_pool.py                             34     24      6      0    25%   16, 48-57, 85-97, 108-116
+torch_geometric/nn/pool/mem_pool.py                             47     34      4      0    25%   42-53, 57-59, 72-79, 113-132, 135
+torch_geometric/nn/pool/pan_pool.py                             48     35      4      0    25%   50-62, 66-68, 85-109, 113-118
+torch_geometric/nn/pool/pool.py                                 14      8      2      0    38%   14-20, 24, 28
+torch_geometric/nn/pool/sag_pool.py                             40     28      4      0    27%   82-93, 97-98, 122-140, 144-149
+torch_geometric/nn/pool/select/__init__.py                       3      0      0      0   100%
+torch_geometric/nn/pool/select/base.py                          29     16     10      0    33%   36-62, 85
+torch_geometric/nn/pool/select/topk.py                          55     42     14      0    19%   20-47, 99-113, 116, 124-137, 146-150
+torch_geometric/nn/pool/topk_pool.py                            35     24      4      0    28%   73-83, 87, 111-126, 130-135
+torch_geometric/nn/pool/voxel_grid.py                           28     22     14      0    14%   38-66
+torch_geometric/nn/reshape.py                                   12      6      0      0    50%   7-8, 12-13, 16-17
+torch_geometric/nn/resolver.py                                  74     46     26      1    29%   20-21, 27, 49-57, 67, 84-89, 117-170
+torch_geometric/nn/sequential.py                               116     95     50      0    13%   92-183, 187-190, 193, 196, 199-200, 203-210, 217-236, 241-264, 271-273
+torch_geometric/nn/summary.py                                   86     74     36      0    10%   60-125, 129-138, 142-157, 161-170
+torch_geometric/nn/to_fixed_size_transformer.py                 18      9      0      0    50%   9-10, 24-25, 30-31, 34-36
+torch_geometric/nn/to_hetero_module.py                          80     80     22      0     0%   1-179
+torch_geometric/nn/to_hetero_transformer.py                    151    123     64      0    13%   19-20, 24, 119-120, 143-151, 154-165, 174-188, 255-285, 288-299, 302-312, 315-325, 330-356, 360-384, 390-420, 424-425
+torch_geometric/nn/to_hetero_with_bases_transformer.py         219    181     72      0    13%   17-18, 132-134, 147-159, 162-173, 180-187, 190-256, 267-298, 301-305, 316-326, 334-354, 357-365, 368-375, 378, 388-392, 397, 400, 415-420, 427-438, 452-465, 477-478, 487-532, 546-549, 556-557
+torch_geometric/nn/unpool/__init__.py                            3      0      0      0   100%
+torch_geometric/nn/unpool/knn_interpolate.py                    14      9      0      0    36%   46-57
+torch_geometric/profile/__init__.py                              6      0      0      0   100%
+torch_geometric/profile/benchmark.py                            70     62     44      0     7%   11-20, 56-132, 136-140
+torch_geometric/profile/nvtx.py                                 35     28     10      0    16%   11-15, 20-22, 38-66
+torch_geometric/profile/profile.py                              95     63     18      0    28%   167-168, 173-174, 179-182, 188-192, 249-252, 259-261, 265-270, 277-304, 309-313, 318, 322-345
+torch_geometric/profile/profiler.py                            227    227     88      0     0%   1-466
+torch_geometric/profile/utils.py                                50     31     14      0    30%   24, 33-37, 49-66, 73-82, 179, 183
+torch_geometric/resolver.py                                     26      4     16      3    83%   32, 40-43
+torch_geometric/sampler/__init__.py                              4      0      0      0   100%
+torch_geometric/sampler/base.py                                378    265    118      0    23%   32-41, 79-88, 91-94, 137-151, 154-157, 218, 222, 228-231, 235-236, 240, 245, 259-276, 285-311, 318-500, 561, 568, 575, 582, 590, 607-676, 721-731, 739-780, 792-798, 812-818, 823-833, 837, 884-900, 903, 906, 915-929, 998
+torch_geometric/sampler/hgt_sampler.py                          28     16      4      0    38%   34-58, 65-73, 91
+torch_geometric/sampler/neighbor_sampler.py                    488    432    232      0     8%   59-338, 342-346, 352-373, 377-383, 387, 391, 395, 403-406, 415-419, 425, 438-612, 642-659, 663, 667-672, 676, 680, 684, 688-689, 695, 704-709, 713, 722-792, 806-818, 832-1048, 1059-1096
+torch_geometric/sampler/utils.py                                97     79     36      0    14%   17, 31-42, 60-111, 127-140, 152-171, 184-185, 204, 220-233, 242-249
+torch_geometric/seed.py                                          8      4      0      0    50%   14-17
+torch_geometric/template.py                                     22      1      2      1    92%   18
+torch_geometric/testing/__init__.py                              6      0      0      0   100%
+torch_geometric/testing/asserts.py                              48     39     28      0    12%   62-120
+torch_geometric/testing/data.py                                 38     28      2      0    25%   19-28, 36-48, 57-85
+torch_geometric/testing/decorators.py                          127     64     22      5    48%   36, 44-45, 66-67, 77-78, 86-103, 108, 117-118, 128-141, 151-152, 162-163, 172, 181, 185-186, 209-215, 228, 231, 236-243, 250-264, 272-274, 286-288, 296-298
+torch_geometric/testing/distributed.py                          55     55     12      0     0%   1-90
+torch_geometric/testing/feature_store.py                        42     27     10      0    29%   14-15, 19, 22-33, 36-58, 61, 64-65, 68
+torch_geometric/testing/graph_store.py                          20      8      0      0    60%   11-12, 16, 23-24, 27, 30, 33
+torch_geometric/transforms/__init__.py                          67      0      0      0   100%
+torch_geometric/transforms/add_gpse.py                          20     10      0      0    50%   33-36, 42-49
+torch_geometric/transforms/add_metapaths.py                    139    115     50      0    13%   110-133, 136-171, 179-193, 200-211, 251-265, 268-298, 305-318, 321, 334-351
+torch_geometric/transforms/add_positional_encoding.py           76     57     12      0    22%   29-38, 72-75, 78-114, 136-137, 140-175
+torch_geometric/transforms/add_remaining_self_loops.py          17      7      4      0    48%   35-36, 42-53
+torch_geometric/transforms/add_self_loops.py                    17      7      4      0    48%   35-36, 42-53
+torch_geometric/transforms/base_transform.py                    10      2      0      0    80%   32, 39
+torch_geometric/transforms/cartesian.py                         30     20      4      0    29%   34-37, 40-60, 63
+torch_geometric/transforms/center.py                            11      4      4      0    47%   17-20
+torch_geometric/transforms/compose.py                           29     18     12      0    27%   14, 20-25, 28-29, 39, 45-51, 54-55
+torch_geometric/transforms/constant.py                          26     16      8      0    29%   30-35, 42-54, 57
+torch_geometric/transforms/delaunay.py                          48     32     10      0    28%   13-21, 27-32, 41-42, 45-51, 65, 71-84
+torch_geometric/transforms/distance.py                          28     18      4      0    31%   34-37, 40-58, 61
+torch_geometric/transforms/face_to_edge.py                      24     15      8      0    28%   26, 29-61
+torch_geometric/transforms/feature_propagation.py               38     27      8      0    24%   40-41, 44-77, 80-81
+torch_geometric/transforms/fixed_points.py                      32     19     12      0    30%   37-39, 42-65, 68
+torch_geometric/transforms/gcn_norm.py                          17      8      2      0    47%   20, 23-34, 37
+torch_geometric/transforms/gdc.py                              155    135     46      0    10%   85-95, 99-140, 169-193, 235-266, 301-346, 381-415, 445-463, 474-482, 499-505
+torch_geometric/transforms/generate_mesh_normals.py             20     12      0      0    40%   15-31
+torch_geometric/transforms/grid_sampling.py                     33     19     10      0    33%   38-40, 43-64, 67
+torch_geometric/transforms/half_hop.py                          42     33      6      0    19%   37-45, 48-97, 100
+torch_geometric/transforms/knn_graph.py                         24     14      2      0    38%   41-46, 49-67, 70
+torch_geometric/transforms/laplacian_lambda_max.py              28     18      4      0    31%   37-39, 42-67, 70
+torch_geometric/transforms/largest_connected_components.py      26     16      2      0    36%   31-33, 36-54, 57
+torch_geometric/transforms/line_graph.py                        47     37      4      0    20%   36, 39-100
+torch_geometric/transforms/linear_transformation.py             24     13      6      0    37%   21-30, 36-49, 52
+torch_geometric/transforms/local_cartesian.py                   29     19      4      0    30%   32-34, 37-58
+torch_geometric/transforms/local_degree_profile.py              21     12      2      0    39%   24-25, 28-41
+torch_geometric/transforms/mask.py                              62     43     28      0    21%   17-19, 27-29, 55-57, 63-90, 93, 114-115, 121-132, 135
+torch_geometric/transforms/node_property_split.py               69     48     10      0    27%   66-80, 83-90, 94-98, 102-113, 117-121, 129-152, 155
+torch_geometric/transforms/normalize_features.py                16      8      6      0    36%   18, 24-30
+torch_geometric/transforms/normalize_rotation.py                27     18      6      0    27%   24-25, 28-49
+torch_geometric/transforms/normalize_scale.py                   13      6      0      0    54%   12, 15-21
+torch_geometric/transforms/one_hot_degree.py                    23     13      2      0    40%   28-30, 33-44, 47
+torch_geometric/transforms/pad.py                              209    157     76      0    18%   37-40, 48, 62-73, 89-94, 102-103, 115-120, 129-130, 142-151, 160-161, 169, 172-175, 185-192, 195-205, 327-348, 351-355, 358-364, 371-373, 380, 387-426, 435-458, 469-502, 511-513, 521-525, 528-533
+torch_geometric/transforms/point_pair_features.py               23     14      2      0    36%   29, 32-50
+torch_geometric/transforms/polar.py                             32     21      4      0    31%   32-34, 37-61, 64
+torch_geometric/transforms/radius_graph.py                      19     10      0      0    47%   34-38, 41-54, 57
+torch_geometric/transforms/random_flip.py                       18      9      2      0    45%   19-20, 23-29, 32
+torch_geometric/transforms/random_jitter.py                     23     13      4      0    37%   27, 30-46, 49
+torch_geometric/transforms/random_link_split.py                170    152     66      0     8%   104-120, 130-275, 285-311, 321-355, 358
+torch_geometric/transforms/random_node_split.py                 61     48     16      0    17%   64-70, 76-87, 90-132, 135
+torch_geometric/transforms/random_rotate.py                     29     17      8      0    32%   29-33, 36-51, 54
+torch_geometric/transforms/random_scale.py                      17      7      0      0    59%   30-31, 34-38, 41
+torch_geometric/transforms/random_shear.py                      18      8      0      0    56%   30, 33-41, 44
+torch_geometric/transforms/remove_duplicated_edges.py           22     13      6      0    32%   28-34, 41-57
+torch_geometric/transforms/remove_isolated_nodes.py             46     36     24      0    14%   22-69
+torch_geometric/transforms/remove_self_loops.py                 15      6      4      0    47%   21, 27-36
+torch_geometric/transforms/remove_training_classes.py           15      6      2      0    53%   18, 21-24, 27
+torch_geometric/transforms/rooted_subgraph.py                   97     73     24      0    20%   32-41, 46-64, 85-100, 103-106, 118-119, 126-135, 138, 152-154, 160-179, 182
+torch_geometric/transforms/sample_points.py                     39     30      4      0    21%   26-28, 31-71, 74
+torch_geometric/transforms/sign.py                              33     22      4      0    30%   36, 39-63, 66
+torch_geometric/transforms/spherical.py                         34     23      4      0    29%   32-34, 37-64, 67
+torch_geometric/transforms/svd_feature_reduction.py             16      7      2      0    50%   18, 21-27, 30
+torch_geometric/transforms/target_indegree.py                   27     16      4      0    35%   32-34, 37-54, 57
+torch_geometric/transforms/to_dense.py                          42     31     12      0    20%   22, 25-63, 66-68
+torch_geometric/transforms/to_device.py                         14      5      0      0    64%   28-30, 36, 40
+torch_geometric/transforms/to_sparse_tensor.py                  55     41     28      0    17%   62-69, 76-142, 145
+torch_geometric/transforms/to_superpixels.py                    32     21      4      0    31%   47-49, 52-78
+torch_geometric/transforms/to_undirected.py                     39     28     20      0    19%   34-35, 41-79
+torch_geometric/transforms/two_hop.py                           22     13      2      0    38%   16-34
+torch_geometric/transforms/virtual_node.py                      50     41     18      0    13%   28-77
+torch_geometric/typing.py                                      235     87     22      6    60%   43, 47-88, 115, 120, 123, 127, 132, 135, 150, 158, 192, 195, 198, 211, 222, 226, 231, 234, 237, 240, 243, 247, 251, 254, 257, 260, 266, 272, 276, 280, 285, 290, 295, 300-301, 312, 324-326, 329-331, 360-386, 390-393, 396, 437->exit
+torch_geometric/utils/__init__.py                               51      0      0      0   100%
+torch_geometric/utils/_assortativity.py                         33     27      2      0    17%   30-66
+torch_geometric/utils/_coalesce.py                              76     20     36     11    67%   15, 135, 144, 146->159, 150-151, 157, 160-161, 169-171, 176-178, 193-199
+torch_geometric/utils/_degree.py                                 9      4      0      0    56%   28-31
+torch_geometric/utils/_grid.py                                  29     22      0      0    24%   40-42, 51-69, 79-86
+torch_geometric/utils/_homophily.py                             45     35     10      0    18%   106-150
+torch_geometric/utils/_index_sort.py                             9      1      2      1    82%   32
+torch_geometric/utils/_lexsort.py                               10      7      2      0    25%   25-33
+torch_geometric/utils/_negative_sampling.py                    142    128     44      0     8%   63-122, 191-221, 250-271, 304-315, 326-329, 339-369, 379-402
+torch_geometric/utils/_normalize_edge_index.py                  18     12      4      0    27%   31-46
+torch_geometric/utils/_normalized_cut.py                         9      5      0      0    44%   32-36
+torch_geometric/utils/_one_hot.py                               10      6      4      0    29%   30-38
+torch_geometric/utils/_scatter.py                               93     60     36      8    35%   38, 44, 64-65, 73-80, 91, 102-138, 154-184, 223-248, 289-292
+torch_geometric/utils/_segment.py                               35     25     12      0    21%   27-34, 38-50, 68-80
+torch_geometric/utils/_select.py                                34     26     22      0    14%   24-42, 55-68
+torch_geometric/utils/_softmax.py                               27     10      2      1    62%   64-77
+torch_geometric/utils/_sort_edge_index.py                       46     24     16      1    37%   15, 107-139
+torch_geometric/utils/_spmm.py                                  62     37     36      7    39%   35, 38, 52, 66-71, 75, 86-135
+torch_geometric/utils/_subgraph.py                             133    108     44      0    14%   40-45, 130-159, 208-246, 329-375, 463-508
+torch_geometric/utils/_to_dense_adj.py                          34      5     10      3    82%   63->67, 67->70, 83-87
+torch_geometric/utils/_to_dense_batch.py                        35     28      8      0    16%   98-137
+torch_geometric/utils/_train_test_split_edges.py                52     45     10      0    11%   41-104
+torch_geometric/utils/_tree_decomposition.py                    85     73     46      0     9%   55-152
+torch_geometric/utils/_trim_to_layer.py                         77     61     34      0    14%   75-127, 142-154, 168-171, 186-214, 232-260
+torch_geometric/utils/_unbatch.py                               14      8      0      0    43%   35-36, 65-71
+torch_geometric/utils/augmentation.py                           42     35     18      0    12%   56-68, 136-153, 218-239
+torch_geometric/utils/convert.py                               249    230    130      0     5%   36-49, 70-75, 131-190, 225-306, 327-348, 360-374, 393-398, 422-427, 449-474, 484-494, 530-579, 614-646
+torch_geometric/utils/cross_entropy.py                          46     46     12      0     0%   1-109
+torch_geometric/utils/dropout.py                                86     71     32      0    13%   16, 66-91, 134-154, 197-218, 260-298
+torch_geometric/utils/embedding.py                              58     51     26      0     8%   29-58, 88-146
+torch_geometric/utils/functions.py                               8      0      0      0   100%
+torch_geometric/utils/geodesic.py                               42     35     12      0    13%   65-138
+torch_geometric/utils/hetero.py                                 68     57     18      0    13%   23-54, 66-67, 74-75, 109-151
+torch_geometric/utils/influence.py                              73     59      8      0    17%   43-57, 73-84, 114-139, 156-163, 171-174, 187-190, 259-279
+torch_geometric/utils/isolated.py                               31     24      2      0    21%   33-35, 70-98
+torch_geometric/utils/laplacian.py                              30     23      8      0    18%   57-96
+torch_geometric/utils/loop.py                                  213    104     58      6    43%   18, 43-44, 96-131, 182-199, 442-492, 628, 648, 653, 694-706, 751-752, 758-769
+torch_geometric/utils/map.py                                    68     60     30      0     8%   60-168
+torch_geometric/utils/mask.py                                   25     18      4      0    24%   19-38, 57-61, 75
+torch_geometric/utils/mesh_laplacian.py                         48     43      6      0     9%   54-111
+torch_geometric/utils/mixin.py                                  18     12     10      0    21%   9-19, 22
+torch_geometric/utils/nested.py                                 29     23     12      0    15%   34-47, 68-88
+torch_geometric/utils/noise_scheduler.py                        16     16      8      0     0%   1-109
+torch_geometric/utils/num_nodes.py                              36     20     18      4    41%   19, 22, 26-30, 33-39, 47-63
+torch_geometric/utils/ppr.py                                    27     16      2      0    38%   13, 105-131
+torch_geometric/utils/random.py                                 57     49     14      0    11%   32-52, 85-117, 135-148
+torch_geometric/utils/repeat.py                                 25     19     16      0    15%   10-36
+torch_geometric/utils/smiles.py                                 95     86     22      0     8%   87-131, 149-164, 179-231, 246-248
+torch_geometric/utils/sparse.py                                263    186    144     16    28%   68-112, 179, 184, 186, 189, 201-208, 255, 260, 262, 265, 323, 328, 330, 333, 384-391, 413-416, 419-420, 432, 445, 454-485, 489-546, 556-613, 623-680, 690-697
+torch_geometric/utils/undirected.py                             53     29     20      1    34%   12, 68-100, 196-209
+torch_geometric/visualization/__init__.py                        3      0      0      0   100%
+torch_geometric/visualization/graph.py                         188    177     86      0     4%   11-21, 48-70, 80-103, 112-152, 168-214, 238-398
+torch_geometric/visualization/influence.py                      12      7      2      0    36%   9-17
+torch_geometric/warnings.py                                     16      7      6      1    45%   8-11, 19, 28-30
+--------------------------------------------------------------------------------------------------------
+TOTAL                                                        38218  29044  11854    221    19%
+Coverage.py, version 7.18.0 with C extension
+Full documentation is at https://coverage.readthedocs.io/en/7.18.0

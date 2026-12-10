@@ -1,0 +1,14 @@
+PR tree: 5356 tests started, 5353 with an outcome: {'FAILED': 3, 'PASSED': 4487, 'SKIPPED': 863}; last started: test/nn/models/test_basic_gnn.py::test_gat[lstm-None-relu_-0.5-None]
+base: 5135 tests started, 5132 with an outcome: {'FAILED': 3, 'PASSED': 4279, 'SKIPPED': 850}; last started: test/nn/models/test_basic_gnn.py::test_gat[lstm-None-leaky_relu-0.5-None]
+tests with an outcome on both trees: 5132
+== REGRESSIONS (failed or error on the PR tree only): 0
+== failed or error on both trees: 3
+   test/data/test_feature_store.py::test_feature_store (PR FAILED, base FAILED)
+   test/loader/test_dataloader.py::test_dataloader_on_disk_dataset[2] (PR FAILED, base FAILED)
+   test/nn/conv/utils/test_gnn_cheatsheet.py::test_gnn_cheatsheet (PR FAILED, base FAILED)
+== failed or error on the base only: 0
+== tests with an outcome on the PR tree, not started on the base: 220; Kuramoto tests among them: 217 {'PASSED': 204, 'SKIPPED': 13}
+   test/nn/models/test_basic_gnn.py::test_gat[lstm-None-leaky_relu-0.5-8] (PASSED; the base run stopped before it)
+   test/nn/models/test_basic_gnn.py::test_gat[lstm-None-relu_-0.0-None] (PASSED; the base run stopped before it)
+   test/nn/models/test_basic_gnn.py::test_gat[lstm-None-relu_-0.0-8] (PASSED; the base run stopped before it)
+PARTIAL FULL SUITE NO REGRESSIONS

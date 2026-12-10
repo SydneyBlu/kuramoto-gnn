@@ -1,0 +1,7 @@
+== 2026-12-09 22:13:39 host sh02-10n60 job 55364376 commit 25e47d72c base ea2c5f62d
+22:13:41 modules exit 0
+22:13:41 stage exit 0
+00:28:45 pytest_base exit 124
+00:28:45 pytest_pr exit 124
+00:28:45 compare exit 1
+== 2026-12-10 00:28:45 done

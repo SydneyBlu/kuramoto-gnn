@@ -1,25 +1,53 @@
 """Checks the code blocks of the blog post against the code of the PR.
 
-Usage (from the root of the PR tree): python snippet_test.py <blog.html>
+Usage (from the root of the PR tree, with Planetoid data in data/Planetoid):
 
-* Blocks starting with an import are executed as written, and the shapes
-  that their comments state are compared with the actual ones. The usage
-  block (KuramotoGNN on Cora) and the simulator block (KarateClub) are
-  recognized by their content and must each occur once.
-* Excerpts consist of segments headed by a comment `# KuramotoConv.<name>()`.
-  Every code line of a segment, without its comment, must appear in the
-  source of that method (whitespace-normalized), and a `def` line must have
-  the parameter names of the method, in order. A missing line is a failure.
-* Shell blocks are listed only (the job runs the example separately).
+    python snippet_test.py <blog.html> [<commit under test>] [--branch <name>]
+
+* Python blocks that start with an import are executed as written, in order.
+  A block that uses names it does not define itself continues the last block
+  executed before it (as in one notebook session) and runs in a copy of that
+  block's namespace; a block that only needs a loaded ``data`` and comes
+  before any other block (the API teaser) runs with Cora loaded as in the
+  usage block. The shapes that the comments state are compared with the
+  actual ones. The usage block (KuramotoGNN on Cora) and the simulator block
+  (KarateClub) are recognized by their content and must each occur once.
+* Literal excerpts consist of segments headed by a comment
+  ``# KuramotoConv.<name>()``. Every code line of a segment, without its
+  comment, must appear in the source of that method (whitespace-normalized),
+  and a ``def`` line must have the parameter names of the method, in order.
+* Simplified excerpts (other Python blocks) are not executed. A function they
+  define with the name of a KuramotoConv method must use parameter names of
+  that method, in the method's order.
+* Shell blocks are listed. With a commit under test, a commit hash pinned in a
+  shell block must be that commit.
+* With ``--branch``, the post must install that branch instead of a pinned
+  commit: each ``git clone`` must clone it (``-b <name>``), each ``git+`` URL
+  must name it after ``@``, no shell block may check out, switch to or reset to
+  a revision, and no code block may contain a commit hash. At least one
+  shell block must clone the branch.
 """
 import ast
+import builtins
 import html
 import inspect
 import re
 import sys
 import traceback
 
-blog = open(sys.argv[1], encoding='utf-8').read()
+argv = sys.argv[1:]
+branch = None
+if '--branch' in argv:
+    k = argv.index('--branch')
+    branch = argv[k + 1]
+    del argv[k:k + 2]
+blog = open(argv[0], encoding='utf-8').read()
+commit = argv[1] if len(argv) > 1 else None
+HEX40 = r'\b[0-9a-f]{40}\b'
+GIT_URL_REF = r'git\+https?://[^\s\'"@]+@([^\s\'"#]+)'
+if branch is not None:
+    print(f'installation from branch {branch}'
+          f'{f" (commit under test {commit[:9]})" if commit else ""}')
 blocks = [html.unescape(b) for b in
           re.findall(r'<pre><code>(.*?)</code></pre>', blog, flags=re.S)]
 print(f'{len(blocks)} code blocks')
@@ -36,16 +64,35 @@ def def_params(line):
     return [a.arg for a in tree.body[0].args.args]
 
 
+def free_names(tree):
+    """Names a block reads but neither assigns, imports nor defines."""
+    loaded, bound = set(), set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name):
+            (bound if isinstance(node.ctx, ast.Store) else loaded).add(node.id)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            bound |= {(a.asname or a.name).split('.')[0] for a in node.names}
+        elif isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            bound.add(node.name)
+        elif isinstance(node, ast.arg):
+            bound.add(node.arg)
+    return loaded - bound - set(dir(builtins))
+
+
+def is_subsequence(part, whole):
+    it = iter(whole)
+    return all(name in it for name in part)
+
+
 # Shapes that the comments of the executable blocks state. They are keyed by
-# content rather than by block index, which shifts when blocks are added, and
-# each kind of block must occur exactly once:
+# content rather than by block index, which shifts when blocks are added:
 EXPECTED_USAGE = {'data.x': (2708, 1433), 'data.edge_index': (2, 10556),
                   'logits': (2708, 7)}
+EXPECTED_TEASER = {'logits': (2708, 7)}
+EXPECTED_STEP = {'coarse_logits': (2708, 7), 'fine_logits': (2708, 7)}
 EXPECTED_SIM = {'edge_index': (2, 156), 'x0': (34, 1), 'omega': (34, 1),
                 'weight': (156,), 'x_T': (34, 1), 'weight.grad': (156,),
                 'omega.grad': (34, 1)}
-
-
 found = {'usage': 0, 'simulator': 0}
 
 
@@ -56,22 +103,102 @@ def expected_for(code):
     if 'KuramotoGNN(' in code and 'logits' in code and 'train_mask' in code:
         found['usage'] += 1
         return EXPECTED_USAGE
+    if 'KuramotoGNN(' in code and 'logits' in code:
+        return EXPECTED_TEASER
+    if 'fine_logits' in code:
+        return EXPECTED_STEP
     return {}
 
+
+def cora_namespace():
+    from torch_geometric.datasets import Planetoid
+    from torch_geometric.transforms import NormalizeFeatures
+    dataset = Planetoid('data/Planetoid', 'Cora',
+                        transform=NormalizeFeatures())
+    return {'data': dataset[0]}
+
+
 fails = 0
+last_ns = None
+branch_clones = 0
+
+
+def branch_install_fails(code):
+    """Checks the installation commands of a shell block in branch mode."""
+    global branch_clones
+    n = 0
+    for line in code.splitlines():
+        cmd = line.split('#')[0].strip()
+        clone = re.match(r'git\s+clone\b(.*)', cmd)
+        if clone:
+            opts, name = clone.group(1).split(), None
+            for k, opt in enumerate(opts):
+                if opt in ('-b', '--branch') and k + 1 < len(opts):
+                    name = opts[k + 1]
+                elif opt.startswith('--branch='):
+                    name = opt.split('=', 1)[1]
+            ok = name == branch
+            n += not ok
+            branch_clones += ok
+            print(f'      git clone of branch {name}: '
+                  f'{"OK" if ok else f"expected -b {branch}"}')
+        if re.match(r'git\s+(checkout|switch|reset)\b', cmd):
+            n += 1
+            print(f'      {cmd}: the post must install branch {branch}, '
+                  f'not a revision')
+        for ref in re.findall(GIT_URL_REF, cmd):
+            ok = ref == branch
+            n += not ok
+            print(f'      git+ URL at @{ref}: '
+                  f'{"OK" if ok else f"expected @{branch}"}')
+    return n
+
 for i, code in enumerate(blocks):
     lines = code.strip().splitlines()
     first = lines[0]
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        tree = None
+    if branch is not None:
+        for pin in re.findall(HEX40, code):
+            fails += 1
+            print(f'[{i}] commit hash {pin[:9]} in a code block: the post must '
+                  f'install branch {branch}, not a commit')
+    if tree is None:
+        print(f'[{i}] shell block (not executed here): {first[:70]}')
+        if branch is not None:
+            fails += branch_install_fails(code)
+            continue
+        for pin in re.findall(HEX40, code):
+            ok = commit is None or pin.startswith(commit) or \
+                commit.startswith(pin)
+            fails += not ok
+            print(f'      pinned commit {pin[:9]}: '
+                  f'{"OK" if ok else f"is not the commit under test {commit[:9]}"}')
+        continue
     if first.startswith(('import ', 'from ')):
-        ns = {}
+        free = free_names(tree)
+        if not free:
+            ns, how = {}, 'standalone'
+        elif last_ns is not None and free <= set(last_ns):
+            ns, how = dict(last_ns), f'continues block {last_ns["__block__"]}'
+        elif last_ns is None and free == {'data'}:
+            ns, how = cora_namespace(), 'with Cora loaded as `data`'
+        else:
+            fails += 1
+            print(f'[{i}] FAILED: undefined names {sorted(free)}')
+            continue
         try:
             exec(compile(code, f'<snippet {i}>', 'exec'), ns)
         except Exception:
             fails += 1
-            print(f'[{i}] FAILED to execute:')
+            print(f'[{i}] FAILED to execute ({how}):')
             traceback.print_exc()
             continue
-        print(f'[{i}] executed OK')
+        ns['__block__'] = i
+        last_ns = ns
+        print(f'[{i}] executed OK ({how})')
         for expr, shape in expected_for(code).items():
             try:
                 got = tuple(eval(expr, ns).shape)
@@ -82,7 +209,7 @@ for i, code in enumerate(blocks):
             ok = got == shape
             fails += not ok
             print(f'      {expr}: {got} {"OK" if ok else f"!= {shape}"}')
-        if 'r' in ns and 'weight' in ns:
+        if 'r' in ns and 'weight' in ns and 'KarateClub' in code:
             import torch
             g = ns['weight'].grad
             finite = bool(torch.isfinite(g).all())
@@ -115,10 +242,26 @@ for i, code in enumerate(blocks):
         fails += segment_fails
         print(f'      {"all lines found" if not segment_fails else f"{segment_fails} lines not found"}')
     else:
-        print(f'[{i}] shell block (not executed here): {first[:70]}')
+        print(f'[{i}] simplified excerpt (not executed): {first[:60]}')
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            method = getattr(KuramotoConv, node.name, None)
+            if not inspect.isfunction(method):
+                print(f'      def {node.name}: local function')
+                continue
+            part = [a.arg for a in node.args.args]
+            params = list(inspect.signature(method).parameters)
+            ok = is_subsequence(part, params)
+            fails += not ok
+            print(f'      def {node.name}{tuple(part)}: '
+                  f'{"parameters of KuramotoConv." + node.name if ok else f"not a subsequence of {params}"}')
 for kind, count in found.items():
     if count != 1:
         fails += 1
         print(f'{kind} block: found and executed {count} times, expected once')
+if branch is not None and branch_clones == 0:
+    fails += 1
+    print(f'no shell block clones branch {branch}')
 print('SNIPPETS', 'PASSED' if fails == 0 else f'FAILED ({fails})')
 sys.exit(1 if fails else 0)

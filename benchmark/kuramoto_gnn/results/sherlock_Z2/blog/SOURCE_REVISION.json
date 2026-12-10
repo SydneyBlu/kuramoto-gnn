@@ -1,0 +1,7 @@
+{
+  "revision": "cc5a7d466093dccb30a590130955798beb830fe5",
+  "sha256": {
+    "torch_geometric/contrib/nn/conv/kuramoto_conv.py": "5e2361a7e9ecad129075b954fd4872c166ced4d08aa12a798e7863d42d96c4c2",
+    "torch_geometric/contrib/nn/models/kuramoto_gnn.py": "688c27cec39e57d67e3d87e8f846d3aa41d10c6ef5bc2d9a0e8fc7ca64a0b198"
+  }
+}
