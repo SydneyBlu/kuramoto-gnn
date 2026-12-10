@@ -12,7 +12,7 @@ for n,t in enumerate(soup.select('table'),1):
  for node in t.select('sub'):node.replace_with(node.get_text().translate(str.maketrans({'i':'ᵢ','j':'ⱼ','h':'ₕ'})))
  for node in t.select('sup'):node.replace_with(node.get_text().translate(str.maketrans('0123456789−-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻')))
  rows=[[re.sub(r' +([ᵢⱼₕ⁰¹²³⁴⁵⁶⁷⁸⁹⁻)])',r'\1',c.get_text(' ',strip=True)) for c in r.select('th,td')] for r in t.select('tr')]
- cols=len(rows[0]); widths={1:[.32,.30,.38],2:[.23,.28,.49],3:[.15,.39,.46],4:[.16,.25,.32,.12,.15]}[n]
+ cols=len(rows[0]); widths={1:[.32,.30,.38],2:[.15,.39,.46],3:[.42,.29,.29],4:[.16,.25,.32,.12,.15]}[n]
  wrap=[max(9,int(w*94)) for w in widths]
  rows=[['\n'.join(textwrap.wrap(c,width=wrap[j],break_long_words=False)) for j,c in enumerate(r)] for r in rows]
  lines=[max(c.count('\n')+1 for c in r) for r in rows]

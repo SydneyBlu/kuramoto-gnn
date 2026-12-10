@@ -30,3 +30,5 @@ table PNGs using `render_tables.py` before exporting.
 Open `blog/medium/index.html`, copy the article, and paste into a private
 Medium story. Check figures, table images, equations, code blocks, and GIF
 playback after pasting; the local export does not verify Medium rendering.
+
+The editorial version reorders the table assets: validation, datasets, representation diagnostics, then coupling controls. Publish the updated HTML and table PNGs together; an older public image branch will not match the locally regenerated export.
