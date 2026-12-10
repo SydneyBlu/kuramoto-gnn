@@ -1,16 +1,32 @@
-# Medium version of the blog post
+# Blog exports
 
-`index.html` is `../index.html` converted for Medium's editor by
-`to_medium.py`. Medium has no tables, sub- or superscripts, SVG, or in-page
-links. The converter writes sub- and superscripts as Unicode, equations as
-block quotes, and Table 1 as a list. Figure 1, an inline SVG in the post,
-becomes `figure1.png`, rendered with `rsvg-convert` (librsvg 2.36), which does
-not draw SVG markers, so the arrowhead was drawn onto the PNG from the SVG's
-geometry. The images load from this branch on GitHub.
+The editable source is `../index.html`. Its figure paths are relative to the
+blog directory, so sending that HTML alone omits its images.
 
-    python to_medium.py ../index.html index.html \
-        https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog/blog
+## Portable review copy
 
-To create a Medium draft, open `index.html` in a browser, select the post
-(Ctrl+A), copy, and paste it into a new Medium story. The draft stays
-private until it is published.
+From the repository root:
+
+    python3 blog/export_review.py /tmp/kuramoto-blog-review.html
+
+This single HTML file embeds all eight figures, including the animated GIF.
+It preserves native tables, equations, styling, and navigation, and can be
+shared without companion image files or an internet connection for figures.
+Regenerate it after editing the source. It is for review, not Medium import.
+
+## Medium export
+
+From the repository root:
+
+    python3 blog/medium/to_medium.py blog/index.html blog/medium/index.html \
+        https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog/
+
+The converter uses the four pre-rendered table PNGs with text alternatives,
+converts sub/superscripts to Unicode and equations to block quotes, and
+retains the section overview as plain text. Figure and table URLs point to
+the public `blog-rewrite` branch. If table contents change, regenerate the
+table PNGs using `render_tables.py` before exporting.
+
+Open `blog/medium/index.html`, copy the article, and paste into a private
+Medium story. Check figures, table images, equations, code blocks, and GIF
+playback after pasting; the local export does not verify Medium rendering.
