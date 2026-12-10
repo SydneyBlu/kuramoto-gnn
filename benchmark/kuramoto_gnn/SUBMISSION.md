@@ -50,6 +50,90 @@ Layer commits in `ab160ff54..cc5a7d466` (`torch_geometric/contrib`; commits that
 
 Commits outside `torch_geometric/contrib`: `c1158cab9` (the example restores the weights of its best validation epoch), `54c352df8` (the example's explicit `--sparse-backend`) and `60a88c0f9` (`torch_geometric.device` in the example) change the example's own output, which the blog reports and job Z re-checks; `fc6d6adb4` changes only the final print of `examples/contrib/kuramoto_oscillators.py`; `00be38b5a` adds the CI workflow and `cc5a7d466` narrows its triggers and smoke-runs the examples; `ab1b6ae28` and `25e47d72c` change tests only.
 
+## Tested environments
+
+Values come from each run's own `versions.log`. The torch_sparse and torch_scatter versions come from that run's `sparse_install.log`. Logs: [`results/sherlock_Z/`](results/sherlock_Z/README.md) and [`results/sherlock_Z2/`](results/sherlock_Z2/README.md). All runs were on Sherlock (Stanford) with the `py-pytorch/2.10.0_py314` module stack.
+
+- **Job Z on `25e47d72c`** (blog `d569a28fb`):
+  - validation, job `55364086` (`normal`, CPU, 4 threads): Python 3.14.2, PyTorch 2.10.0, NumPy 2.3.5, SciPy 1.16.3, GCC 12.4.0, mypy 2.4.1, sphinx-build 9.2.0. torchdiffeq was installed (no torchdiffeq skips in `pytest.log`); its version is not in this run's `versions.log`. The SparseTensor steps used torch_sparse 0.6.18 and torch_scatter 2.1.2, built from `pytorch_sparse` `ef897d8a0` and `pytorch_scatter` `f514c10f9`.
+  - GPU, job `55364377` (`dev`): NVIDIA A30 MIG 1g.6gb, Python 3.14.2, PyTorch 2.10.0 with CUDA, torchdiffeq 0.2.5. The GPU `pytest` ran without torch_sparse; a second `pytest` ran with torch_sparse 0.6.18 (CPU build, GPU hidden).
+  - blog check, job `55364378` (`normal`, CPU): Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5, SciPy 1.16.3.
+- **Job Z2 on `cc5a7d466`** (blog `7a0a057ba`):
+  - GPU, job `55393562` (`dev`): NVIDIA A30 MIG 1g.6gb, Python 3.14.2, PyTorch 2.10.0 with CUDA, torchdiffeq 0.2.5. The second `pytest` ran with torch_sparse 0.6.18 (CPU build, GPU hidden).
+  - blog check, job `55394523` (`normal`, CPU): Python 3.14.2, PyTorch 2.10.0, torchdiffeq 0.2.5, SciPy 1.16.3.
+  - validation, job `55393561` (`normal`, CPU): pending when this was written; its versions are added when it finishes.
+- **Not tested:** other Python or PyTorch versions, macOS, Windows, and other GPUs.
+
+## Remaining limitations
+
+### Of the code
+
+- **Sparse inputs on large graphs.** With attention, PyTorch backpropagates to the values of a `torch.sparse` matrix through a dense N × N gradient (as of PyTorch 2.10; about 107 GiB on ogbn-arxiv). `edge_index` or `torch_sparse.SparseTensor` input avoids it.
+  Sources: the `KuramotoConv` docstring; [PR_DESCRIPTION.md](PR_DESCRIPTION.md), "Known limitations" › "Sparse inputs on large graphs"; [EXPERIMENTS.md](EXPERIMENTS.md), "ogbn-arxiv".
+
+- **Reduced precision.** `float16`, `bfloat16` and `torch.autocast` are tested only for `edge_index` inputs with the built-in `"rk4"` solver, with and without attention.
+
+  - The `torchdiffeq` solvers and `adjoint=True` are not tested in reduced precision. The docstring recommends `float32` for them, because the time grid has the dtype of `x`.
+  - Native sparse matrices on CPU need `float32` or `float64`.
+
+  Source: the `KuramotoConv` docstring on `cc5a7d466`.
+
+- **Released-code settings that are not implemented:**
+
+  - cosine and Pearson attention (PubMed, Amazon Photo);
+  - batch normalization after the encoder, and test-time early stopping of the integration (ogbn-arxiv);
+  - the guard that aborts after 10,000 vector-field evaluations.
+
+  Source: [PR_DESCRIPTION.md](PR_DESCRIPTION.md), "Paper equation vs. official implementation" › "Not implemented"; also "Known limitations" › "Not ported".
+
+### Of the checks
+
+- **PyG's own CI has not run on the PR.** As of 2026-12-10, no GitHub Actions workflow has reported on `#10957`, including the new `testing_kuramoto.yml`. Workflows from a first-time contributor need a maintainer's approval. The workflow file passed only `check-yaml` and `yamllint` (jobs Z and Z2, `yaml_*.log`).
+
+- **Full test suite.** Job Z ran PyG's suite (`pytest test/ -m "not rag and not dataset"`, the PR CI's selection) on `25e47d72c` and on its base `ea2c5f62d`.
+
+  - Both runs hit the 135-minute limit at the same test, `test/nn/models/test_basic_gnn.py::test_gat[lstm-...]`, so the rest of the suite did not run on either tree.
+  - Over the 5,132 tests that have a result on both trees, there are 0 regressions. 3 tests fail on both trees because of the environment.
+  - It was not rerun on `cc5a7d466`, which changes nothing outside `torch_geometric/contrib`, its tests, examples/contrib and the CI workflow.
+
+  Source: [`results/sherlock_Z/`](results/sherlock_Z/README.md), full-suite section.
+
+- **sparse_tensor_check:** 5 of its 9 float64 comparisons miss the script's strict 1e-10 threshold, by 2e-9 to 2e-6 (job Z, `sparse_tensor_check.log`).
+
+  - They are the configurations whose coupling coefficients for a node sum to much more than one: up to 34.8 with source normalization, and 87.6 with random edge weights.
+  - Job G shows that the gap comes from the conditioning of RK4 at step 1, not from an error of the sparse path. Perturbing the inputs by 1e-15 (relative) changes the `edge_index` outputs by the same order as the gap, and at step 0.02 the differences fall to at most 7e-16.
+
+  Source: [EXPERIMENTS.md](EXPERIMENTS.md), "Validation of the submission" (the `sparse_tensor_check.py` row and the paragraph "The 5 comparisons that miss the threshold", with job G's table).
+
+- **isort:** run directly, outside pre-commit, isort flags the import order of `torch_geometric/contrib/nn/models/__init__.py`, a file that PyG's pre-commit isort hook skips. All pre-commit hooks pass, "Sort imports" included.
+  Source: job Z, `lint_isort.log` and `precommit.log`; as in [`results/sherlock_W/README.md`](results/sherlock_W/README.md), the `precommit.log` and `lint_*.log` bullets.
+
+- **Experiments ran on earlier revisions.** Every experiment records the code revision it ran on ([EXPERIMENTS.md](EXPERIMENTS.md), "Code version."). This file's applicability table decides, per later commit, whether that commit can change those results.
+
+  - Three commits can change earlier runs by floating-point rounding: `f2f65d0f9` (edge reordering), and `b581d4d16` and `01cc84794` (squareplus and mean-field formulas).
+  - Three commits change only paths that no experiment used: `8145167d1`, `543651906` and `5f1b57fe5`. The other commits cannot change the results.
+  - The affected runs were not rerun:
+    - `f2f65d0f9` merges duplicate edges, and the experiments' graphs have none (job Z pretest `55322930`). To merge them, it sorts every edge list by source node. That reorders only the edge lists not already in that order:
+
+      - the flipped `edge_index` of `compare_official.py` and `ablation.py`;
+      - `kuramoto_official` on the directed WebKB graphs in `other_datasets.py`;
+      - the edge lists of `system_identification.py` and `trajectory_prediction.py`.
+
+      Only the order of each node's sum changes.
+
+    - `b581d4d16` and `01cc84794` rewrite two formulas in mathematically equal forms:
+
+      - squareplus, first as 2/(hypot − x), then as PyG's softmax of asinh(x/2), since log squareplus(x) = asinh(x/2);
+      - the mean-field magnitude, as `vector_norm`.
+
+      Per `01cc84794`'s commit message, ordinary float32/float64 scores agree with the previous formula to 1 ulp. The rewrites affect the official-option runs, all of which predate `b581d4d16`:
+
+      - `compare_official.py`, `ablation.py` `OFFICIAL` and `other_datasets.py` `kuramoto_official`;
+      - these ran on `ab160ff54` (jobs A–H), `8b3c02a33` (jobs J–N, *e.g.* jobs K and M on ogbn-arxiv) and `e0cd40a4e` (job P).
+  - The unit tests against the dense reference were rerun on later revisions: jobs Q2, S, W, Z and Z2.
+
+  Sources: this file's applicability table, rows `f2f65d0f9`, `b581d4d16`, `01cc84794`, `8145167d1`, `543651906` and `5f1b57fe5`; [EXPERIMENTS.md](EXPERIMENTS.md), "Code version." and "ogbn-arxiv".
+
 ## Pending before submission
 
 - Fill `<FINAL_CODE>` once the final code passes its checks (`r7` `cc5a7d466` if it becomes `final-pr`; if the final code moves again, extend the table above).
