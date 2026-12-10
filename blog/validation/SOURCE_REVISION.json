@@ -1,7 +1,7 @@
 {
-  "revision": "0ce779764376a1ec74a87cab966a3f2d761677f9",
+  "revision": "25e47d72c00a2ae650a08845df6cf91d7690fd43",
   "sha256": {
-    "torch_geometric/contrib/nn/conv/kuramoto_conv.py": "af9e391d78f2f8f6cbe0628166c37c6b3d5fb235fb65c0da709c940aeb493b33",
-    "torch_geometric/contrib/nn/models/kuramoto_gnn.py": "7a5076de2eca7b95dab1b1652ea9c1b4c2f4ba77ae6b5056475a36cc1f6b1713"
+    "torch_geometric/contrib/nn/conv/kuramoto_conv.py": "3c54328ce5a6587c56ebe374f294cdd7919f057abe92ca9def82546c98526dcf",
+    "torch_geometric/contrib/nn/models/kuramoto_gnn.py": "688c27cec39e57d67e3d87e8f846d3aa41d10c6ef5bc2d9a0e8fc7ca64a0b198"
   }
 }

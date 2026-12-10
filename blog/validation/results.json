@@ -1,7 +1,7 @@
 {
-  "code_revision": "0ce779764376a1ec74a87cab966a3f2d761677f9",
+  "code_revision": "25e47d72c00a2ae650a08845df6cf91d7690fd43",
   "python": "3.12.14",
-  "torch": "2.14.1+cu130",
+  "torch": "2.10.0+cpu",
   "torch_geometric": "2.9.0",
   "torchdiffeq": "0.2.5",
   "device": "CPU",
@@ -14,7 +14,7 @@
   "coupling": 1.0,
   "dense_max_abs_error": 5.551115123125783e-17,
   "sparse_max_abs_error": 5.551115123125783e-17,
-  "adjoint_max_abs_gradient_error": 3.88420406949308e-11,
+  "adjoint_max_abs_gradient_error": 3.8841818650325877e-11,
   "rk4_errors_vs_h_0_00625": {
     "0.2": 4.467037883038039e-06,
     "0.1": 2.516283329478952e-07,
