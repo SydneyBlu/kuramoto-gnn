@@ -1,0 +1,90 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded: openssl/3.6.0
+(required by: python/3.14.2)
+-------------------------------------------------------------------------------
+
+
+
+
+The following have been reloaded with a version change:
+  1) openssl/3.6.0 => openssl/3.0.7
+
+
+The following have been reloaded with a version change:
+  1) openssl/3.0.7 => openssl/3.6.0
+
+git version 2.45.1
+pip install "git+https://github.com/SydneyBlu/kuramoto-gnn.git@kuramoto-gnn"
+Collecting git+https://github.com/SydneyBlu/kuramoto-gnn.git@kuramoto-gnn
+  Cloning https://github.com/SydneyBlu/kuramoto-gnn.git (to revision kuramoto-gnn) to $L_SCRATCH_JOB/tmp/pip-req-build-9yineiue
+  Running command git clone --filter=blob:none --quiet https://github.com/SydneyBlu/kuramoto-gnn.git $L_SCRATCH_JOB/tmp/pip-req-build-9yineiue
+  Resolved https://github.com/SydneyBlu/kuramoto-gnn.git to commit 8922930719b861097649ec534ab2bbc3fed58532
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting aiohttp (from torch-geometric==2.9.0)
+  Using cached aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: fsspec in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from torch-geometric==2.9.0) (2026.9.0)
+Requirement already satisfied: jinja2 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from torch-geometric==2.9.0) (3.1.6)
+Requirement already satisfied: numpy in /share/software/user/open/py-numpy/2.3.5_py314/lib/python3.14/site-packages (from torch-geometric==2.9.0) (2.3.5)
+Requirement already satisfied: psutil>=5.8.0 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from torch-geometric==2.9.0) (7.2.2)
+Collecting pyparsing (from torch-geometric==2.9.0)
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Requirement already satisfied: requests in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from torch-geometric==2.9.0) (2.34.2)
+Collecting tqdm (from torch-geometric==2.9.0)
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting xxhash (from torch-geometric==2.9.0)
+  Using cached xxhash-4.1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->torch-geometric==2.9.0)
+  Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->torch-geometric==2.9.0)
+  Using cached aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp->torch-geometric==2.9.0)
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->torch-geometric==2.9.0)
+  Using cached frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp->torch-geometric==2.9.0)
+  Using cached multidict-7.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp->torch-geometric==2.9.0)
+  Using cached propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp->torch-geometric==2.9.0)
+  Using cached yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Requirement already satisfied: idna>=2.0 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from yarl<2.0,>=1.25.1->aiohttp->torch-geometric==2.9.0) (3.20)
+Requirement already satisfied: MarkupSafe>=2.0 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from jinja2->torch-geometric==2.9.0) (3.0.4)
+Requirement already satisfied: charset_normalizer<4,>=2 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from requests->torch-geometric==2.9.0) (3.5.2)
+Requirement already satisfied: urllib3<3,>=1.26 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from requests->torch-geometric==2.9.0) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /share/software/user/open/py-pytorch/2.10.0_py314/lib/python3.14/site-packages (from requests->torch-geometric==2.9.0) (2026.10.23)
+Using cached aiohttp-3.14.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+Using cached multidict-7.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (506 kB)
+Using cached yarl-1.25.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Using cached aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Using cached aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Using cached propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (232 kB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Using cached xxhash-4.1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (478 kB)
+Building wheels for collected packages: torch-geometric
+  Building wheel for torch-geometric (pyproject.toml): started
+  Building wheel for torch-geometric (pyproject.toml): finished with status 'done'
+  Created wheel for torch-geometric: filename=torch_geometric-2.9.0-py3-none-any.whl size=1351471 sha256=9c9004d77bb55b5e4f868b2bdaee888f2f124149990f47c47eec31fda071fca3
+  Stored in directory: $L_SCRATCH_JOB/tmp/pip-ephem-wheel-cache-xr7tt679/wheels/96/28/75/6027debf07ab5f8ad478fc57970bec9225f0d79c01e1c83263
+Successfully built torch-geometric
+Installing collected packages: xxhash, tqdm, pyparsing, propcache, multidict, frozenlist, attrs, aiohappyeyeballs, yarl, aiosignal, aiohttp, torch-geometric
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 frozenlist-1.8.0 multidict-7.2.1 propcache-0.5.4 pyparsing-3.3.3 torch-geometric-2.9.0 tqdm-4.70.1 xxhash-4.1.0 yarl-1.25.1
+Name: torch-geometric
+Version: 2.9.0
+Summary: Graph Neural Network Library for PyTorch
+Home-page: https://pyg.org
+Author: 
+Author-email: Matthias Fey <matthias@pyg.org>
+License-Expression: MIT
+Location: $L_SCRATCH_JOB/venv-inst/lib/python3.14/site-packages
+Requires: aiohttp, fsspec, jinja2, numpy, psutil, pyparsing, requests, tqdm, xxhash
+Required-by: 

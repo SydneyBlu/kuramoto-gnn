@@ -1,0 +1,9 @@
+== 2026-12-10 15:23:15 host sh04-01n20 job 55451042 commit 529962bbc image python:3.10
+15:23:16 stage exit 0
+15:23:29 pull exit 0
+15:23:42 setup exit 0
+15:23:44 install exit 0
+15:23:51 check_installation exit 0
+15:24:40 pytest exit 0
+15:24:53 examples exit 0
+== 2026-12-10 15:24:53 done

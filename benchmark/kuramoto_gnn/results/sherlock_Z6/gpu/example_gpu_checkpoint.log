@@ -1,0 +1,26 @@
+$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_gnn.py:51: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+Adjacency input: edge_index (Tensor)
+Epoch: 001, Loss: 1.9561, Train: 0.3214, Val: 0.3660, Test: 0.3770
+Epoch: 002, Loss: 1.9155, Train: 0.5357, Val: 0.4120, Test: 0.4500
+Epoch: 003, Loss: 1.8966, Train: 0.7857, Val: 0.6640, Test: 0.6740
+Epoch: 004, Loss: 1.8415, Train: 0.8786, Val: 0.7620, Test: 0.7510
+Epoch: 005, Loss: 1.7914, Train: 0.8786, Val: 0.7420, Test: 0.7510
+Epoch: 006, Loss: 1.7353, Train: 0.9071, Val: 0.7260, Test: 0.7510
+Epoch: 007, Loss: 1.6541, Train: 0.9286, Val: 0.7820, Test: 0.7690
+Epoch: 008, Loss: 1.5908, Train: 0.9500, Val: 0.8040, Test: 0.8060
+Epoch: 009, Loss: 1.4728, Train: 0.9429, Val: 0.8060, Test: 0.8080
+Epoch: 010, Loss: 1.4165, Train: 0.9571, Val: 0.8020, Test: 0.8080
+Epoch: 011, Loss: 1.3009, Train: 0.9571, Val: 0.8080, Test: 0.8120
+Epoch: 012, Loss: 1.2004, Train: 0.9643, Val: 0.8040, Test: 0.8120
+Epoch: 013, Loss: 1.0771, Train: 0.9571, Val: 0.7980, Test: 0.8120
+Epoch: 014, Loss: 1.0124, Train: 0.9500, Val: 0.7800, Test: 0.8120
+Epoch: 015, Loss: 0.8676, Train: 0.9500, Val: 0.7800, Test: 0.8120
+Epoch: 016, Loss: 0.8379, Train: 0.9500, Val: 0.7960, Test: 0.8120
+Epoch: 017, Loss: 0.7673, Train: 0.9571, Val: 0.8020, Test: 0.8120
+Epoch: 018, Loss: 0.6634, Train: 0.9714, Val: 0.8080, Test: 0.8120
+Epoch: 019, Loss: 0.6072, Train: 0.9714, Val: 0.8080, Test: 0.8120
+Epoch: 020, Loss: 0.5574, Train: 0.9786, Val: 0.8020, Test: 0.8120
+Restored model: Val: 0.8080, Test: 0.8120
+Saved checkpoint to $L_SCRATCH_JOB/gpu.pt
+Median time per epoch: 0.0390s

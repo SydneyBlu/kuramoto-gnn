@@ -1,0 +1,24 @@
+installation from branch kuramoto-gnn (commit under test 529962bbc)
+8 code blocks
+[0] simplified excerpt (not executed): def forward(self, x, edge_index):
+      def forward('self', 'x', 'edge_index'): parameters of KuramotoConv.forward
+[1] simplified excerpt (not executed): # Simplified message: one weighted interaction per edge.
+      def message('self', 'x_i', 'x_j', 'edge_weight'): parameters of KuramotoConv.message
+[2] simplified excerpt (not executed): # Simplified edge_update: PyG gathers queries at targets and
+      def edge_update('self', 'query_i', 'key_j', 'index', 'dim_size'): parameters of KuramotoConv.edge_update
+[3] simplified excerpt (not executed): # query and key are projections of x0, reshaped to [N, heads
+      def vector_field: local function
+[4] simplified excerpt (not executed): # Equivalent sparse path: aggregate sines and cosines togeth
+      def message_and_aggregate('self', 'adj_t', 'x'): parameters of KuramotoConv.message_and_aggregate
+[5] shell block (not executed here): git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.gi
+      git clone of branch kuramoto-gnn: OK
+Processing...
+Done!
+Test accuracy: 0.816
+[6] executed OK (standalone)
+      data.x: (2708, 1433) OK
+      data.edge_index: (2, 10556) OK
+      logits: (2708, 7) OK
+[7] executed OK (continues block 6)
+simulator block: not in the post (optional)
+SNIPPETS PASSED

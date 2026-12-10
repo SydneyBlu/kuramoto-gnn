@@ -1,0 +1,81 @@
+installation from branch kuramoto-gnn (commit under test 529962bbc)
+7 code cells
+[cell 2] installation cell (not run)
+      git+ URL at @kuramoto-gnn: OK
+      git+ URL at @kuramoto-gnn: OK
+[cell 3] VCS check (not run): 3 lines
+      requested_revision vs. branch kuramoto-gnn: OK
+[cell 3] running
+PyTorch: 2.10.0
+PyG: 2.9.0
+torchdiffeq: 0.2.5
+[cell 5] running
+<cell 5>:4: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+Test accuracy after 20 epochs: 0.816
+[cell 7] running
+Max logit difference: 3.1948089599609375e-05
+[cell 9] running
+$L_SCRATCH_JOB/r11/pr/torch_geometric/utils/sparse.py:276: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  adj = torch.sparse_csr_tensor(
+Maximum logit difference: 7.152557373046875e-07
+[cell 11] running
+Order parameter: 0.4887640178203583
+[cell 13] running
+{
+  "code_revision": "529962bbc66a159303c4b3c4f26544c0939d4036",
+  "python": "3.14.2",
+  "torch": "2.10.0",
+  "torch_geometric": "2.9.0",
+  "torchdiffeq": "0.2.5",
+  "device": "CPU",
+  "dtype": "float64",
+  "seed": 224,
+  "nodes": 5,
+  "edges": 8,
+  "channels": 4,
+  "time": 0.8,
+  "coupling": 1.0,
+  "dense_max_abs_error": 5.551115123125783e-17,
+  "sparse_max_abs_error": 1.1102230246251565e-16,
+  "adjoint_max_abs_gradient_error": 3.884248478414065e-11,
+  "rk4_errors_vs_h_0_00625": {
+    "0.2": 4.467037883038039e-06,
+    "0.1": 2.516283329478952e-07,
+    "0.05": 1.4911545553886185e-08
+  },
+  "tolerances": {
+    "dense": 1e-12,
+    "sparse": 1e-12,
+    "adjoint": 1e-08
+  }
+}
+validation_results: {
+  "code_revision": "529962bbc66a159303c4b3c4f26544c0939d4036",
+  "python": "3.14.2",
+  "torch": "2.10.0",
+  "torch_geometric": "2.9.0",
+  "torchdiffeq": "0.2.5",
+  "device": "CPU",
+  "dtype": "float64",
+  "seed": 224,
+  "nodes": 5,
+  "edges": 8,
+  "channels": 4,
+  "time": 0.8,
+  "coupling": 1.0,
+  "dense_max_abs_error": 5.551115123125783e-17,
+  "sparse_max_abs_error": 1.1102230246251565e-16,
+  "adjoint_max_abs_gradient_error": 3.884248478414065e-11,
+  "rk4_errors_vs_h_0_00625": {
+    "0.2": 4.467037883038039e-06,
+    "0.1": 2.516283329478952e-07,
+    "0.05": 1.4911545553886185e-08
+  },
+  "tolerances": {
+    "dense": 1e-12,
+    "sparse": 1e-12,
+    "adjoint": 1e-08
+  }
+}
+executed notebook written to $SCRATCH/kura-sh/out/Z6/blog_r11/tutorial_executed.ipynb
+NOTEBOOK PASSED

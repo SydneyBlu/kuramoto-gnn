@@ -1,0 +1,10 @@
+torch 2.10.0
+keys: ['args', 'model_kwargs', 'state_dict']
+model_kwargs: {'in_channels': 1433, 'hidden_channels': 64, 'out_channels': 7, 'coupling': 1.0, 'time': 8.0, 'input_dropout': 0.5, 'dropout': 0.5, 'method': 'rk4', 'step_size': 1.0, 'heads': 8, 'adjoint': False}
+args: {'dataset': 'Cora', 'hidden_channels': 64, 'heads': 8, 'coupling': 1.0, 'time': 8.0, 'method': 'rk4', 'step_size': 1.0, 'adjoint': False, 'lr': 0.01, 'epochs': 20, 'seed': 0, 'sparse': False, 'sparse_backend': None, 'checkpoint': '$L_SCRATCH_JOB/gpu.pt', 'wandb': False}
+load_state_dict: <All keys matched successfully>
+training mode after eval(): False
+reloaded: Restored model: Val: 0.8080, Test: 0.8120
+logged:   ['Restored model: Val: 0.8080, Test: 0.8120']
+max |difference| 0.0000 (tol 0.005)
+within tolerance

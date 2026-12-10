@@ -1,0 +1,12 @@
+ERROR: $L_SCRATCH_JOB/pc/torch_geometric/contrib/nn/models/__init__.py Imports are incorrectly sorted and/or formatted.
+--- $L_SCRATCH_JOB/pc/torch_geometric/contrib/nn/models/__init__.py:before	2026-12-10 14:23:42
++++ $L_SCRATCH_JOB/pc/torch_geometric/contrib/nn/models/__init__.py:after	2026-12-10 15:15:03.586247
+@@ -1,6 +1,6 @@
++from .kuramoto_gnn import KuramotoGNN
+ from .mgnan import MGNAN
+-from .rbcd_attack import PRBCDAttack, GRBCDAttack
+-from .kuramoto_gnn import KuramotoGNN
++from .rbcd_attack import GRBCDAttack, PRBCDAttack
+ 
+ __all__ = classes = [
+     'MGNAN',

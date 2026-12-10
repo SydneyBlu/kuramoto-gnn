@@ -1,0 +1,104 @@
+WARNING: Not virtualizing pid namespace by configuration
+uv 0.13.14 (x86_64-unknown-linux-gnu)
+Using Python 3.10.22 environment at: /w/ci
+Resolved 3 packages in 141ms
+Downloading pip (1.9MiB)
+ Downloaded pip
+Prepared 3 packages in 74ms
+Uninstalled 2 packages in 24ms
+Installed 3 packages in 5ms
+ + packaging==26.4
+ - pip==23.0.1
+ + pip==26.3
+ - setuptools==79.0.1
+ + setuptools==84.2.1
+Using Python 3.10.22 environment at: /w/ci
+Resolved 1 package in 171ms
+Downloading numpy (17.4MiB)
+ Downloaded numpy
+Prepared 1 package in 206ms
+Installed 1 package in 7ms
+ + numpy==1.26.4
+Using Python 3.10.22 environment at: /w/ci
+warning: `fsspec-2026.9.0.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.05463739Z
+warning: `fsspec-2026.9.0-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.05463739Z
+warning: `networkx-3.7.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.7-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `typing_extensions-4.16.0.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063586485Z
+warning: `typing_extensions-4.16.0-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063586485Z
+warning: `sympy-1.14.0.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063645043Z
+warning: `sympy-1.14.0-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063645043Z
+warning: `filelock-4.2.4.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.4-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.3.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.3-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.2.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.2-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.1.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.1-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.0.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.2.0-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.1.2.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.1.2-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.1.1.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.1.1-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.1.0.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `filelock-4.1.0-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.063597391Z
+warning: `networkx-3.6.1.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.6.1-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.6.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.6-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.5.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.5-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.4.2.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `networkx-3.4.2-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.062514939Z
+warning: `mpmath-1.3.0.tar.gz` is missing an upload date, but user provided: 2026-12-03T23:23:36.095867722Z
+warning: `mpmath-1.3.0-py3-none-any.whl` is missing an upload date, but user provided: 2026-12-03T23:23:36.095867722Z
+Resolved 10 packages in 224ms
+Downloading setuptools (1.0MiB)
+Downloading torch (183.3MiB)
+Downloading sympy (6.0MiB)
+Downloading networkx (1.6MiB)
+ Downloaded setuptools
+ Downloaded networkx
+ Downloaded sympy
+ Downloaded torch
+Prepared 10 packages in 1.87s
+Uninstalled 1 package in 2ms
+Installed 10 packages in 100ms
+ + filelock==4.1.0
+ + fsspec==2026.9.0
+ + jinja2==3.1.6
+ + markupsafe==3.0.4
+ + mpmath==1.3.0
+ + networkx==3.4.2
+ - setuptools==84.2.1
+ + setuptools==81.0.0
+ + sympy==1.14.0
+ + torch==2.12.0+cpu
+ + typing-extensions==4.16.0
+3.10.22 (main, Oct  6 2026, 04:42:03) [GCC 14.2.0]
+PyTorch: 2.12.0+cpu
+CUDA available: False
+Using Python 3.10.22 environment at: /w/ci
+Resolved 1 package in 60ms
+Downloading pyg-lib (2.3MiB)
+ Downloaded pyg-lib
+Prepared 1 package in 27ms
+Installed 1 package in 0.74ms
+ + pyg-lib==0.10.0.dev20260930+pt212cpu
+Using Python 3.10.22 environment at: /w/ci
+Resolved 2 packages in 160ms
+Downloading scipy (35.9MiB)
+ Downloaded scipy
+Prepared 1 package in 381ms
+Installed 1 package in 9ms
+ + scipy==1.15.3
+Using Python 3.10.22 environment at: /w/ci
+Resolved 4 packages in 61ms
+Downloading torch-sparse (1.3MiB)
+ Downloaded torch-sparse
+Prepared 2 packages in 27ms
+Installed 2 packages in 1ms
+ + torch-scatter==2.1.2+pt212cpu
+ + torch-sparse==0.6.18+pt212cpu

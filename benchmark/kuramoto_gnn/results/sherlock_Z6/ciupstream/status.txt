@@ -1,0 +1,9 @@
+== 2026-12-10 14:53:44 host sh04-13n29 job 55447810 commit 529962bbc
+14:53:45 stage exit 0
+14:53:55 pull exit 0
+14:54:08 setup exit 0
+14:54:10 install exit 0
+14:54:19 check_installation exit 0
+14:54:36 pytest exit 1
+14:54:48 examples exit 0
+== 2026-12-10 14:54:48 done
