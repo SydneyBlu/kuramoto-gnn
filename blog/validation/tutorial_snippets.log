@@ -1,15 +1,6 @@
-/tmp/kuramoto-final-fixes/run_snippets.py:6: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+/tmp/kuramoto-final-fixes/review_snippets.py:6: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
   from torch_geometric.contrib.nn.models import KuramotoGNN
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.x
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.tx
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.allx
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.y
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.ty
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.ally
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.graph
-Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.test.index
-Processing...
-Done!
 Test accuracy after 20 epochs: 0.816
 Max logit difference: 3.1948089599609375e-05
-All runnable blog Python examples passed
+Order parameter: 0.48876363039016724
+All revised snippets passed

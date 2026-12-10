@@ -42,3 +42,9 @@ The blog's runnable Python examples and all six code cells of `kuramoto_tutorial
 Run `blog/medium/render_tables.py blog/index.html blog/medium` with matplotlib and beautifulsoup4, then run `to_medium.py` with the public image base `https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog`. Medium uses four rendered table images with text alternatives, alongside the original HTML tables in the source draft.
 
 The exact command `python examples/contrib/kuramoto_gnn.py --dataset Cora` also completed all 200 epochs with exit status 0 in the clean environment. `tutorial_cli.log` retains its output. This command is unseeded; its logged test score tracks the best-validation epoch and does not establish that the final weights were restored.
+
+## Competitive-review revision
+
+The public tutorial now retains the previously executed local notebook outputs and explicitly identifies their runtime. The early API example and revised simulation output/assertions were also executed successfully with the training and convergence snippets; `tutorial_snippets.log` records the rerun. No hosted Colab execution is claimed.
+
+The paired Cora interval (Kuramoto-8 minus GCN-2: 1.78 points, 95% interval 1.11–2.45) comes from `results/sherlock_S/report/comparisons.csv` on the comparison branch. Relative spread and Fisher ratios come from the adjacent `summary.csv`; these are historical study results at layer revision `8145167d1`, not a rerun on the tutorial pin.

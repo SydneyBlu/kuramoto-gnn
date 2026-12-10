@@ -71,7 +71,8 @@ s = re.sub(
     flags=re.S)
 assert '<svg' not in s
 
-s = re.sub(r'<img src="(?!https?://)([^"]+)"', rf'<img src="{base}\1"', s)
+s = re.sub(r'(<img\b[^>]*?\bsrc=")(?!https?://)([^"]+)"',
+           lambda m: m.group(1) + base + m.group(2) + '"', s)
 s = re.sub(r'(<figure>.*?)</figure>\s*<p class="cap">(.*?)</p>',
            r'\1<figcaption>\2</figcaption></figure>', s, flags=re.S)
 s = re.sub(r'<p class="(?:cap|codelabel)">(.*?)</p>', r'<p><em>\1</em></p>',
