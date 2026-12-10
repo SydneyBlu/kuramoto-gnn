@@ -1,0 +1,47 @@
+[
+  {
+    "kuramoto": {
+      "mean": 82.06667105356853,
+      "sample_std": 0.37859452577187575,
+      "seeds": 3
+    },
+    "diffusion_source": {
+      "mean": 82.16667175292969,
+      "sample_std": 0.5507588021755361,
+      "seeds": 3
+    },
+    "dataset": "cora",
+    "time": 8,
+    "difference": 0.10000069936116063
+  },
+  {
+    "kuramoto": {
+      "mean": 69.76666847864787,
+      "sample_std": 0.5033217367313542,
+      "seeds": 3
+    },
+    "diffusion_source": {
+      "mean": 70.10000348091125,
+      "sample_std": 0.700001205718368,
+      "seeds": 3
+    },
+    "dataset": "citeseer",
+    "time": 8,
+    "difference": 0.3333350022633823
+  },
+  {
+    "kuramoto": {
+      "mean": 78.56667041778564,
+      "sample_std": 0.4618777101029396,
+      "seeds": 3
+    },
+    "diffusion_source": {
+      "mean": 78.63333821296692,
+      "sample_std": 0.49328878244582247,
+      "seeds": 3
+    },
+    "dataset": "pubmed",
+    "time": 8,
+    "difference": 0.06666779518127441
+  }
+]

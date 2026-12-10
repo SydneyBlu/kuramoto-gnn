@@ -1,0 +1,44 @@
+# Blog checks and figure sources
+
+## Numerical validation
+
+`results.json` records a rerun on exact public PR head `0ce779764376a1ec74a87cab966a3f2d761677f9`, read from GitHub on 2026-12-09. This is the current public revision, not a declaration that the user has selected it as the final submission. The older candidate measurements remain in `results_candidate_49c870e30.json`.
+
+The code was exported with `git archive` into an isolated directory. `SOURCE_REVISION.json` records the revision and SHA-256 hashes of both new modules. The script checks those hashes when that manifest is in the imported checkout root; otherwise it records the imported checkout's Git revision.
+
+With the target code on PYTHONPATH and the environment recorded in `results.json`:
+
+```bash
+PYTHONPATH=/path/to/target-checkout python /path/to/blog/validation/validate.py
+```
+
+This overwrites adjacent `results.json`. The checks are a small CPU/float64 example, not the full test suite or a classification rerun. The RK4 reference is numerical, not exact. Rerun on the final submission if its revision differs.
+
+## Figures and forcing table
+
+`figures.py` renders the three-node illustration and measured velocity-dispersion plot and computes the T=8 forcing table directly from raw runs. It requires matplotlib:
+
+```bash
+python figures.py --results-root /path/to/comparison-checkout/benchmark/kuramoto_gnn/results
+```
+
+The script writes beside itself; copy the two generated PNGs into `blog/` to update the article. Source data are also retained here:
+
+- `velocity_step1.json`: `results/sherlock_D/results/synchronization/metrics.json`.
+- `velocity_step025.json`: `results/sherlock_D/results/synchronization_grid025/metrics.json`.
+- `{dataset}_{model}.json`: `results/sherlock_R/results/controls/` for Cora, CiteSeer, and PubMed, models `kuramoto` and `diffusion_source`.
+- `forcing_summary.json`: T=8, means and sample standard deviations over three seeds; difference is diffusion minus KuramotoGNN in percentage points.
+
+These measurements were read from comparison-branch checkout `ee6e583c7`. Numerical velocity curves describe seed 0, all hidden channels, finite-difference velocities, and separate normalization to each curve's first interval. They provide no multi-seed uncertainty estimate. The three-node drawing is illustrative, not measured data.
+
+## Clean-environment tutorial check (2026-12-09)
+
+The blog's runnable Python examples and all six code cells of `kuramoto_tutorial.ipynb` were executed locally in a new Python 3.12 virtual environment with PyTorch 2.10.0+cpu, scipy 1.18.1, torchdiffeq 0.2.5, and PyG installed from GitHub revision `0ce779764376a1ec74a87cab966a3f2d761677f9`. The notebook installation cell ran too. This is local Jupyter execution, not a claim of execution on Google's hosted Colab runtime.
+
+`tutorial_executed.ipynb` retains cell outputs; `tutorial_snippets.log` records the blog examples; `tutorial_numerics_torch210.json` records the notebook's numerical checks. The seeded 20-epoch Cora example reached 0.816 test accuracy; halving the integration step changed logits by at most 3.19e-5. These are smoke checks, not new benchmark results. Table 1 continues to report the explicitly labeled PyTorch 2.14.1 measurements in `results.json`.
+
+## Medium export
+
+Run `blog/medium/render_tables.py blog/index.html blog/medium` with matplotlib and beautifulsoup4, then run `to_medium.py` with the public image base `https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog`. Medium uses four rendered table images with text alternatives, alongside the original HTML tables in the source draft.
+
+The exact command `python examples/contrib/kuramoto_gnn.py --dataset Cora` also completed all 200 epochs with exit status 0 in the clean environment. `tutorial_cli.log` retains its output. This command is unseeded; its logged test score tracks the best-validation epoch and does not establish that the final weights were restored.
