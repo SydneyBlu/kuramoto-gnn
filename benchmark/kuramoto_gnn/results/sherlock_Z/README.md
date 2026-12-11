@@ -59,8 +59,8 @@ in the logs read `$L_SCRATCH_JOB`, `$SCRATCH` and `$HOME`.
     duplicate (source, target) pairs. The merging itself therefore changes
     no result of this branch. The same commit, `f2f65d0f9`, also sorts edge
     lists that are not sorted by source node, which can change results by
-    rounding. See the applicability table of
-    [`../../SUBMISSION.md`](../../SUBMISSION.md).
+    rounding; "Code version." in
+    [`../../EXPERIMENTS.md`](../../EXPERIMENTS.md) lists the runs it affects.
   * `sparse_tensor_check.log`: as in jobs S and W, the same 5 deliberately
     ill-conditioned comparisons miss its threshold, by 2e-9 to 2e-6.
     * Some amounts differ from job W's in the second digit (for example
