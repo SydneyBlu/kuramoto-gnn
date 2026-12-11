@@ -9,7 +9,7 @@ From the repository root:
 
     python3 blog/export_review.py /tmp/kuramoto-blog-review.html
 
-This single HTML file embeds all nine figures, including the two animated GIFs.
+This single HTML file embeds all eight figures, including the two animated GIFs.
 It preserves equations, styling, and navigation, and can be
 shared without companion image files or an internet connection for figures.
 Regenerate it after editing the source. It is for review, not Medium import.
