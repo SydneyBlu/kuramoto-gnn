@@ -1,0 +1,18 @@
+WARNING: Not virtualizing pid namespace by configuration
+/w/pyg/examples/contrib/kuramoto_oscillators.py:26: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.conv import KuramotoConv
+Initial order parameter r: 0.1661
+Weak coupling (K=0.05) order parameter r: 0.2541
+Strong coupling (K=1.00) order parameter r: 0.9364
+Inverse problem (5 steps in 0.05s): true=1.5000, recovered=0.4505, loss=1.10e+00
+Using Python 3.10.22 environment at: /w/ci3
+Resolved 2 packages in 2ms
+Installed 1 package in 11ms
+ + scipy==1.15.3
+/w/pyg/examples/contrib/kuramoto_gnn.py:72: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+Adjacency input: edge_index (Tensor)
+Epoch: 001, Loss: 1.9452, Train: 0.3571, Val: 0.4560, Test: 0.4480
+Epoch: 002, Loss: 1.9156, Train: 0.5786, Val: 0.5460, Test: 0.5540
+Restored model: Val: 0.5460, Test: 0.5540
+Median time per epoch: 0.2517s

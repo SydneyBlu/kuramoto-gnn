@@ -1,0 +1,2 @@
+3.14.2 2.10.0 cuda True NVIDIA A30 MIG 1g.6gb torchdiffeq 0.2.5
+WITH_TORCH_SPARSE False

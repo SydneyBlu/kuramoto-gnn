@@ -1,0 +1,17 @@
+WARNING: Not virtualizing pid namespace by configuration
+3 python blocks
+[0] running: import torch
+torch.Size([4, 8])
+      out: (4, 8)
+[0] OK
+[1] running: from torch_geometric.contrib.nn.models import KuramotoGNN
+      out: (4, 8)
+      logits: (2708, 7)
+[1] OK
+[2] running: checkpoint = torch.load('model.pt', map_location='cpu')
+      out: (4, 8)
+      logits: (2708, 7)
+[2] OK
+torch_geometric 2.9.0 from /w/b/kuramoto-gnn/torch_geometric/__init__.py
+reloaded model in eval mode
+PR BODY SNIPPETS PASSED

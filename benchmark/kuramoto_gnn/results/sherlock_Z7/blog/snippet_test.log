@@ -1,0 +1,32 @@
+installation from branch kuramoto-gnn (commit under test d45b4dde6)
+13 code blocks
+torch.Size([4, 8])
+[0] executed OK (standalone)
+      out: (4, 8) OK
+[1] simplified excerpt (not executed): def forward(self, x, edge_index):
+      def forward('self', 'x', 'edge_index'): parameters of KuramotoConv.forward
+[2] simplified excerpt (not executed): def message(self, x_i, x_j, h_j, edge_weight):
+      def message('self', 'x_i', 'x_j', 'h_j', 'edge_weight'): parameters of KuramotoConv.message
+[3] simplified excerpt (not executed): # Default target-normalized softmax path; other options omit
+      def edge_update('self', 'query_i', 'key_j', 'index', 'edge_index_j', 'dim_size', 'size_j', 'batch'): parameters of KuramotoConv.edge_update
+[4] simplified excerpt (not executed): # Default edge-list path; preprocessing and projections omit
+      def vector_field: local function
+[5] simplified excerpt (not executed): # Default pairwise branch; spmm is from torch_geometric.util
+      def message_and_aggregate('self', 'adj_t', 'x', 'h'): parameters of KuramotoConv.message_and_aggregate
+[6] shell block (not executed here): git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.gi
+      git clone of branch kuramoto-gnn: OK
+[7] shell block (not executed here): pip install torchdiffeq==0.2.5
+Processing...
+Done!
+[8] executed OK (standalone)
+[9] executed OK (continues block 8)
+Test accuracy: 0.816
+[10] executed OK (continues block 9)
+      data.x: (2708, 1433) OK
+      data.edge_index: (2, 10556) OK
+      logits: (2708, 7) OK
+[11] executed OK (continues block 10)
+[12] executed OK (standalone)
+      phases: (4, 8) OK
+simulator block: not in the post (optional)
+SNIPPETS PASSED

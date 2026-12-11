@@ -1,0 +1,3 @@
+WARNING: Not virtualizing pid namespace by configuration
+torchdiffeq: not installed
+WITH_TORCH_SPARSE: True

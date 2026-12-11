@@ -1,0 +1,10 @@
+$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_gnn.py:72: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+Traceback (most recent call last):
+  File "$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_gnn.py", line 132, in <module>
+    device = torch_geometric.device(args.device)
+  File "$L_SCRATCH_JOB/pyg/torch_geometric/device.py", line 35, in device
+    return torch.device(device)
+           ~~~~~~~~~~~~^^^^^^^^
+RuntimeError: Expected one of cpu, cuda, ipu, xpu, mkldnn, opengl, opencl, ideep, hip, ve, fpga, maia, xla, lazy, vulkan, mps, meta, hpu, mtia, privateuseone device type at start of device string: foo
+exit 1

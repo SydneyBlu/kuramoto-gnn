@@ -1,0 +1,22 @@
+WARNING: Not virtualizing pid namespace by configuration
+/w/pyg/examples/contrib/kuramoto_gnn.py:72: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+Adjacency input: edge_index (Tensor)
+Traceback (most recent call last):
+  File "/w/pyg/torch_geometric/contrib/nn/conv/kuramoto_conv.py", line 1081, in _check_method
+    import torchdiffeq  # noqa: F401
+ModuleNotFoundError: No module named 'torchdiffeq'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/w/pyg/examples/contrib/kuramoto_gnn.py", line 174, in <module>
+    model = KuramotoGNN(**model_kwargs).to(device)
+  File "/w/pyg/torch_geometric/contrib/nn/models/kuramoto_gnn.py", line 183, in __init__
+    self.conv = KuramotoConv(hidden_channels, coupling=coupling, time=time,
+  File "/w/pyg/torch_geometric/contrib/nn/conv/kuramoto_conv.py", line 511, in __init__
+    self._check_method()
+  File "/w/pyg/torch_geometric/contrib/nn/conv/kuramoto_conv.py", line 1083, in _check_method
+    raise ImportError(f"'{self.__class__.__name__}' requires the "
+ImportError: 'KuramotoConv' requires the 'torchdiffeq' package for method 'rk4' or 'adjoint=True'
+exit 1

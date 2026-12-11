@@ -1,0 +1,13 @@
+== 2026-12-10 16:28:53 host sh04-01n23 job 55458020 source github tree d45b4dde6 image python:3.12 (sandbox)
+16:28:53 stage exit 1
+16:28:53 blocks exit 0
+16:29:07 pull exit 0
+16:29:36 library_venv exit 0
+16:29:56 library_install exit 0
+16:30:05 library_snippets exit 0
+16:30:31 examples_venv exit 0
+16:32:03 examples_run exit 0
+16:32:14 examples_checkpoint exit 0
+16:32:18 examples_snippets exit 0
+16:32:18 clone_head exit 0
+== 2026-12-10 16:32:18 done

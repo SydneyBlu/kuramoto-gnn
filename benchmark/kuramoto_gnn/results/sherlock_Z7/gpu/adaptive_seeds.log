@@ -1,0 +1,22 @@
+seed 1: ================ 4 passed, 232 deselected, 90 warnings in 1.36s ================
+seed 2: ================ 4 passed, 232 deselected, 90 warnings in 1.31s ================
+seed 3: ================ 4 passed, 232 deselected, 90 warnings in 1.29s ================
+seed 4: ================ 4 passed, 232 deselected, 90 warnings in 1.26s ================
+seed 5: ================ 4 passed, 232 deselected, 90 warnings in 1.30s ================
+seed 6: ================ 4 passed, 232 deselected, 90 warnings in 1.31s ================
+seed 7: ================ 4 passed, 232 deselected, 90 warnings in 1.29s ================
+seed 8: ================ 4 passed, 232 deselected, 90 warnings in 1.28s ================
+seed 9: ================ 4 passed, 232 deselected, 90 warnings in 1.28s ================
+seed 10: ================ 4 passed, 232 deselected, 90 warnings in 1.27s ================
+seed 11: ================ 4 passed, 232 deselected, 90 warnings in 1.23s ================
+seed 12: ================ 4 passed, 232 deselected, 90 warnings in 1.28s ================
+seed 13: ================ 4 passed, 232 deselected, 90 warnings in 1.27s ================
+seed 14: ================ 4 passed, 232 deselected, 90 warnings in 1.37s ================
+seed 15: ================ 4 passed, 232 deselected, 90 warnings in 1.29s ================
+seed 16: ================ 4 passed, 232 deselected, 90 warnings in 1.30s ================
+seed 17: ================ 4 passed, 232 deselected, 90 warnings in 1.29s ================
+seed 18: ================ 4 passed, 232 deselected, 90 warnings in 1.30s ================
+seed 19: ================ 4 passed, 232 deselected, 90 warnings in 1.29s ================
+seed 20: ================ 4 passed, 232 deselected, 90 warnings in 1.33s ================
+== failures:
+none

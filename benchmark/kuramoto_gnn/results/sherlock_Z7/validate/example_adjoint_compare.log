@@ -1,0 +1,3 @@
+without --adjoint: ['Epoch: 001, Loss: 1.9452, Train: 0.3571, Val: 0.4560, Test: 0.4480\n']
+with --adjoint:    ['Epoch: 001, Loss: 1.9452, Train: 0.3571, Val: 0.4560, Test: 0.4480\n']
+epoch-1 loss |diff|: 0.0

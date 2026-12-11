@@ -1,0 +1,12 @@
+$L_SCRATCH_JOB/pyg/examples/contrib/kuramoto_gnn.py:72: UserWarning: 'torch_geometric.contrib' contains experimental code and is subject to change. Please use with caution.
+  from torch_geometric.contrib.nn.models import KuramotoGNN
+$HOME/kura-sh-venv/lib/python3.14/site-packages/torch_sparse/tensor.py:574: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /dev/shm/pytorch/pytorch-v2.10.0/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  return torch.sparse_csr_tensor(rowptr, col, value, self.sizes())
+Adjacency input: torch_sparse SparseTensor (SparseTensor)
+Epoch: 001, Loss: 1.9476, Train: 0.4500, Val: 0.4000, Test: 0.4180
+Epoch: 002, Loss: 1.9092, Train: 0.7071, Val: 0.4640, Test: 0.4800
+Epoch: 003, Loss: 1.8697, Train: 0.8429, Val: 0.5740, Test: 0.5720
+Epoch: 004, Loss: 1.8097, Train: 0.8357, Val: 0.5480, Test: 0.5720
+Epoch: 005, Loss: 1.7736, Train: 0.8929, Val: 0.6800, Test: 0.6700
+Restored model: Val: 0.6800, Test: 0.6700
+Median time per epoch: 0.2009s

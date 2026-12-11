@@ -1,0 +1,12 @@
+== library.sh:
+pip install "git+https://github.com/SydneyBlu/kuramoto-gnn.git@kuramoto-gnn"
+pip install scipy  # Only needed to read the Planetoid files below.
+
+== examples.sh:
+git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
+cd kuramoto-gnn
+pip install -e .
+pip install scipy  # Needed to read the Planetoid files of Cora.
+python examples/contrib/kuramoto_gnn.py --dataset Cora --seed 0
+python examples/contrib/kuramoto_oscillators.py
+

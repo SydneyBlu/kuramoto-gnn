@@ -1,0 +1,259 @@
+WARNING: Not virtualizing pid namespace by configuration
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0 -- /w/ci3/bin/python
+rootdir: /w/pyg
+configfile: pyproject.toml
+plugins: cov-7.1.0
+[1mcollecting ... [0mcollected 228 items
+
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_batch[shape0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_batch[shape1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype0-10000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype1-20000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype2-40000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype3-60000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype4-10000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype5-20000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype6-40000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype7-60000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype8-1e+38] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype9-10000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype10-1e+20] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype11-1e+38] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype12-10000.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype13-1e+20] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype14-1e+38] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_large_score_gap[dtype15-1e+300] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype0-0.01-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype0-0.01-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype1-0.02-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype1-0.02-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype2-1e-05-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype2-1e-05-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype3-1e-12-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_squareplus_dtype_and_grad[dtype3-1e-12-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-softmax-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[target-squareplus-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-softmax-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-False-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-False-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-True-euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_dense_reference[source-squareplus-True-rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_weight [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_weight_dtype [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_weight_dtype_duplicates [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_omega_dtype[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_omega_dtype[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_invalid_edge_index [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_integer_edge_index[dtype0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_integer_edge_index[dtype1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_integer_edge_index[dtype2] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_integer_edge_index[dtype3] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_explain_not_implemented [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_uncoupled [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_keyword_only_arguments [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_no_edges[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_no_edges[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_mean_field_zero_magnitude [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_frequency_synchronization [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradients [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_last_step[euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_last_step[rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_squareplus_batch[target] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_squareplus_batch[source] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_invalid_arguments [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_size_mismatch[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_size_mismatch[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sum_aggregation [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_repr [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_repr_adjoint [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_target_to_source[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_target_to_source[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_return_attention_weights[softmax] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_return_attention_weights[squareplus] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_return_attention_weights_edge_cases [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_return_attention_weights_reuses_sparse [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_fixed_step[euler] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_fixed_step[rk4] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_adaptive[False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_torchdiffeq_adaptive[True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_sparse [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_empty_graph [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes[euler-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes[euler-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes[rk4-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes[rk4-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes_torchdiffeq[dopri5-False-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes_torchdiffeq[dopri5-False-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes_torchdiffeq[dopri5-True-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes_torchdiffeq[dopri5-True-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes_torchdiffeq[rk4-True-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_nodes_torchdiffeq[rk4-True-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[target-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[target-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[source-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_directed_graph[source-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-True-softmax-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-True-softmax-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-True-squareplus-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-True-squareplus-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-False-softmax-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[False-False-softmax-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-True-softmax-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-True-softmax-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-True-squareplus-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-True-squareplus-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-False-softmax-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_gradients[True-False-softmax-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-softmax-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-softmax-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-squareplus-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-True-squareplus-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-False-softmax-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[False-False-softmax-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-softmax-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-softmax-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-squareplus-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-True-squareplus-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-False-softmax-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_sparse_tensor_gradients[True-False-softmax-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_compile_kuramoto_conv [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_rejects_broadcast_frequencies[False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_rejects_broadcast_frequencies[True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_rejects_broadcast_weights [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_and_negative_coupling[0.0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_zero_and_negative_coupling[-1.5] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[True-False-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[True-False-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[True-True-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[True-True-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[False-False-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[False-False-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[False-True-True] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_duplicate_edges[False-True-False] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_solver_kwargs [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_solver_kwargs_torchdiffeq [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_unknown_method [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_missing_torchdiffeq [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_forward_settings[euler-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_forward_settings[euler-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_forward_settings[rk4-False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_forward_settings[rk4-True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_explicit_inputs[False] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_adjoint_explicit_inputs[True] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[euler-False-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[euler-False-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[euler-True-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[euler-True-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[rk4-False-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[rk4-False-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[rk4-True-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck[rk4-True-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck_attention[softmax-target] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck_attention[softmax-source] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck_attention[squareplus-target] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_gradcheck_attention[squareplus-source] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_uncoupled_jacobian[euler] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_uncoupled_jacobian[rk4] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_convergence_order[euler-1-step_sizes0] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_convergence_order[rk4-4-step_sizes1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-target-False-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-target-False-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-target-True-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-target-True-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-source-False-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-source-False-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-source-True-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[softmax-source-True-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-target-False-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-target-False-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-target-True-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-target-True-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-source-False-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-source-False-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-source-True-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_permutation_equivariance[squareplus-source-True-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_batch_gradients[softmax-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_batch_gradients[softmax-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_batch_gradients[squareplus-None] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_batch_gradients[squareplus-layout1] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device[True-None-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device[True-layout1-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device[False-None-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device[False-layout1-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device_adaptive[False-cpu] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device_adaptive[True-cpu] [33mSKIPPED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-softmax-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-softmax-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-squareplus-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[True-squareplus-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[False-softmax-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_reduced_precision[False-softmax-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_autocast[True-softmax-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_autocast[True-squareplus-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_autocast[False-softmax-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[target-softmax-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[target-softmax-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[target-squareplus-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[target-squareplus-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[source-softmax-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[source-softmax-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[source-squareplus-dtype0-0.05-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow[source-squareplus-dtype1-0.005-cpu] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_attention_overflow_direct_float16 [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_order_invariance[False-softmax-target] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_order_invariance[True-softmax-target] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_order_invariance[True-softmax-source] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_order_invariance[True-squareplus-target] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_edge_order_invariance[True-squareplus-source] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_pyg_batch[softmax] [32mPASSED[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_pyg_batch[squareplus] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn[False] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn[True] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_repr [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_reset_parameters [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_clamp [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_omega [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_invalid_arguments [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_edge_weight [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_lazy [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_squareplus_batch[target] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_squareplus_batch[source] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_checkpoint [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_act_none [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_pyg_batch[softmax] [32mPASSED[0m
+test/contrib/nn/models/test_kuramoto_gnn.py::test_kuramoto_gnn_pyg_batch[squareplus] [32mPASSED[0m
+
+[33m=============================== warnings summary ===============================[0m
+test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv
+  /w/pyg/torch_geometric/utils/sparse.py:345: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+    adj = torch.sparse_csc_tensor(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[36m[1m=========================== short test summary info ============================[0m
+[33mSKIPPED[0m [1] test/contrib/nn/conv/test_kuramoto_conv.py:837: Package torchdiffeq not found
+[33mSKIPPED[0m [2] test/contrib/nn/conv/test_kuramoto_conv.py:1053: Package torchdiffeq not found
+[33mSKIPPED[0m [2] test/contrib/nn/conv/test_kuramoto_conv.py:1070: Package torchdiffeq not found
+[33mSKIPPED[0m [1] test/contrib/nn/conv/test_kuramoto_conv.py:1105: Package torchdiffeq not found
+[33mSKIPPED[0m [1] test/contrib/nn/conv/test_kuramoto_conv.py:1119: Package torchdiffeq not found
+[33mSKIPPED[0m [6] test/contrib/nn/conv/test_kuramoto_conv.py:1220: Package torchdiffeq not found
+[33mSKIPPED[0m [6] test/contrib/nn/conv/test_kuramoto_conv.py:1308: Package torchdiffeq not found
+[33mSKIPPED[0m [12] test/contrib/nn/conv/test_kuramoto_conv.py:1338: Package torch_sparse not found
+[33mSKIPPED[0m [1] test/contrib/nn/conv/test_kuramoto_conv.py:1545: Package torchdiffeq not found
+[33mSKIPPED[0m [1] test/contrib/nn/conv/test_kuramoto_conv.py:1566: Package torchdiffeq not found
+[33mSKIPPED[0m [4] test/contrib/nn/conv/test_kuramoto_conv.py:1613: Package torchdiffeq not found
+[33mSKIPPED[0m [2] test/contrib/nn/conv/test_kuramoto_conv.py:1631: Package torchdiffeq not found
+[33mSKIPPED[0m [2] test/contrib/nn/conv/test_kuramoto_conv.py:1873: Package torchdiffeq not found
+[33m================= [32m187 passed[0m, [33m[1m41 skipped[0m, [33m[1m1 warning[0m[33m in 22.48s[0m[33m ==================[0m
+== skips by reason:

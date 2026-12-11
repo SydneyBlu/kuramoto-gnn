@@ -1,0 +1,23 @@
+WARNING: Not virtualizing pid namespace by configuration
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.x
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.tx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.allx
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.y
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.ty
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.ally
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.graph
+Downloading https://github.com/kimiyoung/planetoid/raw/master/data/ind.cora.test.index
+Processing...
+Done!
+3 python blocks
+[0] running: import torch
+torch.Size([4, 8])
+      out: (4, 8)
+[0] OK
+[1] running: from torch_geometric.contrib.nn.models import KuramotoGNN
+      out: (4, 8)
+      logits: (2708, 7)
+[1] OK
+[2] skipped (no checkpoint given): checkpoint = torch.load('model.pt', map_location='cpu')
+torch_geometric 2.9.0 from /w/va/lib/python3.12/site-packages/torch_geometric/__init__.py
+PR BODY SNIPPETS PASSED

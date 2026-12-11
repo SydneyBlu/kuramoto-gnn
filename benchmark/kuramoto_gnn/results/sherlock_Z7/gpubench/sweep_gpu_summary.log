@@ -1,0 +1,24 @@
+seed 1: =============== 239 passed, 12 skipped, 6707 warnings in 53.23s ================
+seed 2: =============== 239 passed, 12 skipped, 6707 warnings in 17.21s ================
+seed 3: =============== 239 passed, 12 skipped, 6707 warnings in 17.70s ================
+seed 4: ========== 1 failed, 238 passed, 12 skipped, 6707 warnings in 17.27s ===========
+seed 5: =============== 239 passed, 12 skipped, 6707 warnings in 17.23s ================
+seed 6: =============== 239 passed, 12 skipped, 6707 warnings in 17.76s ================
+seed 7: =============== 239 passed, 12 skipped, 6707 warnings in 17.02s ================
+seed 8: =============== 239 passed, 12 skipped, 6707 warnings in 17.30s ================
+seed 9: =============== 239 passed, 12 skipped, 6707 warnings in 17.54s ================
+seed 10: =============== 239 passed, 12 skipped, 6707 warnings in 16.92s ================
+seed 11: =============== 239 passed, 12 skipped, 6707 warnings in 17.04s ================
+seed 12: =============== 239 passed, 12 skipped, 6707 warnings in 17.48s ================
+seed 13: =============== 239 passed, 12 skipped, 6707 warnings in 17.01s ================
+seed 14: =============== 239 passed, 12 skipped, 6707 warnings in 17.19s ================
+seed 15: =============== 239 passed, 12 skipped, 6707 warnings in 17.52s ================
+seed 16: =============== 239 passed, 12 skipped, 6707 warnings in 17.05s ================
+seed 17: =============== 239 passed, 12 skipped, 6707 warnings in 17.10s ================
+seed 18: =============== 239 passed, 12 skipped, 6707 warnings in 17.56s ================
+seed 19: =============== 239 passed, 12 skipped, 6707 warnings in 17.29s ================
+seed 20: =============== 239 passed, 12 skipped, 6707 warnings in 17.21s ================
+== failures and errors:
+FAILED test/contrib/nn/conv/test_kuramoto_conv.py::test_kuramoto_conv_device_adaptive[True-cuda:0]
+grep: input file ‘$SCRATCH/kura-sh/out/Z7/gpubench/sweep_gpu_summary.log’ is also the output
+none

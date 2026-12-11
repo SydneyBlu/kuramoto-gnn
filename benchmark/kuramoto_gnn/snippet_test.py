@@ -7,10 +7,14 @@ Usage (from the root of the PR tree, with Planetoid data in data/Planetoid):
 * Python blocks that start with an import are executed as written, in order.
   A block that uses names it does not define itself continues the last block
   executed before it (as in one notebook session) and runs in a copy of that
-  block's namespace; a block that only needs a loaded ``data`` and comes
+  block's namespace. A block that does not start with an import also
+  continues the last executed block if it defines no function or class and
+  reads only names of that block's namespace (a tutorial split into several
+  blocks). A block that only needs a loaded ``data`` and comes
   before any other block (the API teaser) runs with Cora loaded as in the
   usage block. The shapes that the comments state are compared with the
-  actual ones. The usage block (KuramotoGNN on Cora) and the simulator block
+  actual ones. The usage block (KuramotoGNN on Cora, possibly split into
+  consecutive blocks that continue each other) and the simulator block
   (KarateClub) are recognized by their content; the usage block must occur
   once, the simulator block at most once.
 * Literal excerpts consist of segments headed by a comment
@@ -91,23 +95,35 @@ EXPECTED_USAGE = {'data.x': (2708, 1433), 'data.edge_index': (2, 10556),
                   'logits': (2708, 7)}
 EXPECTED_TEASER = {'logits': (2708, 7)}
 EXPECTED_STEP = {'coarse_logits': (2708, 7), 'fine_logits': (2708, 7)}
+EXPECTED_LAYER = {'out': (4, 8)}
+EXPECTED_PHASES = {'phases': (4, 8)}
 EXPECTED_SIM = {'edge_index': (2, 156), 'x0': (34, 1), 'omega': (34, 1),
                 'weight': (156,), 'x_T': (34, 1), 'weight.grad': (156,),
                 'omega.grad': (34, 1)}
 found = {'usage': 0, 'simulator': 0}
 
 
-def expected_for(code):
+def expected_for(code, chain, ns):
+    # `chain` holds the code of all blocks that this block continues, and
+    # itself, such that a usage block split into several blocks is
+    # recognized (once) when its last part has run:
     if 'KarateClub' in code:
         found['simulator'] += 1
         return EXPECTED_SIM
-    if 'KuramotoGNN(' in code and 'logits' in code and 'train_mask' in code:
+    if not ns.get('__usage__') and all(
+            t in chain for t in ('KuramotoGNN(', 'logits', 'train_mask')):
         found['usage'] += 1
+        ns['__usage__'] = True
         return EXPECTED_USAGE
-    if 'KuramotoGNN(' in code and 'logits' in code:
+    if 'KuramotoGNN(' in code and 'logits' in code and \
+            'train_mask' not in code:
         return EXPECTED_TEASER
     if 'fine_logits' in code:
         return EXPECTED_STEP
+    if 'KuramotoConv(' in code and 'out = conv(' in code:
+        return EXPECTED_LAYER
+    if 'KuramotoConv(' in code and 'phases = conv(' in code:
+        return EXPECTED_PHASES
     return {}
 
 
@@ -178,14 +194,24 @@ for i, code in enumerate(blocks):
             print(f'      pinned commit {pin[:9]}: '
                   f'{"OK" if ok else f"is not the commit under test {commit[:9]}"}')
         continue
-    if first.startswith(('import ', 'from ')):
+    is_import = first.startswith(('import ', 'from '))
+    continues = False
+    if not is_import and last_ns is not None and not any(
+            isinstance(node, (ast.FunctionDef, ast.ClassDef))
+            for node in tree.body):
+        free = free_names(tree)
+        continues = bool(free) and 'self' not in free and \
+            free <= set(last_ns)
+    if is_import or continues:
         free = free_names(tree)
         if not free:
-            ns, how = {}, 'standalone'
+            ns, how, chain = {}, 'standalone', code
         elif last_ns is not None and free <= set(last_ns):
             ns, how = dict(last_ns), f'continues block {last_ns["__block__"]}'
+            chain = last_ns['__chain__'] + '\n' + code
         elif last_ns is None and free == {'data'}:
             ns, how = cora_namespace(), 'with Cora loaded as `data`'
+            chain = code
         else:
             fails += 1
             print(f'[{i}] FAILED: undefined names {sorted(free)}')
@@ -198,9 +224,10 @@ for i, code in enumerate(blocks):
             traceback.print_exc()
             continue
         ns['__block__'] = i
+        ns['__chain__'] = chain
         last_ns = ns
         print(f'[{i}] executed OK ({how})')
-        for expr, shape in expected_for(code).items():
+        for expr, shape in expected_for(code, chain, ns).items():
             try:
                 got = tuple(eval(expr, ns).shape)
             except Exception as e:  # e.g. omega.grad is None

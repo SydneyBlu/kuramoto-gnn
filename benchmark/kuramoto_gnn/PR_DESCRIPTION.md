@@ -1,6 +1,6 @@
 # PR description
 
-Opened as [pyg-team/pytorch_geometric#10957](https://github.com/pyg-team/pytorch_geometric/pull/10957), titled "Add `KuramotoConv` and `KuramotoGNN` to `torch_geometric.contrib`". Everything below the line is the PR body for the final commit `529962bbc`, as posted on the PR on 2026-12-10. Do not link the blog before it is published.
+Opened as [pyg-team/pytorch_geometric#10957](https://github.com/pyg-team/pytorch_geometric/pull/10957), titled "Add `KuramotoConv` and `KuramotoGNN` to `torch_geometric.contrib`". Everything below the line is the PR body for the final commit `d45b4dde6`, as posted on the PR on 2026-12-10. Do not link the blog before it is published.
 Submission manifest: see [`SUBMISSION.md`](SUBMISSION.md) for the submitted revisions, validation checks, and experiment applicability.
 
 ---
@@ -28,13 +28,14 @@ The paper's equation and the authors' released code differ in several respects. 
 
 ## Usage
 
-Until this PR is merged, install its branch into an environment with PyTorch (this replaces an installed `torch_geometric`); add `pip install torchdiffeq` for adaptive solvers and `adjoint=True`:
+Until this PR is merged, install its branch into an environment that already has PyTorch (this replaces an installed `torch_geometric`). To use the layers in your own code:
 
 ```bash
 pip install "git+https://github.com/SydneyBlu/kuramoto-gnn.git@kuramoto-gnn"
+pip install scipy  # Only needed to read the Planetoid files below.
 ```
 
-The layer can be used without downloading a dataset or installing `torchdiffeq`:
+`torchdiffeq` is optional: `pip install torchdiffeq` adds adaptive solvers and `adjoint=True`. The layer can be used without downloading a dataset or installing `torchdiffeq`:
 
 ```python
 import torch
@@ -75,14 +76,18 @@ logits = model(data.x, data.edge_index)  # [num_nodes, num_classes]
 
 `mean_field`, `normalization="squareplus"`, `normalize_over="source"`, `detach_omega` and `clamp` only reproduce the released code; `adjoint` and `solver_kwargs` are further numerical controls.
 
-The examples train the classifier on Cora (restoring the weights with the best validation accuracy before the final evaluation) and run the oscillator simulation:
+To run the examples, clone the branch instead of installing it with `pip install git+...`. [`kuramoto_gnn.py`](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn/examples/contrib/kuramoto_gnn.py) trains the classifier on Cora (restoring the weights with the best validation accuracy before the final evaluation), and [`kuramoto_oscillators.py`](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn/examples/contrib/kuramoto_oscillators.py) runs the oscillator simulation:
 
 ```bash
+git clone -b kuramoto-gnn https://github.com/SydneyBlu/kuramoto-gnn.git
+cd kuramoto-gnn
+pip install -e .
+pip install scipy  # Needed to read the Planetoid files of Cora.
 python examples/contrib/kuramoto_gnn.py --dataset Cora --seed 0
 python examples/contrib/kuramoto_oscillators.py
 ```
 
-On `529962bbc`, they end with (the classifier on a CPU; on an NVIDIA A30 GPU it ends with `Val: 0.8140, Test: 0.8160`):
+On `d45b4dde6`, they end with (the classifier on a CPU; on an NVIDIA A30 GPU it ends with `Val: 0.8140, Test: 0.8160`):
 
 ```text
 Restored model: Val: 0.8180, Test: 0.8150
@@ -93,7 +98,7 @@ Strong coupling (K=1.00) order parameter r: 0.9364
 Inverse problem (120 steps in 0.82s): true=1.5000, recovered=1.5038, loss=4.51e-06
 ```
 
-The classifier's docstring covers its other options: `--dataset CiteSeer` or `PubMed`, `--method dopri5` and `--adjoint` (both need `torchdiffeq`), `--sparse` or `--sparse-backend torch_sparse`, and `--checkpoint model.pt`, which saves the weights with the constructor arguments. To reload such a checkpoint for evaluation:
+The classifier's docstring covers its other options: `--device cpu` (by default, a GPU is used if available), `--dataset CiteSeer` or `PubMed`, `--method dopri5` and `--adjoint` (both need `torchdiffeq`), `--sparse` or `--sparse-backend torch_sparse`, and `--checkpoint model.pt`, which saves the weights with the constructor arguments. To reload such a checkpoint for evaluation:
 
 ```python
 checkpoint = torch.load('model.pt', map_location='cpu')
@@ -137,6 +142,31 @@ With shared weights, the released-code settings reproduce the released code's lo
 
 ## Results
 
+On the layer and model code of the current head (run on `529962bbc`; `d45b4dde6` changes only documentation, the example's `--device` option and a test tolerance), with the example's protocol for every model (public Planetoid split, 200 epochs of Adam, the weights of the best validation epoch; GAT with the learning rate and dropout of PyG's `examples/gat.py`; 5 seeds, mean ± SD; nothing tuned for this table; [script](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/final_benchmark.py), [logs](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_Z7/README.md)):
+
+| Model | Cora acc. (%) | PubMed acc. (%) | Training step, Cora / PubMed (ms) | Peak GPU memory, Cora / PubMed (MiB) |
+|---|---|---|---|---|
+| MLP (KuramotoGNN's encoder and decoder) | 59.2 ± 1.3 | 72.6 ± 0.9 | 1.5 / 2.6 | 52 / 111 |
+| GCN, 2 layers | 82.6 ± 0.3 | 79.4 ± 0.4 | 2.6 / 5.9 | 57 / 160 |
+| GAT, 2 layers, 8 heads | 82.4 ± 1.2 | 77.5 ± 0.6 | 3.9 / 11.4 | 65 / 225 |
+| KuramotoGNN (`K = 1`, `T = 8`, RK4 step 1) | 81.9 ± 0.5 | 79.2 ± 0.2 | 27.5 / 228.6 | 286 / 1,974 |
+| KuramotoGNN, uncoupled (`K = 0`) | 56.7 ± 0.9 | 72.0 ± 0.8 | 27.5 / 228.6 | 286 / 1,974 |
+
+Times are medians on one slice of an NVIDIA A30 (MIG 1g.6gb), from the same runs. KuramotoGNN is competitive with the two-layer GCN (0.7 points lower on Cora, 0.2 on PubMed) and ahead of GAT on PubMed, but not better. Coupling adds 25.2 (Cora) and 7.2 (PubMed) points over the uncoupled model, which stays slightly below the MLP (by 2.5 and 0.6 points). Cost is the main trade-off: at `T = 8`, RK4 evaluates the coupling 32 times per forward pass, so a training step takes about 11× (Cora) and 39× (PubMed) as long as a GCN step, with 5–12× its peak memory. In our earlier experiments (below), the trained Cora dynamics we inspected did not frequency-lock within `T = 16`, and zero-frequency ablations remove both frequency diversity and the persistent input drive, so these results do not isolate the paper's proposed mechanism.
+
+<details>
+<summary>Earlier experiments: integration time vs. depth, a heterophilous graph, and the paper's mechanism</summary>
+
+Cora test accuracy (%) as the integration time `T` of KuramotoGNN or the number of GCN layers `L` grows (3 seeds, GPU, an earlier revision with the same numerics; [details](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md#over-smoothing-vs-integration-time), including Dirichlet energy and MAD):
+
+| `T` or `L` | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|
+| KuramotoGNN | 80.5 | 81.7 | 81.6 | 81.5 | 81.0 | 80.9 |
+| KuramotoGNN, zero frequencies | 81.1 | 81.4 | 79.5 | 79.3 | 78.1 | 74.1 |
+| GCN | 82.6 | 77.2 | 45.0 | 24.0 | 23.1 | 24.4 |
+
+KuramotoGNN stays within a point of its best accuracy up to `T = 64`, while deep GCNs collapse; with zero natural frequencies, accuracy falls by 7 points from `T = 4` to `T = 64`. Integration time is not depth in cost: an epoch at `T = 64` took 0.49 s, against 0.08 s for a 64-layer GCN.
+
 Historical results on the public splits (10 runs, mean ± SD, `T = 8`; [summary](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_S/report/summary.md), a separate study revision, not a current-head benchmark; GCN-2 is a two-layer GCN):
 
 | Dataset | KuramotoGNN, K = 1 | GCN-2 | Uncoupled, K = 0 | MLP |
@@ -144,11 +174,13 @@ Historical results on the public splits (10 runs, mean ± SD, `T = 8`; [summary]
 | Cora | 82.02 ± 0.43 | 80.24 ± 1.01 | 57.72 ± 1.01 | 59.70 ± 0.72 |
 | Actor | 33.53 ± 1.05 | 30.57 ± 0.76 | 35.92 ± 1.35 | 36.16 ± 1.04 |
 
-Coupling helps on Cora, where neighbors share labels, and hurts on Actor, where GCN-2 also trails the MLP. The accuracy has a cost: in the same study, a KuramotoGNN training step (RK4, step 1) took about 4.2 times as long as a GCN-2 step on Cora (23.3 vs. 5.6 ms on an RTX 2080 Ti) and 6.4 times as long on Actor. Historical experiments show useful long-horizon classification on Cora and PubMed, but not a general advantage over competitive GNNs. The trained Cora dynamics we inspected do not frequency-lock within T = 16, and zero-frequency ablations remove both frequency diversity and the persistent input drive, so they do not isolate the proposed mechanism.
+Coupling helps on Cora, where neighbors share labels, and hurts on Actor, where GCN-2 also trails the MLP. The accuracy has a cost: in the same study, a KuramotoGNN training step (RK4, step 1) took about 4.2 times as long as a GCN-2 step on Cora (23.3 vs. 5.6 ms on an RTX 2080 Ti) and 6.4 times as long on Actor. Historical experiments show useful long-horizon classification on Cora and PubMed, but not a general advantage over competitive GNNs.
+
+</details>
 
 ## Validation
 
-Current head `529962bbc` (`529962bbc66a159303c4b3c4f26544c0939d4036`), on Stanford's Sherlock cluster with Python 3.14.2, PyTorch 2.10.0 and torchdiffeq 0.2.5 unless noted ([logs](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_Z6/README.md)):
+Current head `d45b4dde6` (`d45b4dde6d911cabb9484e0a71cd321d09047ef9`), on Stanford's Sherlock cluster with Python 3.14.2, PyTorch 2.10.0 and torchdiffeq 0.2.5 unless noted ([logs](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_Z7/README.md)):
 
 | Check | Result |
 |---|---|
@@ -159,12 +191,17 @@ Current head `529962bbc` (`529962bbc66a159303c4b3c4f26544c0939d4036`), on Stanfo
 | Strict mypy (with and without `torch_sparse`); PyG's mypy config | pass; same 9 errors as the base, none in PR files |
 | Sphinx; pre-commit | no new warnings; all hooks pass |
 | Both examples; PR-body snippets; checkpoint reload (incl. a GPU checkpoint on CPU) | pass |
-| CI workflow's steps in the environment of PyG's setup action: Python 3.10, PyTorch 2.12.0 (CPU), `torch_sparse` 0.6.18, `torchdiffeq` 0.2.5 | 228 passed, none skipped; examples run |
+| CI workflow's steps in the environment of PyG's setup action: Python 3.10, PyTorch 2.12.0 (CPU), `torch_sparse` 0.6.18, `torchdiffeq` 0.2.5 | 228 passed, none skipped; both examples run |
+| PyG's regular test environment (setup action, no `torchdiffeq`) | 193 passed, 35 skipped (all need `torchdiffeq`); both examples run, and `--adjoint` stops with an `ImportError` naming `torchdiffeq` |
+| PyTorch and `.[test]` only (no `torchdiffeq`, `torch_sparse`, `pyg-lib` or SciPy) | 187 passed, 41 skipped (the 35 `torchdiffeq` cases and 6 `SparseTensor` cases); the oscillator example runs, the classifier after `pip install scipy` |
+| The install and example commands above, verbatim from GitHub, in fresh Python 3.12 environments with only PyTorch 2.15.0 (CPU) from pip | pass: both blocks, the Python blocks above and the checkpoint reload; the clone was at `d45b4dde6` |
+| Seed sweep: the tests 20 times with different random inputs, on CPU (with `torch_sparse`) and on the GPU | CPU: all 20 pass; GPU (on `529962bbc`): 19 of 20, one CPU-vs-GPU adjoint gradient in single precision slightly exceeded its absolute tolerance; with the relative tolerance of `d45b4dde6`, that test passes on all 20 seeds |
+| Code examples in the docstrings | pass (the three class-docstring examples, and the example's reload and step-size checks on a trained checkpoint) |
 
 <details>
 <summary>What the tests cover, and earlier regression evidence</summary>
 
-76 parametrized test functions cover dense references, sparse layouts, gradients (states, frequencies, weights, attention, direct vs. adjoint), analytic uncoupled Jacobians, Euler/RK4 convergence order, permutation and edge-order invariance, batching, duplicates, invalid inputs, reduced precision, autocast, and compiled backward. The examples were also run with both sparse backends, `--adjoint` and `--checkpoint`. The install command above, run verbatim in a fresh environment just before this commit was pushed, installed the branch's previous head `892293071` (which differs only in documentation), and the snippets ran with it.
+76 parametrized test functions cover dense references, sparse layouts, gradients (states, frequencies, weights, attention, direct vs. adjoint), analytic uncoupled Jacobians, Euler/RK4 convergence order, permutation and edge-order invariance, batching, duplicates, invalid inputs, reduced precision, autocast, and compiled forward and backward passes (for one configuration). The examples were also run with both sparse backends, `--adjoint`, `--checkpoint` and `--device cpu` on a GPU machine. Every test draws its random inputs from PyTorch's default generator, whose seed is the same in every process; the seed sweep reseeds before each test instead. The clean installs start from a bare `python:3.12` container with nothing but pip's PyTorch wheel; earlier install checks used a virtual environment that could see the cluster's SciPy.
 
 A broader PyG suite ran on the earlier `25e47d72c` and on the base `ea2c5f62d`: both jobs reached their 135-minute limit at the same test, and of the 5,132 tests completed on both trees, none regressed and 3 failed on both for environmental reasons (partial coverage of an earlier revision, not a full-suite pass). All records are in [EXPERIMENTS.md](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/EXPERIMENTS.md).
 
@@ -179,7 +216,7 @@ A broader PyG suite ran on the earlier `25e47d72c` and on the base `ea2c5f62d`: 
 
 ## CI note
 
-`.github/workflows/testing_kuramoto.yml` runs the `torchdiffeq` and `torch_sparse` tests (`FULL_TEST=1`, rejecting missing-`torchdiffeq` skips) and smoke-runs both examples. Upstream GitHub Actions still awaits maintainer approval, so we ran the workflow's steps ourselves in the environment of PyG's setup action (Python 3.10, PyTorch 2.12.0 CPU, `pyg-lib`, `torch_sparse` and `torchdiffeq`, in a `python:3.10` container): all 228 tests passed and the examples ran ([log](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_Z6/README.md)). We are happy to fold it into an existing optional-dependency workflow if maintainers prefer.
+`.github/workflows/testing_kuramoto.yml` runs the `torchdiffeq` and `torch_sparse` tests (`FULL_TEST=1`, rejecting missing-`torchdiffeq` skips) and smoke-runs both examples. PyG's regular `Testing` workflow does not install `torchdiffeq`, so it covers the dependency-free path. All six workflows on this PR are awaiting maintainer approval, so we ran both ourselves in the environment of PyG's setup action (Python 3.10, PyTorch 2.12.0 CPU, `pyg-lib` and `torch_sparse`, in a `python:3.10` container): with `torchdiffeq` (the new workflow), all 228 tests passed and none were skipped; without it (the regular `Testing` environment), 193 passed and the 35 `torchdiffeq` cases were skipped ([log](https://github.com/SydneyBlu/kuramoto-gnn/blob/kuramoto-gnn-comparison/benchmark/kuramoto_gnn/results/sherlock_Z7/README.md)). We are happy to fold it into an existing optional-dependency workflow if maintainers prefer.
 
 ## Additional information
 
