@@ -1,8 +1,8 @@
 """Render the blog's display equations as PNGs for Medium, which has no math.
 
 Each equation is typeset with LaTeX (latex and dvipng, with amsmath) and
-placed on a white canvas as wide as the table images, so that Medium scales
-all of them alike. The equation is typeset on one line with its number, which
+placed on a white canvas of the same width, so that Medium scales all of
+them alike. The equation is typeset on one line with its number, which
 is then moved to the right edge, so the number stays on the equation's
 baseline. to_medium.py checks that the plain-text form recorded here (the alt
 text) still matches blog/index.html, so re-render after editing an equation.
@@ -27,12 +27,9 @@ EQUATIONS = {
         'aᵢⱼ = (1/H) Σₕ softmax over j ∈ N(i) ∪ {i} of (qᵢʰ · kⱼʰ / √d).'),
     4: (r'\sin(x_j - x_i) = \sin x_j \cos x_i - \cos x_j \sin x_i.',
         'sin(xⱼ − xᵢ) = sin xⱼ cos xᵢ − cos xⱼ sin xᵢ.'),
-    5: (r'\frac{dx_i(t)}{dt} = x_i(0) + \sum_j a_{ij}\,'
-        r'\bigl(x_j(t) - x_i(t)\bigr).',
-        'dxᵢ(t)/dt = xᵢ(0) + Σⱼ aᵢⱼ (xⱼ(t) − xᵢ(t)).'),
 }
 
-WIDTH = 1296   # pixels, as table1.png and table2.png
+WIDTH = 1296   # pixels
 DPI = 252      # 12 pt type then shows at about 22 px in Medium's 680 px column
 PAD = 24       # pixels above and below the equation
 MARGIN = 40    # pixels between the number and the right edge
