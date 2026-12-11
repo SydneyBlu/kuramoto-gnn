@@ -21,11 +21,14 @@ From the repository root:
     python3 blog/medium/to_medium.py blog/index.html blog/medium/index.html \
         https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog/
 
-The converter uses the two pre-rendered table PNGs with text alternatives,
-converts sub/superscripts to Unicode and equations to block quotes, and
-retains the section overview as plain text. Figure and table URLs point to
+The converter uses the two pre-rendered table PNGs and the five equation
+PNGs, each with a text alternative, converts sub/superscripts to Unicode,
+and retains the section overview as plain text. Figure and table URLs point to
 the public `blog-rewrite` branch. If table contents change, regenerate the
-table PNGs using `render_tables.py` before exporting.
+table PNGs using `render_tables.py` before exporting. If an equation changes,
+update it in `render_equations.py` and run
+`python blog/medium/render_equations.py` (LaTeX with amsmath, dvipng and
+Pillow); the converter stops if the recorded text no longer matches the post.
 
 Open `blog/medium/index.html`, copy the article, and paste into a private
 Medium story. Check figures, table images, equations, code blocks, and GIF
