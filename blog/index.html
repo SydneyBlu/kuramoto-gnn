@@ -102,6 +102,7 @@ print(out.shape)  # torch.Size([4, 8])</code></pre>
     x = self.act(x)  # ReLU by default
     x = F.dropout(x, p=self.dropout, training=self.training)
     return self.decoder(x)</code></pre>
+<p>All of the oscillator dynamics happen inside one line, <code>self.conv(x, edge_index)</code>. Everything before it is an ordinary linear encoder, which turns node features into initial phases X(0); by default those same values also serve as each node’s natural frequencies Ω. Everything after it is an ordinary decoder, which reads the final phases X(T) and outputs class scores. So the encoder decides where each oscillator starts and how fast it spins on its own, the Kuramoto layer lets coupled neighbors pull each other’s phases together for time T, and the decoder classifies nodes from where they end up.</p>
 <h3>1. Calculating the message between nodes</h3>
 <p>We subclass PyG’s <code>MessagePassing</code> <a href="#ref13">[13]</a>. The two rows of <code>edge_index</code> store source and destination nodes. With PyG’s default source-to-target flow, <code>propagate()</code> gathers their features (xⱼ and xᵢ), calls <code>message()</code>, and sums messages at each destination. The <code>_i</code> and <code>_j</code> suffixes tell PyG which node’s features to gather.</p>
 <p class="codelabel">KuramotoConv.message · simplified pairwise interaction</p><pre><code>def message(self, x_i, x_j, h_j, edge_weight):
