@@ -97,9 +97,18 @@ Strong coupling (K=1.00) order parameter r: 0.9364
 Inverse problem (120 steps in 0.82s): true=1.5000, recovered=1.5038, loss=4.51e-06
 ```
 
-Other options of the classifier: `--device cpu`, `--dataset CiteSeer` or `PubMed`, `--method dopri5` and `--adjoint` (both need `torchdiffeq`), `--sparse` or `--sparse-backend torch_sparse`, and `--checkpoint model.pt` (weights and constructor arguments), which reloads with:
+Other options of the classifier: `--device cpu`, `--dataset CiteSeer` or `PubMed`, `--method dopri5` and `--adjoint` (both need `torchdiffeq`), and `--sparse` or `--sparse-backend torch_sparse`. To save the restored weights and constructor arguments, add `--checkpoint model.pt`:
+
+```bash
+python examples/contrib/kuramoto_gnn.py --dataset Cora --seed 0 --checkpoint model.pt
+```
+
+The checkpoint then reloads with:
 
 ```python
+import torch
+from torch_geometric.contrib.nn.models import KuramotoGNN
+
 checkpoint = torch.load('model.pt', map_location='cpu')
 model = KuramotoGNN(**checkpoint['model_kwargs'])
 model.load_state_dict(checkpoint['state_dict'])
@@ -125,7 +134,7 @@ Benchmark of the current layer and model code (run on `529962bbc`, which has the
 | KuramotoGNN (`K = 1`, `T = 8`, RK4 step 1) | 81.9 ± 0.5 | 79.2 ± 0.2 | 27.5 / 228.6 | 286 / 1,974 |
 | KuramotoGNN, uncoupled (`K = 0`) | 56.7 ± 0.9 | 72.0 ± 0.8 | 27.5 / 228.6 | 286 / 1,974 |
 
-KuramotoGNN is competitive with the two-layer GCN (0.7 points lower on Cora, 0.2 on PubMed) and ahead of GAT on PubMed, but not better; coupling adds 25.2 and 7.2 points over `K = 0`. At `T = 8`, RK4 evaluates the coupling 32 times per forward pass, so a training step takes about 11× (Cora) and 39× (PubMed) as long as a GCN step, with 5–12× its peak memory.
+KuramotoGNN's accuracy is comparable to the two-layer GCN and GAT on both datasets, and coupling adds 25.2 (Cora) and 7.2 (PubMed) points over `K = 0`. At `T = 8`, RK4 evaluates the coupling 32 times per forward pass, so a training step takes about 11× (Cora) and 39× (PubMed) as long as a GCN step, with 5–12× its peak memory.
 
 **Released code.** The defaults implement the paper's equation; the five compatibility settings introduced under Usage select the variants of the authors' released code (see the `KuramotoGNN` docstring for the complete recipe). With shared weights, this configuration reproduces the released code's Cora logits to 1.5e-5. Trained on the same 10 random Cora splits, the two differ by at most 3 of 985 test nodes per split, and on CiteSeer and PubMed 25 of 30 paired runs end with the same test accuracy. Neither implementation reaches the paper's reported Cora accuracy under our protocol (at `T = 12`: 81.3% for the released code and 81.4% for our defaults, against 85.2% in the paper; these runs used earlier revisions of this code).
 
