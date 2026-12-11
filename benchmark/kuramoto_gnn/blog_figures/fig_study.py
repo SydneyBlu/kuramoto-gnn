@@ -312,7 +312,7 @@ def draw_accuracy(agg, homophily, datasets):
             ax.annotate(
                 "K = 0 control",
                 xy=(k0_pts[4][0], k0_pts[4][1]),
-                xytext=(10.5, 34.4),
+                xytext=(10.5, 37.9),
                 ha="right", va="center",
                 fontsize=vs.FONT_SIZE_ANNOTATION, fontweight="medium",
                 color=vs.SERIES["k0"][0],
