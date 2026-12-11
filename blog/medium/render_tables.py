@@ -15,7 +15,7 @@ for n,t in enumerate(soup.select('table'),1):
  for node in t.select('sub'):node.replace_with(node.get_text().translate(str.maketrans({'i':'ᵢ','j':'ⱼ','h':'ₕ'})))
  for node in t.select('sup'):node.replace_with(node.get_text().translate(str.maketrans('0123456789−-', '⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻')))
  rows=[[re.sub(r' +([ᵢⱼₕ⁰¹²³⁴⁵⁶⁷⁸⁹⁻),;.])',r'\1',c.get_text(' ',strip=True)) for c in r.select('th,td')] for r in t.select('tr')]
- cols=len(rows[0]); widths={1:[.32,.30,.38],2:[.15,.39,.46],3:[.16,.25,.32,.12,.15],4:[.62,.38]}[n]
+ cols=len(rows[0]); widths={1:[.16,.25,.32,.12,.15],2:[.62,.38]}[n]
  wrap=[max(9,int(w*CHARS)) for w in widths]
  # Non-breaking spaces keep each 'a × 10ⁿ' on one line (textwrap splits only at ASCII whitespace).
  rows=[['\n'.join(textwrap.wrap(c.replace(' × ','\u00a0×\u00a0'),width=wrap[j],break_long_words=False)) for j,c in enumerate(r)] for r in rows]

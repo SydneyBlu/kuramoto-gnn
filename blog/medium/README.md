@@ -21,7 +21,7 @@ From the repository root:
     python3 blog/medium/to_medium.py blog/index.html blog/medium/index.html \
         https://raw.githubusercontent.com/SydneyBlu/kuramoto-gnn/blog-rewrite/blog/
 
-The converter uses the four pre-rendered table PNGs with text alternatives,
+The converter uses the two pre-rendered table PNGs with text alternatives,
 converts sub/superscripts to Unicode and equations to block quotes, and
 retains the section overview as plain text. Figure and table URLs point to
 the public `blog-rewrite` branch. If table contents change, regenerate the
@@ -31,4 +31,4 @@ Open `blog/medium/index.html`, copy the article, and paste into a private
 Medium story. Check figures, table images, equations, code blocks, and GIF
 playback after pasting; the local export does not verify Medium rendering.
 
-The table assets follow the order of the post: validation, datasets, coupling controls, then the comparison with the paper's Cora result. Publish the updated HTML and table PNGs together; an older public image branch will not match the locally regenerated export.
+The table assets follow the order of the post: the coupling controls, then the comparison with the paper's Cora result. Publish the updated HTML and table PNGs together; an older public image branch will not match the locally regenerated export.
